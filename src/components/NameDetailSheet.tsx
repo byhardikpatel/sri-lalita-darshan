@@ -205,9 +205,16 @@ export function NameDetailSheet() {
             </div>
             <div
               className="font-mono-label"
-              style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--crimson-deep)" }}
+              style={{
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                color: "var(--crimson-deep)",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
             >
-              Chapter {item.id} of 1000 · Shloka {item.shlokaId}
+              Chapter {item.id}/1000 · Shloka {item.shlokaId}
             </div>
           </div>
 
@@ -252,6 +259,7 @@ export function NameDetailSheet() {
               aria-selected={viewTab === "player"}
               className={viewTab === "player" ? "active" : ""}
               onClick={() => setViewTab("player")}
+              style={{ whiteSpace: "nowrap" }}
             >
               Player &amp; Meaning
             </button>
@@ -262,8 +270,9 @@ export function NameDetailSheet() {
               aria-selected={viewTab === "chapters"}
               className={viewTab === "chapters" ? "active" : ""}
               onClick={() => setViewTab("chapters")}
+              style={{ whiteSpace: "nowrap" }}
             >
-              Chapters (Scroll 1–1000)
+              Chapters (1–1000)
             </button>
           </div>
         </div>
