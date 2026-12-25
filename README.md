@@ -5,8 +5,9 @@ A serene, distraction-free, mobile-first Progressive Web App (PWA) for **Sri Lal
 - Zero advertisements, zero popups, zero forced login, zero paywalls.
 - **Audible-style Name Reader:** Default **Only Audio** mode with sanctuary cover artwork, explicit **Listen / Pause** (soft saffron-orange pause state, zero autoplay), `-10s / +10s` transport, speed control (`0.75x / 0.85x / 1x / 1.15x / 1.25x`), continuous play with next-track preloading, conditional **Watch Video** toggle (`hasVideo`), **Tiro Devanagari Hindi** serif Shloka vs **Noto Sans Devanagari** Meaning, and **Chapters (Scroll 1–1000)** with `1–100 ... 901–1000` quick-jump tabs and zero jump-to-top.
 - **Live Preview (Cloud Run `asia-east1`):** https://sri-lalita-darshan-874305899191.asia-east1.run.app
+- **Complete AI Handover Folder (Plan + All Small PDFs + Drive Catalog):** [`handover/`](./handover/README.md) · **[Copy-Paste Master Prompt](./handover/MASTER_PROMPT.md)**
 - **Full AI Handover & Free Cloudflare R2 Guide:** [`docs/AI_HANDOVER_AND_CLOUDFLARE.md`](./docs/AI_HANDOVER_AND_CLOUDFLARE.md)
-- **Original Hindi Master Plan:** [`docs/MASTER_PLAN_HI.html`](./docs/MASTER_PLAN_HI.html)
+- **Original Hindi Master Plan:** [`handover/MASTER_PLAN_HI.html`](./handover/MASTER_PLAN_HI.html)
 
 ## Quick Start
 
