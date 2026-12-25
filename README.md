@@ -5,6 +5,8 @@ A serene, distraction-free, mobile-first Progressive Web App (PWA) for **Sri Lal
 - Zero advertisements, zero popups, zero forced login, zero paywalls.
 - **Audible-style Name Reader:** Default **Only Audio** mode with sanctuary cover artwork, explicit **Listen / Pause** (soft saffron-orange pause state, zero autoplay), `-10s / +10s` transport, speed control (`0.75x / 1x / 1.25x`), continuous play, conditional **Watch Video** toggle (for names with video), and a smooth **Chapters (Scroll 1–1000)** tab with zero jump-to-top.
 - **Live Preview (Cloud Run `asia-east1`):** https://sri-lalita-darshan-874305899191.asia-east1.run.app
+- **Full AI Handover & Free Cloudflare R2 Guide:** [`docs/AI_HANDOVER_AND_CLOUDFLARE.md`](./docs/AI_HANDOVER_AND_CLOUDFLARE.md)
+- **Original Hindi Master Plan:** [`docs/MASTER_PLAN_HI.html`](./docs/MASTER_PLAN_HI.html)
 
 ## Quick Start
 
