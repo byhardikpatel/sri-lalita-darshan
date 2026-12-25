@@ -1,0 +1,2473 @@
+{
+  "meta": {
+    "totalTraditionalShlokas": 183,
+    "curatedShlokasCount": 183,
+    "source": "Google Drive Doc: maa lalit 1000 names"
+  },
+  "shlokas": [
+    {
+      "id": 1,
+      "sanskrit": "ॐ श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी ।\nचिदग्निकुण्डसम्भूता देवकार्यसमुद्यता ॥१॥",
+      "iast": "Om śrīmātā śrīmahārājñī śrīmatsiṁhāsaneśvarī |\nCidagnikuṇḍasambhūtā devakāryasamudyatā ||1||",
+      "nameIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "theme": "Opening & Manifestation"
+    },
+    {
+      "id": 2,
+      "sanskrit": "उद्यद्भानुसहस्राभा चतुर्बाहुसमन्विता ।\nरागस्वरूपपाशाढ्या क्रोधाकाराङ्कुशोज्ज्वला ॥२॥",
+      "iast": "Udyadbhānusahasrābhā caturbāhusamanvitā |\nRāgasvarūpapāśāḍhyā krodhākārāṅkuśojjvalā ||2||",
+      "nameIds": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "theme": "Opening & Manifestation"
+    },
+    {
+      "id": 3,
+      "sanskrit": "मनोरूपेक्षुकोदण्डा पञ्चतन्मात्रसायका ।\nनिजारुणप्रभापूरमज्जद्ब्रह्माण्डमण्डला ॥३॥",
+      "iast": "Manorūpekṣukodaṇḍā pañcatanmātrasāyakā |\nNijāruṇaprabhāpūramajjadbrahmāṇḍamaṇḍalā ||3||",
+      "nameIds": [
+        10,
+        11,
+        12
+      ],
+      "theme": "Opening & Manifestation"
+    },
+    {
+      "id": 4,
+      "sanskrit": "चम्पकाशोकपुन्नागसौगन्धिकलसत्कचा ।\nकुरुविन्दमणिश्रेणीकनत्कोटी रमण्डिता ॥४॥",
+      "iast": "Campakāśokapunnāgasaugandhikalasatkacā |\nKuruvindamaṇiśreṇīkanatkoṭī ramaṇḍitā ||4||",
+      "nameIds": [
+        13,
+        14
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 5,
+      "sanskrit": "अष्टमीचन्द्रविभ्राजदलिकस्थलशोभिता ।\nमुखचन्द्रकलङ्काभमृगनाभिविशेषका ॥५॥",
+      "iast": "Aṣṭamīcandravibhrājadalikasthalaśobhitā |\nMukhacandrakalaṅkābhamṛganābhiviśeṣakā ||5||",
+      "nameIds": [
+        15,
+        16
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 6,
+      "sanskrit": "वदनस्मरमाङ्गल्यगृहतोरणचिल्लिका ।\nवक्त्रलक्ष्मीपरीवाहचलन्मीनआभलोचना ॥६॥",
+      "iast": "Vadanasmaramāṅgalyagṛhatoraṇacillikā |\nVaktralakṣmīparīvāhacalanmīnaābhalocanā ||6||",
+      "nameIds": [
+        17,
+        18
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 7,
+      "sanskrit": "नवचम्पकपुष्पाभनासादण्डविराजिता ।\nताराकान्तितिरस्कारिनासाभरणभासुरा ॥७॥",
+      "iast": "Navacampakapuṣpābhanāsādaṇḍavirājitā |\nTārākāntitiraskārināsābharaṇabhāsurā ||7||",
+      "nameIds": [
+        19,
+        20
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 8,
+      "sanskrit": "कदम्बमञ्जरीक्लृप्त कर्णपूरमनोहरा ।\nताटन् क युगलीभूततपनोडुपमण्डला ॥८॥",
+      "iast": "Kadambamañjarīklṛpta karṇapūramanoharā |\nTāṭan ka yugalībhūtatapanoḍupamaṇḍalā ||8||",
+      "nameIds": [
+        21,
+        22
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 9,
+      "sanskrit": "पद्मरागशिलादर्शपरिभाविकपोलभूः ।\nनवविद्रुमबिम्बश्रीन्यक्कारि रदनच्छदा ॥९॥",
+      "iast": "Padmarāgaśilādarśaparibhāvikapolabhūḥ |\nNavavidrumabimbaśrīnyakkāri radanacchadā ||9||",
+      "nameIds": [
+        23,
+        24
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 10,
+      "sanskrit": "शुद्धविद्याङ्कुराकारद्विजपङ्क्तिद्वयोज्ज्वला ।\nकर्पूरवीटिकामोद समाकर्षिदिगन्तरा ॥१०॥",
+      "iast": "Śuddhavidyāṅkurākāradvijapaṅktidvayojjvalā |\nKarpūravīṭikāmoda samākarṣidigantarā ||10||",
+      "nameIds": [
+        25,
+        26
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 11,
+      "sanskrit": "निजसल्लापमाधुर्यविनिर्भर्त्सितकच्छपी ।\nमन्दस्मितप्रभापूरमज्जत्कामेशमानसा ॥११॥",
+      "iast": "Nijasallāpamādhuryavinirbhartsitakacchapī |\nMandasmitaprabhāpūramajjatkāmeśamānasā ||11||",
+      "nameIds": [
+        27,
+        28
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 12,
+      "sanskrit": "अनाकलितसादृश्यचिबुकश्रीविराजिता ।\nकामेशबद्धमाङ्गल्यसूत्रशोभितकन्धरा ॥१२॥",
+      "iast": "Anākalitasādṛśyacibukaśrīvirājitā |\nKāmeśabaddhamāṅgalyasūtraśobhitakandharā ||12||",
+      "nameIds": [
+        29,
+        30
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 13,
+      "sanskrit": "कनकाङ्गदकेयूरकमनीयभुजान्विता ।\nरत्नग्रैवेयचिन्ताकलोलमुक्ताफलान्विता ॥१३॥",
+      "iast": "Kanakāṅgadakeyūrakamanīyabhujānvitā |\nRatnagraiveyacintākalolamuktāphalānvitā ||13||",
+      "nameIds": [
+        31,
+        32
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 14,
+      "sanskrit": "कामेश्वरप्रेमरत्न मणिप्रतिपणस्तनी ।\nनाभ्यालवालरोमालिलताफलकुचद्वयी ॥१४॥",
+      "iast": "Kāmeśvarapremaratna maṇipratipaṇastanī |\nNābhyālavālaromālilatāphalakucadvayī ||14||",
+      "nameIds": [
+        33,
+        34
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 15,
+      "sanskrit": "लक्ष्यरोमलताधारता समुन्नेयमध्यमा ।\nस्तनभारदलन्मध्यपट्टबन्धवलित्रया ॥१५॥",
+      "iast": "Lakṣyaromalatādhāratā samunneyamadhyamā |\nStanabhāradalanmadhyapaṭṭabandhavalitrayā ||15||",
+      "nameIds": [
+        35,
+        36
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 16,
+      "sanskrit": "अरुणारुणकौसुम्भवस्त्रभास्वत्कटीतटी ।\nरत्नकिङ्किणिकारम्यरशनादामभूषिता ॥१६॥",
+      "iast": "Aruṇāruṇakausumbhavastrabhāsvatkaṭītaṭī |\nRatnakiṅkiṇikāramyaraśanādāmabhūṣitā ||16||",
+      "nameIds": [
+        37,
+        38
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 17,
+      "sanskrit": "कामेशज्ञातसौभाग्यमार्दवोरुद्वयान्विता ।\nमाणिक्यमुकुटाकारजानुद्वयविराजिता ॥१७॥",
+      "iast": "Kāmeśajñātasaubhāgyamārdavorudvayānvitā |\nMāṇikyamukuṭākārajānudvayavirājitā ||17||",
+      "nameIds": [
+        39,
+        40
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 18,
+      "sanskrit": "इन्द्रगोपपरिक्षिप्तस्मरतूणाभजङ्घिका ।\nगूढगुल्फा कूर्मपृष्ठजयिष्णुप्रपदान्विता ॥१८॥",
+      "iast": "Indragopaparikṣiptasmaratūṇābhajaṅghikā |\nGūḍhagulphā kūrmapṛṣṭhajayiṣṇuprapadānvitā ||18||",
+      "nameIds": [
+        41,
+        42,
+        43
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 19,
+      "sanskrit": "नखदीधितिसंछन्ननमज्जनतमोगुणा ।\nपदद्वयप्रभाजालपराकृतसरोरुहा ॥१९॥",
+      "iast": "Nakhadīdhitisaṁchannanamajjanatamoguṇā |\nPadadvayaprabhājālaparākṛtasaroruhā ||19||",
+      "nameIds": [
+        44,
+        45
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 20,
+      "sanskrit": "शिञ्जानमणिमञ्जीरमण्डितश्रीपदाम्बुजा ।\nमरालीमन्दगमना महालावण्यशेवधिः ॥२०॥",
+      "iast": "Śiñjānamaṇimañjīramaṇḍitaśrīpadāmbujā |\nMarālīmandagamanā mahālāvaṇyaśevadhiḥ ||20||",
+      "nameIds": [
+        46,
+        47,
+        48
+      ],
+      "theme": "Keshadi-Pada Form Meditation"
+    },
+    {
+      "id": 21,
+      "sanskrit": "सर्वारुणाऽनवद्याङ्गी सर्वाभरणभूषिता ।\nशिवकामेश्वराङ्कस्था शिवा स्वाधीनवल्लभा ॥२१॥",
+      "iast": "Sarvāruṇā'navadyāṅgī sarvābharaṇabhūṣitā |\nŚivakāmeśvarāṅkasthā śivā svādhīnavallabhā ||21||",
+      "nameIds": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "theme": "Sri Nagara & Kamakshi"
+    },
+    {
+      "id": 22,
+      "sanskrit": "सुमेरुमध्यशृङ्गस्था श्रीमन्नगरनायिका ।\nचिन्तामणिगृहान्तस्था पञ्चब्रह्मासनस्थिता ॥२२॥",
+      "iast": "Sumerumadhyaśṛṅgasthā śrīmannagaranāyikā |\nCintāmaṇigṛhāntasthā pañcabrahmāsanasthitā ||22||",
+      "nameIds": [
+        55,
+        56,
+        57,
+        58
+      ],
+      "theme": "Sri Nagara & Kamakshi"
+    },
+    {
+      "id": 23,
+      "sanskrit": "महापद्माटवीसंस्था कदम्बवनवासिनी ।\nसुधासागरमध्यस्था कामाक्षी कामदायिनी ॥२३॥",
+      "iast": "Mahāpadmāṭavīsaṁsthā kadambavanavāsinī |\nSudhāsāgaramadhyasthā kāmākṣī kāmadāyinī ||23||",
+      "nameIds": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "theme": "Sri Nagara & Kamakshi"
+    },
+    {
+      "id": 24,
+      "sanskrit": "देवर्षिगणसंघातस्तूयमानात्मवैभवा ।\nभण्डासुरवधोद्युक्तशक्तिसेनासमन्विता ॥२४॥",
+      "iast": "Devarṣigaṇasaṁghātastūyamānātmavaibhavā |\nBhaṇḍāsuravadhodyuktaśaktisenāsamanvitā ||24||",
+      "nameIds": [
+        64,
+        65
+      ],
+      "theme": "Sri Nagara & Kamakshi"
+    },
+    {
+      "id": 25,
+      "sanskrit": "सम्पत्करीसमारूढसिन्धुरव्रजसेविता ।\nअश्वारूढाधिष्ठिताश्वकोटिकोटिभिरावृता ॥२५॥",
+      "iast": "Sampatkarīsamārūḍhasindhuravrajasevitā |\nAśvārūḍhādhiṣṭhitāśvakoṭikoṭibhirāvṛtā ||25||",
+      "nameIds": [
+        66,
+        67
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 26,
+      "sanskrit": "चक्रराजरथारूढसर्वायुधपरिष्कृता ।\nगेयचक्ररथारूढमन्त्रिणीपरिसेविता ॥२६॥",
+      "iast": "Cakrarājarathārūḍhasarvāyudhapariṣkṛtā |\nGeyacakrarathārūḍhamantriṇīparisevitā ||26||",
+      "nameIds": [
+        68,
+        69
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 27,
+      "sanskrit": "किरिचक्ररथारूढदण्डनाथापुरस्कृता ।\nज्वालामालिनिकाक्षिप्तवह्निप्राकारमध्यगा ॥२७॥",
+      "iast": "Kiricakrarathārūḍhadaṇḍanāthāpuraskṛtā |\nJvālāmālinikākṣiptavahniprākāramadhyagā ||27||",
+      "nameIds": [
+        70,
+        71
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 28,
+      "sanskrit": "भण्डसैन्यवधोद्युक्तशक्तिविक्रमहर्षिता ।\nनित्यापराक्रमाटोपनिरीक्षणसमुत्सुका ॥२८॥",
+      "iast": "Bhaṇḍasainyavadhodyuktaśaktivikramaharṣitā |\nNityāparākramāṭopanirīkṣaṇasamutsukā ||28||",
+      "nameIds": [
+        72,
+        73
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 29,
+      "sanskrit": "भण्डपुत्रवधोद्युक्तबालाविक्रमनन्दिता ।\nमन्त्रिण्यम्बाविरचितविषङ्गवधतोषिता ॥२९॥",
+      "iast": "Bhaṇḍaputravadhodyuktabālāvikramananditā |\nMantriṇyambāviracitaviṣaṅgavadhatoṣitā ||29||",
+      "nameIds": [
+        74,
+        75
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 30,
+      "sanskrit": "विशुक्रप्राणहरणवाराहीवीर्यनन्दिता ।\nकामेश्वरमुखालोककल्पितश्रीगणेश्वरा ॥३०॥",
+      "iast": "Viśukraprāṇaharaṇavārāhīvīryananditā |\nKāmeśvaramukhālokakalpitaśrīgaṇeśvarā ||30||",
+      "nameIds": [
+        76,
+        77
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 31,
+      "sanskrit": "महागणेशनिर्भिन्नविघ्नयन्त्रप्रहर्षिता ।\nभण्डासुरेन्द्रनिर्मुक्तशस्त्रप्रत्यस्त्रवर्षिणी ॥३१॥",
+      "iast": "Mahāgaṇeśanirbhinnavighnayantrapraharṣitā |\nBhaṇḍāsurendranirmuktaśastrapratyastravarṣiṇī ||31||",
+      "nameIds": [
+        78,
+        79
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 32,
+      "sanskrit": "कराङ्गुलिनखोत्पन्ननारायणदशाकृतिः ।\nमहापाशुपतास्त्राग्निनिर्दग्धासुरसैनिका ॥३२॥",
+      "iast": "Karāṅgulinakhotpannanārāyaṇadaśākṛtiḥ |\nMahāpāśupatāstrāgninirdagdhāsurasainikā ||32||",
+      "nameIds": [
+        80,
+        81
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 33,
+      "sanskrit": "कामेश्वरास्त्रनिर्दग्धसभण्डासुरशून्यका ।\nब्रह्मोपेन्द्रमहेन्द्रादिदेवसंस्तुतवैभवा ॥३३॥",
+      "iast": "Kāmeśvarāstranirdagdhasabhaṇḍāsuraśūnyakā |\nBrahmopendramahendrādidevasaṁstutavaibhavā ||33||",
+      "nameIds": [
+        82,
+        83
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 34,
+      "sanskrit": "हरनेत्राग्निसंदग्धकामसञ्जीवनौषधिः ।\nश्रीमद्वाग्भवकूटैकस्वरूपमुखपङ्कजा ॥३४॥",
+      "iast": "Haranetrāgnisaṁdagdhakāmasañjīvanauṣadhiḥ |\nŚrīmadvāgbhavakūṭaikasvarūpamukhapaṅkajā ||34||",
+      "nameIds": [
+        84,
+        85
+      ],
+      "theme": "Victory Over Bhandasura"
+    },
+    {
+      "id": 35,
+      "sanskrit": "कण्ठाधःकटिपर्यन्तमध्यकूटस्वरूपिणी ।\nशक्तिकूटैकतापन्नकट्यधोभागधारिणी ॥३५॥",
+      "iast": "Kaṇṭhādhaḥkaṭiparyantamadhyakūṭasvarūpiṇī |\nŚaktikūṭaikatāpannakaṭyadhobhāgadhāriṇī ||35||",
+      "nameIds": [
+        86,
+        87
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 36,
+      "sanskrit": "मूलमन्त्रात्मिका मूलकूटत्रयकलेवरा ।\nकुलामृतैकरसिका कुलसंकेतपालिनी ॥३६॥",
+      "iast": "Mūlamantrātmikā mūlakūṭatrayakalevarā |\nKulāmṛtaikarasikā kulasaṁketapālinī ||36||",
+      "nameIds": [
+        88,
+        89,
+        90,
+        91
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 37,
+      "sanskrit": "कुलाङ्गना कुलान्तस्था कौलिनी कुलयोगिनी ।\nअकुला समयान्तस्था समयाचारतत्परा ॥३७॥",
+      "iast": "Kulāṅganā kulāntasthā kaulinī kulayoginī |\nAkulā samayāntasthā samayācāratatparā ||37||",
+      "nameIds": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 38,
+      "sanskrit": "मूलाधारैकनिलया ब्रह्मग्रन्थिविभेदिनी ।\nमणिपूरान्तरुदिता विष्णुग्रन्थिविभेदिनी ॥३८॥",
+      "iast": "Mūlādhāraikanilayā brahmagranthivibhedinī |\nMaṇipūrāntaruditā viṣṇugranthivibhedinī ||38||",
+      "nameIds": [
+        99,
+        100,
+        101,
+        102
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 39,
+      "sanskrit": "आज्ञाचक्रान्तरालस्था रुद्रग्रन्थिविभेदिनी ।\nसहस्राराम्बुजारूढा सुधासाराभिवर्षिणी ॥३९॥",
+      "iast": "Ājñācakrāntarālasthā rudragranthivibhedinī |\nSahasrārāmbujārūḍhā sudhāsārābhivarṣiṇī ||39||",
+      "nameIds": [
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 40,
+      "sanskrit": "तडिल्लतासमरुचिः षट्चक्रोपरिसंस्थिता ।\nमहासक्तिः कुण्गगगलिनी बिसतन्तुतनीयसी ॥४०॥",
+      "iast": "Taḍillatāsamaruciḥ ṣaṭcakroparisaṁsthitā |\nMahāsaktiḥ kuṇgagagalinī bisatantutanīyasī ||40||",
+      "nameIds": [
+        108,
+        109,
+        110,
+        111
+      ],
+      "theme": "Panchadashi & Kundalini"
+    },
+    {
+      "id": 41,
+      "sanskrit": "भवानी भावनागम्या भवारण्यकुठारिका ।\nभद्रप्रिया भद्रमूर्तिर्भक्तसौभाग्यदायिनी ॥४१॥",
+      "iast": "Bhavānī bhāvanāgamyā bhavāraṇyakuṭhārikā |\nBhadrapriyā bhadramūrtirbhaktasaubhāgyadāyinī ||41||",
+      "nameIds": [
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 42,
+      "sanskrit": "भक्तिप्रिया भक्तिगम्या भक्तिवश्या भयापहा ।\nशाम्भवी शारदाराध्या शर्वाणी शर्मदायिनी ॥४२॥",
+      "iast": "Bhaktipriyā bhaktigamyā bhaktivaśyā bhayāpahā |\nŚāmbhavī śāradārādhyā śarvāṇī śarmadāyinī ||42||",
+      "nameIds": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 43,
+      "sanskrit": "शाङ्करी श्रीकरी साध्वी शरच्चन्द्रनिभानना ।\nशातोदरी शान्तिमती निराधारा निरञ्जना ॥४३॥",
+      "iast": "Śāṅkarī śrīkarī sādhvī śaraccandranibhānanā |\nŚātodarī śāntimatī nirādhārā nirañjanā ||43||",
+      "nameIds": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 44,
+      "sanskrit": "निर्लेपा निर्मला नित्या निराकारा निराकुला ।\nनिर्गुणा निष्कला शान्ता निष्कामा निरुपप्लवा ॥४४॥",
+      "iast": "Nirlepā nirmalā nityā nirākārā nirākulā |\nNirguṇā niṣkalā śāntā niṣkāmā nirupaplavā ||44||",
+      "nameIds": [
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 45,
+      "sanskrit": "नित्यमुक्ता निर्विकारा निष्प्रपञ्चा निराश्रया ।\nनित्यशुद्धा नित्यबुद्धा निरवद्या निरन्तरा ॥४५॥",
+      "iast": "Nityamuktā nirvikārā niṣprapañcā nirāśrayā |\nNityaśuddhā nityabuddhā niravadyā nirantarā ||45||",
+      "nameIds": [
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 46,
+      "sanskrit": "निष्कारणा निष्कलङ्का निरुपाधिर्निरीश्वरा ।\nनीरागा रागमथनी निर्मदा मदनाशिनी ॥४६॥",
+      "iast": "Niṣkāraṇā niṣkalaṅkā nirupādhirnirīśvarā |\nNīrāgā rāgamathanī nirmadā madanāśinī ||46||",
+      "nameIds": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 47,
+      "sanskrit": "निश्चिन्ता निरहंकारा निर्मोहा मोहनाशिनी ।\nनिर्ममा ममताहन्त्री निष्पापा पापनाशिनी ॥४७॥",
+      "iast": "Niścintā nirahaṁkārā nirmohā mohanāśinī |\nNirmamā mamatāhantrī niṣpāpā pāpanāśinī ||47||",
+      "nameIds": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 48,
+      "sanskrit": "निष्क्रोधा क्रोधशमनी निर्लोभा लोभनाशिनी ।\nनिःसंशया संशयघ्नी निर्भवा भवनाशिनी ॥४८॥",
+      "iast": "Niṣkrodhā krodhaśamanī nirlobhā lobhanāśinī |\nNiḥsaṁśayā saṁśayaghnī nirbhavā bhavanāśinī ||48||",
+      "nameIds": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 49,
+      "sanskrit": "निर्विकल्पा निराबाधा निर्भेदा भेदनाशिनी ।\nनिर्नाशा मृत्युमथनी निष्क्रिया निष्परिग्रहा ॥४९॥",
+      "iast": "Nirvikalpā nirābādhā nirbhedā bhedanāśinī |\nNirnāśā mṛtyumathanī niṣkriyā niṣparigrahā ||49||",
+      "nameIds": [
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 50,
+      "sanskrit": "निस्तुला नीलचिकुरा निरपाया निरत्यया ।\nदुर्लभा दुर्गमा दुर्गा दुःखहन्त्री सुखप्रदा ॥५०॥",
+      "iast": "Nistulā nīlacikurā nirapāyā niratyayā |\nDurlabhā durgamā durgā duḥkhahantrī sukhapradā ||50||",
+      "nameIds": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 51,
+      "sanskrit": "दुष्टदूरा दुराचारशमनी दोषवर्जिता ।\nसर्वज्ञा सान्द्रकरुणा समानाधिकवर्जिता ॥५१॥",
+      "iast": "Duṣṭadūrā durācāraśamanī doṣavarjitā |\nSarvajñā sāndrakaruṇā samānādhikavarjitā ||51||",
+      "nameIds": [
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 52,
+      "sanskrit": "सर्वशक्तिमयी सर्वमङ्गला सद्गतिप्रदा ।\nसर्वेश्वरी सर्वमयी सर्वमन्त्रस्वरूपिणी ॥५२॥",
+      "iast": "Sarvaśaktimayī sarvamaṅgalā sadgatipradā |\nSarveśvarī sarvamayī sarvamantrasvarūpiṇī ||52||",
+      "nameIds": [
+        199,
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 53,
+      "sanskrit": "सर्वयन्त्रात्मिका सर्वतन्त्ररूपा मनोन्मनी ।\nमाहेश्वरी महादेवी महालक्ष्मीर्मृडप्रिया ॥५३॥",
+      "iast": "Sarvayantrātmikā sarvatantrarūpā manonmanī |\nMāheśvarī mahādevī mahālakṣmīrmṛḍapriyā ||53||",
+      "nameIds": [
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 54,
+      "sanskrit": "महारूपा महापूज्या महापातकनाशिनी ।\nमहामाया महासत्त्वा महाशक्तिर्महारतिः ॥५४॥",
+      "iast": "Mahārūpā mahāpūjyā mahāpātakanāśinī |\nMahāmāyā mahāsattvā mahāśaktirmahāratiḥ ||54||",
+      "nameIds": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 55,
+      "sanskrit": "महाभोगा महैश्वर्या महावीर्या महाबला ।\nमहाबुद्धिर्महासिद्धिर्महायोगेश्वरेश्वरी ॥५५॥",
+      "iast": "Mahābhogā mahaiśvaryā mahāvīryā mahābalā |\nMahābuddhirmahāsiddhirmahāyogeśvareśvarī ||55||",
+      "nameIds": [
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 56,
+      "sanskrit": "महातन्त्रा महामन्त्रा महायन्त्रा महासना ।\nमहायागक्रमाराध्या महाभैरवपूजिता ॥५६॥",
+      "iast": "Mahātantrā mahāmantrā mahāyantrā mahāsanā |\nMahāyāgakramārādhyā mahābhairavapūjitā ||56||",
+      "nameIds": [
+        226,
+        227,
+        228,
+        229,
+        230,
+        231
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 57,
+      "sanskrit": "महेश्वरमहाकल्पमहाताण्डवसाक्षिणी ।\nमहाकामेशमहिषी महात्रिपुरसुन्दरी ॥५७॥",
+      "iast": "Maheśvaramahākalpamahātāṇḍavasākṣiṇī |\nMahākāmeśamahiṣī mahātripurasundarī ||57||",
+      "nameIds": [
+        232,
+        233,
+        234
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 58,
+      "sanskrit": "चतुःषष्ट्युपचाराढ्या चतुःषष्टिकलामयी ।\nमहाचतुःषष्टिकोटियोगिनीगणसेविता ॥५८॥",
+      "iast": "Catuḥṣaṣṭyupacārāḍhyā catuḥṣaṣṭikalāmayī |\nMahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā ||58||",
+      "nameIds": [
+        235,
+        236,
+        237
+      ],
+      "theme": "Devotion & Attributes"
+    },
+    {
+      "id": 59,
+      "sanskrit": "मनुविद्या चन्द्रविद्या चन्द्रमण्डलमध्यगा ।\nचारुरूपा चारुहासा चारुचन्द्रकलाधरा ॥५९॥",
+      "iast": "Manuvidyā candravidyā candramaṇḍalamadhyagā |\nCārurūpā cāruhāsā cārucandrakalādharā ||59||",
+      "nameIds": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 60,
+      "sanskrit": "चराचरजगन्नाथा चक्रराजनिकेतना ।\nपार्वती पद्मनयना पद्मरागसमप्रभा ॥६०॥",
+      "iast": "Carācarajagannāthā cakrarājaniketanā |\nPārvatī padmanayanā padmarāgasamaprabhā ||60||",
+      "nameIds": [
+        244,
+        245,
+        246,
+        247,
+        248
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 61,
+      "sanskrit": "पञ्चप्रेतासनासीना पञ्चब्रह्मस्वरूपिणी ।\nचिन्मयी परमानन्दा विज्ञानघनरूपिणी ॥६१॥",
+      "iast": "Pañcapretāsanāsīnā pañcabrahmasvarūpiṇī |\nCinmayī paramānandā vijñānaghanarūpiṇī ||61||",
+      "nameIds": [
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 62,
+      "sanskrit": "ध्यानध्यातृध्येयरूपा धर्माधर्मविवर्जिता ।\nविश्वरूपा जागरिणी स्वपन्ती तैजसात्मिका ॥६२॥",
+      "iast": "Dhyānadhyātṛdhyeyarūpā dharmādharmavivarjitā |\nViśvarūpā jāgariṇī svapantī taijasātmikā ||62||",
+      "nameIds": [
+        254,
+        255,
+        256,
+        257,
+        258,
+        259
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 63,
+      "sanskrit": "सुप्ता प्राज्ञात्मिका तुर्या सर्वावस्थाविवर्जिता ।\nसृष्टिकर्त्री ब्रह्मरूपा गोप्त्री गोविन्दरूपिणी ॥६३॥",
+      "iast": "Suptā prājñātmikā turyā sarvāvasthāvivarjitā |\nSṛṣṭikartrī brahmarūpā goptrī govindarūpiṇī ||63||",
+      "nameIds": [
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 64,
+      "sanskrit": "संहारिणी रुद्ररूपा तिरोधानकरीश्वरी ।\nसदाशिवाऽनुग्रहदा पञ्चकृत्यपरायणा ॥६४॥",
+      "iast": "Saṁhāriṇī rudrarūpā tirodhānakarīśvarī |\nSadāśivā'nugrahadā pañcakṛtyaparāyaṇā ||64||",
+      "nameIds": [
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 65,
+      "sanskrit": "भानुमण्डलमध्यस्था भैरवी भगमालिनी ।\nपद्मासना भगवती पद्मनाभसहोदरी ॥६५॥",
+      "iast": "Bhānumaṇḍalamadhyasthā bhairavī bhagamālinī |\nPadmāsanā bhagavatī padmanābhasahodarī ||65||",
+      "nameIds": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 66,
+      "sanskrit": "उन्मेषनिमिषोत्पन्नविपन्नभुवनावली ।\nसहस्रशीर्षवदना सहस्राक्षी सहस्रपात् ॥६६॥",
+      "iast": "Unmeṣanimiṣotpannavipannabhuvanāvalī |\nSahasraśīrṣavadanā sahasrākṣī sahasrapāt ||66||",
+      "nameIds": [
+        281,
+        282,
+        283,
+        284
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 67,
+      "sanskrit": "आब्रह्मकीटजननी वर्णाश्रमविधायिनी ।\nनिजाज्ञारूपनिगमा पुण्यापुण्यफलप्रदा ॥६७॥",
+      "iast": "Ābrahmakīṭajananī varṇāśramavidhāyinī |\nNijājñārūpanigamā puṇyāpuṇyaphalapradā ||67||",
+      "nameIds": [
+        285,
+        286,
+        287,
+        288
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 68,
+      "sanskrit": "श्रुतिसीमन्तसिन्दूरीकृतपादाब्जधूलिका ।\nसकलागमसन्दोहशुक्तिसम्पुटमौक्तिका ॥६८॥",
+      "iast": "Śrutisīmantasindūrīkṛtapādābjadhūlikā |\nSakalāgamasandohaśuktisampuṭamauktikā ||68||",
+      "nameIds": [
+        289,
+        290
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 69,
+      "sanskrit": "पुरुषार्थप्रदा पूर्णा भोगिनी भुवनेश्वरी ।\nअम्बिकाऽनादिनिधना हरिब्रह्मेन्द्रसेविता ॥६९॥",
+      "iast": "Puruṣārthapradā pūrṇā bhoginī bhuvaneśvarī |\nAmbikā'nādinidhanā haribrahmendrasevitā ||69||",
+      "nameIds": [
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 70,
+      "sanskrit": "नारायणी नादरूपा नामरूपविवर्जिता ।\nह्रींकारी ह्रीमती हृद्या हेयोपादेयवर्जिता ॥७०॥",
+      "iast": "Nārāyaṇī nādarūpā nāmarūpavivarjitā |\nHrīṁkārī hrīmatī hṛdyā heyopādeyavarjitā ||70||",
+      "nameIds": [
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 71,
+      "sanskrit": "राजराजार्चिता राज्ञी रम्या राजीवलोचना ।\nरञ्जनी रमणी रस्या रणत्किङ्किणिमेखला ॥७१॥",
+      "iast": "Rājarājārcitā rājñī ramyā rājīvalocanā |\nRañjanī ramaṇī rasyā raṇatkiṅkiṇimekhalā ||71||",
+      "nameIds": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 72,
+      "sanskrit": "रमा राकेन्दुवदना रतिरूपा रतिप्रिया ।\nरक्षाकरी राक्षसघ्नी रामा रमणलम्पटा ॥७२॥",
+      "iast": "Ramā rākenduvadanā ratirūpā ratipriyā |\nRakṣākarī rākṣasaghnī rāmā ramaṇalampaṭā ||72||",
+      "nameIds": [
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 73,
+      "sanskrit": "काम्या कामकलारूपा कदम्बकुसुमप्रिया ।\nकल्याणी जगतीकन्दा करुणारससागरा ॥७३॥",
+      "iast": "Kāmyā kāmakalārūpā kadambakusumapriyā |\nKalyāṇī jagatīkandā karuṇārasasāgarā ||73||",
+      "nameIds": [
+        321,
+        322,
+        323,
+        324,
+        325,
+        326
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 74,
+      "sanskrit": "कलावती कलालापा कान्ता कादम्बरीप्रिया ।\nवरदा वामनयना वारुणीमदविह्वला ॥७४॥",
+      "iast": "Kalāvatī kalālāpā kāntā kādambarīpriyā |\nVaradā vāmanayanā vāruṇīmadavihvalā ||74||",
+      "nameIds": [
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 75,
+      "sanskrit": "विश्वाधिका वेदवेद्या विन्ध्याचलनिवासिनी ।\nविधात्री वेदजननी विष्णुमाया विलासिनी ॥७५॥",
+      "iast": "Viśvādhikā vedavedyā vindhyācalanivāsinī |\nVidhātrī vedajananī viṣṇumāyā vilāsinī ||75||",
+      "nameIds": [
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 76,
+      "sanskrit": "क्षेत्रस्वरूपा क्षेत्रेशी क्षेत्रक्षेत्रज्ञपालिनी ।\nक्षयवृद्धिविनिर्मुक्ता क्षेत्रपालसमर्चिता ॥७६॥",
+      "iast": "Kṣetrasvarūpā kṣetreśī kṣetrakṣetrajñapālinī |\nKṣayavṛddhivinirmuktā kṣetrapālasamarcitā ||76||",
+      "nameIds": [
+        341,
+        342,
+        343,
+        344,
+        345
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 77,
+      "sanskrit": "विजया विमला वन्द्या वन्दारुजनवत्सला ।\nवाग्वादिनी वामकेशी वह्निमण्डलवासिनी ॥७७॥",
+      "iast": "Vijayā vimalā vandyā vandārujanavatsalā |\nVāgvādinī vāmakeśī vahnimaṇḍalavāsinī ||77||",
+      "nameIds": [
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 78,
+      "sanskrit": "भक्तिमत्कल्पलतिका पशुपाशविमोचिनी ।\nसंहृताशेषपाषण्डा सदाचारप्रवर्तिका ॥७८॥",
+      "iast": "Bhaktimatkalpalatikā paśupāśavimocinī |\nSaṁhṛtāśeṣapāṣaṇḍā sadācārapravartikā ||78||",
+      "nameIds": [
+        353,
+        354,
+        355,
+        356
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 79,
+      "sanskrit": "तापत्रयाग्निसन्तप्तसमाह्लादनचन्द्रिका ।\nतरुणी तापसाराध्या तनुमध्या तमोऽपहा ॥७९॥",
+      "iast": "Tāpatrayāgnisantaptasamāhlādanacandrikā |\nTaruṇī tāpasārādhyā tanumadhyā tamo'pahā ||79||",
+      "nameIds": [
+        357,
+        358,
+        359,
+        360,
+        361
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 80,
+      "sanskrit": "चितिस्तत्पदलक्ष्यार्था चिदेकरसरूपिणी ।\nस्वात्मानन्दलवीभूतब्रह्माद्यानन्दसन्ततिः ॥८०॥",
+      "iast": "Citistatpadalakṣyārthā cidekarasarūpiṇī |\nSvātmānandalavībhūtabrahmādyānandasantatiḥ ||80||",
+      "nameIds": [
+        362,
+        363,
+        364,
+        365
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 81,
+      "sanskrit": "परा प्रत्यक्चितीरूपा पश्यन्ती परदेवता ।\nमध्यमा वैखरीरूपा भक्तमानसहंसिका ॥८१॥",
+      "iast": "Parā pratyakcitīrūpā paśyantī paradevatā |\nMadhyamā vaikharīrūpā bhaktamānasahaṁsikā ||81||",
+      "nameIds": [
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 82,
+      "sanskrit": "कामेश्वरप्राणनाडी कृतज्ञा कामपूजिता ।\nशृङ्गाररससम्पूर्णा जया जालन्धरस्थिता ॥८२॥",
+      "iast": "Kāmeśvaraprāṇanāḍī kṛtajñā kāmapūjitā |\nŚṛṅgārarasasampūrṇā jayā jālandharasthitā ||82||",
+      "nameIds": [
+        373,
+        374,
+        375,
+        376,
+        377,
+        378
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 83,
+      "sanskrit": "ओड्याणपीठनिलया बिन्दुमण्डलवासिनी ।\nरहोयागक्रमाराध्या रहस्तर्पणतर्पिता ॥८३॥",
+      "iast": "Oḍyāṇapīṭhanilayā bindumaṇḍalavāsinī |\nRahoyāgakramārādhyā rahastarpaṇatarpitā ||83||",
+      "nameIds": [
+        379,
+        380,
+        381,
+        382
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 84,
+      "sanskrit": "सद्यःप्रसादिनी विश्वसाक्षिणी साक्षिवर्जिता ।\nषडङ्गदेवतायुक्ता षाड्गुण्यपरिपूरिता ॥८४॥",
+      "iast": "Sadyaḥprasādinī viśvasākṣiṇī sākṣivarjitā |\nṢaḍaṅgadevatāyuktā ṣāḍguṇyaparipūritā ||84||",
+      "nameIds": [
+        383,
+        384,
+        385,
+        386,
+        387
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 85,
+      "sanskrit": "नित्यक्लिन्ना निरुपमा निर्वाणसुखदायिनी ।\nनित्याषोडशिकारूपा श्रीकण्ठार्धशरीरिणी ॥८५॥",
+      "iast": "Nityaklinnā nirupamā nirvāṇasukhadāyinī |\nNityāṣoḍaśikārūpā śrīkaṇṭhārdhaśarīriṇī ||85||",
+      "nameIds": [
+        388,
+        389,
+        390,
+        391,
+        392
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 86,
+      "sanskrit": "प्रभावती प्रभारूपा प्रसिद्धा परमेश्वरी ।\nमूलप्रकृतिरव्यक्ता व्यक्ताव्यक्तस्वरूपिणी ॥८६॥",
+      "iast": "Prabhāvatī prabhārūpā prasiddhā parameśvarī |\nMūlaprakṛtiravyaktā vyaktāvyaktasvarūpiṇī ||86||",
+      "nameIds": [
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 87,
+      "sanskrit": "व्यापिनी विविधाकारा विद्याविद्यास्वरूपिणी ।\nमहाकामेशनयनकुमुदाह्लादकौमुदी ॥८७॥",
+      "iast": "Vyāpinī vividhākārā vidyāvidyāsvarūpiṇī |\nMahākāmeśanayanakumudāhlādakaumudī ||87||",
+      "nameIds": [
+        400,
+        401,
+        402,
+        403
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 88,
+      "sanskrit": "भक्तहार्दतमोभेदभानुमद्भानुसन्ततिः ।\nशिवदूती शिवाराध्या शिवमूर्तिः शिवङ्करी ॥८८॥",
+      "iast": "Bhaktahārdatamobhedabhānumadbhānusantatiḥ |\nŚivadūtī śivārādhyā śivamūrtiḥ śivaṅkarī ||88||",
+      "nameIds": [
+        404,
+        405,
+        406,
+        407,
+        408
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 89,
+      "sanskrit": "शिवप्रिया शिवपरा शिष्टेष्टा शिष्टपूजिता ।\nअप्रमेया स्वप्रकाशा मनोवाचामगोचरा ॥८९॥",
+      "iast": "Śivapriyā śivaparā śiṣṭeṣṭā śiṣṭapūjitā |\nAprameyā svaprakāśā manovācāmagocarā ||89||",
+      "nameIds": [
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 90,
+      "sanskrit": "चिच्छक्तिश् चेतनारूपा जडशक्तिर्जडात्मिका ।\nगायत्री व्याहृतिः सन्ध्या द्विजवृन्दनिषेविता ॥९०॥",
+      "iast": "Cicchaktiś cetanārūpā jaḍaśaktirjaḍātmikā |\nGāyatrī vyāhṛtiḥ sandhyā dvijavṛndaniṣevitā ||90||",
+      "nameIds": [
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 91,
+      "sanskrit": "तत्त्वासना तत्त्वमयी पञ्चकोशान्तरस्थिता ।\nनिःसीममहिमा नित्ययौवना मदशालिनी ॥९१॥",
+      "iast": "Tattvāsanā tattvamayī pañcakośāntarasthitā |\nNiḥsīmamahimā nityayauvanā madaśālinī ||91||",
+      "nameIds": [
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 92,
+      "sanskrit": "मदघूर्णितरक्ताक्षी मदपाटलगण्डभूः ।\nचन्दनद्रवदिग्धाङ्गी चाम्पेयकुसुमप्रिया ॥९२॥",
+      "iast": "Madaghūrṇitaraktākṣī madapāṭalagaṇḍabhūḥ |\nCandanadravadigdhāṅgī cāmpeyakusumapriyā ||92||",
+      "nameIds": [
+        432,
+        433,
+        434,
+        435
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 93,
+      "sanskrit": "कुशला कोमलाकारा कुरुकुल्ला कुलेश्वरी ।\nकुलकुण्डालया कौलमार्गतत्परसेविता ॥९३॥",
+      "iast": "Kuśalā komalākārā kurukullā kuleśvarī |\nKulakuṇḍālayā kaulamārgatatparasevitā ||93||",
+      "nameIds": [
+        436,
+        437,
+        438,
+        439,
+        440,
+        441
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 94,
+      "sanskrit": "कुमारगणनाथाम्बा तुष्टिः पुष्टिर्मतिर्धृतिः ।\nशान्तिः स्वस्तिमती कान्तिर्नन्दिनी विघ्ननाशिनी ॥९४॥",
+      "iast": "Kumāragaṇanāthāmbā tuṣṭiḥ puṣṭirmatirdhṛtiḥ |\nŚāntiḥ svastimatī kāntirnandinī vighnanāśinī ||94||",
+      "nameIds": [
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 95,
+      "sanskrit": "तेजोवती त्रिनयना लोलाक्षीकामरूपिणी ।\nमालिनी हंसिनी माता मलयाचलवासिनी ॥९५॥",
+      "iast": "Tejovatī trinayanā lolākṣīkāmarūpiṇī |\nMālinī haṁsinī mātā malayācalavāsinī ||95||",
+      "nameIds": [
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 96,
+      "sanskrit": "सुमुखी नलिनी सुभ्रूः शोभना सुरनायिका ।\nकालकण्ठी कान्तिमती क्षोभिणी सूक्ष्मरूपिणी ॥९६॥",
+      "iast": "Sumukhī nalinī subhrūḥ śobhanā suranāyikā |\nKālakaṇṭhī kāntimatī kṣobhiṇī sūkṣmarūpiṇī ||96||",
+      "nameIds": [
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 97,
+      "sanskrit": "वज्रेश्वरी वामदेवी वयोऽवस्थाविवर्जिता ।\nसिद्धेश्वरी सिद्धविद्या सिद्धमाता यशस्विनी ॥९७॥",
+      "iast": "Vajreśvarī vāmadevī vayo'vasthāvivarjitā |\nSiddheśvarī siddhavidyā siddhamātā yaśasvinī ||97||",
+      "nameIds": [
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 98,
+      "sanskrit": "विशुद्धिचक्रनिलयाऽऽरक्तवर्णा त्रिलोचना ।\nखट्वाङ्गादिप्रहरणा वदनैकसमन्विता ॥९८॥",
+      "iast": "Viśuddhicakranilayā''raktavarṇā trilocanā |\nKhaṭvāṅgādipraharaṇā vadanaikasamanvitā ||98||",
+      "nameIds": [
+        475,
+        476,
+        477,
+        478,
+        479
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 99,
+      "sanskrit": "पायसान्नप्रिया त्वक्स्था पशुलोकभयङ्करी ।\nअमृतादिमहाशक्तिसंवृता डाकिनीश्वरी ॥९९॥",
+      "iast": "Pāyasānnapriyā tvaksthā paśulokabhayaṅkarī |\nAmṛtādimahāśaktisaṁvṛtā ḍākinīśvarī ||99||",
+      "nameIds": [
+        480,
+        481,
+        482,
+        483,
+        484
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 100,
+      "sanskrit": "अनाहताब्जनिलया श्यामाभा वदनद्वया ।\nदंष्ट्रोज्ज्वलाऽक्षमालादिधरा रुधिरसंस्थिता ॥१००॥",
+      "iast": "Anāhatābjanilayā śyāmābhā vadanadvayā |\nDaṁṣṭrojjvalā'kṣamālādidharā rudhirasaṁsthitā ||100||",
+      "nameIds": [
+        485,
+        486,
+        487,
+        488,
+        489,
+        490
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 101,
+      "sanskrit": "कालरात्र्यादिशक्त्यौघवृता स्निग्धौदनप्रिया ।\nमहावीरेन्द्रवरदा राकिण्यम्बास्वरूपिणी ॥१०१॥",
+      "iast": "Kālarātryādiśaktyaughavṛtā snigdhaudanapriyā |\nMahāvīrendravaradā rākiṇyambāsvarūpiṇī ||101||",
+      "nameIds": [
+        491,
+        492,
+        493,
+        494
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 102,
+      "sanskrit": "मणिपूराब्जनिलया वदनत्रयसंयुता ।\nवज्रादिकायुधोपेता डामर्यादिभिरावृता ॥१०२॥",
+      "iast": "Maṇipūrābjanilayā vadanatrayasaṁyutā |\nVajrādikāyudhopetā ḍāmaryādibhirāvṛtā ||102||",
+      "nameIds": [
+        495,
+        496,
+        497,
+        498
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 103,
+      "sanskrit": "रक्तवर्णा मांसनिष्ठा गुडान्नप्रीतमानसा ।\nसमस्तभक्तसुखदा लाकिन्यम्बास्वरूपिणी ॥१०३॥",
+      "iast": "Raktavarṇā māṁsaniṣṭhā guḍānnaprītamānasā |\nSamastabhaktasukhadā lākinyambāsvarūpiṇī ||103||",
+      "nameIds": [
+        499,
+        500,
+        501,
+        502,
+        503
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 104,
+      "sanskrit": "स्वाधिष्ठानाम्बुजगता चतुर्वक्त्रमनोहरा ।\nशूलाद्यायुधसम्पन्ना पीतवर्णाऽतिगर्विता ॥१०४॥",
+      "iast": "Svādhiṣṭhānāmbujagatā caturvaktramanoharā |\nŚūlādyāyudhasampannā pītavarṇā'tigarvitā ||104||",
+      "nameIds": [
+        504,
+        505,
+        506,
+        507,
+        508
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 105,
+      "sanskrit": "मेदोनिष्ठा मधुप्रीता बन्धिन्यादिसमन्विता ।\nदध्यन्नासक्तहृदया काकिनीरूपधारिणी ॥१०५॥",
+      "iast": "Medoniṣṭhā madhuprītā bandhinyādisamanvitā |\nDadhyannāsaktahṛdayā kākinīrūpadhāriṇī ||105||",
+      "nameIds": [
+        509,
+        510,
+        511,
+        512,
+        513
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 106,
+      "sanskrit": "मूलाधाराम्बुजारूढा पञ्चवक्त्राऽस्थिसंस्थिता ।\nअङ्कुशादिप्रहरणा वरदादिनिषेविता ॥१०६॥",
+      "iast": "Mūlādhārāmbujārūḍhā pañcavaktrā'sthisaṁsthitā |\nAṅkuśādipraharaṇā varadādiniṣevitā ||106||",
+      "nameIds": [
+        514,
+        515,
+        516,
+        517,
+        518
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 107,
+      "sanskrit": "मुद्गौदनासक्तचित्ता साकिन्यम्बास्वरूपिणी ।\nआज्ञाचक्राब्जनिलया शुक्लवर्णा षडानना ॥१०७॥",
+      "iast": "Mudgaudanāsaktacittā sākinyambāsvarūpiṇī |\nĀjñācakrābjanilayā śuklavarṇā ṣaḍānanā ||107||",
+      "nameIds": [
+        519,
+        520,
+        521,
+        522,
+        523
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 108,
+      "sanskrit": "मज्जासंस्था हंसवतीमुख्यशक्तिसमन्विता ।\nहरिद्रान्नैकरसिका हाकिनीरूपधारिणी ॥१०८॥",
+      "iast": "Majjāsaṁsthā haṁsavatīmukhyaśaktisamanvitā |\nHaridrānnaikarasikā hākinīrūpadhāriṇī ||108||",
+      "nameIds": [
+        524,
+        525,
+        526,
+        527
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 109,
+      "sanskrit": "सहस्रदलपद्मस्था सर्ववर्णोपशोभिता ।\nसर्वायुधधरा शुक्लसंस्थिता सर्वतोमुखी ॥१०९॥",
+      "iast": "Sahasradalapadmasthā sarvavarṇopaśobhitā |\nSarvāyudhadharā śuklasaṁsthitā sarvatomukhī ||109||",
+      "nameIds": [
+        528,
+        529,
+        530,
+        531,
+        532
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 110,
+      "sanskrit": "सर्वौदनप्रीतचित्ता याकिन्यम्बास्वरूपिणी ।\nस्वाहा स्वधाऽमतिर्मेधा श्रुतिः स्मृतिरनुत्तमा ॥११०॥",
+      "iast": "Sarvaudanaprītacittā yākinyambāsvarūpiṇī |\nSvāhā svadhā'matirmedhā śrutiḥ smṛtiranuttamā ||110||",
+      "nameIds": [
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541
+      ],
+      "theme": "Chakras & Inner Yoginis"
+    },
+    {
+      "id": 111,
+      "sanskrit": "पुण्यकीर्तिः पुण्यलभ्या पुण्यश्रवणकीर्तना ।\nपुलोमजार्चिता बन्धमोचनी बन्धुरालका ॥१११॥",
+      "iast": "Puṇyakīrtiḥ puṇyalabhyā puṇyaśravaṇakīrtanā |\nPulomajārcitā bandhamocanī bandhurālakā ||111||",
+      "nameIds": [
+        542,
+        543,
+        544,
+        545,
+        546,
+        547
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 112,
+      "sanskrit": "विमर्शरूपिणी विद्या वियदादिजगत्प्रसूः ।\nसर्वव्याधिप्रशमनी सर्वमृत्युनिवारिणी ॥११२॥",
+      "iast": "Vimarśarūpiṇī vidyā viyadādijagatprasūḥ |\nSarvavyādhipraśamanī sarvamṛtyunivāriṇī ||112||",
+      "nameIds": [
+        548,
+        549,
+        550,
+        551,
+        552
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 113,
+      "sanskrit": "अग्रगण्याऽचिन्त्यरूपा कलिकल्मषनाशिनी ।\nकात्यायनी कालहन्त्री कमलाक्षनिषेविता ॥११३॥",
+      "iast": "Agragaṇyā'cintyarūpā kalikalmaṣanāśinī |\nKātyāyanī kālahantrī kamalākṣaniṣevitā ||113||",
+      "nameIds": [
+        553,
+        554,
+        555,
+        556,
+        557,
+        558
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 114,
+      "sanskrit": "ताम्बूलपूरितमुखी दाडिमीकुसुमप्रभा ।\nमृगाक्षी मोहिनी मुख्या मृडानी मित्ररूपिणी ॥११४॥",
+      "iast": "Tāmbūlapūritamukhī dāḍimīkusumaprabhā |\nMṛgākṣī mohinī mukhyā mṛḍānī mitrarūpiṇī ||114||",
+      "nameIds": [
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 115,
+      "sanskrit": "नित्यतृप्ता भक्तनिधिर्नियन्त्री निखिलेश्वरी ।\nमैत्र्यादिवासनालभ्या महाप्रलयसाक्षिणी ॥११५॥",
+      "iast": "Nityatṛptā bhaktanidhirniyantrī nikhileśvarī |\nMaitryādivāsanālabhyā mahāpralayasākṣiṇī ||115||",
+      "nameIds": [
+        566,
+        567,
+        568,
+        569,
+        570,
+        571
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 116,
+      "sanskrit": "परा शक्तिः परा निष्ठा प्रज्ञानघनरूपिणी ।\nमाध्वीपानालसा मत्ता मातृकावर्णरूपिणी ॥११६॥",
+      "iast": "Parā śaktiḥ parā niṣṭhā prajñānaghanarūpiṇī |\nMādhvīpānālasā mattā mātṛkāvarṇarūpiṇī ||116||",
+      "nameIds": [
+        572,
+        573,
+        574,
+        575,
+        576,
+        577
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 117,
+      "sanskrit": "महाकैलासनिलया मृणालमृदुदोर्लता ।\nमहनीया दयामूर्तिर्महासाम्राज्यशालिनी ॥११७॥",
+      "iast": "Mahākailāsanilayā mṛṇālamṛdudorlatā |\nMahanīyā dayāmūrtirmahāsāmrājyaśālinī ||117||",
+      "nameIds": [
+        578,
+        579,
+        580,
+        581,
+        582
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 118,
+      "sanskrit": "आत्मविद्या महाविद्या श्रीविद्या कामसेविता ।\nश्रीषोडशाक्षरीविद्या त्रिकूटा कामकोटिका ॥११८॥",
+      "iast": "Ātmavidyā mahāvidyā śrīvidyā kāmasevitā |\nŚrīṣoḍaśākṣarīvidyā trikūṭā kāmakoṭikā ||118||",
+      "nameIds": [
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 119,
+      "sanskrit": "कटाक्षकिङ्करीभूतकमलाकोटिसेविता ।\nशिरःस्थिता चन्द्रनिभा भालस्थेन्द्रधनुःप्रभा ॥११९॥",
+      "iast": "Kaṭākṣakiṅkarībhūtakamalākoṭisevitā |\nŚiraḥsthitā candranibhā bhālasthendradhanuḥprabhā ||119||",
+      "nameIds": [
+        590,
+        591,
+        592,
+        593,
+        594
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 120,
+      "sanskrit": "हृदयस्था रविप्रख्या त्रिकोणान्तरदीपिका ।\nदाक्षायणी दैत्यहन्त्री दक्षयज्ञविनाशिनी ॥१२०॥",
+      "iast": "Hṛdayasthā raviprakhyā trikoṇāntaradīpikā |\nDākṣāyaṇī daityahantrī dakṣayajñavināśinī ||120||",
+      "nameIds": [
+        595,
+        596,
+        597,
+        598,
+        599,
+        600
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 121,
+      "sanskrit": "दरान्दोलितदीर्घाक्षी दरहासोज्ज्वलन्मुखी ।\nगुरुमूर्तिर्गुणनिधिर्गोमाता गुहजन्मभूः ॥१२१॥",
+      "iast": "Darāndolitadīrghākṣī darahāsojjvalanmukhī |\nGurumūrtirguṇanidhirgomātā guhajanmabhūḥ ||121||",
+      "nameIds": [
+        601,
+        602,
+        603,
+        604,
+        605,
+        606
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 122,
+      "sanskrit": "देवेशी दण्डनीतिस्था दहराकाशरूपिणी ।\nप्रतिपन्मुख्यराकान्ततिथिमण्डलपूजिता ॥१२२॥",
+      "iast": "Deveśī daṇḍanītisthā daharākāśarūpiṇī |\nPratipanmukhyarākāntatithimaṇḍalapūjitā ||122||",
+      "nameIds": [
+        607,
+        608,
+        609,
+        610
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 123,
+      "sanskrit": "कलात्मिका कलानाथा काव्यालापविनोदिनी ।\nसचामररमावाणीसव्यदक्षिणसेविता ॥१२३॥",
+      "iast": "Kalātmikā kalānāthā kāvyālāpavinodinī |\nSacāmararamāvāṇīsavyadakṣiṇasevitā ||123||",
+      "nameIds": [
+        611,
+        612,
+        613,
+        614
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 124,
+      "sanskrit": "आदिशक्तिरमेयाऽऽत्मा परमा पावनाकृतिः ।\nअनेककोटिब्रह्माण्डजननी दिव्यविग्रहा ॥१२४॥",
+      "iast": "Ādiśaktirameyā''tmā paramā pāvanākṛtiḥ |\nAnekakoṭibrahmāṇḍajananī divyavigrahā ||124||",
+      "nameIds": [
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 125,
+      "sanskrit": "क्लींकारी केवला गुह्या कैवल्यपददायिनी ।\nत्रिपुरा त्रिजगद्वन्द्या त्रिमूर्तिस्त्रिदशेश्वरी ॥१२५॥",
+      "iast": "Klīṁkārī kevalā guhyā kaivalyapadadāyinī |\nTripurā trijagadvandyā trimūrtistridaśeśvarī ||125||",
+      "nameIds": [
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 126,
+      "sanskrit": "त्र्यक्षरी दिव्यगन्धाढ्या सिन्दूरतिलकाञ्चिता ।\nउमा शैलेन्द्रतनया गौरी गन्धर्वसेविता ॥१२६॥",
+      "iast": "Tryakṣarī divyagandhāḍhyā sindūratilakāñcitā |\nUmā śailendratanayā gaurī gandharvasevitā ||126||",
+      "nameIds": [
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 127,
+      "sanskrit": "विश्वगर्भा स्वर्णगर्भाऽवरदा वागधीश्वरी ।\nध्यानगम्याऽपरिच्छेद्या ज्ञानदा ज्ञानविग्रहा ॥१२७॥",
+      "iast": "Viśvagarbhā svarṇagarbhā'varadā vāgadhīśvarī |\nDhyānagamyā'paricchedyā jñānadā jñānavigrahā ||127||",
+      "nameIds": [
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 128,
+      "sanskrit": "सर्ववेदान्तसंवेद्या सत्यानन्दस्वरूपिणी ।\nलोपामुद्रार्चिता लीलाकॢप्तब्रह्माण्डमण्डला ॥१२८॥",
+      "iast": "Sarvavedāntasaṁvedyā satyānandasvarūpiṇī |\nLopāmudrārcitā līlākḷptabrahmāṇḍamaṇḍalā ||128||",
+      "nameIds": [
+        645,
+        646,
+        647,
+        648
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 129,
+      "sanskrit": "अदृश्या दृश्यरहिता विज्ञात्री वेद्यवर्जिता ।\nयोगिनी योगदा योग्या योगानन्दा युगन्धरा ॥१२९॥",
+      "iast": "Adṛśyā dṛśyarahitā vijñātrī vedyavarjitā |\nYoginī yogadā yogyā yogānandā yugandharā ||129||",
+      "nameIds": [
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 130,
+      "sanskrit": "इच्छाशक्तिज्ञानशक्तिक्रियाशक्तिस्वरूपिणी ।\nसर्वाधारा सुप्रतिष्ठा सदसद्रूपधारिणी ॥१३०॥",
+      "iast": "Icchāśaktijñānaśaktikriyāśaktisvarūpiṇī |\nSarvādhārā supratiṣṭhā sadasadrūpadhāriṇī ||130||",
+      "nameIds": [
+        658,
+        659,
+        660,
+        661
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 131,
+      "sanskrit": "अष्टमूर्तिरजाजैत्री लोकयात्राविधायिनी ।\nएकाकिनी भूमरूपा निर्द्वैता द्वैतवर्जिता ॥१३१॥",
+      "iast": "Aṣṭamūrtirajājaitrī lokayātrāvidhāyinī |\nEkākinī bhūmarūpā nirdvaitā dvaitavarjitā ||131||",
+      "nameIds": [
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 132,
+      "sanskrit": "अन्नदा वसुदा वृद्धा ब्रह्मात्मैक्यस्वरूपिणी ।\nबृहती ब्राह्मणी ब्राह्मी ब्रह्मानन्दा बलिप्रिया ॥१३२॥",
+      "iast": "Annadā vasudā vṛddhā brahmātmaikyasvarūpiṇī |\nBṛhatī brāhmaṇī brāhmī brahmānandā balipriyā ||132||",
+      "nameIds": [
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 133,
+      "sanskrit": "भाषारूपा बृहत्सेना भावाभावविवर्जिता ।\nसुखाराध्या शुभकरी शोभना सुलभा गतिः ॥१३३॥",
+      "iast": "Bhāṣārūpā bṛhatsenā bhāvābhāvavivarjitā |\nSukhārādhyā śubhakarī śobhanā sulabhā gatiḥ ||133||",
+      "nameIds": [
+        678,
+        679,
+        680,
+        681,
+        682,
+        683
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 134,
+      "sanskrit": "राजराजेश्वरी राज्यदायिनी राज्यवल्लभा ।\nराजत्कृपा राजपीठनिवेशितनिजाश्रिता ॥१३४॥",
+      "iast": "Rājarājeśvarī rājyadāyinī rājyavallabhā |\nRājatkṛpā rājapīṭhaniveśitanijāśritā ||134||",
+      "nameIds": [
+        684,
+        685,
+        686,
+        687,
+        688
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 135,
+      "sanskrit": "राज्यलक्ष्मीः कोशनाथा चतुरङ्गबलेश्वरी ।\nसाम्राज्यदायिनी सत्यसन्धा सागरमेखला ॥१३५॥",
+      "iast": "Rājyalakṣmīḥ kośanāthā caturaṅgabaleśvarī |\nSāmrājyadāyinī satyasandhā sāgaramekhalā ||135||",
+      "nameIds": [
+        689,
+        690,
+        691,
+        692,
+        693,
+        694
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 136,
+      "sanskrit": "दीक्षिता दैत्यशमनी सर्वलोकवशङ्करी ।\nसर्वार्थदात्री सावित्री सच्चिदानन्दरूपिणी ॥१३६॥",
+      "iast": "Dīkṣitā daityaśamanī sarvalokavaśaṅkarī |\nSarvārthadātrī sāvitrī saccidānandarūpiṇī ||136||",
+      "nameIds": [
+        695,
+        696,
+        697,
+        698,
+        699,
+        700
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 137,
+      "sanskrit": "देशकालापरिच्छिन्ना सर्वगा सर्वमोहिनी ।\nसरस्वती शास्त्रमयी गुहाम्बा गुह्यरूपिणी ॥१३७॥",
+      "iast": "Deśakālāparicchinnā sarvagā sarvamohinī |\nSarasvatī śāstramayī guhāmbā guhyarūpiṇī ||137||",
+      "nameIds": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 138,
+      "sanskrit": "सर्वोपाधिविनिर्मुक्ता सदाशिवपतिव्रता ।\nसम्प्रदायेश्वरी साध्वी गुरुमण्डलरूपिणी ॥१३८॥",
+      "iast": "Sarvopādhivinirmuktā sadāśivapativratā |\nSampradāyeśvarī sādhvī gurumaṇḍalarūpiṇī ||138||",
+      "nameIds": [
+        708,
+        709,
+        710,
+        711,
+        712,
+        713
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 139,
+      "sanskrit": "कुलोत्तीर्णा भगाराध्या माया मधुमती मही ।\nगणाम्बा गुह्यकाराध्या कोमलाङ्गी गुरुप्रिया ॥१३९॥",
+      "iast": "Kulottīrṇā bhagārādhyā māyā madhumatī mahī |\nGaṇāmbā guhyakārādhyā komalāṅgī gurupriyā ||139||",
+      "nameIds": [
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721,
+        722
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 140,
+      "sanskrit": "स्वतन्त्रा सर्वतन्त्रेशी दक्षिणामूर्तिरूपिणी ।\nसनकादिसमाराध्या शिवज्ञानप्रदायिनी ॥१४०॥",
+      "iast": "Svatantrā sarvatantreśī dakṣiṇāmūrtirūpiṇī |\nSanakādisamārādhyā śivajñānapradāyinī ||140||",
+      "nameIds": [
+        723,
+        724,
+        725,
+        726,
+        727
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 141,
+      "sanskrit": "चित्कलाऽऽनन्दकलिका प्रेमरूपा प्रियङ्करी ।\nनामपारायणप्रीता नन्दिविद्या नटेश्वरी ॥१४१॥",
+      "iast": "Citkalā''nandakalikā premarūpā priyaṅkarī |\nNāmapārāyaṇaprītā nandividyā naṭeśvarī ||141||",
+      "nameIds": [
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 142,
+      "sanskrit": "मिथ्याजगदधिष्ठाना मुक्तिदा मुक्तिरूपिणी ।\nलास्यप्रिया लयकरी लज्जा रम्भादिवन्दिता ॥१४२॥",
+      "iast": "Mithyājagadadhiṣṭhānā muktidā muktirūpiṇī |\nLāsyapriyā layakarī lajjā rambhādivanditā ||142||",
+      "nameIds": [
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 143,
+      "sanskrit": "भवदावसुधावृष्टिः पापारण्यदवानला ।\nदौर्भाग्यतूलवातूला जराध्वान्तरविप्रभा ॥१४३॥",
+      "iast": "Bhavadāvasudhāvṛṣṭiḥ pāpāraṇyadavānalā |\nDaurbhāgyatūlavātūlā jarādhvāntaraviprabhā ||143||",
+      "nameIds": [
+        742,
+        743,
+        744,
+        745
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 144,
+      "sanskrit": "भाग्याब्धिचन्द्रिका भक्तचित्तकेकिघनाघना ।\nरोगपर्वतदम्भोलिर्मृत्युदारुकुठारिका ॥१४४॥",
+      "iast": "Bhāgyābdhicandrikā bhaktacittakekighanāghanā |\nRogaparvatadambholirmṛtyudārukuṭhārikā ||144||",
+      "nameIds": [
+        746,
+        747,
+        748,
+        749
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 145,
+      "sanskrit": "महेश्वरी महकाली महाग्रासा महाशना ।\nअपर्णा चण्डिका चण्डमुण्डासुरनिषूदिनी ॥१४५॥",
+      "iast": "Maheśvarī mahakālī mahāgrāsā mahāśanā |\nAparṇā caṇḍikā caṇḍamuṇḍāsuraniṣūdinī ||145||",
+      "nameIds": [
+        750,
+        751,
+        752,
+        753,
+        754,
+        755,
+        756
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 146,
+      "sanskrit": "क्षराक्षरात्मिका सर्वलोकेशी विश्वधारिणी ।\nत्रिवर्गदात्री सुभगा त्र्यम्बका त्रिगुणात्मिका ॥१४६॥",
+      "iast": "Kṣarākṣarātmikā sarvalokeśī viśvadhāriṇī |\nTrivargadātrī subhagā tryambakā triguṇātmikā ||146||",
+      "nameIds": [
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 147,
+      "sanskrit": "स्वर्गापवर्गदा शुद्धा जपापुष्पनिभाकृतिः ।\nओजोवती द्युतिधरा यज्ञरूपा प्रियव्रता ॥१४७॥",
+      "iast": "Svargāpavargadā śuddhā japāpuṣpanibhākṛtiḥ |\nOjovatī dyutidharā yajñarūpā priyavratā ||147||",
+      "nameIds": [
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 148,
+      "sanskrit": "दुराराध्या दुराधर्षा पाटलीकुसुमप्रिया ।\nमहती मेरुनिलया मन्दारकुसुमप्रिया ॥१४८॥",
+      "iast": "Durārādhyā durādharṣā pāṭalīkusumapriyā |\nMahatī merunilayā mandārakusumapriyā ||148||",
+      "nameIds": [
+        771,
+        772,
+        773,
+        774,
+        775,
+        776
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 149,
+      "sanskrit": "वीराराध्या विराड्रूपा विरजा विश्वतोमुखी ।\nप्रत्यग्रूपा पराकाशा प्राणदा प्राणरूपिणी ॥१४९॥",
+      "iast": "Vīrārādhyā virāḍrūpā virajā viśvatomukhī |\nPratyagrūpā parākāśā prāṇadā prāṇarūpiṇī ||149||",
+      "nameIds": [
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 150,
+      "sanskrit": "मार्ताण्डभैरवाराध्या मन्त्रिणीन्यस्तराज्यधूः ।\nत्रिपुरेशी जयत्सेना निस्त्रैगुण्या परापरा ॥१५०॥",
+      "iast": "Mārtāṇḍabhairavārādhyā mantriṇīnyastarājyadhūḥ |\nTripureśī jayatsenā nistraiguṇyā parāparā ||150||",
+      "nameIds": [
+        785,
+        786,
+        787,
+        788,
+        789,
+        790
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 151,
+      "sanskrit": "सत्यज्ञानानन्दरूपा सामरस्यपरायणा ।\nकपर्दिनी कलामाला कामधुक् कामरूपिणी ॥१५१॥",
+      "iast": "Satyajñānānandarūpā sāmarasyaparāyaṇā |\nKapardinī kalāmālā kāmadhuk kāmarūpiṇī ||151||",
+      "nameIds": [
+        791,
+        792,
+        793,
+        794,
+        795,
+        796
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 152,
+      "sanskrit": "कलानिधिः काव्यकला रसज्ञा रसशेवधिः ।\nपुष्टा पुरातना पूज्या पुष्करा पुष्करेक्षणा ॥१५२॥",
+      "iast": "Kalānidhiḥ kāvyakalā rasajñā rasaśevadhiḥ |\nPuṣṭā purātanā pūjyā puṣkarā puṣkarekṣaṇā ||152||",
+      "nameIds": [
+        797,
+        798,
+        799,
+        800,
+        801,
+        802,
+        803,
+        804,
+        805
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 153,
+      "sanskrit": "परंज्योतिः परंधाम परमाणुः परात्परा ।\nपाशहस्ता पाशहन्त्री परमन्त्रविभेदिनी ॥१५३॥",
+      "iast": "Paraṁjyotiḥ paraṁdhāma paramāṇuḥ parātparā |\nPāśahastā pāśahantrī paramantravibhedinī ||153||",
+      "nameIds": [
+        806,
+        807,
+        808,
+        809,
+        810,
+        811,
+        812
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 154,
+      "sanskrit": "मूर्ताऽमूर्ताऽनित्यतृप्ता मुनिमानसहंसिका ।\nसत्यव्रता सत्यरूपा सर्वान्तर्यामिनी सती ॥१५४॥",
+      "iast": "Mūrtā'mūrtā'nityatṛptā munimānasahaṁsikā |\nSatyavratā satyarūpā sarvāntaryāminī satī ||154||",
+      "nameIds": [
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 155,
+      "sanskrit": "ब्रह्माणी ब्रह्मजननी बहुरूपा बुधार्चिता ।\nप्रसवित्री प्रचण्डाऽऽज्ञा प्रतिष्ठा प्रकटाकृतिः ॥१५५॥",
+      "iast": "Brahmāṇī brahmajananī bahurūpā budhārcitā |\nPrasavitrī pracaṇḍā''jñā pratiṣṭhā prakaṭākṛtiḥ ||155||",
+      "nameIds": [
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 156,
+      "sanskrit": "प्राणेश्वरी प्राणदात्री पञ्चाशत्पीठरूपिणी ।\nविशृङ्खला विविक्तस्था वीरमाता वियत्प्रसूः ॥१५६॥",
+      "iast": "Prāṇeśvarī prāṇadātrī pañcāśatpīṭharūpiṇī |\nViśṛṅkhalā viviktasthā vīramātā viyatprasūḥ ||156||",
+      "nameIds": [
+        831,
+        832,
+        833,
+        834,
+        835,
+        836,
+        837
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 157,
+      "sanskrit": "मुकुन्दा मुक्तिनिलया मूलविग्रहरूपिणी ।\nभावज्ञा भवरोगघ्नी भवचक्रप्रवर्तिनी ॥१५७॥",
+      "iast": "Mukundā muktinilayā mūlavigraharūpiṇī |\nBhāvajñā bhavarogaghnī bhavacakrapravartinī ||157||",
+      "nameIds": [
+        838,
+        839,
+        840,
+        841,
+        842,
+        843
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 158,
+      "sanskrit": "छन्दःसारा शास्त्रसारा मन्त्रसारा तलोदरी ।\nउदारकीर्तिरुद्दामवैभवा वर्णरूपिणी ॥१५८॥",
+      "iast": "Chandaḥsārā śāstrasārā mantrasārā talodarī |\nUdārakīrtiruddāmavaibhavā varṇarūpiṇī ||158||",
+      "nameIds": [
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 159,
+      "sanskrit": "जन्ममृत्युजरातप्तजनविश्रान्तिदायिनी ।\nसर्वोपनिषदुद्घुष्टा शान्त्यतीतकलात्मिका ॥१५९॥",
+      "iast": "Janmamṛtyujarātaptajanaviśrāntidāyinī |\nSarvopaniṣadudghuṣṭā śāntyatītakalātmikā ||159||",
+      "nameIds": [
+        851,
+        852,
+        853
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 160,
+      "sanskrit": "गम्भीरा गगनान्तस्था गर्विता गानलोलुपा ।\nकल्पनारहिता काष्ठाऽकान्ता कान्तार्धविग्रहा ॥१६०॥",
+      "iast": "Gambhīrā gaganāntasthā garvitā gānalolupā |\nKalpanārahitā kāṣṭhā'kāntā kāntārdhavigrahā ||160||",
+      "nameIds": [
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861
+      ],
+      "theme": "Wisdom, Mantras & Liberation"
+    },
+    {
+      "id": 161,
+      "sanskrit": "कार्यकारणनिर्मुक्ता कामकेलितरङ्गिता ।\nकनत्कनकताटङ्का लीलाविग्रहधारिणी ॥१६१॥",
+      "iast": "Kāryakāraṇanirmuktā kāmakelitaraṅgitā |\nKanatkanakatāṭaṅkā līlāvigrahadhāriṇī ||161||",
+      "nameIds": [
+        862,
+        863,
+        864,
+        865
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 162,
+      "sanskrit": "अजा क्षयविनिर्मुक्ता मुग्धा क्षिप्रप्रसादिनी ।\nअन्तर्मुखसमाराध्या बहिर्मुखसुदुर्लभा ॥१६२॥",
+      "iast": "Ajā kṣayavinirmuktā mugdhā kṣipraprasādinī |\nAntarmukhasamārādhyā bahirmukhasudurlabhā ||162||",
+      "nameIds": [
+        866,
+        867,
+        868,
+        869,
+        870,
+        871
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 163,
+      "sanskrit": "त्रयी त्रिवर्गनिलया त्रिस्था त्रिपुरमालिनी ।\nनिरामया निरालम्बा स्वात्मारामा सुधासृतिः ॥१६३॥",
+      "iast": "Trayī trivarganilayā tristhā tripuramālinī |\nNirāmayā nirālambā svātmārāmā sudhāsṛtiḥ ||163||",
+      "nameIds": [
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 164,
+      "sanskrit": "संसारपङ्कनिर्मग्नसमुद्धरणपण्डिता ।\nयज्ञप्रिया यज्ञकर्त्री यजमानस्वरूपिणी ॥१६४॥",
+      "iast": "Saṁsārapaṅkanirmagnasamuddharaṇapaṇḍitā |\nYajñapriyā yajñakartrī yajamānasvarūpiṇī ||164||",
+      "nameIds": [
+        880,
+        881,
+        882,
+        883
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 165,
+      "sanskrit": "धर्माधारा धनाध्यक्षा धनधान्यविवर्धिनी ।\nविप्रप्रिया विप्ररूपा विश्वभ्रमणकारिणी ॥१६५॥",
+      "iast": "Dharmādhārā dhanādhyakṣā dhanadhānyavivardhinī |\nViprapriyā viprarūpā viśvabhramaṇakāriṇī ||165||",
+      "nameIds": [
+        884,
+        885,
+        886,
+        887,
+        888,
+        889
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 166,
+      "sanskrit": "विश्वग्रासा विद्रुमाभा वैष्णवी विष्णुरूपिणी ।\nअयोनिर्योनिनिलया कूटस्था कुलरूपिणी ॥१६६॥",
+      "iast": "Viśvagrāsā vidrumābhā vaiṣṇavī viṣṇurūpiṇī |\nAyoniryoninilayā kūṭasthā kularūpiṇī ||166||",
+      "nameIds": [
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 167,
+      "sanskrit": "वीरगोष्ठीप्रिया वीरा नैष्कर्म्या नादरूपिणी ।\nविज्ञानकलना कल्या विदग्धा बैन्दवासना ॥१६७॥",
+      "iast": "Vīragoṣṭhīpriyā vīrā naiṣkarmyā nādarūpiṇī |\nVijñānakalanā kalyā vidagdhā baindavāsanā ||167||",
+      "nameIds": [
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 168,
+      "sanskrit": "तत्त्वाधिका तत्त्वमयी तत्त्वमर्थस्वरूपिणी ।\nसामगानप्रिया सौम्या सदाशिवकुटुम्बिनी ॥१६८॥",
+      "iast": "Tattvādhikā tattvamayī tattvamarthasvarūpiṇī |\nSāmagānapriyā saumyā sadāśivakuṭumbinī ||168||",
+      "nameIds": [
+        906,
+        907,
+        908,
+        909,
+        910,
+        911
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 169,
+      "sanskrit": "सव्यापसव्यमार्गस्था सर्वापद्विनिवारिणी ।\nस्वस्था स्वभावमधुरा धीरा धीरसमर्चिता ॥१६९॥",
+      "iast": "Savyāpasavyamārgasthā sarvāpadvinivāriṇī |\nSvasthā svabhāvamadhurā dhīrā dhīrasamarcitā ||169||",
+      "nameIds": [
+        912,
+        913,
+        914,
+        915,
+        916,
+        917
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 170,
+      "sanskrit": "चैतन्यार्घ्यसमाराध्या चैतन्यकुसुमप्रिया ।\nसदोदिता सदातुष्टा तरुणादित्यपाटला ॥१७०॥",
+      "iast": "Caitanyārghyasamārādhyā caitanyakusumapriyā |\nSadoditā sadātuṣṭā taruṇādityapāṭalā ||170||",
+      "nameIds": [
+        918,
+        919,
+        920,
+        921,
+        922
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 171,
+      "sanskrit": "दक्षिणादक्षिणाराध्या दरस्मेरमुखाम्बुजा ।\nकौलिनीकेवलाऽनर्घ्यकैवल्यपददायिनी ॥१७१॥",
+      "iast": "Dakṣiṇādakṣiṇārādhyā darasmeramukhāmbujā |\nKaulinīkevalā'narghyakaivalyapadadāyinī ||171||",
+      "nameIds": [
+        923,
+        924,
+        925,
+        926
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 172,
+      "sanskrit": "स्तोत्रप्रिया स्तुतिमती श्रुतिसंस्तुतवैभवा ।\nमनस्विनी मानवती महेशी मङ्गलाकृतिः ॥१७२॥",
+      "iast": "Stotrapriyā stutimatī śrutisaṁstutavaibhavā |\nManasvinī mānavatī maheśī maṅgalākṛtiḥ ||172||",
+      "nameIds": [
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 173,
+      "sanskrit": "विश्वमाता जगद्धात्री विशालाक्षी विरागिणी ।\nप्रगल्भा परमोदारा परामोदा मनोमयी ॥१७३॥",
+      "iast": "Viśvamātā jagaddhātrī viśālākṣī virāgiṇī |\nPragalbhā paramodārā parāmodā manomayī ||173||",
+      "nameIds": [
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940,
+        941
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 174,
+      "sanskrit": "व्योमकेशी विमानस्था वज्रिणी वामकेश्वरी ।\nपञ्चयज्ञप्रिया पञ्चप्रेतमञ्चाधिशायिनी ॥१७४॥",
+      "iast": "Vyomakeśī vimānasthā vajriṇī vāmakeśvarī |\nPañcayajñapriyā pañcapretamañcādhiśāyinī ||174||",
+      "nameIds": [
+        942,
+        943,
+        944,
+        945,
+        946,
+        947
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 175,
+      "sanskrit": "पञ्चमी पञ्चभूतेशी पञ्चसंख्योपचारिणी ।\nशाश्वती शाश्वतैश्वर्या शर्मदा शम्भुमोहिनी ॥१७५॥",
+      "iast": "Pañcamī pañcabhūteśī pañcasaṁkhyopacāriṇī |\nŚāśvatī śāśvataiśvaryā śarmadā śambhumohinī ||175||",
+      "nameIds": [
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 176,
+      "sanskrit": "धराधरसुता धन्या धर्मिणी धर्मवर्धिनी ।\nलोकातीता गुणातीता सर्वातीता शमात्मिका ॥१७६॥",
+      "iast": "Dharādharasutā dhanyā dharmiṇī dharmavardhinī |\nLokātītā guṇātītā sarvātītā śamātmikā ||176||",
+      "nameIds": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 177,
+      "sanskrit": "बन्धूककुसुमप्रख्या बाला लीलाविनोदिनी ।\nसुमङ्गली सुखकरी सुवेषाढ्या सुवासिनी ॥१७७॥",
+      "iast": "Bandhūkakusumaprakhyā bālā līlāvinodinī |\nSumaṅgalī sukhakarī suveṣāḍhyā suvāsinī ||177||",
+      "nameIds": [
+        964,
+        965,
+        966,
+        967,
+        968,
+        969,
+        970
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 178,
+      "sanskrit": "सुवासिन्यर्चनप्रीताऽऽशोभना शुद्धमानसा ।\nबिन्दुतर्पणसन्तुष्टा पूर्वजा त्रिपुराम्बिका ॥१७८॥",
+      "iast": "Suvāsinyarcanaprītā''śobhanā śuddhamānasā |\nBindutarpaṇasantuṣṭā pūrvajā tripurāmbikā ||178||",
+      "nameIds": [
+        971,
+        972,
+        973,
+        974,
+        975,
+        976
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 179,
+      "sanskrit": "दशमुद्रासमाराध्या त्रिपुराश्रीवशङ्करी ।\nज्ञानमुद्रा ज्ञानगम्या ज्ञानज्ञेयस्वरूपिणी ॥१७९॥",
+      "iast": "Daśamudrāsamārādhyā tripurāśrīvaśaṅkarī |\nJñānamudrā jñānagamyā jñānajñeyasvarūpiṇī ||179||",
+      "nameIds": [
+        977,
+        978,
+        979,
+        980,
+        981
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 180,
+      "sanskrit": "योनिमुद्रा त्रिखण्डेशी त्रिगुणाम्बा त्रिकोणगा ।\nअनघाऽद्भुतचारित्रा वाञ्छितार्थप्रदायिनी ॥१८०॥",
+      "iast": "Yonimudrā trikhaṇḍeśī triguṇāmbā trikoṇagā |\nAnaghā'dbhutacāritrā vāñchitārthapradāyinī ||180||",
+      "nameIds": [
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 181,
+      "sanskrit": "अभ्यासातिशयज्ञाता षडध्वातीतरूपिणी ।\nअव्याजकरुणामूर्तिरज्ञानध्वान्तदीपिका ॥१८१॥",
+      "iast": "Abhyāsātiśayajñātā ṣaḍadhvātītarūpiṇī |\nAvyājakaruṇāmūrtirajñānadhvāntadīpikā ||181||",
+      "nameIds": [
+        990,
+        991,
+        992,
+        993
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 182,
+      "sanskrit": "आबालगोपविदिता सर्वानुल्लङ्घ्यशासना ।\nश्रीचक्रराजनिलया श्रीमत्त्रिपुरसुन्दरी ॥१८२॥",
+      "iast": "Ābālagopaviditā sarvānullaṅghyaśāsanā |\nŚrīcakrarājanilayā śrīmattripurasundarī ||182||",
+      "nameIds": [
+        994,
+        995,
+        996,
+        997
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    },
+    {
+      "id": 183,
+      "sanskrit": "श्रीशिवा शिवशक्त्यैक्यरूपिणी ललिताम्बिका ।\nएवं श्रीललिता देव्या नाम्नां साहस्रकं जगुः ॥१८३॥",
+      "iast": "Śrīśivā śivaśaktyaikyarūpiṇī lalitāmbikā |\nEvaṁ śrīlalitā devyā nāmnāṁ sāhasrakaṁ jaguḥ ||183||",
+      "nameIds": [
+        998,
+        999,
+        1000
+      ],
+      "theme": "Grace & Sri Chakra Conclusion"
+    }
+  ]
+}

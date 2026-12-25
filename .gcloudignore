@@ -1,0 +1,16 @@
+# Keep runtime artifacts unignored: node_modules/, .next/, public/, data/, package.json
+.git/
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+*.log
