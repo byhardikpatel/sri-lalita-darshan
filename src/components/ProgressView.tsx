@@ -1,18 +1,47 @@
 "use client";
 
-import { ArrowRight, Bookmark, Heart, Type } from "lucide-react";
+import { FormEvent, useState } from "react";
+import {
+  ArrowRight,
+  Bookmark,
+  Cloud,
+  CloudOff,
+  Flame,
+  Heart,
+  ListMusic,
+  LogOut,
+  Play,
+  Plus,
+  StickyNote,
+  Trash2,
+  Type,
+} from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
-import { GUIDED_PATHWAYS, NAMES_META, getNameById } from "@/lib/data";
+import { GUIDED_PATHWAYS, NAMES_DATA, getNameById } from "@/lib/data";
+import { isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
 
 export function ProgressView() {
   const {
     lang,
     completedIds,
     bookmarks,
+    notes,
+    streakDays,
+    customPlaylists,
+    createPlaylist,
+    deletePlaylist,
+    playPlaylist,
     openNameDetail,
     fontScale,
     setFontScale,
+    firebaseReady,
+    cloudUser,
+    cloudSyncStatus,
+    signInForSync,
+    signOutForSync,
   } = useSanctuary();
+
+  const [newPlaylistName, setNewPlaylistName] = useState("");
 
   const totalGoal = 1000;
   const completedCount = completedIds.length;
@@ -25,49 +54,43 @@ export function ProgressView() {
     .map((id) => getNameById(id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
+  const notedEntries = Object.entries(notes)
+    .map(([idStr, text]) => ({ item: getNameById(Number(idStr)), text }))
+    .filter((x): x is { item: NonNullable<typeof x.item>; text: string } => Boolean(x.item && x.text.trim()));
+
+  const videoCount = NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length;
+
+  const handleCreatePlaylist = (e: FormEvent) => {
+    e.preventDefault();
+    if (!newPlaylistName.trim()) return;
+    const seedIds = bookmarks.length > 0 ? bookmarks : [1, 2, 3, 4, 5];
+    createPlaylist(newPlaylistName, seedIds);
+    setNewPlaylistName("");
+  };
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
       <div>
         <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
           {lang === "hi" ? "आप यहाँ हैं · आपकी यात्रा" : "YOU ARE HERE · PROGRESS & SETTINGS"}
         </div>
-        <h1
-          className="font-sacred"
-          style={{
-            fontSize: "2rem",
-            fontWeight: 700,
-            margin: "0 0 4px",
-            color: "var(--ink)",
-          }}
-        >
+        <h1 className="font-sacred" style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
           Progress
         </h1>
         <p style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
-          Saved privately on your device · Zero login, zero tracking
+          100% open &amp; private on your device · Optional cloud sync only if you choose
         </p>
       </div>
 
-      {/* Progress Ring Card */}
+      {/* Progress Ring + Gentle Streak Card */}
       <section
         className="card"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 24,
-          flexWrap: "wrap",
-        }}
+        style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}
         aria-label="1000-name journey progress"
       >
         <div style={{ position: "relative", width: 138, height: 138, flexShrink: 0 }}>
           <svg width="138" height="138" viewBox="0 0 138 138">
-            <circle
-              cx="69"
-              cy="69"
-              r={radius}
-              fill="none"
-              stroke="var(--surface-soft)"
-              strokeWidth="10"
-            />
+            <circle cx="69" cy="69" r={radius} fill="none" stroke="var(--surface-soft)" strokeWidth="10" />
             <circle
               cx="69"
               cy="69"
@@ -93,10 +116,7 @@ export function ProgressView() {
               textAlign: "center",
             }}
           >
-            <div
-              className="font-mono-label"
-              style={{ fontSize: "1.35rem", fontWeight: 500, color: "var(--ink)" }}
-            >
+            <div className="font-mono-label" style={{ fontSize: "1.35rem", fontWeight: 500, color: "var(--ink)" }}>
               {completedCount}
             </div>
             <div style={{ fontSize: "0.7rem", color: "var(--mute)" }}>of 1,000</div>
@@ -104,36 +124,81 @@ export function ProgressView() {
         </div>
 
         <div style={{ flex: 1, minWidth: 200 }}>
-          <h2 style={{ fontSize: "1.08rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
-            Your Sadhana Journey
-          </h2>
-          <p
-            className={lang === "hi" ? "font-dev" : ""}
-            style={{ fontSize: "0.88rem", color: "var(--ink-2)", lineHeight: 1.62, margin: "0 0 12px" }}
-          >
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+            <h2 style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+              Your Sadhana Journey
+            </h2>
+            {streakDays > 0 && (
+              <span
+                className="font-mono-label"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 4,
+                  fontSize: "0.72rem",
+                  padding: "3px 9px",
+                  borderRadius: 999,
+                  background: "var(--gold-soft)",
+                  color: "var(--gold)",
+                  fontWeight: 700,
+                }}
+              >
+                <Flame size={12} />
+                {streakDays}d gentle rhythm
+              </span>
+            )}
+          </div>
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.88rem", color: "var(--ink-2)", lineHeight: 1.62, margin: "0 0 12px" }}>
             {lang === "hi"
               ? "जल्दबाज़ी नहीं—प्रतिदिन केवल कुछ नाम प्रेम और मौन के साथ सुनना ही पर्याप्त है।"
-              : "No rush or streak pressure—simply lingering with a few names each morning is enough."}
+              : "No rush or pressure—simply lingering with a few names each morning is enough."}
           </p>
-          <div
-            className="font-mono-label"
-            style={{ fontSize: "0.72rem", color: "var(--mute)" }}
-          >
-            {bookmarks.length} bookmarks · {NAMES_META.curatedCount} / 1,000 Sanskrit names loaded
+          <div className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
+            {bookmarks.length} bookmarks · {notedEntries.length} notes · 1,000 / 1,000 verified meanings
           </div>
+        </div>
+      </section>
+
+      {/* Optional Cross-Device Cloud Sync (Firestore — NEVER required!) */}
+      <section className="card-flat" aria-label="Optional Cross-Device Sync">
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+          <div style={{ flex: 1, minWidth: 210 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "0.9rem", fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>
+              {cloudUser ? <Cloud size={16} color="var(--gold)" /> : <CloudOff size={16} color="var(--mute)" />}
+              Optional Cross-Device Sync
+            </div>
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
+              {cloudUser
+                ? `Synced as ${cloudUser.email || cloudUser.displayName || "Google Account"} (${cloudSyncStatus}). Bookmarks, progress, notes & playlists stay backed up.`
+                : lang === "hi"
+                ? "लॉगिन बिल्कुल अनिवार्य नहीं है। केवल यदि आप अपने बुकमार्क, प्रोग्रेस, नोट्स और प्लेलिस्ट दूसरे फ़ोन पर सिंक करना चाहें तो Google से जुड़ सकते हैं।"
+                : "Sign-in is never required. Connect Google only if you want your bookmarks, progress, notes & playlists synced across devices."}
+            </p>
+          </div>
+
+          {firebaseReady ? (
+            cloudUser ? (
+              <button type="button" id="btn-sync-signout" className="btn-secondary" onClick={signOutForSync} style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
+                <LogOut size={14} />
+                Sign Out
+              </button>
+            ) : (
+              <button type="button" id="btn-sync-signin" className="btn-secondary" onClick={signInForSync} style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
+                <Cloud size={14} />
+                Optional Google Sync
+              </button>
+            )
+          ) : (
+            <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--mute)" }}>
+              Local-only mode
+            </span>
+          )}
         </div>
       </section>
 
       {/* Reading Font Size */}
       <section className="card-flat" aria-label="Reading Comfort">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: 10,
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "0.88rem", fontWeight: 600 }}>
             <Type size={16} color="var(--crimson-deep)" />
             Scriptural Text Size
@@ -154,20 +219,86 @@ export function ProgressView() {
         />
       </section>
 
+      {/* Custom Playlists */}
+      <section className="card" aria-label="Custom Playlists">
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+          <ListMusic size={16} color="var(--crimson-deep)" />
+          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Custom Playlists</h2>
+        </div>
+
+        <form onSubmit={handleCreatePlaylist} style={{ display: "flex", gap: 8, marginBottom: 12 }}>
+          <input
+            id="input-new-playlist-name"
+            name="newPlaylistName"
+            type="text"
+            value={newPlaylistName}
+            onChange={(e) => setNewPlaylistName(e.target.value)}
+            placeholder="New playlist from bookmarks..."
+            style={{
+              flex: 1,
+              padding: "9px 12px",
+              borderRadius: 12,
+              border: "1px solid var(--hair-strong)",
+              background: "var(--surface-solid)",
+              color: "var(--ink)",
+              fontSize: "0.86rem",
+            }}
+          />
+          <button type="submit" className="btn-secondary" style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
+            <Plus size={14} />
+            Create
+          </button>
+        </form>
+
+        {customPlaylists.length === 0 ? (
+          <p style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
+            Save your bookmarked names as a reusable morning or evening playlist.
+          </p>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {customPlaylists.map((pl) => (
+              <div
+                key={pl.id}
+                className="name-row"
+                style={{ padding: "10px 14px", alignItems: "center", justifyContent: "space-between", display: "flex", gap: 10 }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: "0.94rem", color: "var(--ink)" }}>{pl.name}</div>
+                  <div className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
+                    {pl.nameIds.length} chapters
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    style={{ padding: "6px 12px", fontSize: "0.76rem" }}
+                    onClick={() => playPlaylist(pl.nameIds)}
+                  >
+                    <Play size={12} fill="currentColor" />
+                    Play
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    style={{ width: 32, height: 32 }}
+                    onClick={() => deletePlaylist(pl.id)}
+                    aria-label={`Delete playlist ${pl.name}`}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Bookmarks */}
       <section className="card" aria-label="Bookmarks">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 12,
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
           <Bookmark size={16} color="var(--gold)" fill="var(--gold)" />
-          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>
-            Bookmarks
-          </h2>
+          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Bookmarks</h2>
         </div>
 
         {bookmarkedItems.length === 0 ? (
@@ -200,6 +331,32 @@ export function ProgressView() {
         )}
       </section>
 
+      {/* Personal Chapter Notes */}
+      {notedEntries.length > 0 && (
+        <section className="card" aria-label="Personal Notes">
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+            <StickyNote size={16} color="var(--gold)" />
+            <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Personal Notes ({notedEntries.length})</h2>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {notedEntries.map(({ item, text }) => (
+              <button
+                key={item.id}
+                type="button"
+                className="card-flat"
+                style={{ textAlign: "left", cursor: "pointer", padding: "12px 14px" }}
+                onClick={() => openNameDetail(item.id)}
+              >
+                <div className="font-sacred" style={{ fontSize: "1rem", fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>
+                  #{item.id}. {item.sanskrit}
+                </div>
+                <div style={{ fontSize: "0.84rem", color: "var(--ink-2)", lineHeight: 1.55 }}>{text}</div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Guided Pathways */}
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }} aria-label="Guided Pathways">
         <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: "0 0 2px", color: "var(--ink)" }}>
@@ -221,10 +378,7 @@ export function ProgressView() {
             onClick={() => p.nameIds[0] && openNameDetail(p.nameIds[0])}
           >
             <div>
-              <div
-                className="font-mono-label"
-                style={{ fontSize: "0.68rem", color: "var(--crimson-deep)", marginBottom: 4 }}
-              >
+              <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--crimson-deep)", marginBottom: 4 }}>
                 {p.rangeLabel}
               </div>
               <div style={{ fontSize: "0.96rem", fontWeight: 700, color: "var(--ink)", marginBottom: 3 }}>
@@ -241,30 +395,12 @@ export function ProgressView() {
 
       {/* Data / Audio Integration Status & Dedication */}
       <section className="card-tinted" aria-label="Dedication and About">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 10,
-            color: "var(--crimson-deep)",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, color: "var(--crimson-deep)" }}>
           <Heart size={16} />
-          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>
-            Dedication &amp; About
-          </h2>
+          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Dedication &amp; About</h2>
         </div>
 
-        <p
-          className={lang === "hi" ? "font-dev" : ""}
-          style={{
-            fontSize: "0.88rem",
-            lineHeight: 1.68,
-            color: "var(--ink-2)",
-            margin: "0 0 12px",
-          }}
-        >
+        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.88rem", lineHeight: 1.68, color: "var(--ink-2)", margin: "0 0 12px" }}>
           {lang === "hi"
             ? "यह ऐप बिना किसी शुल्क, विज्ञापन या शर्त के माँ श्रीललिता त्रिपुरसुन्दरी के चरणों और साधकों के सेवा-समर्पण हेतु बनाया गया है। अर्थों की प्रेरणा आचार्य भास्करराय के ‘सौभाग्य भास्कर’ से ली गई है।"
             : "Sri Lalita Darshan is offered humbly as a selfless, ad-free devotional sanctuary for seekers everywhere—respectfully grounded in Acharya Bhaskararaya’s timeless commentary, Saubhagya Bhaskara."}
@@ -272,17 +408,12 @@ export function ProgressView() {
 
         <div
           className="font-mono-label"
-          style={{
-            fontSize: "0.72rem",
-            lineHeight: 1.6,
-            color: "var(--mute)",
-            paddingTop: 10,
-            borderTop: "1px solid var(--hair)",
-          }}
+          style={{ fontSize: "0.72rem", lineHeight: 1.6, color: "var(--mute)", paddingTop: 10, borderTop: "1px solid var(--hair)" }}
         >
-          AUDIO SOURCE: 50 real Hindi MP3s (1–50) + Pratah Dhyana MP3 + 5 Dhyana videos (1–5) live
+          MEDIA CDN: {isCdnConfigured() ? "Cloudflare R2 ($0 egress) · 1,000 Hindi MP3s + Pratah Dhyana" : "Local sample bundle"}
+          {videoCount > 0 ? ` · ${videoCount} Dhyana Videos` : ""}
           <br />
-          DATA SET: 1,000 / 1,000 Sanskrit names · 183 shlokas · 65 curated bilingual meanings
+          DATA SET: 1,000 / 1,000 verified bilingual meanings · 183 shlokas · 24 Lahari dialogues · 6 prayers
         </div>
       </section>
     </div>

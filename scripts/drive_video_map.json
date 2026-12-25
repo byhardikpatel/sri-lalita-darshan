@@ -1,0 +1,4762 @@
+{
+  "0001": {
+    "id": 1,
+    "driveFileId": "10D_RVKBeKzYaYIYrZpHVGJkh0BjbgsMA",
+    "driveFileName": "0001_श्रीमाता_Dhyana_Video.mp4",
+    "sizeBytes": 6142489,
+    "targetR2Path": "/video/hi/0001.mp4"
+  },
+  "0002": {
+    "id": 2,
+    "driveFileId": "1_240I9VryI0Oa84qw4ROo-l-ZerjZBtp",
+    "driveFileName": "0002_श्रीमहाराज्ञी_Dhyana_Video.mp4",
+    "sizeBytes": 6376144,
+    "targetR2Path": "/video/hi/0002.mp4"
+  },
+  "0003": {
+    "id": 3,
+    "driveFileId": "1kkpkRTLE10ikq6yTSOweKREhEP4mH2Uu",
+    "driveFileName": "0003_श्रीमत्सिंहासनेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 6141654,
+    "targetR2Path": "/video/hi/0003.mp4"
+  },
+  "0004": {
+    "id": 4,
+    "driveFileId": "1FzN4d76Awgk1DDsQI5tXCdqCVVWpRx8R",
+    "driveFileName": "0004_चिदग्निकुण्डसंभूता_Dhyana_Video.mp4",
+    "sizeBytes": 5776172,
+    "targetR2Path": "/video/hi/0004.mp4"
+  },
+  "0005": {
+    "id": 5,
+    "driveFileId": "1LnZ2p3v6ri0jhLx-N5ThdaXlFHDkT8YY",
+    "driveFileName": "0005_देवकार्यसमुद्यता_Dhyana_Video.mp4",
+    "sizeBytes": 5654406,
+    "targetR2Path": "/video/hi/0005.mp4"
+  },
+  "0006": {
+    "id": 6,
+    "driveFileId": "1rs6JxJW1cvypE5EHkZ3d76i648EP4c2W",
+    "driveFileName": "0006_उद्यद्भानुसहस्राभा_Dhyana_Video.mp4",
+    "sizeBytes": 5172821,
+    "targetR2Path": "/video/hi/0006.mp4"
+  },
+  "0007": {
+    "id": 7,
+    "driveFileId": "1uA6GApWD02_8MKqN6XaBdqfih1-SlT5p",
+    "driveFileName": "0007_चतुर्बाहुसमन्विता_Dhyana_Video.mp4",
+    "sizeBytes": 6007222,
+    "targetR2Path": "/video/hi/0007.mp4"
+  },
+  "0008": {
+    "id": 8,
+    "driveFileId": "1M6WReQZfJ6rpKjlHd4rzj_pNDz37dDIA",
+    "driveFileName": "0008_रागस्वरूपपाशाढ्या_Dhyana_Video.mp4",
+    "sizeBytes": 4979747,
+    "targetR2Path": "/video/hi/0008.mp4"
+  },
+  "0009": {
+    "id": 9,
+    "driveFileId": "1PGTj6L7nMrQo-mXzzKWgynHFhRtcklZi",
+    "driveFileName": "0009_क्रोधाकाराङ्कुशोज्ज्वला_Dhyana_Video.mp4",
+    "sizeBytes": 5241282,
+    "targetR2Path": "/video/hi/0009.mp4"
+  },
+  "0010": {
+    "id": 10,
+    "driveFileId": "1u4KXuiDFlFZ7INL0TcQ3XuVMA_W1fcVR",
+    "driveFileName": "0010_मनोरूपेक्षुकोदण्डा_Dhyana_Video.mp4",
+    "sizeBytes": 5952960,
+    "targetR2Path": "/video/hi/0010.mp4"
+  },
+  "0011": {
+    "id": 11,
+    "driveFileId": "1tcbQDCQktYb5hps0-szOB6ikvZEWEMAh",
+    "driveFileName": "0011_पञ्चतन्मात्रसायका_Dhyana_Video.mp4",
+    "sizeBytes": 6022954,
+    "targetR2Path": "/video/hi/0011.mp4"
+  },
+  "0012": {
+    "id": 12,
+    "driveFileId": "12Y4SQydX6C-dwqpflj-r3ENx6x2Ad3Q4",
+    "driveFileName": "0012_निजारुणप्रभापूरमज्जद्ब्रह्माण्डमण्डला_Dhyana_Video.mp4",
+    "sizeBytes": 6190664,
+    "targetR2Path": "/video/hi/0012.mp4"
+  },
+  "0013": {
+    "id": 13,
+    "driveFileId": "1zwM6w3FidwXPrMlIVmCCF_KTQ1BOXs9i",
+    "driveFileName": "0013_चम्पकाशोकपुन्नागसौगन्धिकलसत्कचा_Dhyana_Video.mp4",
+    "sizeBytes": 5899514,
+    "targetR2Path": "/video/hi/0013.mp4"
+  },
+  "0014": {
+    "id": 14,
+    "driveFileId": "1imaViHY5tv4k53xjdazmU0LYeUhCLVv9",
+    "driveFileName": "0014_कुरुविन्दमणिश्रेणीकनत्कोटीरमण्डिता_Dhyana_Video.mp4",
+    "sizeBytes": 3825423,
+    "targetR2Path": "/video/hi/0014.mp4"
+  },
+  "0015": {
+    "id": 15,
+    "driveFileId": "1pwvhcbn-XUiykdwwPqPbll9H39tL4N6_",
+    "driveFileName": "0015_अष्टमीचन्द्रविभ्राजदलिकस्थलशोभिता_Dhyana_Video.mp4",
+    "sizeBytes": 5004111,
+    "targetR2Path": "/video/hi/0015.mp4"
+  },
+  "0016": {
+    "id": 16,
+    "driveFileId": "1ymceIpT5kF81T8vVOCB4hIugdxClZjgn",
+    "driveFileName": "0016_मुखचन्द्रकलङ्काभमृगनाभिविशेषका_Dhyana_Video.mp4",
+    "sizeBytes": 3689864,
+    "targetR2Path": "/video/hi/0016.mp4"
+  },
+  "0017": {
+    "id": 17,
+    "driveFileId": "1UYraqBbGZU2H06AOIzJecZJCKCqhNeXW",
+    "driveFileName": "0017_वदनस्मरमाङ्गल्यगृहतोरणचिल्लिका_Dhyana_Video.mp4",
+    "sizeBytes": 4026544,
+    "targetR2Path": "/video/hi/0017.mp4"
+  },
+  "0018": {
+    "id": 18,
+    "driveFileId": "1v-knrlSyjJBRhNq3r0qDZBBV0smTr13a",
+    "driveFileName": "0018_वक्त्रलक्ष्मीपरीवाहचलन्मीनाभलोचना_Dhyana_Video.mp4",
+    "sizeBytes": 4154042,
+    "targetR2Path": "/video/hi/0018.mp4"
+  },
+  "0019": {
+    "id": 19,
+    "driveFileId": "1r4MRNbyW89cIIQJIB2V-2523RpnkX9Bl",
+    "driveFileName": "0019_नवचम्पकपुष्पाभनासादण्डविराजिता_Dhyana_Video.mp4",
+    "sizeBytes": 3628242,
+    "targetR2Path": "/video/hi/0019.mp4"
+  },
+  "0020": {
+    "id": 20,
+    "driveFileId": "1aiN8aYa74NLN7yZAK1BsDTPiooCseJIr",
+    "driveFileName": "0020_ताराकान्तितिरस्कारिनासाभरणभासुरा_Dhyana_Video.mp4",
+    "sizeBytes": 3654935,
+    "targetR2Path": "/video/hi/0020.mp4"
+  },
+  "0021": {
+    "id": 21,
+    "driveFileId": "1OTzl69TenbeVvsX_GmMe1LXwzevpB828",
+    "driveFileName": "0021_कदम्बमञ्जरीक्लृप्तकर्णपूरमनोहरा_Dhyana_Video.mp4",
+    "sizeBytes": 3824646,
+    "targetR2Path": "/video/hi/0021.mp4"
+  },
+  "0022": {
+    "id": 22,
+    "driveFileId": "1UjMt5yTeEUCU1qedlLpReObOPE9Wm0T7",
+    "driveFileName": "0022_ताटङ्कयुगलीभूततपनोडुपमण्डला_Dhyana_Video.mp4",
+    "sizeBytes": 4108116,
+    "targetR2Path": "/video/hi/0022.mp4"
+  },
+  "0023": {
+    "id": 23,
+    "driveFileId": "1eUvLILjM6_RgPyLteJbW4xoKhAWs_Lg7",
+    "driveFileName": "0023_पद्मरागशिलादर्शपरिभाविकपोलभूः_Dhyana_Video.mp4",
+    "sizeBytes": 3844541,
+    "targetR2Path": "/video/hi/0023.mp4"
+  },
+  "0024": {
+    "id": 24,
+    "driveFileId": "14UByl50MkggTRbu1mfc2wZ3fRfnnD6Ja",
+    "driveFileName": "0024_नवविद्रुमबिम्बश्रीन्यक्कारिरदनच्छदा_Dhyana_Video.mp4",
+    "sizeBytes": 3400142,
+    "targetR2Path": "/video/hi/0024.mp4"
+  },
+  "0025": {
+    "id": 25,
+    "driveFileId": "1xeojhJ1ILmJ__K2OEjidBMfQRwvgqVhm",
+    "driveFileName": "0025_शुद्धविद्याङ्कुराकारद्विजपङ्क्तिद्वयोज्ज्वला_Dhyana_Video.mp4",
+    "sizeBytes": 4207795,
+    "targetR2Path": "/video/hi/0025.mp4"
+  },
+  "0026": {
+    "id": 26,
+    "driveFileId": "1cL9b7yS0ErPT6a2Iv-9QGS_8_bAJhWR7",
+    "driveFileName": "0026_कर्पूरवीटिकामोदसमाकर्षद्दिगन्तरा_Dhyana_Video.mp4",
+    "sizeBytes": 3809086,
+    "targetR2Path": "/video/hi/0026.mp4"
+  },
+  "0027": {
+    "id": 27,
+    "driveFileId": "1lgMyMv8eNl7kyTqHinWQ9JySmQnyKWqw",
+    "driveFileName": "0027_निजसल्लापमाधुर्यविनिर्भर्त्सितकच्छपी_Dhyana_Video.mp4",
+    "sizeBytes": 4469602,
+    "targetR2Path": "/video/hi/0027.mp4"
+  },
+  "0028": {
+    "id": 28,
+    "driveFileId": "1d171Je1QDxIdiRIZAORFIkz-JAoEbU8s",
+    "driveFileName": "0028_मन्दस्मितप्रभापूरमज्जत्कामेशमानसा_Dhyana_Video.mp4",
+    "sizeBytes": 4328158,
+    "targetR2Path": "/video/hi/0028.mp4"
+  },
+  "0029": {
+    "id": 29,
+    "driveFileId": "14lUUOGNXUzQ5aUoH23ycNHGIPIJXKLpb",
+    "driveFileName": "0029_अनाकलितसादृश्यचुबुकश्रीविराजिता_Dhyana_Video.mp4",
+    "sizeBytes": 4033717,
+    "targetR2Path": "/video/hi/0029.mp4"
+  },
+  "0030": {
+    "id": 30,
+    "driveFileId": "1cs4FJuBZMIck6av8HvI3rxxLJdhUo0C5",
+    "driveFileName": "0030_कामेशबद्धमाङ्गल्यसूत्रशोभितकन्धरा_Dhyana_Video.mp4",
+    "sizeBytes": 3782600,
+    "targetR2Path": "/video/hi/0030.mp4"
+  },
+  "0031": {
+    "id": 31,
+    "driveFileId": "1ZtymbqU0t0B11A9unTMmtt-5XzA09-RE",
+    "driveFileName": "0031_कनकाङ्गदकेयूरकमनीयभुजान्विता_Dhyana_Video.mp4",
+    "sizeBytes": 3771993,
+    "targetR2Path": "/video/hi/0031.mp4"
+  },
+  "0032": {
+    "id": 32,
+    "driveFileId": "1CH3dKdxGUJK4ua8VhiCeOx83Ol4594cI",
+    "driveFileName": "0032_रत्नग्रैवेयचिन्ताकलोलमुक्ताफलान्विता_Dhyana_Video.mp4",
+    "sizeBytes": 4599225,
+    "targetR2Path": "/video/hi/0032.mp4"
+  },
+  "0033": {
+    "id": 33,
+    "driveFileId": "1GqkTVeB_jX4NQx9GwIXZWY7L-86H3JeC",
+    "driveFileName": "0033_कामेश्वरप्रेमरत्नमणिप्रतिपणस्तनी_Dhyana_Video.mp4",
+    "sizeBytes": 4107842,
+    "targetR2Path": "/video/hi/0033.mp4"
+  },
+  "0034": {
+    "id": 34,
+    "driveFileId": "1PnX2C0iBJjfIqauzgf78crHdTDXWd8ym",
+    "driveFileName": "0034_नाभ्यालवालरोमालिलताफलकुचद्वयी_Dhyana_Video.mp4",
+    "sizeBytes": 4089004,
+    "targetR2Path": "/video/hi/0034.mp4"
+  },
+  "0035": {
+    "id": 35,
+    "driveFileId": "1li2_jyozCpuY08_Ij-X1zq8UH03TbgGw",
+    "driveFileName": "0035_लक्ष्यरोमलताधारतासमुन्नेयमध्यमा_Dhyana_Video.mp4",
+    "sizeBytes": 4050464,
+    "targetR2Path": "/video/hi/0035.mp4"
+  },
+  "0036": {
+    "id": 36,
+    "driveFileId": "1NTu7RsmfplvgUyVT9svKv4SqqIdL8YcD",
+    "driveFileName": "0036_स्तनभारदलन्मध्यपट्टबन्धवलित्रया_Dhyana_Video.mp4",
+    "sizeBytes": 3985003,
+    "targetR2Path": "/video/hi/0036.mp4"
+  },
+  "0037": {
+    "id": 37,
+    "driveFileId": "1q7X1qEkgAgYAYETO-4Ot7C3Y8eS2N0lZ",
+    "driveFileName": "0037_अरुणारुणकौसुम्भवस्त्रभास्वत्कटीतटी_Dhyana_Video.mp4",
+    "sizeBytes": 4342315,
+    "targetR2Path": "/video/hi/0037.mp4"
+  },
+  "0038": {
+    "id": 38,
+    "driveFileId": "1uZg8EfLGob2kL60ylHOLYBPihsgx2aPn",
+    "driveFileName": "0038_रत्नकिङ्किणिकारम्यरशनादामभूषिता_Dhyana_Video.mp4",
+    "sizeBytes": 3922031,
+    "targetR2Path": "/video/hi/0038.mp4"
+  },
+  "0039": {
+    "id": 39,
+    "driveFileId": "15E3knMXSm5B311Eo7p4gY8_el_nE0zUg",
+    "driveFileName": "0039_कामेशज्ञातसौभाग्यमार्दवोरुद्वयान्विता_Dhyana_Video.mp4",
+    "sizeBytes": 3782242,
+    "targetR2Path": "/video/hi/0039.mp4"
+  },
+  "0040": {
+    "id": 40,
+    "driveFileId": "1b1WEv2_KIjesiboyPOhKfzmd2z_J9s87",
+    "driveFileName": "0040_माणिक्यमुकुटाकारजानुद्वयविराजिता_Dhyana_Video.mp4",
+    "sizeBytes": 3831188,
+    "targetR2Path": "/video/hi/0040.mp4"
+  },
+  "0041": {
+    "id": 41,
+    "driveFileId": "1hI3-X60hnX34ydeVkQCxhA67A-cGCRpn",
+    "driveFileName": "0041_इन्द्रगोपपरिक्षिप्तस्मरतूणाभजङ्घिका_Dhyana_Video.mp4",
+    "sizeBytes": 3845297,
+    "targetR2Path": "/video/hi/0041.mp4"
+  },
+  "0042": {
+    "id": 42,
+    "driveFileId": "1zu0G2cmxW5L9SefHoPDbIAvwXjKlYV8A",
+    "driveFileName": "0042_गूढगुल्फा_Dhyana_Video.mp4",
+    "sizeBytes": 3454246,
+    "targetR2Path": "/video/hi/0042.mp4"
+  },
+  "0043": {
+    "id": 43,
+    "driveFileId": "11C_M1rF1y_2aC-r2HXI2vixY4DhMDJhi",
+    "driveFileName": "0043_कूर्मपृष्ठजयिष्णुप्रपदान्विता_Dhyana_Video.mp4",
+    "sizeBytes": 3381175,
+    "targetR2Path": "/video/hi/0043.mp4"
+  },
+  "0044": {
+    "id": 44,
+    "driveFileId": "19P8QsZEF5mrov2kjdqTb6sgO4SSXJUqL",
+    "driveFileName": "0044_नखदीधितिसंछन्ननमज्जनतमोगुणा_Dhyana_Video.mp4",
+    "sizeBytes": 4188075,
+    "targetR2Path": "/video/hi/0044.mp4"
+  },
+  "0045": {
+    "id": 45,
+    "driveFileId": "1FKSLMMRboEbqdhg_xjR7zpvdPpItzd4r",
+    "driveFileName": "0045_पदद्वयप्रभाजालपराकृतसरोरुहा_Dhyana_Video.mp4",
+    "sizeBytes": 3922731,
+    "targetR2Path": "/video/hi/0045.mp4"
+  },
+  "0046": {
+    "id": 46,
+    "driveFileId": "1pX-sxZ6nfVIBlk4L9eJHd2hhuIwLtvEP",
+    "driveFileName": "0046_शिञ्जानमणिमञ्जीरमण्डितश्रीपदाम्बुजा_Dhyana_Video.mp4",
+    "sizeBytes": 3605057,
+    "targetR2Path": "/video/hi/0046.mp4"
+  },
+  "0047": {
+    "id": 47,
+    "driveFileId": "1Bnvhm8923wvZQ1SJWOZM3fwZsB_eZSDI",
+    "driveFileName": "0047_मरालीमन्दगमना_Dhyana_Video.mp4",
+    "sizeBytes": 3016727,
+    "targetR2Path": "/video/hi/0047.mp4"
+  },
+  "0048": {
+    "id": 48,
+    "driveFileId": "1Mq1cJ7j1YDUEIbQ4ybdgzshgWtDIdOqS",
+    "driveFileName": "0048_महालावण्यशेवधिः_Dhyana_Video.mp4",
+    "sizeBytes": 3619179,
+    "targetR2Path": "/video/hi/0048.mp4"
+  },
+  "0049": {
+    "id": 49,
+    "driveFileId": "1G8ah4AtHcgXKo5PoKNpRKBrP63wMzzl8",
+    "driveFileName": "0049_सर्वारुणा_Dhyana_Video.mp4",
+    "sizeBytes": 3700426,
+    "targetR2Path": "/video/hi/0049.mp4"
+  },
+  "0050": {
+    "id": 50,
+    "driveFileId": "1ZItqTf0fLwd-E5OMZlKd7KpqBS_Sqpde",
+    "driveFileName": "0050_अनवद्याङ्गी_Dhyana_Video.mp4",
+    "sizeBytes": 3496995,
+    "targetR2Path": "/video/hi/0050.mp4"
+  },
+  "0051": {
+    "id": 51,
+    "driveFileId": "1izlAg6RAONlhAnIOrUJfVt4oMRu7X694",
+    "driveFileName": "0051_सर्वाभरणभूषिता_Dhyana_Video.mp4",
+    "sizeBytes": 3177971,
+    "targetR2Path": "/video/hi/0051.mp4"
+  },
+  "0052": {
+    "id": 52,
+    "driveFileId": "1FxNhUPgy4VxE5v76duMA2fzGYX1k3DTT",
+    "driveFileName": "0052_शिवकामेश्वराङ्कस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3653308,
+    "targetR2Path": "/video/hi/0052.mp4"
+  },
+  "0053": {
+    "id": 53,
+    "driveFileId": "1GI_ECSU6m65RlBbx_tB52Eox3gm9I6Tc",
+    "driveFileName": "0053_शिवा_Dhyana_Video.mp4",
+    "sizeBytes": 3327486,
+    "targetR2Path": "/video/hi/0053.mp4"
+  },
+  "0054": {
+    "id": 54,
+    "driveFileId": "1BzV_S2rfZx6cbttWX7lVfyM9HeIRcrSX",
+    "driveFileName": "0054_स्वाधीनवल्लभा_Dhyana_Video.mp4",
+    "sizeBytes": 4079559,
+    "targetR2Path": "/video/hi/0054.mp4"
+  },
+  "0055": {
+    "id": 55,
+    "driveFileId": "13-mNWsaz37j_wMMmJlz1oDdQNi30Z9i2",
+    "driveFileName": "0055_सुमेरुमध्यशृङ्गस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3655138,
+    "targetR2Path": "/video/hi/0055.mp4"
+  },
+  "0056": {
+    "id": 56,
+    "driveFileId": "1pFpiScklIhsB_2okLqtPhe_AsU21NcLM",
+    "driveFileName": "0056_श्रीमन्नगरनायिका_Dhyana_Video.mp4",
+    "sizeBytes": 3718654,
+    "targetR2Path": "/video/hi/0056.mp4"
+  },
+  "0057": {
+    "id": 57,
+    "driveFileId": "19ZZPd7aco0DHEyFXUF6w9Nk4f2Oz38Xh",
+    "driveFileName": "0057_चिन्तामणिगृहान्तस्था_Dhyana_Video.mp4",
+    "sizeBytes": 4245778,
+    "targetR2Path": "/video/hi/0057.mp4"
+  },
+  "0058": {
+    "id": 58,
+    "driveFileId": "1DOzgkCvMWWkwmqoFZOajEV4yGnIxWqaa",
+    "driveFileName": "0058_पञ्चब्रह्मासनस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 4099637,
+    "targetR2Path": "/video/hi/0058.mp4"
+  },
+  "0059": {
+    "id": 59,
+    "driveFileId": "1AUXpGEd2Q8WhJ9JRYA1SRComhwpRMJ5T",
+    "driveFileName": "0059_महापद्माटवीसंस्था_Dhyana_Video.mp4",
+    "sizeBytes": 4118142,
+    "targetR2Path": "/video/hi/0059.mp4"
+  },
+  "0060": {
+    "id": 60,
+    "driveFileId": "1ly2XDULHo9MdR5mLEKNRfWEQ4qS63PDJ",
+    "driveFileName": "0060_कदम्बवनवासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 4209844,
+    "targetR2Path": "/video/hi/0060.mp4"
+  },
+  "0061": {
+    "id": 61,
+    "driveFileId": "1ApwCBjz--uRQDxvNPWHzjeMZs4yU2sdu",
+    "driveFileName": "0061_सुधासागरमध्यस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3603642,
+    "targetR2Path": "/video/hi/0061.mp4"
+  },
+  "0062": {
+    "id": 62,
+    "driveFileId": "1GQ9DN2GlHtEn7vEKFn4q_qUMs2mlK4RQ",
+    "driveFileName": "0062_कामाक्षी_Dhyana_Video.mp4",
+    "sizeBytes": 3595845,
+    "targetR2Path": "/video/hi/0062.mp4"
+  },
+  "0063": {
+    "id": 63,
+    "driveFileId": "1jRSenMBqZmUC2sG-rbeAywsFyxcwBv_i",
+    "driveFileName": "0063_कामदायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3638285,
+    "targetR2Path": "/video/hi/0063.mp4"
+  },
+  "0064": {
+    "id": 64,
+    "driveFileId": "1ARkFIVbXvH4-Qszup5OCYBFA-gGM1HSG",
+    "driveFileName": "0064_देवर्षिगणसंघातस्तूयमानात्मवैभवा_Dhyana_Video.mp4",
+    "sizeBytes": 4234148,
+    "targetR2Path": "/video/hi/0064.mp4"
+  },
+  "0065": {
+    "id": 65,
+    "driveFileId": "1bs3vFpo8EYmAyqodj4JapqxKos_THGhf",
+    "driveFileName": "0065_भण्डासुरवधोद्युक्तशक्तिसेनासमन्विता_Dhyana_Video.mp4",
+    "sizeBytes": 3975640,
+    "targetR2Path": "/video/hi/0065.mp4"
+  },
+  "0066": {
+    "id": 66,
+    "driveFileId": "1lrQJPojf-BTNQHoECJ5dQTcZj6auwxk0",
+    "driveFileName": "0066_सम्पत्करीसमारूढसिन्धुरव्रजसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3588204,
+    "targetR2Path": "/video/hi/0066.mp4"
+  },
+  "0067": {
+    "id": 67,
+    "driveFileId": "1u5-VaLxb-4AT1dH5vgHkitCWYxvynrfC",
+    "driveFileName": "0067_अश्वारूढाधिष्ठिताश्वकोटिकोटिभिरावृता_Dhyana_Video.mp4",
+    "sizeBytes": 4041046,
+    "targetR2Path": "/video/hi/0067.mp4"
+  },
+  "0068": {
+    "id": 68,
+    "driveFileId": "1VgfPq_rg5h9qFwECKXcPH2IVwPfmDDD0",
+    "driveFileName": "0068_चक्रराजरथारूढसर्वायुधपरिष्कृता_Dhyana_Video.mp4",
+    "sizeBytes": 4329249,
+    "targetR2Path": "/video/hi/0068.mp4"
+  },
+  "0069": {
+    "id": 69,
+    "driveFileId": "1_MDSOezORvP0NeXinEFk_ncSs89H2MXP",
+    "driveFileName": "0069_गेयचक्ररथारूढमन्त्रिणीपरिसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 4295302,
+    "targetR2Path": "/video/hi/0069.mp4"
+  },
+  "0070": {
+    "id": 70,
+    "driveFileId": "1qPpvzkrkjdTw1a3Mumxz-7CyIiwAA_rv",
+    "driveFileName": "0070_किरिचक्ररथारूढदण्डनाथापुरस्कृता_Dhyana_Video.mp4",
+    "sizeBytes": 3664012,
+    "targetR2Path": "/video/hi/0070.mp4"
+  },
+  "0071": {
+    "id": 71,
+    "driveFileId": "1WRl8hNxr8X3fjGOAQHnDIALPZTdNDeQE",
+    "driveFileName": "0071_ज्वालामालिनिकाक्षिप्तवह्निप्राकारमध्यगा_Dhyana_Video.mp4",
+    "sizeBytes": 4298006,
+    "targetR2Path": "/video/hi/0071.mp4"
+  },
+  "0072": {
+    "id": 72,
+    "driveFileId": "1QZBwpKN2hp5ZIneWYSoBaYY9JP3QgbTH",
+    "driveFileName": "0072_भण्डसैन्यवधोद्युक्तशक्तिविक्रमहर्षिता_Dhyana_Video.mp4",
+    "sizeBytes": 3712785,
+    "targetR2Path": "/video/hi/0072.mp4"
+  },
+  "0073": {
+    "id": 73,
+    "driveFileId": "1x9kXnHY_roR79mHRuWrNL6hsh0YhyXpH",
+    "driveFileName": "0073_नित्यापराक्रमाटोपनिरीक्षणसमुत्सुका_Dhyana_Video.mp4",
+    "sizeBytes": 3989594,
+    "targetR2Path": "/video/hi/0073.mp4"
+  },
+  "0074": {
+    "id": 74,
+    "driveFileId": "1PwNuGWhgWDKGn4Y9OMewvJRBQyowrw6J",
+    "driveFileName": "0074_भण्डपुत्रवधोद्युक्तबालाविक्रमनन्दिता_Dhyana_Video.mp4",
+    "sizeBytes": 3703181,
+    "targetR2Path": "/video/hi/0074.mp4"
+  },
+  "0075": {
+    "id": 75,
+    "driveFileId": "1dLnHwYGnOx-Tgpb4ZZWuVpAtTSNRRTEh",
+    "driveFileName": "0075_मन्त्रिण्यम्बाविरचितविषङ्गवधतोषिता_Dhyana_Video.mp4",
+    "sizeBytes": 3680782,
+    "targetR2Path": "/video/hi/0075.mp4"
+  },
+  "0076": {
+    "id": 76,
+    "driveFileId": "1xPdhVuRbQEojwsnbaW2CuSsuAAZSB-fw",
+    "driveFileName": "0076_विशुक्रप्राणहरणवाराहीवीर्यनन्दिता_Dhyana_Video.mp4",
+    "sizeBytes": 3980706,
+    "targetR2Path": "/video/hi/0076.mp4"
+  },
+  "0077": {
+    "id": 77,
+    "driveFileId": "1lA9Ng-vcDTLBPR3Tv7bNnXL2DOXVK3aD",
+    "driveFileName": "0077_कामेश्वरमुखालोककल्पितश्रीगणेश्वरा_Dhyana_Video.mp4",
+    "sizeBytes": 3886557,
+    "targetR2Path": "/video/hi/0077.mp4"
+  },
+  "0078": {
+    "id": 78,
+    "driveFileId": "1xcnOF1hc6qG8KK0Q8mc9LR0_kQCTxIyY",
+    "driveFileName": "0078_महागणेशनिर्भिन्नविघ्नयन्त्रप्रहर्षिता_Dhyana_Video.mp4",
+    "sizeBytes": 3877238,
+    "targetR2Path": "/video/hi/0078.mp4"
+  },
+  "0079": {
+    "id": 79,
+    "driveFileId": "1N-Hk2LhJ21Colp89_EMdhoDnTAcswmFz",
+    "driveFileName": "0079_भण्डासुरेन्द्रनिर्मुक्तशस्त्रप्रत्यस्त्रवर्षिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3568215,
+    "targetR2Path": "/video/hi/0079.mp4"
+  },
+  "0080": {
+    "id": 80,
+    "driveFileId": "1Gnbq8dQbt20_05CGL7TiYnrtZ3zqiMWG",
+    "driveFileName": "0080_कराङ्गुलिनखोत्पन्ननारायणदशाकृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 4470952,
+    "targetR2Path": "/video/hi/0080.mp4"
+  },
+  "0081": {
+    "id": 81,
+    "driveFileId": "1oUSPcxrAvTiSWhxPds34OdrJjupCVYJo",
+    "driveFileName": "0081_महापाशुपतास्त्राग्निनिर्दग्धासुरसैनिका_Dhyana_Video.mp4",
+    "sizeBytes": 4151724,
+    "targetR2Path": "/video/hi/0081.mp4"
+  },
+  "0082": {
+    "id": 82,
+    "driveFileId": "1JZ53cTaYpI4LJxQm9NFu5qpIRgXPfVei",
+    "driveFileName": "0082_कामेश्वरास्त्रनिर्दग्धसभण्डासुरशून्यका_Dhyana_Video.mp4",
+    "sizeBytes": 3893756,
+    "targetR2Path": "/video/hi/0082.mp4"
+  },
+  "0083": {
+    "id": 83,
+    "driveFileId": "1we5qJIVLACibLmZjiPxmdM9fIUXjK5D6",
+    "driveFileName": "0083_ब्रह्मोपेन्द्रमहेन्द्रादिदेवसंस्तुतवैभवा_Dhyana_Video.mp4",
+    "sizeBytes": 3592534,
+    "targetR2Path": "/video/hi/0083.mp4"
+  },
+  "0084": {
+    "id": 84,
+    "driveFileId": "1yn6XF0pjqNyRM239tIVj-D5h6It7_rZa",
+    "driveFileName": "0084_हरनेत्राग्निसंदग्धकामसञ्जीवनौषधिः_Dhyana_Video.mp4",
+    "sizeBytes": 3989206,
+    "targetR2Path": "/video/hi/0084.mp4"
+  },
+  "0085": {
+    "id": 85,
+    "driveFileId": "19-bhVqAwnfRBjEgS8bui0oYFMsk-6vbF",
+    "driveFileName": "0085_श्रीमद्वाग्भवकूटैकस्वरूपमुखपङ्कजा_Dhyana_Video.mp4",
+    "sizeBytes": 3643833,
+    "targetR2Path": "/video/hi/0085.mp4"
+  },
+  "0086": {
+    "id": 86,
+    "driveFileId": "1RYSDJKLGBfgT1Yt2RqXWgVyz0U7DwRhD",
+    "driveFileName": "0086_कण्ठाधःकटिपर्यन्तमध्यकूटस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 4142964,
+    "targetR2Path": "/video/hi/0086.mp4"
+  },
+  "0087": {
+    "id": 87,
+    "driveFileId": "1kMfdR6JW7A0AL8aCsfzggP0UH7iqW4KH",
+    "driveFileName": "0087_शक्तिकूटैकतापन्नकट्यधोभागधारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 4602700,
+    "targetR2Path": "/video/hi/0087.mp4"
+  },
+  "0088": {
+    "id": 88,
+    "driveFileId": "1gBmsUHmFgkrXXZ1-aR12LtYLxIszVK3_",
+    "driveFileName": "0088_मूलमन्त्रात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 3893170,
+    "targetR2Path": "/video/hi/0088.mp4"
+  },
+  "0089": {
+    "id": 89,
+    "driveFileId": "11FsnkwX9r5PhrQyw4_0G95WbR_IcGjM3",
+    "driveFileName": "0089_मूलकूटत्रयकलेबरा_Dhyana_Video.mp4",
+    "sizeBytes": 3737346,
+    "targetR2Path": "/video/hi/0089.mp4"
+  },
+  "0090": {
+    "id": 90,
+    "driveFileId": "1WurL6dB0MQHN_ZxN_R6cMCdEESpHhgDU",
+    "driveFileName": "0090_कुलामृतैकरसिका_Dhyana_Video.mp4",
+    "sizeBytes": 3825660,
+    "targetR2Path": "/video/hi/0090.mp4"
+  },
+  "0091": {
+    "id": 91,
+    "driveFileId": "1HYeNYBXSv6eIH37B9S5b1JcaeSnjklm7",
+    "driveFileName": "0091_कुलसंकेतपालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3222670,
+    "targetR2Path": "/video/hi/0091.mp4"
+  },
+  "0092": {
+    "id": 92,
+    "driveFileId": "1dNSmaCK-Fh-F3zSEgULWq9vKq6zmtw9Q",
+    "driveFileName": "0092_कुलाङ्गना_Dhyana_Video.mp4",
+    "sizeBytes": 3890276,
+    "targetR2Path": "/video/hi/0092.mp4"
+  },
+  "0093": {
+    "id": 93,
+    "driveFileId": "1l50TKTepMYTwc8ntD_s6PN-RxBKR6kpV",
+    "driveFileName": "0093_कुलान्तस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3590033,
+    "targetR2Path": "/video/hi/0093.mp4"
+  },
+  "0094": {
+    "id": 94,
+    "driveFileId": "1VZd8wYB7u1X2U9baLmi5dmXOgkidtHdJ",
+    "driveFileName": "0094_कौलिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3476029,
+    "targetR2Path": "/video/hi/0094.mp4"
+  },
+  "0095": {
+    "id": 95,
+    "driveFileId": "1iD8yNwnxhYBYKOt4wCWtA8g4IysxCuVU",
+    "driveFileName": "0095_कुलयोगिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3289012,
+    "targetR2Path": "/video/hi/0095.mp4"
+  },
+  "0096": {
+    "id": 96,
+    "driveFileId": "1htxulVreLdHTqQB6xKbF6GYgJlc4mT91",
+    "driveFileName": "0096_अकुला_Dhyana_Video.mp4",
+    "sizeBytes": 3910825,
+    "targetR2Path": "/video/hi/0096.mp4"
+  },
+  "0097": {
+    "id": 97,
+    "driveFileId": "1JKlGfto31j5hXv8MPI_ciWYRm6TNMsXO",
+    "driveFileName": "0097_समयान्तस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3681480,
+    "targetR2Path": "/video/hi/0097.mp4"
+  },
+  "0098": {
+    "id": 98,
+    "driveFileId": "1C42C1vT1rqT3tpx8pf5hi8QDehoqa-AP",
+    "driveFileName": "0098_समयाचारतत्परा_Dhyana_Video.mp4",
+    "sizeBytes": 3290885,
+    "targetR2Path": "/video/hi/0098.mp4"
+  },
+  "0099": {
+    "id": 99,
+    "driveFileId": "1gt-l4umaOHMgV6bS3rM8ddZgpfgySLLy",
+    "driveFileName": "0099_मूलाधारैकनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3315625,
+    "targetR2Path": "/video/hi/0099.mp4"
+  },
+  "0100": {
+    "id": 100,
+    "driveFileId": "145XaLWOEqMcYSNhaYQOKy4mfn-PoihoU",
+    "driveFileName": "0100_ब्रह्मग्रन्थिविभेदिनी_Dhyana_Video.mp4",
+    "sizeBytes": 4497812,
+    "targetR2Path": "/video/hi/0100.mp4"
+  },
+  "0101": {
+    "id": 101,
+    "driveFileId": "1KeR0KA1Pkx81508t6fECwck7kGTMDv5q",
+    "driveFileName": "0101_मणिपूरान्तरुदिता_Dhyana_Video.mp4",
+    "sizeBytes": 3657558,
+    "targetR2Path": "/video/hi/0101.mp4"
+  },
+  "0102": {
+    "id": 102,
+    "driveFileId": "1AiE_2ULvPRWSWdQ55scckTXtaNwd2XKe",
+    "driveFileName": "0102_विष्णुग्रन्थिविभेदिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3640852,
+    "targetR2Path": "/video/hi/0102.mp4"
+  },
+  "0103": {
+    "id": 103,
+    "driveFileId": "1jVhzRh5jnwlZthR-NFWVsjmbGvV-gdt3",
+    "driveFileName": "0103_आज्ञाचक्रान्तरालस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3281520,
+    "targetR2Path": "/video/hi/0103.mp4"
+  },
+  "0104": {
+    "id": 104,
+    "driveFileId": "15_F_iyv-26JVu-KItJPRTZW1oeUjonRa",
+    "driveFileName": "0104_रुद्रग्रन्थिविभेदिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3200922,
+    "targetR2Path": "/video/hi/0104.mp4"
+  },
+  "0105": {
+    "id": 105,
+    "driveFileId": "1eRXPiIicaxkeGKuSurnu8-tV_w6A11-F",
+    "driveFileName": "0105_सहस्राराम्बुजारूढा_Dhyana_Video.mp4",
+    "sizeBytes": 3346522,
+    "targetR2Path": "/video/hi/0105.mp4"
+  },
+  "0106": {
+    "id": 106,
+    "driveFileId": "14xKvsXyjry6xQW3r5vJGC0LdoTHN5DIJ",
+    "driveFileName": "0106_सुधासाराभिवर्षिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3611976,
+    "targetR2Path": "/video/hi/0106.mp4"
+  },
+  "0107": {
+    "id": 107,
+    "driveFileId": "1CIlfWL5iuTkSP1tNGIr6HIJwJTHEq-5_",
+    "driveFileName": "0107_तटिल्लतासमरुचिः_Dhyana_Video.mp4",
+    "sizeBytes": 3369984,
+    "targetR2Path": "/video/hi/0107.mp4"
+  },
+  "0108": {
+    "id": 108,
+    "driveFileId": "1e0LYvLWMhdHQwd92gmxXgrnpDLYPLCIK",
+    "driveFileName": "0108_षट्चक्रोपरिसंस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 3077706,
+    "targetR2Path": "/video/hi/0108.mp4"
+  },
+  "0109": {
+    "id": 109,
+    "driveFileId": "1jULYjYWs5F8aHRh449G5LTufeApiIDOc",
+    "driveFileName": "0109_महासक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3487244,
+    "targetR2Path": "/video/hi/0109.mp4"
+  },
+  "0110": {
+    "id": 110,
+    "driveFileId": "1xZluIwUgNASoDYH97n9OvExCnqxjBF64",
+    "driveFileName": "0110_कुण्डलिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3429482,
+    "targetR2Path": "/video/hi/0110.mp4"
+  },
+  "0111": {
+    "id": 111,
+    "driveFileId": "1r7mr9U4WkXIYWifsxczAd94K9elUB1Wf",
+    "driveFileName": "0111_बिसतन्तुतनीयसी_Dhyana_Video.mp4",
+    "sizeBytes": 3474871,
+    "targetR2Path": "/video/hi/0111.mp4"
+  },
+  "0112": {
+    "id": 112,
+    "driveFileId": "1_mujNaKItKrXd3cA5852ItyrRgvSryYY",
+    "driveFileName": "0112_भवानी_Dhyana_Video.mp4",
+    "sizeBytes": 3678470,
+    "targetR2Path": "/video/hi/0112.mp4"
+  },
+  "0113": {
+    "id": 113,
+    "driveFileId": "1efPwBCJIYxPfLgnth3N7OnGC4ZvABLzB",
+    "driveFileName": "0113_भावनागम्या_Dhyana_Video.mp4",
+    "sizeBytes": 3484045,
+    "targetR2Path": "/video/hi/0113.mp4"
+  },
+  "0114": {
+    "id": 114,
+    "driveFileId": "1N003botgTr4ISVhTKBb7oTMuea4QPL-e",
+    "driveFileName": "0114_भवारण्यकुठारिका_Dhyana_Video.mp4",
+    "sizeBytes": 3404640,
+    "targetR2Path": "/video/hi/0114.mp4"
+  },
+  "0115": {
+    "id": 115,
+    "driveFileId": "1HOMgesvgDsEcnOtCUCbnzqpZ_w2Dbb04",
+    "driveFileName": "0115_भद्रप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3241730,
+    "targetR2Path": "/video/hi/0115.mp4"
+  },
+  "0116": {
+    "id": 116,
+    "driveFileId": "1aOrLZEdoiiAAA5lORx76L7nqB1wdZKWc",
+    "driveFileName": "0116_भद्रमूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2984233,
+    "targetR2Path": "/video/hi/0116.mp4"
+  },
+  "0117": {
+    "id": 117,
+    "driveFileId": "1rnELL9t9tQIawWx6B3Qb-km8boL1c8Au",
+    "driveFileName": "0117_भक्तसौभाग्यदायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3812437,
+    "targetR2Path": "/video/hi/0117.mp4"
+  },
+  "0118": {
+    "id": 118,
+    "driveFileId": "1WZzYglpR148ZElrUfxUrdlQtKYleY2pC",
+    "driveFileName": "0118_भक्तिप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3138894,
+    "targetR2Path": "/video/hi/0118.mp4"
+  },
+  "0119": {
+    "id": 119,
+    "driveFileId": "14-0wRlT9qpC_XqthpDO6Vjvuou49XP8-",
+    "driveFileName": "0119_भक्तिगम्या_Dhyana_Video.mp4",
+    "sizeBytes": 2988662,
+    "targetR2Path": "/video/hi/0119.mp4"
+  },
+  "0120": {
+    "id": 120,
+    "driveFileId": "11LaYbC0prbqkxhthA--ouJhGfanVxtxD",
+    "driveFileName": "0120_भक्तिवश्या_Dhyana_Video.mp4",
+    "sizeBytes": 3132360,
+    "targetR2Path": "/video/hi/0120.mp4"
+  },
+  "0121": {
+    "id": 121,
+    "driveFileId": "1FsP_54lqjhQl9heV8iqmr_q40_rxf41G",
+    "driveFileName": "0121_भयापहा_Dhyana_Video.mp4",
+    "sizeBytes": 3340786,
+    "targetR2Path": "/video/hi/0121.mp4"
+  },
+  "0122": {
+    "id": 122,
+    "driveFileId": "1LWCGzBOKrpq9F08yESd5bnHJv3MClRAK",
+    "driveFileName": "0122_शाम्भवी_Dhyana_Video.mp4",
+    "sizeBytes": 3235619,
+    "targetR2Path": "/video/hi/0122.mp4"
+  },
+  "0123": {
+    "id": 123,
+    "driveFileId": "1of3nNsORITADfXAhGnyN0F8rKNDlp3MV",
+    "driveFileName": "0123_शारदाराध्या_Dhyana_Video.mp4",
+    "sizeBytes": 3310994,
+    "targetR2Path": "/video/hi/0123.mp4"
+  },
+  "0124": {
+    "id": 124,
+    "driveFileId": "19gmctLdjTVPdFP68m2cs7Pf530raDFas",
+    "driveFileName": "0124_शर्वाणी_Dhyana_Video.mp4",
+    "sizeBytes": 3215271,
+    "targetR2Path": "/video/hi/0124.mp4"
+  },
+  "0125": {
+    "id": 125,
+    "driveFileId": "17psG8vvPVTSYyVfknChaBCoMdLmBo1a_",
+    "driveFileName": "0125_शर्मदायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3285133,
+    "targetR2Path": "/video/hi/0125.mp4"
+  },
+  "0126": {
+    "id": 126,
+    "driveFileId": "10PrbX2LFrVU6Nj0iidDf3pbKsBmEl3xf",
+    "driveFileName": "0126_शाङ्करी_Dhyana_Video.mp4",
+    "sizeBytes": 3413691,
+    "targetR2Path": "/video/hi/0126.mp4"
+  },
+  "0127": {
+    "id": 127,
+    "driveFileId": "1I_fgjiaDNX3m0HXtCpaJT7RiH7001n7Z",
+    "driveFileName": "0127_श्रीकरी_Dhyana_Video.mp4",
+    "sizeBytes": 3291586,
+    "targetR2Path": "/video/hi/0127.mp4"
+  },
+  "0128": {
+    "id": 128,
+    "driveFileId": "1mWTIPsbhw8hM1Dd258RA3vDvn5-hP5Nx",
+    "driveFileName": "0128_साध्वी_Dhyana_Video.mp4",
+    "sizeBytes": 3362636,
+    "targetR2Path": "/video/hi/0128.mp4"
+  },
+  "0129": {
+    "id": 129,
+    "driveFileId": "1NvmE1Pwrs_1DR8ZybvpLBQHWidbik_e9",
+    "driveFileName": "0129_शरच्चन्द्रनिभानना_Dhyana_Video.mp4",
+    "sizeBytes": 3728319,
+    "targetR2Path": "/video/hi/0129.mp4"
+  },
+  "0130": {
+    "id": 130,
+    "driveFileId": "15UKEHQf9J2zwzo5LAqU1vSx3LX24FQI0",
+    "driveFileName": "0130_शातोदरी_Dhyana_Video.mp4",
+    "sizeBytes": 3441864,
+    "targetR2Path": "/video/hi/0130.mp4"
+  },
+  "0131": {
+    "id": 131,
+    "driveFileId": "1z0rgiDwFbGv6Lzyz0kn2c1kwsqZ435Jk",
+    "driveFileName": "0131_शान्तिमती_Dhyana_Video.mp4",
+    "sizeBytes": 3273080,
+    "targetR2Path": "/video/hi/0131.mp4"
+  },
+  "0132": {
+    "id": 132,
+    "driveFileId": "1Q4JW0a-ftylim_tj-eV16nRKZfndC0KA",
+    "driveFileName": "0132_निराधारा_Dhyana_Video.mp4",
+    "sizeBytes": 2874044,
+    "targetR2Path": "/video/hi/0132.mp4"
+  },
+  "0133": {
+    "id": 133,
+    "driveFileId": "1qCrhLi6I9hqDCQDF5ilN5NULBOdFcKPR",
+    "driveFileName": "0133_निरञ्जना_Dhyana_Video.mp4",
+    "sizeBytes": 3138245,
+    "targetR2Path": "/video/hi/0133.mp4"
+  },
+  "0134": {
+    "id": 134,
+    "driveFileId": "1G9kIE4zUwYtCpnbPBUvpAKjftTjlsZCt",
+    "driveFileName": "0134_निर्लेपा_Dhyana_Video.mp4",
+    "sizeBytes": 3557830,
+    "targetR2Path": "/video/hi/0134.mp4"
+  },
+  "0135": {
+    "id": 135,
+    "driveFileId": "1Mnis5H1R5TjIiTmFOA8KQd3-TaP6sFov",
+    "driveFileName": "0135_निर्मला_Dhyana_Video.mp4",
+    "sizeBytes": 3398140,
+    "targetR2Path": "/video/hi/0135.mp4"
+  },
+  "0136": {
+    "id": 136,
+    "driveFileId": "1dJwicBzA858H1nBusG4DQEadNA2P1x4e",
+    "driveFileName": "0136_नित्या_Dhyana_Video.mp4",
+    "sizeBytes": 3533062,
+    "targetR2Path": "/video/hi/0136.mp4"
+  },
+  "0137": {
+    "id": 137,
+    "driveFileId": "1uUsWQ19RQKLw7yrN1BJlZ-xWTAHYIdJf",
+    "driveFileName": "0137_निराकारा_Dhyana_Video.mp4",
+    "sizeBytes": 3407561,
+    "targetR2Path": "/video/hi/0137.mp4"
+  },
+  "0138": {
+    "id": 138,
+    "driveFileId": "11J3FeoLELdN2viqolbJI_NGSG6_wlsFJ",
+    "driveFileName": "0138_निराकुला_Dhyana_Video.mp4",
+    "sizeBytes": 3013835,
+    "targetR2Path": "/video/hi/0138.mp4"
+  },
+  "0139": {
+    "id": 139,
+    "driveFileId": "1XzY6G09wWkRgqDonGRwZ5MHyx7V6QMQN",
+    "driveFileName": "0139_निर्गुणा_Dhyana_Video.mp4",
+    "sizeBytes": 3087157,
+    "targetR2Path": "/video/hi/0139.mp4"
+  },
+  "0140": {
+    "id": 140,
+    "driveFileId": "1ZEHKB9YlQrXzYBGURW8dApwu6yD562GE",
+    "driveFileName": "0140_निष्कला_Dhyana_Video.mp4",
+    "sizeBytes": 3114984,
+    "targetR2Path": "/video/hi/0140.mp4"
+  },
+  "0141": {
+    "id": 141,
+    "driveFileId": "1PGQaBRzsrD08EivJYc21ZhInJ-rvNKWm",
+    "driveFileName": "0141_शान्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2691980,
+    "targetR2Path": "/video/hi/0141.mp4"
+  },
+  "0142": {
+    "id": 142,
+    "driveFileId": "1kCe4qH4__1Xfxy_e0QhdhBz-xZcymLwA",
+    "driveFileName": "0142_निष्कामा_Dhyana_Video.mp4",
+    "sizeBytes": 3168506,
+    "targetR2Path": "/video/hi/0142.mp4"
+  },
+  "0143": {
+    "id": 143,
+    "driveFileId": "18BBFg5CDMDd_nZ_vSUlxSayje4rp5Y4h",
+    "driveFileName": "0143_निरुपप्लवा_Dhyana_Video.mp4",
+    "sizeBytes": 3029876,
+    "targetR2Path": "/video/hi/0143.mp4"
+  },
+  "0144": {
+    "id": 144,
+    "driveFileId": "1E9PFf7VN62iQIrHelVBHzL-bocbCpQbE",
+    "driveFileName": "0144_नित्यमुक्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2976679,
+    "targetR2Path": "/video/hi/0144.mp4"
+  },
+  "0145": {
+    "id": 145,
+    "driveFileId": "1za1oftHZf_J4N0cMk8yltgwK-aZ5BcfR",
+    "driveFileName": "0145_निर्विकारा_Dhyana_Video.mp4",
+    "sizeBytes": 3426785,
+    "targetR2Path": "/video/hi/0145.mp4"
+  },
+  "0146": {
+    "id": 146,
+    "driveFileId": "1Brl7Jx5uFZ_slwaRCbl0guNghsp1QeIm",
+    "driveFileName": "0146_निष्प्रपञ्चा_Dhyana_Video.mp4",
+    "sizeBytes": 3007742,
+    "targetR2Path": "/video/hi/0146.mp4"
+  },
+  "0147": {
+    "id": 147,
+    "driveFileId": "1Xjx136GQSyAcwsyFkczKUBNxO3F8n1n4",
+    "driveFileName": "0147_निराश्रया_Dhyana_Video.mp4",
+    "sizeBytes": 2648980,
+    "targetR2Path": "/video/hi/0147.mp4"
+  },
+  "0148": {
+    "id": 148,
+    "driveFileId": "1Wo3fpmYf__abAHP20Qjn28Gz9RCKrzle",
+    "driveFileName": "0148_नित्यशुद्धा_Dhyana_Video.mp4",
+    "sizeBytes": 3012951,
+    "targetR2Path": "/video/hi/0148.mp4"
+  },
+  "0149": {
+    "id": 149,
+    "driveFileId": "1aMcqtM5Sl53CbEgAU7Si5dBeiGY9_xPZ",
+    "driveFileName": "0149_नित्यबुद्धा_Dhyana_Video.mp4",
+    "sizeBytes": 2969947,
+    "targetR2Path": "/video/hi/0149.mp4"
+  },
+  "0150": {
+    "id": 150,
+    "driveFileId": "17IUPiXJft6YoH-_RAZ-AJE-EoiNDYCLc",
+    "driveFileName": "0150_निरवद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2877942,
+    "targetR2Path": "/video/hi/0150.mp4"
+  },
+  "0151": {
+    "id": 151,
+    "driveFileId": "1YyN-20PHpVeXVGIbJxZjhguUT_Hgj9X4",
+    "driveFileName": "0151_निरन्तरा_Dhyana_Video.mp4",
+    "sizeBytes": 3002079,
+    "targetR2Path": "/video/hi/0151.mp4"
+  },
+  "0152": {
+    "id": 152,
+    "driveFileId": "1LImGPNiKYlk8IsZVvf5dWJcWXgeOsOjL",
+    "driveFileName": "0152_निष्कारणा_Dhyana_Video.mp4",
+    "sizeBytes": 2967195,
+    "targetR2Path": "/video/hi/0152.mp4"
+  },
+  "0153": {
+    "id": 153,
+    "driveFileId": "1Ulv21I5dn0_bRXAM9glXJa3Z9lZI6Y-g",
+    "driveFileName": "0153_निष्कलङ्का_Dhyana_Video.mp4",
+    "sizeBytes": 3356167,
+    "targetR2Path": "/video/hi/0153.mp4"
+  },
+  "0154": {
+    "id": 154,
+    "driveFileId": "1i0unt-cI-KBvrApVjKw45uzleYYFJSWX",
+    "driveFileName": "0154_निरुपाधिः_Dhyana_Video.mp4",
+    "sizeBytes": 3219926,
+    "targetR2Path": "/video/hi/0154.mp4"
+  },
+  "0155": {
+    "id": 155,
+    "driveFileId": "18_luNSa8AxbJkT96vhdVg5-8MwAWVeaD",
+    "driveFileName": "0155_निरीश्वरा_Dhyana_Video.mp4",
+    "sizeBytes": 2609359,
+    "targetR2Path": "/video/hi/0155.mp4"
+  },
+  "0156": {
+    "id": 156,
+    "driveFileId": "13PGYD_M0-T5w-d7V_KrGLRyemWvqvkWY",
+    "driveFileName": "0156_नीरागा_Dhyana_Video.mp4",
+    "sizeBytes": 2744687,
+    "targetR2Path": "/video/hi/0156.mp4"
+  },
+  "0157": {
+    "id": 157,
+    "driveFileId": "17hDSzKbDvZkHRA6-2pJCQBFMJPupWCvm",
+    "driveFileName": "0157_रागमथनी_Dhyana_Video.mp4",
+    "sizeBytes": 2998075,
+    "targetR2Path": "/video/hi/0157.mp4"
+  },
+  "0158": {
+    "id": 158,
+    "driveFileId": "1nqgKo3_zdGdCIt-XK81ovJa7jzjnpN93",
+    "driveFileName": "0158_निर्मदा_Dhyana_Video.mp4",
+    "sizeBytes": 2690974,
+    "targetR2Path": "/video/hi/0158.mp4"
+  },
+  "0159": {
+    "id": 159,
+    "driveFileId": "1eogT5sl-6ZqYtNDnUTbU8KwUzbvytBnA",
+    "driveFileName": "0159_मदनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3007248,
+    "targetR2Path": "/video/hi/0159.mp4"
+  },
+  "0160": {
+    "id": 160,
+    "driveFileId": "1AO8f0bdZxlAbqtQp3UlpLac5t3hz1uLG",
+    "driveFileName": "0160_निश्चिन्ता_Dhyana_Video.mp4",
+    "sizeBytes": 3171537,
+    "targetR2Path": "/video/hi/0160.mp4"
+  },
+  "0161": {
+    "id": 161,
+    "driveFileId": "1FZKYvjd7L5d2zyeaThMoZ35huyWMBkGI",
+    "driveFileName": "0161_निरहंकारा_Dhyana_Video.mp4",
+    "sizeBytes": 2471122,
+    "targetR2Path": "/video/hi/0161.mp4"
+  },
+  "0162": {
+    "id": 162,
+    "driveFileId": "1Qm4pMSKZ0sIfiQXRg5s3oomMhv6y_PzH",
+    "driveFileName": "0162_निर्मोहा_Dhyana_Video.mp4",
+    "sizeBytes": 3166092,
+    "targetR2Path": "/video/hi/0162.mp4"
+  },
+  "0163": {
+    "id": 163,
+    "driveFileId": "1abyweIFMN6wfFgBZ9b-BwFRm0UyL9-b9",
+    "driveFileName": "0163_मोहनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2806595,
+    "targetR2Path": "/video/hi/0163.mp4"
+  },
+  "0164": {
+    "id": 164,
+    "driveFileId": "13tCyry6icjRhYXaACCCLGhnClMgoTasP",
+    "driveFileName": "0164_निर्ममा_Dhyana_Video.mp4",
+    "sizeBytes": 3323603,
+    "targetR2Path": "/video/hi/0164.mp4"
+  },
+  "0165": {
+    "id": 165,
+    "driveFileId": "1qsBMYBI0J54zo6uR_IkOqpunSgZ9_QHD",
+    "driveFileName": "0165_ममताहन्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 2697942,
+    "targetR2Path": "/video/hi/0165.mp4"
+  },
+  "0166": {
+    "id": 166,
+    "driveFileId": "1UdlGHzM_4hjVIThYHDj8YUMbnQmMNY-D",
+    "driveFileName": "0166_निष्पापा_Dhyana_Video.mp4",
+    "sizeBytes": 2772475,
+    "targetR2Path": "/video/hi/0166.mp4"
+  },
+  "0167": {
+    "id": 167,
+    "driveFileId": "1MmVbTKCbikTVTTt_1Wg803CETrFLh79m",
+    "driveFileName": "0167_पापनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2781713,
+    "targetR2Path": "/video/hi/0167.mp4"
+  },
+  "0168": {
+    "id": 168,
+    "driveFileId": "1Fqy0urpU7uOUeZs-O4bebPV-Z3zQ3nl3",
+    "driveFileName": "0168_निष्क्रोधा_Dhyana_Video.mp4",
+    "sizeBytes": 3237741,
+    "targetR2Path": "/video/hi/0168.mp4"
+  },
+  "0169": {
+    "id": 169,
+    "driveFileId": "1EfDF4Geq7m5yX8tI0d2a2SFZWYY0rzSU",
+    "driveFileName": "0169_क्रोधशमनी_Dhyana_Video.mp4",
+    "sizeBytes": 2585721,
+    "targetR2Path": "/video/hi/0169.mp4"
+  },
+  "0170": {
+    "id": 170,
+    "driveFileId": "1AxIL9LtBZY6lyY3XQQI8o_n0xjVV3HA-",
+    "driveFileName": "0170_निर्लोभा_Dhyana_Video.mp4",
+    "sizeBytes": 2786307,
+    "targetR2Path": "/video/hi/0170.mp4"
+  },
+  "0171": {
+    "id": 171,
+    "driveFileId": "1yxOh1vdDyE7GZbSwyuPkB1rp-hJ40Wsh",
+    "driveFileName": "0171_लोभनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2712270,
+    "targetR2Path": "/video/hi/0171.mp4"
+  },
+  "0172": {
+    "id": 172,
+    "driveFileId": "10smE5g_YsoslXJ04lxVXV3yUuEeTaBF2",
+    "driveFileName": "0172_निःसंशया_Dhyana_Video.mp4",
+    "sizeBytes": 2958251,
+    "targetR2Path": "/video/hi/0172.mp4"
+  },
+  "0173": {
+    "id": 173,
+    "driveFileId": "1aUEXCkFu9JMX5W7j-wdOlo-UP-6Uuhp8",
+    "driveFileName": "0173_संशयघ्नी_Dhyana_Video.mp4",
+    "sizeBytes": 2978673,
+    "targetR2Path": "/video/hi/0173.mp4"
+  },
+  "0174": {
+    "id": 174,
+    "driveFileId": "1eIf-0WMxbwVYRUHoeMS7CEELDZNRPOwS",
+    "driveFileName": "0174_निर्भवा_Dhyana_Video.mp4",
+    "sizeBytes": 3045701,
+    "targetR2Path": "/video/hi/0174.mp4"
+  },
+  "0175": {
+    "id": 175,
+    "driveFileId": "1j-l5Sa49SPi47cXzKTfsRRPeM2p3v8Y2",
+    "driveFileName": "0175_भवनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2647729,
+    "targetR2Path": "/video/hi/0175.mp4"
+  },
+  "0176": {
+    "id": 176,
+    "driveFileId": "1lcUIWbzf8d0ciw50UUVI5hn8_bWl7HKm",
+    "driveFileName": "0176_निर्विकल्पा_Dhyana_Video.mp4",
+    "sizeBytes": 3194205,
+    "targetR2Path": "/video/hi/0176.mp4"
+  },
+  "0177": {
+    "id": 177,
+    "driveFileId": "1EHBuO5Eo9vFXfNcy_Gky5_74iOJvS2Kp",
+    "driveFileName": "0177_निराबाधा_Dhyana_Video.mp4",
+    "sizeBytes": 2817720,
+    "targetR2Path": "/video/hi/0177.mp4"
+  },
+  "0178": {
+    "id": 178,
+    "driveFileId": "1_TFJ1_llEgMpBxgZR27nTtmYwzRDOi-f",
+    "driveFileName": "0178_निर्भेदा_Dhyana_Video.mp4",
+    "sizeBytes": 2900932,
+    "targetR2Path": "/video/hi/0178.mp4"
+  },
+  "0179": {
+    "id": 179,
+    "driveFileId": "1jxTYKWcZ6bgfifB60h4LgCzHj-OqcHJ0",
+    "driveFileName": "0179_भेदनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3012417,
+    "targetR2Path": "/video/hi/0179.mp4"
+  },
+  "0180": {
+    "id": 180,
+    "driveFileId": "1PnxV8duunaRqPmwuMlIr4DVOCO_iN95D",
+    "driveFileName": "0180_निर्नाशा_Dhyana_Video.mp4",
+    "sizeBytes": 3044370,
+    "targetR2Path": "/video/hi/0180.mp4"
+  },
+  "0181": {
+    "id": 181,
+    "driveFileId": "1YYKQWKYAgNsEFJb8Vt321htDLF9Ytehd",
+    "driveFileName": "0181_मृत्युमथनी_Dhyana_Video.mp4",
+    "sizeBytes": 2997869,
+    "targetR2Path": "/video/hi/0181.mp4"
+  },
+  "0182": {
+    "id": 182,
+    "driveFileId": "1VtWCB9NBQxNF4ucCRfxrRBoaoCOi2eCo",
+    "driveFileName": "0182_निष्क्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2993359,
+    "targetR2Path": "/video/hi/0182.mp4"
+  },
+  "0183": {
+    "id": 183,
+    "driveFileId": "1xYSouzAvjevYYfKwIxYLZrmvWkfppgEM",
+    "driveFileName": "0183_निष्परिग्रहा_Dhyana_Video.mp4",
+    "sizeBytes": 3007879,
+    "targetR2Path": "/video/hi/0183.mp4"
+  },
+  "0184": {
+    "id": 184,
+    "driveFileId": "1d0mCxA7kJUv9MTYwUctEW9pPRimGUNPF",
+    "driveFileName": "0184_निस्तुला_Dhyana_Video.mp4",
+    "sizeBytes": 3227751,
+    "targetR2Path": "/video/hi/0184.mp4"
+  },
+  "0185": {
+    "id": 185,
+    "driveFileId": "1eSJJawGcsjtpvZpFCMW9Hv00_3hfx-6g",
+    "driveFileName": "0185_नीलचिकुरा_Dhyana_Video.mp4",
+    "sizeBytes": 2984817,
+    "targetR2Path": "/video/hi/0185.mp4"
+  },
+  "0186": {
+    "id": 186,
+    "driveFileId": "1TFysbZv2vJ4tnIhNK2vjP3rLAokr3CdG",
+    "driveFileName": "0186_निरपाया_Dhyana_Video.mp4",
+    "sizeBytes": 3010650,
+    "targetR2Path": "/video/hi/0186.mp4"
+  },
+  "0187": {
+    "id": 187,
+    "driveFileId": "1I4vEt-ZNb9FTcOtkbAnLl7fadGO_j1_D",
+    "driveFileName": "0187_निरत्यया_Dhyana_Video.mp4",
+    "sizeBytes": 2991342,
+    "targetR2Path": "/video/hi/0187.mp4"
+  },
+  "0188": {
+    "id": 188,
+    "driveFileId": "1oUPpiLNjRhqtvkKbfDiF2hmX8c_fKBrv",
+    "driveFileName": "0188_दुर्लभा_Dhyana_Video.mp4",
+    "sizeBytes": 3094236,
+    "targetR2Path": "/video/hi/0188.mp4"
+  },
+  "0189": {
+    "id": 189,
+    "driveFileId": "1e-AyMrcbaivE0UBRaDB9fuTC4TH2awxa",
+    "driveFileName": "0189_दुर्गमा_Dhyana_Video.mp4",
+    "sizeBytes": 2739193,
+    "targetR2Path": "/video/hi/0189.mp4"
+  },
+  "0190": {
+    "id": 190,
+    "driveFileId": "1HoKruQtb90Re8EeApghBn_JHvGCOyZbK",
+    "driveFileName": "0190_दुर्गा_Dhyana_Video.mp4",
+    "sizeBytes": 3441001,
+    "targetR2Path": "/video/hi/0190.mp4"
+  },
+  "0191": {
+    "id": 191,
+    "driveFileId": "1v3maXlXYKQzxk9EZpPi6WdQOC-RAHZGc",
+    "driveFileName": "0191_दुःखहन्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 2884989,
+    "targetR2Path": "/video/hi/0191.mp4"
+  },
+  "0192": {
+    "id": 192,
+    "driveFileId": "1wIMkCNN3b50sa1Cg86lB6oBxTAUnjWr5",
+    "driveFileName": "0192_सुखप्रदा_Dhyana_Video.mp4",
+    "sizeBytes": 2857358,
+    "targetR2Path": "/video/hi/0192.mp4"
+  },
+  "0193": {
+    "id": 193,
+    "driveFileId": "16a6N7jVRbrw49F6_J-H4CB-LeR4xhcMH",
+    "driveFileName": "0193_दुष्टदूरा_Dhyana_Video.mp4",
+    "sizeBytes": 3144571,
+    "targetR2Path": "/video/hi/0193.mp4"
+  },
+  "0194": {
+    "id": 194,
+    "driveFileId": "1TUWUMpf_XBYUe0w0kOU4oPYTAhu5g7fI",
+    "driveFileName": "0194_दुराचारशमनी_Dhyana_Video.mp4",
+    "sizeBytes": 3238727,
+    "targetR2Path": "/video/hi/0194.mp4"
+  },
+  "0195": {
+    "id": 195,
+    "driveFileId": "10kNJGob-mRvXc-78lH7oIHh4eOZp70MT",
+    "driveFileName": "0195_दोषवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3244653,
+    "targetR2Path": "/video/hi/0195.mp4"
+  },
+  "0196": {
+    "id": 196,
+    "driveFileId": "1gUyUD9VrjlPgLmRiNfgVdcuawyzGDRkG",
+    "driveFileName": "0196_सर्वज्ञा_Dhyana_Video.mp4",
+    "sizeBytes": 2699201,
+    "targetR2Path": "/video/hi/0196.mp4"
+  },
+  "0197": {
+    "id": 197,
+    "driveFileId": "1a-qOsxEHlJGHfAlozYiEm3iEc2chkx3G",
+    "driveFileName": "0197_सान्द्रकरुणा_Dhyana_Video.mp4",
+    "sizeBytes": 3261435,
+    "targetR2Path": "/video/hi/0197.mp4"
+  },
+  "0198": {
+    "id": 198,
+    "driveFileId": "12b6DpMQcCzwUjzkanIGX8kdnxpTNIDBp",
+    "driveFileName": "0198_समानाधिकवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3551214,
+    "targetR2Path": "/video/hi/0198.mp4"
+  },
+  "0199": {
+    "id": 199,
+    "driveFileId": "1_XBxxw3KKsWghyNYMdupI8vbHq-2EDTT",
+    "driveFileName": "0199_सर्वशक्तिमयी_Dhyana_Video.mp4",
+    "sizeBytes": 3608915,
+    "targetR2Path": "/video/hi/0199.mp4"
+  },
+  "0200": {
+    "id": 200,
+    "driveFileId": "15M6miAWijJNfBJpDNZcTywhrlWbPmTgN",
+    "driveFileName": "0200_सर्वमङ्गला_Dhyana_Video.mp4",
+    "sizeBytes": 3556964,
+    "targetR2Path": "/video/hi/0200.mp4"
+  },
+  "0201": {
+    "id": 201,
+    "driveFileId": "1gGkyx9JavhtoGZgkonhqYbYOpRS-N2Le",
+    "driveFileName": "0201_सद्गतिप्रदा_Dhyana_Video.mp4",
+    "sizeBytes": 2716586,
+    "targetR2Path": "/video/hi/0201.mp4"
+  },
+  "0202": {
+    "id": 202,
+    "driveFileId": "16UuyqHr7VKR9G2OcOnyMTCzPX9YHuzoY",
+    "driveFileName": "0202_सर्वेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2622955,
+    "targetR2Path": "/video/hi/0202.mp4"
+  },
+  "0203": {
+    "id": 203,
+    "driveFileId": "10H-eAKinywDtfQx3EkH-vTqZQ4G-_p-s",
+    "driveFileName": "0203_सर्वमयी_Dhyana_Video.mp4",
+    "sizeBytes": 3028104,
+    "targetR2Path": "/video/hi/0203.mp4"
+  },
+  "0204": {
+    "id": 204,
+    "driveFileId": "1Ik1Sbf15BJyzHehCcsCcpCAgQM1WT1JF",
+    "driveFileName": "0204_सर्वमन्त्रस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2795684,
+    "targetR2Path": "/video/hi/0204.mp4"
+  },
+  "0205": {
+    "id": 205,
+    "driveFileId": "1A9oupKg0jPXJpc7GHAhT-YmWTJc7g2gc",
+    "driveFileName": "0205_सर्वयन्त्रात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 2959574,
+    "targetR2Path": "/video/hi/0205.mp4"
+  },
+  "0206": {
+    "id": 206,
+    "driveFileId": "1IRDEBJH4ZEZEyKZZLqWmAgbG-U2vGum1",
+    "driveFileName": "0206_सर्वतन्त्ररूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3214944,
+    "targetR2Path": "/video/hi/0206.mp4"
+  },
+  "0207": {
+    "id": 207,
+    "driveFileId": "1ZNadXgzHvPe77bccndaphUzJE1krbyWZ",
+    "driveFileName": "0207_मनोन्मनी_Dhyana_Video.mp4",
+    "sizeBytes": 2994567,
+    "targetR2Path": "/video/hi/0207.mp4"
+  },
+  "0208": {
+    "id": 208,
+    "driveFileId": "1PjGZHe4-s9RWb6SxRCMHXIE5qhA4lIX1",
+    "driveFileName": "0208_माहेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 3061204,
+    "targetR2Path": "/video/hi/0208.mp4"
+  },
+  "0209": {
+    "id": 209,
+    "driveFileId": "1VVPOnkw24hkjzMz-KAZKSxZJur-yLQB4",
+    "driveFileName": "0209_महादेवी_Dhyana_Video.mp4",
+    "sizeBytes": 2918209,
+    "targetR2Path": "/video/hi/0209.mp4"
+  },
+  "0210": {
+    "id": 210,
+    "driveFileId": "1EhQSLfJOBAf31sQH0AGJ9YHhCGiPkKbI",
+    "driveFileName": "0210_महालक्ष्मीः_Dhyana_Video.mp4",
+    "sizeBytes": 3327176,
+    "targetR2Path": "/video/hi/0210.mp4"
+  },
+  "0211": {
+    "id": 211,
+    "driveFileId": "1I5lln_UR6aXalAruSSTnMkfRfHmRaRzE",
+    "driveFileName": "0211_मृडप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2886731,
+    "targetR2Path": "/video/hi/0211.mp4"
+  },
+  "0212": {
+    "id": 212,
+    "driveFileId": "1v3ImI_l-3lXWvs5JrSKHscejKsQVUKl7",
+    "driveFileName": "0212_महारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3146600,
+    "targetR2Path": "/video/hi/0212.mp4"
+  },
+  "0213": {
+    "id": 213,
+    "driveFileId": "1ixywN2wWd4CSTYrwu2mzGxQBrtFfGb6K",
+    "driveFileName": "0213_महापूज्या_Dhyana_Video.mp4",
+    "sizeBytes": 3478635,
+    "targetR2Path": "/video/hi/0213.mp4"
+  },
+  "0214": {
+    "id": 214,
+    "driveFileId": "1hN6XRR-iaHm8Jk79KkVUO1Ay6XL7senV",
+    "driveFileName": "0214_महापातकनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2976359,
+    "targetR2Path": "/video/hi/0214.mp4"
+  },
+  "0215": {
+    "id": 215,
+    "driveFileId": "1S1H6vfCNSD_HT_Qus3SMjPrWeIt6DvWI",
+    "driveFileName": "0215_महामाया_Dhyana_Video.mp4",
+    "sizeBytes": 2842307,
+    "targetR2Path": "/video/hi/0215.mp4"
+  },
+  "0216": {
+    "id": 216,
+    "driveFileId": "1J1Hbr8_ykNL9cJugbgGyiKryp7pj-xOI",
+    "driveFileName": "0216_महासत्त्वा_Dhyana_Video.mp4",
+    "sizeBytes": 3047051,
+    "targetR2Path": "/video/hi/0216.mp4"
+  },
+  "0217": {
+    "id": 217,
+    "driveFileId": "1Tm7Wyt4PFhOAWg7N3a_T_WPlC09T_tUg",
+    "driveFileName": "0217_महाशक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2887216,
+    "targetR2Path": "/video/hi/0217.mp4"
+  },
+  "0218": {
+    "id": 218,
+    "driveFileId": "1HOeuG8Y2_svQjXz92VR20VlEI2LhPpq6",
+    "driveFileName": "0218_महारतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3108600,
+    "targetR2Path": "/video/hi/0218.mp4"
+  },
+  "0219": {
+    "id": 219,
+    "driveFileId": "1MOs-A-uyat78Uv3UNiV_Is0aZJL2YwUN",
+    "driveFileName": "0219_महाभोगा_Dhyana_Video.mp4",
+    "sizeBytes": 2694625,
+    "targetR2Path": "/video/hi/0219.mp4"
+  },
+  "0220": {
+    "id": 220,
+    "driveFileId": "1_wuwwtwNGy9uMlDTOftSM-a7MUntMyxp",
+    "driveFileName": "0220_महैश्वर्या_Dhyana_Video.mp4",
+    "sizeBytes": 3097599,
+    "targetR2Path": "/video/hi/0220.mp4"
+  },
+  "0221": {
+    "id": 221,
+    "driveFileId": "1LUVpGosInZAUlCiTtBiG1BL5_7huH729",
+    "driveFileName": "0221_महावीर्या_Dhyana_Video.mp4",
+    "sizeBytes": 2778372,
+    "targetR2Path": "/video/hi/0221.mp4"
+  },
+  "0222": {
+    "id": 222,
+    "driveFileId": "1dCSdK2JrsORn1O1dt294xeR12HuFsTUA",
+    "driveFileName": "0222_महाबला_Dhyana_Video.mp4",
+    "sizeBytes": 2724856,
+    "targetR2Path": "/video/hi/0222.mp4"
+  },
+  "0223": {
+    "id": 223,
+    "driveFileId": "1bMHjt-UPa0lWNHWrgYuyGXXKzX4Ughkp",
+    "driveFileName": "0223_महाबुद्धिः_Dhyana_Video.mp4",
+    "sizeBytes": 3103999,
+    "targetR2Path": "/video/hi/0223.mp4"
+  },
+  "0224": {
+    "id": 224,
+    "driveFileId": "1W0FkV2Wc8r6ef-U-4XXOqzHKY5rmF6h5",
+    "driveFileName": "0224_महासिद्धिः_Dhyana_Video.mp4",
+    "sizeBytes": 3264945,
+    "targetR2Path": "/video/hi/0224.mp4"
+  },
+  "0225": {
+    "id": 225,
+    "driveFileId": "1clUslclVukh9Tx6_LuZq9Dk3jbIqIfeP",
+    "driveFileName": "0225_महायोगेश्वरेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 3006047,
+    "targetR2Path": "/video/hi/0225.mp4"
+  },
+  "0226": {
+    "id": 226,
+    "driveFileId": "1IhmqOMWfmQNBibeQabg_ZrWcnyDjmQ6G",
+    "driveFileName": "0226_महातन्त्रा_Dhyana_Video.mp4",
+    "sizeBytes": 3142898,
+    "targetR2Path": "/video/hi/0226.mp4"
+  },
+  "0227": {
+    "id": 227,
+    "driveFileId": "12VhJI-imttH-jFxm0POCSp0FkqnQZz5c",
+    "driveFileName": "0227_महामन्त्रा_Dhyana_Video.mp4",
+    "sizeBytes": 2811419,
+    "targetR2Path": "/video/hi/0227.mp4"
+  },
+  "0228": {
+    "id": 228,
+    "driveFileId": "1YqCegJGeOZCBSZrAAqdVeFnchKCSQWXt",
+    "driveFileName": "0228_महायन्त्रा_Dhyana_Video.mp4",
+    "sizeBytes": 3311278,
+    "targetR2Path": "/video/hi/0228.mp4"
+  },
+  "0229": {
+    "id": 229,
+    "driveFileId": "1TKcMpeK9FXNJEfGgY2cgdYGn1Iq3s1E9",
+    "driveFileName": "0229_महासना_Dhyana_Video.mp4",
+    "sizeBytes": 3139667,
+    "targetR2Path": "/video/hi/0229.mp4"
+  },
+  "0230": {
+    "id": 230,
+    "driveFileId": "1j7QtryY43Rnm63HRf1q-aIbXest_F8g6",
+    "driveFileName": "0230_महायागक्रमाराध्या_Dhyana_Video.mp4",
+    "sizeBytes": 2923750,
+    "targetR2Path": "/video/hi/0230.mp4"
+  },
+  "0231": {
+    "id": 231,
+    "driveFileId": "1fRrAnULNNUCell4GKzBscfDMSr75v80_",
+    "driveFileName": "0231_महाभैरवपूजिता_Dhyana_Video.mp4",
+    "sizeBytes": 3572986,
+    "targetR2Path": "/video/hi/0231.mp4"
+  },
+  "0232": {
+    "id": 232,
+    "driveFileId": "1vAeDCko4_IkDmPYbQsCDJzw3X3avRzIU",
+    "driveFileName": "0232_महेश्वरमहाकल्पमहाताण्डवसाक्षिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3741771,
+    "targetR2Path": "/video/hi/0232.mp4"
+  },
+  "0233": {
+    "id": 233,
+    "driveFileId": "1Jhi9Jpv6xF95iox3A5Nljrn7ep8WBUz3",
+    "driveFileName": "0233_महाकामेशमहिषी_Dhyana_Video.mp4",
+    "sizeBytes": 3126416,
+    "targetR2Path": "/video/hi/0233.mp4"
+  },
+  "0234": {
+    "id": 234,
+    "driveFileId": "1XzAhyvWUfC-HCA1u440x4acPxpkTBLvE",
+    "driveFileName": "0234_महात्रिपुरसुन्दरी_Dhyana_Video.mp4",
+    "sizeBytes": 3340678,
+    "targetR2Path": "/video/hi/0234.mp4"
+  },
+  "0235": {
+    "id": 235,
+    "driveFileId": "1I870B2-CDyzCDr0BSYF3zahCJr7eL3qL",
+    "driveFileName": "0235_चतुःषष्ट्युपचाराढ्या_Dhyana_Video.mp4",
+    "sizeBytes": 3375314,
+    "targetR2Path": "/video/hi/0235.mp4"
+  },
+  "0236": {
+    "id": 236,
+    "driveFileId": "10GgxK-J_t3AFTWJByJTwGH8JLWkeaVgc",
+    "driveFileName": "0236_चतुःषष्टिकलामयी_Dhyana_Video.mp4",
+    "sizeBytes": 3543480,
+    "targetR2Path": "/video/hi/0236.mp4"
+  },
+  "0237": {
+    "id": 237,
+    "driveFileId": "1qIYMtKJKQA5gbhxL5L2b4QAcOZ-Sl6jD",
+    "driveFileName": "0237_महाचतुःषष्टिकोटियोगिनीगणसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3395654,
+    "targetR2Path": "/video/hi/0237.mp4"
+  },
+  "0238": {
+    "id": 238,
+    "driveFileId": "1sbQGhnX88pNKTOshJq7l_OYIi002-FEw",
+    "driveFileName": "0238_मनुविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 3252674,
+    "targetR2Path": "/video/hi/0238.mp4"
+  },
+  "0239": {
+    "id": 239,
+    "driveFileId": "1KZ6PaIENyj2v1DDqWH8vwf2EXpuXEEGe",
+    "driveFileName": "0239_चन्द्रविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2834628,
+    "targetR2Path": "/video/hi/0239.mp4"
+  },
+  "0240": {
+    "id": 240,
+    "driveFileId": "1NW9SIlProymNFT4-Jz1hOTEVxXY7_dfs",
+    "driveFileName": "0240_चन्द्रमण्डलमध्यगा_Dhyana_Video.mp4",
+    "sizeBytes": 2974854,
+    "targetR2Path": "/video/hi/0240.mp4"
+  },
+  "0241": {
+    "id": 241,
+    "driveFileId": "1z0xxF5JG4KMMiSeiozGmAaY1ZzC2DfJp",
+    "driveFileName": "0241_चारुरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3211173,
+    "targetR2Path": "/video/hi/0241.mp4"
+  },
+  "0242": {
+    "id": 242,
+    "driveFileId": "14REbQHZDgMK4dFWYutYpYSX793wAVOad",
+    "driveFileName": "0242_चारुहासा_Dhyana_Video.mp4",
+    "sizeBytes": 2782264,
+    "targetR2Path": "/video/hi/0242.mp4"
+  },
+  "0243": {
+    "id": 243,
+    "driveFileId": "1ayfUyNDMG3-oq38JYZ5e8tvYhpBSr9mz",
+    "driveFileName": "0243_चारुचन्द्रकलाधरा_Dhyana_Video.mp4",
+    "sizeBytes": 2728142,
+    "targetR2Path": "/video/hi/0243.mp4"
+  },
+  "0244": {
+    "id": 244,
+    "driveFileId": "1dwBOzgnghFhl2Mqeh-1BVIqara-G6CFC",
+    "driveFileName": "0244_चराचरजगन्नाथा_Dhyana_Video.mp4",
+    "sizeBytes": 2981288,
+    "targetR2Path": "/video/hi/0244.mp4"
+  },
+  "0245": {
+    "id": 245,
+    "driveFileId": "1Wlex2YfubnjHeJuSZd_Gz_dMmqKJlita",
+    "driveFileName": "0245_चक्रराजनिकेतना_Dhyana_Video.mp4",
+    "sizeBytes": 2976554,
+    "targetR2Path": "/video/hi/0245.mp4"
+  },
+  "0246": {
+    "id": 246,
+    "driveFileId": "1er6Ur12I-_2tXHJnazBvSyCGsrZnMBPn",
+    "driveFileName": "0246_पार्वती_Dhyana_Video.mp4",
+    "sizeBytes": 3061357,
+    "targetR2Path": "/video/hi/0246.mp4"
+  },
+  "0247": {
+    "id": 247,
+    "driveFileId": "1FbdvJfIoaj7ibFaHWnPG2YH4Sp19B3oI",
+    "driveFileName": "0247_पद्मनयना_Dhyana_Video.mp4",
+    "sizeBytes": 2855370,
+    "targetR2Path": "/video/hi/0247.mp4"
+  },
+  "0248": {
+    "id": 248,
+    "driveFileId": "1daj5S6Ihz3zlNlRbJcMxBLRSDbE_gHFr",
+    "driveFileName": "0248_पद्मरागसमप्रभा_Dhyana_Video.mp4",
+    "sizeBytes": 3404553,
+    "targetR2Path": "/video/hi/0248.mp4"
+  },
+  "0249": {
+    "id": 249,
+    "driveFileId": "1gcmpk3JbL5jCrBzgJyMuE2nHwHsaRLFT",
+    "driveFileName": "0249_पञ्चप्रेतासनासीना_Dhyana_Video.mp4",
+    "sizeBytes": 3986041,
+    "targetR2Path": "/video/hi/0249.mp4"
+  },
+  "0250": {
+    "id": 250,
+    "driveFileId": "13Rz17P3PAyvxP1VvRjpvlktAxolzM-nj",
+    "driveFileName": "0250_पञ्चब्रह्मस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 4129797,
+    "targetR2Path": "/video/hi/0250.mp4"
+  },
+  "0251": {
+    "id": 251,
+    "driveFileId": "1UZSj57tpmoaLtLzlEjqbLNRcSiI_2Npb",
+    "driveFileName": "0251_चिन्मयी_Dhyana_Video.mp4",
+    "sizeBytes": 2712814,
+    "targetR2Path": "/video/hi/0251.mp4"
+  },
+  "0252": {
+    "id": 252,
+    "driveFileId": "1AO74bG3jyPN6kTNmhc5edlhpmGwuMxUQ",
+    "driveFileName": "0252_परमानन्दा_Dhyana_Video.mp4",
+    "sizeBytes": 2996580,
+    "targetR2Path": "/video/hi/0252.mp4"
+  },
+  "0253": {
+    "id": 253,
+    "driveFileId": "1IcoFKl0xoksfN9l78umkhnmu2-7VGGzm",
+    "driveFileName": "0253_विज्ञानघनरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3378661,
+    "targetR2Path": "/video/hi/0253.mp4"
+  },
+  "0254": {
+    "id": 254,
+    "driveFileId": "1pvFnG2RuKIZxlagD5HVgJvIc1PI74Ku6",
+    "driveFileName": "0254_ध्यानध्यातृध्येयरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3336230,
+    "targetR2Path": "/video/hi/0254.mp4"
+  },
+  "0255": {
+    "id": 255,
+    "driveFileId": "1kcBCmlNCokUpZpltE_0pA4XG64Z8ZHhm",
+    "driveFileName": "0255_धर्माधर्मविवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 2837706,
+    "targetR2Path": "/video/hi/0255.mp4"
+  },
+  "0256": {
+    "id": 256,
+    "driveFileId": "16O5tfMT6ug0BoELVOaLnY2KwyKIiH3f7",
+    "driveFileName": "0256_विश्वरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3098529,
+    "targetR2Path": "/video/hi/0256.mp4"
+  },
+  "0257": {
+    "id": 257,
+    "driveFileId": "1X2gR9eaZQigWMCoHI0pnBtf9bzYCcnI-",
+    "driveFileName": "0257_जागरिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3039631,
+    "targetR2Path": "/video/hi/0257.mp4"
+  },
+  "0258": {
+    "id": 258,
+    "driveFileId": "1zO7NGGtYpGN8n3f2x--8cDogkXmoT7gY",
+    "driveFileName": "0258_स्वपन्ती_Dhyana_Video.mp4",
+    "sizeBytes": 3262592,
+    "targetR2Path": "/video/hi/0258.mp4"
+  },
+  "0259": {
+    "id": 259,
+    "driveFileId": "1OvKMenCitBsE3X68ALf7fo7QFRjLhRQ5",
+    "driveFileName": "0259_तैजसात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 3391139,
+    "targetR2Path": "/video/hi/0259.mp4"
+  },
+  "0260": {
+    "id": 260,
+    "driveFileId": "1m-rrzw_UVqorOiDyCXzhdqfVR-GjoxqK",
+    "driveFileName": "0260_सुप्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2813458,
+    "targetR2Path": "/video/hi/0260.mp4"
+  },
+  "0261": {
+    "id": 261,
+    "driveFileId": "12H4zw8hNRKCfkebrq278VITtxMWjQdv2",
+    "driveFileName": "0261_प्राज्ञात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 2938147,
+    "targetR2Path": "/video/hi/0261.mp4"
+  },
+  "0262": {
+    "id": 262,
+    "driveFileId": "12A-KdZRQacs_ftNOaP33xnVlj-Ja1NhF",
+    "driveFileName": "0262_तुर्या_Dhyana_Video.mp4",
+    "sizeBytes": 2963436,
+    "targetR2Path": "/video/hi/0262.mp4"
+  },
+  "0263": {
+    "id": 263,
+    "driveFileId": "1SKxl15Kt9rXD6kthB1-34AI5mllvpSbj",
+    "driveFileName": "0263_सर्वावस्थाविवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3336011,
+    "targetR2Path": "/video/hi/0263.mp4"
+  },
+  "0264": {
+    "id": 264,
+    "driveFileId": "1OnyFhOoCN2bcLOJHRnDI2baRhoglWbtW",
+    "driveFileName": "0264_सृष्टिकर्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 3273426,
+    "targetR2Path": "/video/hi/0264.mp4"
+  },
+  "0265": {
+    "id": 265,
+    "driveFileId": "1eq4D44mYo5y1OqNBCC1hgtqliFrazfBZ",
+    "driveFileName": "0265_ब्रह्मरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2841310,
+    "targetR2Path": "/video/hi/0265.mp4"
+  },
+  "0266": {
+    "id": 266,
+    "driveFileId": "1Gf0uwKsOinq7lfULdh4MrSY4NaENXAK4",
+    "driveFileName": "0266_गोप्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 3298844,
+    "targetR2Path": "/video/hi/0266.mp4"
+  },
+  "0267": {
+    "id": 267,
+    "driveFileId": "1PHNd49hof8PZo9ZQpbhhxu56mdJTUoyZ",
+    "driveFileName": "0267_गोविन्दरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3248331,
+    "targetR2Path": "/video/hi/0267.mp4"
+  },
+  "0268": {
+    "id": 268,
+    "driveFileId": "1CrMHaxUhjj0xGi5q3bFhALljgMwIaCR8",
+    "driveFileName": "0268_संहारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3648093,
+    "targetR2Path": "/video/hi/0268.mp4"
+  },
+  "0269": {
+    "id": 269,
+    "driveFileId": "1aafnvkuC3Th4ozBG9grs0jZ4jFZtxVmH",
+    "driveFileName": "0269_रुद्ररूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2685453,
+    "targetR2Path": "/video/hi/0269.mp4"
+  },
+  "0270": {
+    "id": 270,
+    "driveFileId": "1ITg6R3GSABMpysnENVPO6seV0Qutm2AS",
+    "driveFileName": "0270_तिरोधानकरी_Dhyana_Video.mp4",
+    "sizeBytes": 3257817,
+    "targetR2Path": "/video/hi/0270.mp4"
+  },
+  "0271": {
+    "id": 271,
+    "driveFileId": "1z1wm3LunrWH3yZAcrhL6Lq2_iUKx3MP9",
+    "driveFileName": "0271_ईश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2828245,
+    "targetR2Path": "/video/hi/0271.mp4"
+  },
+  "0272": {
+    "id": 272,
+    "driveFileId": "12OBbH_om1XYs6ACYwKjapYHn7i2FzP20",
+    "driveFileName": "0272_सदाशिवा_Dhyana_Video.mp4",
+    "sizeBytes": 3006290,
+    "targetR2Path": "/video/hi/0272.mp4"
+  },
+  "0273": {
+    "id": 273,
+    "driveFileId": "1pJ9qTMcjzNu5aUw-CPMPEPowiF_F4_E6",
+    "driveFileName": "0273_अनुग्रहदा_Dhyana_Video.mp4",
+    "sizeBytes": 2647142,
+    "targetR2Path": "/video/hi/0273.mp4"
+  },
+  "0274": {
+    "id": 274,
+    "driveFileId": "1JiXKpsxS6RHiEKxm_1mi9OssUh_Yaj2U",
+    "driveFileName": "0274_पञ्चकृत्यपरायणा_Dhyana_Video.mp4",
+    "sizeBytes": 3305266,
+    "targetR2Path": "/video/hi/0274.mp4"
+  },
+  "0275": {
+    "id": 275,
+    "driveFileId": "18Bo7VyYX9V-vIQnBLxovnI7V_pQAwDrB",
+    "driveFileName": "0275_भानुमण्डलमध्यस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3015441,
+    "targetR2Path": "/video/hi/0275.mp4"
+  },
+  "0276": {
+    "id": 276,
+    "driveFileId": "1RzUylB_4zD2q-OR0r2kjMwCNi-8Uh4Es",
+    "driveFileName": "0276_भैरवी_Dhyana_Video.mp4",
+    "sizeBytes": 3286113,
+    "targetR2Path": "/video/hi/0276.mp4"
+  },
+  "0277": {
+    "id": 277,
+    "driveFileId": "1dcNZEtOUfS-J9x6ERq-ulOhVLgZ9RqFm",
+    "driveFileName": "0277_भगमालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3407649,
+    "targetR2Path": "/video/hi/0277.mp4"
+  },
+  "0278": {
+    "id": 278,
+    "driveFileId": "15Xq-7SF0RUZGJeQkAtrm3InxVZb_0RJ6",
+    "driveFileName": "0278_पद्मासना_Dhyana_Video.mp4",
+    "sizeBytes": 3154428,
+    "targetR2Path": "/video/hi/0278.mp4"
+  },
+  "0279": {
+    "id": 279,
+    "driveFileId": "1oUNgV2wXTxfQ4vSlLnLd7Hd2qlO3TG6r",
+    "driveFileName": "0279_भगवती_Dhyana_Video.mp4",
+    "sizeBytes": 2958170,
+    "targetR2Path": "/video/hi/0279.mp4"
+  },
+  "0280": {
+    "id": 280,
+    "driveFileId": "1rDw40XOVdQm1ynuSuL95xyK8wCfuD_DA",
+    "driveFileName": "0280_पद्मनाभसहोदरी_Dhyana_Video.mp4",
+    "sizeBytes": 3741778,
+    "targetR2Path": "/video/hi/0280.mp4"
+  },
+  "0281": {
+    "id": 281,
+    "driveFileId": "1EeAMF1VQOnYB_jOgisWH4UrWgk3S2IQx",
+    "driveFileName": "0281_उन्मेषनिमिषोत्पन्नविपन्नभुवनावलिः_Dhyana_Video.mp4",
+    "sizeBytes": 3224800,
+    "targetR2Path": "/video/hi/0281.mp4"
+  },
+  "0282": {
+    "id": 282,
+    "driveFileId": "1oAv9Dnu3PQCMeqhSk_xaspDrNyP2CVym",
+    "driveFileName": "0282_सहस्रशीर्षवदना_Dhyana_Video.mp4",
+    "sizeBytes": 3073482,
+    "targetR2Path": "/video/hi/0282.mp4"
+  },
+  "0283": {
+    "id": 283,
+    "driveFileId": "14n1sqXVuVggQ0KohDGeVIrZpVaXhbT_4",
+    "driveFileName": "0283_सहस्राक्षी_Dhyana_Video.mp4",
+    "sizeBytes": 2805137,
+    "targetR2Path": "/video/hi/0283.mp4"
+  },
+  "0284": {
+    "id": 284,
+    "driveFileId": "1npLBUyIh-bAnb7eRdQ0882FDT2EtRVwu",
+    "driveFileName": "0284_सहस्रपात्_Dhyana_Video.mp4",
+    "sizeBytes": 2725332,
+    "targetR2Path": "/video/hi/0284.mp4"
+  },
+  "0285": {
+    "id": 285,
+    "driveFileId": "1nE9IcAEx-ZITl6pLwkf59BwARIFm5xG0",
+    "driveFileName": "0285_आब्रह्मकीटजननी_Dhyana_Video.mp4",
+    "sizeBytes": 2826895,
+    "targetR2Path": "/video/hi/0285.mp4"
+  },
+  "0286": {
+    "id": 286,
+    "driveFileId": "1Bx9URwpQEfRv7XGp2i3uNWq9JYmdvUFa",
+    "driveFileName": "0286_वर्णाश्रमविधायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3082576,
+    "targetR2Path": "/video/hi/0286.mp4"
+  },
+  "0287": {
+    "id": 287,
+    "driveFileId": "1lQiMcmntDuy6-OT4hfXQdAJ14ZgOQI9H",
+    "driveFileName": "0287_निजाज्ञारूपनिगमा_Dhyana_Video.mp4",
+    "sizeBytes": 3409598,
+    "targetR2Path": "/video/hi/0287.mp4"
+  },
+  "0288": {
+    "id": 288,
+    "driveFileId": "1zMIfF9Y20zjHCA5wZvnIkfB2dciJUUPm",
+    "driveFileName": "0288_पुण्यापुण्यफलप्रदा_Dhyana_Video.mp4",
+    "sizeBytes": 3240858,
+    "targetR2Path": "/video/hi/0288.mp4"
+  },
+  "0289": {
+    "id": 289,
+    "driveFileId": "1RsRtU7vJ9cow1QpCKfAqtclVBnRoJCkU",
+    "driveFileName": "0289_श्रुतिसीमन्तसिन्दूरीकृतपादाब्जधूलिका_Dhyana_Video.mp4",
+    "sizeBytes": 3289287,
+    "targetR2Path": "/video/hi/0289.mp4"
+  },
+  "0290": {
+    "id": 290,
+    "driveFileId": "1dDKmCrKxb3zYTj7tGbDs1uIDQQ-wEWVy",
+    "driveFileName": "0290_सकलागमसन्दोहशुक्तिसम्पुटमौक्तिका_Dhyana_Video.mp4",
+    "sizeBytes": 3806414,
+    "targetR2Path": "/video/hi/0290.mp4"
+  },
+  "0291": {
+    "id": 291,
+    "driveFileId": "1URCMiqAXpu4Q3H0nkkOg1qRLmuR8aMOi",
+    "driveFileName": "0291_पुरुषार्थप्रदा_Dhyana_Video.mp4",
+    "sizeBytes": 3123286,
+    "targetR2Path": "/video/hi/0291.mp4"
+  },
+  "0292": {
+    "id": 292,
+    "driveFileId": "1y6a2Lk7qcJpVffDcb3hXHGAexZv_zdQk",
+    "driveFileName": "0292_पूर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 2933218,
+    "targetR2Path": "/video/hi/0292.mp4"
+  },
+  "0293": {
+    "id": 293,
+    "driveFileId": "1RkanyqoCLAquZBjy5Ag6vH3mxpfAO6oF",
+    "driveFileName": "0293_भोगिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2900372,
+    "targetR2Path": "/video/hi/0293.mp4"
+  },
+  "0294": {
+    "id": 294,
+    "driveFileId": "1YZDvfFCds7t7TKn8FPsWKt1XD0UP7PD_",
+    "driveFileName": "0294_भुवनेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 3012784,
+    "targetR2Path": "/video/hi/0294.mp4"
+  },
+  "0295": {
+    "id": 295,
+    "driveFileId": "1u6G1KlwYqJmkg4L2-DT4fe6ToUiq7Fj6",
+    "driveFileName": "0295_अम्बिका_Dhyana_Video.mp4",
+    "sizeBytes": 2731939,
+    "targetR2Path": "/video/hi/0295.mp4"
+  },
+  "0296": {
+    "id": 296,
+    "driveFileId": "1woT1YoAIh71B42sITpyDlIlr9Lo1IpbB",
+    "driveFileName": "0296_अनादिनिधना_Dhyana_Video.mp4",
+    "sizeBytes": 3107920,
+    "targetR2Path": "/video/hi/0296.mp4"
+  },
+  "0297": {
+    "id": 297,
+    "driveFileId": "11gl-fQUWsDz8IYMhX_n3RnTA4nRtgsjv",
+    "driveFileName": "0297_हरिब्रह्मेन्द्रसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 2858149,
+    "targetR2Path": "/video/hi/0297.mp4"
+  },
+  "0298": {
+    "id": 298,
+    "driveFileId": "1tKWvvXWCexPjlSStP7XyIq1oT2EDpji5",
+    "driveFileName": "0298_नारायणी_Dhyana_Video.mp4",
+    "sizeBytes": 3342902,
+    "targetR2Path": "/video/hi/0298.mp4"
+  },
+  "0299": {
+    "id": 299,
+    "driveFileId": "1X63VZitkgp7xHhuCKzDRXQ4wB3sudW7e",
+    "driveFileName": "0299_नादरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3121071,
+    "targetR2Path": "/video/hi/0299.mp4"
+  },
+  "0300": {
+    "id": 300,
+    "driveFileId": "1O_LjKyP9Z4xjPZv74ooy_zqwzZjRY1Py",
+    "driveFileName": "0300_नामरूपविवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3443072,
+    "targetR2Path": "/video/hi/0300.mp4"
+  },
+  "0301": {
+    "id": 301,
+    "driveFileId": "1gaK8oqKvR82-_g_KkU7QhKxP1LnTu_8e",
+    "driveFileName": "0301_ह्रींकारी_Dhyana_Video.mp4",
+    "sizeBytes": 3070381,
+    "targetR2Path": "/video/hi/0301.mp4"
+  },
+  "0302": {
+    "id": 302,
+    "driveFileId": "1OZA7vu0EhM2eaAiA1w2rKgOOTlfY8MH9",
+    "driveFileName": "0302_ह्रीमती_Dhyana_Video.mp4",
+    "sizeBytes": 2777785,
+    "targetR2Path": "/video/hi/0302.mp4"
+  },
+  "0303": {
+    "id": 303,
+    "driveFileId": "1AWHPf1rBA-iHE6rdzAq9mbYrCt-hIhLX",
+    "driveFileName": "0303_हृद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2869763,
+    "targetR2Path": "/video/hi/0303.mp4"
+  },
+  "0304": {
+    "id": 304,
+    "driveFileId": "1Y2SnASZ2rGb6aSYifiWR6NW-gmB1GWqY",
+    "driveFileName": "0304_हेयोपादेयवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 2992189,
+    "targetR2Path": "/video/hi/0304.mp4"
+  },
+  "0305": {
+    "id": 305,
+    "driveFileId": "1pbcv-7J3xQROXTzU4eE3JGXOsPqfXf4w",
+    "driveFileName": "0305_राजराजार्चिता_Dhyana_Video.mp4",
+    "sizeBytes": 3115104,
+    "targetR2Path": "/video/hi/0305.mp4"
+  },
+  "0306": {
+    "id": 306,
+    "driveFileId": "16TnTTGKlDH-G1BOzWRTscMAghmgJJxld",
+    "driveFileName": "0306_राज्ञी_Dhyana_Video.mp4",
+    "sizeBytes": 2773852,
+    "targetR2Path": "/video/hi/0306.mp4"
+  },
+  "0307": {
+    "id": 307,
+    "driveFileId": "1OG9ChCjoum67PDRfPOkcAlETjqj152TD",
+    "driveFileName": "0307_रम्या_Dhyana_Video.mp4",
+    "sizeBytes": 2788559,
+    "targetR2Path": "/video/hi/0307.mp4"
+  },
+  "0308": {
+    "id": 308,
+    "driveFileId": "1sfdrhUnklS3daGMdXCWFwCD9DXR4QePi",
+    "driveFileName": "0308_राजीवलोचना_Dhyana_Video.mp4",
+    "sizeBytes": 3417079,
+    "targetR2Path": "/video/hi/0308.mp4"
+  },
+  "0309": {
+    "id": 309,
+    "driveFileId": "13qkWiKAAH7x9hyCNTRc0w2s4HUBT0pkp",
+    "driveFileName": "0309_रञ्जनी_Dhyana_Video.mp4",
+    "sizeBytes": 3207925,
+    "targetR2Path": "/video/hi/0309.mp4"
+  },
+  "0310": {
+    "id": 310,
+    "driveFileId": "1niCP9vWfBIX2ToIvWvAmf_KA1tJ_bjPX",
+    "driveFileName": "0310_रमणी_Dhyana_Video.mp4",
+    "sizeBytes": 2917285,
+    "targetR2Path": "/video/hi/0310.mp4"
+  },
+  "0311": {
+    "id": 311,
+    "driveFileId": "12cFICW0H5cbDzIJXBrVu0OnpvyVqr0B7",
+    "driveFileName": "0311_रस्या_Dhyana_Video.mp4",
+    "sizeBytes": 2800780,
+    "targetR2Path": "/video/hi/0311.mp4"
+  },
+  "0312": {
+    "id": 312,
+    "driveFileId": "1EJ5nIdbOloIVVJ8DQY2AlggVt2yYRMLO",
+    "driveFileName": "0312_रणत्किङ्किणिमेखला_Dhyana_Video.mp4",
+    "sizeBytes": 3286101,
+    "targetR2Path": "/video/hi/0312.mp4"
+  },
+  "0313": {
+    "id": 313,
+    "driveFileId": "1BHIwo4k2o_8yqyvzXB3uT5FsvegzTAfi",
+    "driveFileName": "0313_रमा_Dhyana_Video.mp4",
+    "sizeBytes": 2909007,
+    "targetR2Path": "/video/hi/0313.mp4"
+  },
+  "0314": {
+    "id": 314,
+    "driveFileId": "1coueXqwLZkR4jLsERp1VVkiJ37UE3xxW",
+    "driveFileName": "0314_राकेन्दुवदना_Dhyana_Video.mp4",
+    "sizeBytes": 3183138,
+    "targetR2Path": "/video/hi/0314.mp4"
+  },
+  "0315": {
+    "id": 315,
+    "driveFileId": "1k7eVcMa5GZNM69_rKLDr479zLdg_Lz-l",
+    "driveFileName": "0315_रतिरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2632207,
+    "targetR2Path": "/video/hi/0315.mp4"
+  },
+  "0316": {
+    "id": 316,
+    "driveFileId": "1m3GwCnJkKD6JMIzvDM7xTTWPqibuEdnm",
+    "driveFileName": "0316_रतिप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2676793,
+    "targetR2Path": "/video/hi/0316.mp4"
+  },
+  "0317": {
+    "id": 317,
+    "driveFileId": "1rE2Uvds2jvf_aoZRPHVVvIKye5I2p2NL",
+    "driveFileName": "0317_रक्षाकरी_Dhyana_Video.mp4",
+    "sizeBytes": 2552799,
+    "targetR2Path": "/video/hi/0317.mp4"
+  },
+  "0318": {
+    "id": 318,
+    "driveFileId": "1OSURMK7p8hGtejlyMkdzWep_jKs9pXwI",
+    "driveFileName": "0318_राक्षसघ्नी_Dhyana_Video.mp4",
+    "sizeBytes": 3256597,
+    "targetR2Path": "/video/hi/0318.mp4"
+  },
+  "0319": {
+    "id": 319,
+    "driveFileId": "1c_p_UXmKBRvH_a9Uf02ay74DleKFY0PP",
+    "driveFileName": "0319_रामा_Dhyana_Video.mp4",
+    "sizeBytes": 2513056,
+    "targetR2Path": "/video/hi/0319.mp4"
+  },
+  "0320": {
+    "id": 320,
+    "driveFileId": "1qeZKEM38m3kW2aAFvRYFFnDKLDcRVKn1",
+    "driveFileName": "0320_रमणलम्पटा_Dhyana_Video.mp4",
+    "sizeBytes": 3109783,
+    "targetR2Path": "/video/hi/0320.mp4"
+  },
+  "0321": {
+    "id": 321,
+    "driveFileId": "1X8Ac2WiX9BY_HR9TcI1fd1KapwKz2Q0B",
+    "driveFileName": "0321_काम्या_Dhyana_Video.mp4",
+    "sizeBytes": 2961487,
+    "targetR2Path": "/video/hi/0321.mp4"
+  },
+  "0322": {
+    "id": 322,
+    "driveFileId": "1qoRabo1gc7BQpHwDyImeOKHbavWI2oXm",
+    "driveFileName": "0322_कामकलारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3037571,
+    "targetR2Path": "/video/hi/0322.mp4"
+  },
+  "0323": {
+    "id": 323,
+    "driveFileId": "1-tIlW5FVUhIBnnWEd9HfhWcYZg_ZlHnK",
+    "driveFileName": "0323_कदम्बकुसुमप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3192226,
+    "targetR2Path": "/video/hi/0323.mp4"
+  },
+  "0324": {
+    "id": 324,
+    "driveFileId": "15_eldFTYQ8ih42odaqT7GmkUoPujGWBW",
+    "driveFileName": "0324_कल्याणी_Dhyana_Video.mp4",
+    "sizeBytes": 2894395,
+    "targetR2Path": "/video/hi/0324.mp4"
+  },
+  "0325": {
+    "id": 325,
+    "driveFileId": "1dknyImK1nCY3k6YzO4GGuS_bIo1novF5",
+    "driveFileName": "0325_जगतीकन्दा_Dhyana_Video.mp4",
+    "sizeBytes": 2900668,
+    "targetR2Path": "/video/hi/0325.mp4"
+  },
+  "0326": {
+    "id": 326,
+    "driveFileId": "1hhM-5ZldXa8hV1sGkRJQ0ZPmK9TgMEaE",
+    "driveFileName": "0326_करुणारससागरा_Dhyana_Video.mp4",
+    "sizeBytes": 3104291,
+    "targetR2Path": "/video/hi/0326.mp4"
+  },
+  "0327": {
+    "id": 327,
+    "driveFileId": "1ZjOekhOxtruMfkq_8KhJgjelggerzwNK",
+    "driveFileName": "0327_कलावती_Dhyana_Video.mp4",
+    "sizeBytes": 3098288,
+    "targetR2Path": "/video/hi/0327.mp4"
+  },
+  "0328": {
+    "id": 328,
+    "driveFileId": "18EUUtB-GmUUS1UiYY4G6aEzJgQ0-TWVU",
+    "driveFileName": "0328_कलालापा_Dhyana_Video.mp4",
+    "sizeBytes": 2933911,
+    "targetR2Path": "/video/hi/0328.mp4"
+  },
+  "0329": {
+    "id": 329,
+    "driveFileId": "1Mcm5xRPrompv29brupz2jAzPtFEr7oj-",
+    "driveFileName": "0329_कान्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2389807,
+    "targetR2Path": "/video/hi/0329.mp4"
+  },
+  "0330": {
+    "id": 330,
+    "driveFileId": "1v36F7mzbFQFd_oWIn80pVHduLWB-Fy2V",
+    "driveFileName": "0330_कादम्बरीप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3120252,
+    "targetR2Path": "/video/hi/0330.mp4"
+  },
+  "0331": {
+    "id": 331,
+    "driveFileId": "1QrBPR0LPshrkOgUVGbj4a5v5K3JpMDim",
+    "driveFileName": "0331_वरदा_Dhyana_Video.mp4",
+    "sizeBytes": 2905791,
+    "targetR2Path": "/video/hi/0331.mp4"
+  },
+  "0332": {
+    "id": 332,
+    "driveFileId": "1RwtYiTEu3PAkNEnOb7YmW35t5dzXOIVU",
+    "driveFileName": "0332_वामनयना_Dhyana_Video.mp4",
+    "sizeBytes": 2739220,
+    "targetR2Path": "/video/hi/0332.mp4"
+  },
+  "0333": {
+    "id": 333,
+    "driveFileId": "10AJnQQDfm9TcBNDXaGf-ws0a1Z0hUOHT",
+    "driveFileName": "0333_वारुणीमदविह्वला_Dhyana_Video.mp4",
+    "sizeBytes": 3392865,
+    "targetR2Path": "/video/hi/0333.mp4"
+  },
+  "0334": {
+    "id": 334,
+    "driveFileId": "1JjZK5zbUmMMgEdIF-DTHTps7nXDpy4N6",
+    "driveFileName": "0334_विश्वाधिका_Dhyana_Video.mp4",
+    "sizeBytes": 3610088,
+    "targetR2Path": "/video/hi/0334.mp4"
+  },
+  "0335": {
+    "id": 335,
+    "driveFileId": "1W4jg6D4O6RqtzwX7RS9ZqWv-IqcA5jL7",
+    "driveFileName": "0335_वेदवेद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2608224,
+    "targetR2Path": "/video/hi/0335.mp4"
+  },
+  "0336": {
+    "id": 336,
+    "driveFileId": "1cCvI-9NMP6CpHi4qRG13ipBKnbo18UZe",
+    "driveFileName": "0336_विन्ध्याचलनिवासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2607906,
+    "targetR2Path": "/video/hi/0336.mp4"
+  },
+  "0337": {
+    "id": 337,
+    "driveFileId": "1nlYDPV0KStKbdw9VVOzjmNwcafrALMOZ",
+    "driveFileName": "0337_विधात्री_Dhyana_Video.mp4",
+    "sizeBytes": 3416937,
+    "targetR2Path": "/video/hi/0337.mp4"
+  },
+  "0338": {
+    "id": 338,
+    "driveFileId": "1lCjaKLhHOF5Bmwp_pQM7Xl1BrfWnNmNQ",
+    "driveFileName": "0338_वेदजननी_Dhyana_Video.mp4",
+    "sizeBytes": 2692037,
+    "targetR2Path": "/video/hi/0338.mp4"
+  },
+  "0339": {
+    "id": 339,
+    "driveFileId": "1mh3vdRgu5AWUVL4BVOeAbQA7uZTY3O5D",
+    "driveFileName": "0339_विष्णुमाया_Dhyana_Video.mp4",
+    "sizeBytes": 2908475,
+    "targetR2Path": "/video/hi/0339.mp4"
+  },
+  "0340": {
+    "id": 340,
+    "driveFileId": "1hS99o13I-gksK9G0AK5N96_vuI_W1i_Y",
+    "driveFileName": "0340_विलासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2840648,
+    "targetR2Path": "/video/hi/0340.mp4"
+  },
+  "0341": {
+    "id": 341,
+    "driveFileId": "1AEibpFGyYo552o7sqtcmwi462RseD2iv",
+    "driveFileName": "0341_क्षेत्रस्वरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3287664,
+    "targetR2Path": "/video/hi/0341.mp4"
+  },
+  "0342": {
+    "id": 342,
+    "driveFileId": "15Pz6pnUNqLby2sj1Ik1Pfq3CaODnXtjU",
+    "driveFileName": "0342_क्षेत्रेशी_Dhyana_Video.mp4",
+    "sizeBytes": 3136807,
+    "targetR2Path": "/video/hi/0342.mp4"
+  },
+  "0343": {
+    "id": 343,
+    "driveFileId": "16jiMlDCLl4VYcEcWvjP_MoqpYztigzrg",
+    "driveFileName": "0343_क्षेत्रक्षेत्रज्ञपालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2874262,
+    "targetR2Path": "/video/hi/0343.mp4"
+  },
+  "0344": {
+    "id": 344,
+    "driveFileId": "1RJF_BKvbXVcOo2qvuVy3LZAUww_JBRE9",
+    "driveFileName": "0344_क्षयवृद्धिविनिर्मुक्ता_Dhyana_Video.mp4",
+    "sizeBytes": 3294741,
+    "targetR2Path": "/video/hi/0344.mp4"
+  },
+  "0345": {
+    "id": 345,
+    "driveFileId": "1ks8KTUyBix4C7HWE7KNOzTX0fml-S6WM",
+    "driveFileName": "0345_क्षेत्रपालसमर्चिता_Dhyana_Video.mp4",
+    "sizeBytes": 2778805,
+    "targetR2Path": "/video/hi/0345.mp4"
+  },
+  "0346": {
+    "id": 346,
+    "driveFileId": "1zMscifSlTw2AczPs2908m4CBRBUPilyo",
+    "driveFileName": "0346_विजया_Dhyana_Video.mp4",
+    "sizeBytes": 3230801,
+    "targetR2Path": "/video/hi/0346.mp4"
+  },
+  "0347": {
+    "id": 347,
+    "driveFileId": "12-J5eYBlBU16SSQBXYt43UkrlzIH0II6",
+    "driveFileName": "0347_विमला_Dhyana_Video.mp4",
+    "sizeBytes": 2727809,
+    "targetR2Path": "/video/hi/0347.mp4"
+  },
+  "0348": {
+    "id": 348,
+    "driveFileId": "1R9NDxOdMBTHXQPU5c3rh3MUCDsPUq1Gg",
+    "driveFileName": "0348_वन्द्या_Dhyana_Video.mp4",
+    "sizeBytes": 2923552,
+    "targetR2Path": "/video/hi/0348.mp4"
+  },
+  "0349": {
+    "id": 349,
+    "driveFileId": "12AZobJezQZ6gM81M8JhwG7UMC8wGUx3e",
+    "driveFileName": "0349_वन्दारुजनवत्सला_Dhyana_Video.mp4",
+    "sizeBytes": 3316105,
+    "targetR2Path": "/video/hi/0349.mp4"
+  },
+  "0350": {
+    "id": 350,
+    "driveFileId": "12uRCofA9zLt-5FSOwJ9xVwBejHpvlx0g",
+    "driveFileName": "0350_वाग्वादिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3947707,
+    "targetR2Path": "/video/hi/0350.mp4"
+  },
+  "0351": {
+    "id": 351,
+    "driveFileId": "1Nbstwzel6BkTnDrWUoNsZJemaFDTpWbB",
+    "driveFileName": "0351_वामकेशी_Dhyana_Video.mp4",
+    "sizeBytes": 2829916,
+    "targetR2Path": "/video/hi/0351.mp4"
+  },
+  "0352": {
+    "id": 352,
+    "driveFileId": "1mJR9GBl9SKmvPy1ezV_QtmkiyQvhlwf6",
+    "driveFileName": "0352_वह्निमण्डलवासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2860006,
+    "targetR2Path": "/video/hi/0352.mp4"
+  },
+  "0353": {
+    "id": 353,
+    "driveFileId": "1aQQ2V3svD6QiaJqh18m-pSlmbka5IjN9",
+    "driveFileName": "0353_भक्तिमत्कल्पलतिका_Dhyana_Video.mp4",
+    "sizeBytes": 3706295,
+    "targetR2Path": "/video/hi/0353.mp4"
+  },
+  "0354": {
+    "id": 354,
+    "driveFileId": "1aRXv6b5n6c6JygwWwRsyyBmUJK0D0dgn",
+    "driveFileName": "0354_पशुपाशविमोचिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3172989,
+    "targetR2Path": "/video/hi/0354.mp4"
+  },
+  "0355": {
+    "id": 355,
+    "driveFileId": "1iTA71z-_mJnJrs0p9STgOdDhLxrj84UT",
+    "driveFileName": "0355_संहृताशेषपाषण्डा_Dhyana_Video.mp4",
+    "sizeBytes": 2867179,
+    "targetR2Path": "/video/hi/0355.mp4"
+  },
+  "0356": {
+    "id": 356,
+    "driveFileId": "1HzShzjEUTC6NvnBXS75IrPppvVN7ucP_",
+    "driveFileName": "0356_सदाचारप्रवर्तिका_Dhyana_Video.mp4",
+    "sizeBytes": 3270152,
+    "targetR2Path": "/video/hi/0356.mp4"
+  },
+  "0357": {
+    "id": 357,
+    "driveFileId": "1jfdKC4Lc9K_Nn-J3wLm5GwxnHEcyTb1b",
+    "driveFileName": "0357_तापत्रयाग्निसन्तप्तसमाह्लादनचन्द्रिका_Dhyana_Video.mp4",
+    "sizeBytes": 3571385,
+    "targetR2Path": "/video/hi/0357.mp4"
+  },
+  "0358": {
+    "id": 358,
+    "driveFileId": "1nNNyyFLlvx-hvPv-W4ZU41CUyIe1dZz6",
+    "driveFileName": "0358_तरुणी_Dhyana_Video.mp4",
+    "sizeBytes": 2592353,
+    "targetR2Path": "/video/hi/0358.mp4"
+  },
+  "0359": {
+    "id": 359,
+    "driveFileId": "1y8ZqzPMJfxWJr2rmkP7y3gheme4BWRi1",
+    "driveFileName": "0359_तापसाराध्या_Dhyana_Video.mp4",
+    "sizeBytes": 2807250,
+    "targetR2Path": "/video/hi/0359.mp4"
+  },
+  "0360": {
+    "id": 360,
+    "driveFileId": "13uUAGnfZ0bYhyEyVt1kpj0fHk5kcJq7M",
+    "driveFileName": "0360_तनुमध्या_Dhyana_Video.mp4",
+    "sizeBytes": 2602302,
+    "targetR2Path": "/video/hi/0360.mp4"
+  },
+  "0361": {
+    "id": 361,
+    "driveFileId": "1mGfdJrmv8K0IRif0EkIsjcCZPj7pnc9w",
+    "driveFileName": "0361_तमोऽपहा_Dhyana_Video.mp4",
+    "sizeBytes": 2673730,
+    "targetR2Path": "/video/hi/0361.mp4"
+  },
+  "0362": {
+    "id": 362,
+    "driveFileId": "1iBGezgvr0Rl24vxnCARXIiti3TAW8xUp",
+    "driveFileName": "0362_चितिः_Dhyana_Video.mp4",
+    "sizeBytes": 2990497,
+    "targetR2Path": "/video/hi/0362.mp4"
+  },
+  "0363": {
+    "id": 363,
+    "driveFileId": "1MwQn74jOJ7vfn6wc0hexQlYa7mY7dn4p",
+    "driveFileName": "0363_तत्पदलक्ष्यार्था_Dhyana_Video.mp4",
+    "sizeBytes": 2785026,
+    "targetR2Path": "/video/hi/0363.mp4"
+  },
+  "0364": {
+    "id": 364,
+    "driveFileId": "1XHI4cok2-svab6Wa3lVJolHp2bm1z5oQ",
+    "driveFileName": "0364_चिदेकरसरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3060766,
+    "targetR2Path": "/video/hi/0364.mp4"
+  },
+  "0365": {
+    "id": 365,
+    "driveFileId": "1-uKBzUxbnD6iJakru42L0Bcm8mPdCvyR",
+    "driveFileName": "0365_स्वात्मानन्दलवीभूतब्रह्माद्यानन्दसन्ततिः_Dhyana_Video.mp4",
+    "sizeBytes": 3190059,
+    "targetR2Path": "/video/hi/0365.mp4"
+  },
+  "0366": {
+    "id": 366,
+    "driveFileId": "1W9_nXKq1ANWXC4mYIm5gusXEJ2darbVm",
+    "driveFileName": "0366_परा_Dhyana_Video.mp4",
+    "sizeBytes": 2897161,
+    "targetR2Path": "/video/hi/0366.mp4"
+  },
+  "0367": {
+    "id": 367,
+    "driveFileId": "1mPCncHIbFhjtIalXQNx6EtqlVjQ0R59e",
+    "driveFileName": "0367_प्रत्यक्चितीरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2988803,
+    "targetR2Path": "/video/hi/0367.mp4"
+  },
+  "0368": {
+    "id": 368,
+    "driveFileId": "1D42HDAEZM1Jx6qV53aQ05-XOzSCgTg5Q",
+    "driveFileName": "0368_पश्यन्ती_Dhyana_Video.mp4",
+    "sizeBytes": 3067821,
+    "targetR2Path": "/video/hi/0368.mp4"
+  },
+  "0369": {
+    "id": 369,
+    "driveFileId": "1h5zO0QwBxhN7_UzCcZxxEIxeQsIjGxuz",
+    "driveFileName": "0369_परदेवता_Dhyana_Video.mp4",
+    "sizeBytes": 2862966,
+    "targetR2Path": "/video/hi/0369.mp4"
+  },
+  "0370": {
+    "id": 370,
+    "driveFileId": "16ssIISuKoI437oITScbkrSeW3i5BDBrI",
+    "driveFileName": "0370_मध्यमा_Dhyana_Video.mp4",
+    "sizeBytes": 2810180,
+    "targetR2Path": "/video/hi/0370.mp4"
+  },
+  "0371": {
+    "id": 371,
+    "driveFileId": "1D1sEHhtP3CMM2VBpGeLfh0vP3LsHxiSb",
+    "driveFileName": "0371_वैखरीरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2775024,
+    "targetR2Path": "/video/hi/0371.mp4"
+  },
+  "0372": {
+    "id": 372,
+    "driveFileId": "1aNZWeri6ZzFebhLViyTqMGbd4IhdJdOd",
+    "driveFileName": "0372_भक्तमानसहंसिका_Dhyana_Video.mp4",
+    "sizeBytes": 2800204,
+    "targetR2Path": "/video/hi/0372.mp4"
+  },
+  "0373": {
+    "id": 373,
+    "driveFileId": "1s96I17rTL_FiTBXdCj-L5CSol4GXTtmU",
+    "driveFileName": "0373_कामेश्वरप्राणनाडी_Dhyana_Video.mp4",
+    "sizeBytes": 3443138,
+    "targetR2Path": "/video/hi/0373.mp4"
+  },
+  "0374": {
+    "id": 374,
+    "driveFileId": "1sLsuCWOLqwg_dIjx81FKKJYzENzpr6AM",
+    "driveFileName": "0374_कृतज्ञा_Dhyana_Video.mp4",
+    "sizeBytes": 2982424,
+    "targetR2Path": "/video/hi/0374.mp4"
+  },
+  "0375": {
+    "id": 375,
+    "driveFileId": "1qiUaUv-94g6RpI2K_cVu3bO3uqRLBfaf",
+    "driveFileName": "0375_कामपूजिता_Dhyana_Video.mp4",
+    "sizeBytes": 2911244,
+    "targetR2Path": "/video/hi/0375.mp4"
+  },
+  "0376": {
+    "id": 376,
+    "driveFileId": "1Ri5VLVnK9xuW9UR2reDTlYJ3HKrRGmyh",
+    "driveFileName": "0376_शृङ्गाररससम्पूर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 3121104,
+    "targetR2Path": "/video/hi/0376.mp4"
+  },
+  "0377": {
+    "id": 377,
+    "driveFileId": "1qGVeRcRdOKihmJyJPqBbG_qYwmgbhCcO",
+    "driveFileName": "0377_जया_Dhyana_Video.mp4",
+    "sizeBytes": 2818457,
+    "targetR2Path": "/video/hi/0377.mp4"
+  },
+  "0378": {
+    "id": 378,
+    "driveFileId": "1kyDLfh6ydgO9SZDvJH4EMOy4uQRbHgTM",
+    "driveFileName": "0378_जालन्धरस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 2707334,
+    "targetR2Path": "/video/hi/0378.mp4"
+  },
+  "0379": {
+    "id": 379,
+    "driveFileId": "1iYkzw5lJhLv3G6pEtzFUNyZ7ml_zXfJ-",
+    "driveFileName": "0379_ओड्याणपीठनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 2588685,
+    "targetR2Path": "/video/hi/0379.mp4"
+  },
+  "0380": {
+    "id": 380,
+    "driveFileId": "1m0WwKnt7gYqQ_5A3YVEwGCee3qbp4GWd",
+    "driveFileName": "0380_बिन्दुमण्डलवासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3421460,
+    "targetR2Path": "/video/hi/0380.mp4"
+  },
+  "0381": {
+    "id": 381,
+    "driveFileId": "1dhhdCKxDtqt7FZbBqcLXPkNZGHslTHlk",
+    "driveFileName": "0381_रहोयागक्रमाराध्या_Dhyana_Video.mp4",
+    "sizeBytes": 3326079,
+    "targetR2Path": "/video/hi/0381.mp4"
+  },
+  "0382": {
+    "id": 382,
+    "driveFileId": "1kSJgCihmP4-G-ucjRmgf3AtLaRW1R_OG",
+    "driveFileName": "0382_रहस्तर्पणतर्पिता_Dhyana_Video.mp4",
+    "sizeBytes": 2494464,
+    "targetR2Path": "/video/hi/0382.mp4"
+  },
+  "0383": {
+    "id": 383,
+    "driveFileId": "1F22OWGloYwGoLrNIM9DXwouk-lSmqLwB",
+    "driveFileName": "0383_सद्यःप्रसादिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2789192,
+    "targetR2Path": "/video/hi/0383.mp4"
+  },
+  "0384": {
+    "id": 384,
+    "driveFileId": "10U0W8px95WBTu1qm3VxghdryBu06XvAH",
+    "driveFileName": "0384_विश्वसाक्षिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2941780,
+    "targetR2Path": "/video/hi/0384.mp4"
+  },
+  "0385": {
+    "id": 385,
+    "driveFileId": "1Ql3wEkrmvB6XGf_TUHeY-EwWKRuKgw4k",
+    "driveFileName": "0385_साक्षिवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 2574618,
+    "targetR2Path": "/video/hi/0385.mp4"
+  },
+  "0386": {
+    "id": 386,
+    "driveFileId": "1ASQQy_-kpLLocV2zuU_vnRH8IJtGomZv",
+    "driveFileName": "0386_षडङ्गदेवतायुक्ता_Dhyana_Video.mp4",
+    "sizeBytes": 3337470,
+    "targetR2Path": "/video/hi/0386.mp4"
+  },
+  "0387": {
+    "id": 387,
+    "driveFileId": "17LKWzpbzwNGjCbvoVT7qjsKLsYLvd5Mg",
+    "driveFileName": "0387_षाड्गुण्यपरिपूरिता_Dhyana_Video.mp4",
+    "sizeBytes": 3260867,
+    "targetR2Path": "/video/hi/0387.mp4"
+  },
+  "0388": {
+    "id": 388,
+    "driveFileId": "1tr4d_ciJAMyyh9fwceEQ59riCJS-VH90",
+    "driveFileName": "0388_नित्यक्लिन्ना_Dhyana_Video.mp4",
+    "sizeBytes": 2728296,
+    "targetR2Path": "/video/hi/0388.mp4"
+  },
+  "0389": {
+    "id": 389,
+    "driveFileId": "1lwinBR8DMA0I4Orjfvda9OgJoPlOAhkw",
+    "driveFileName": "0389_निरुपमा_Dhyana_Video.mp4",
+    "sizeBytes": 2680551,
+    "targetR2Path": "/video/hi/0389.mp4"
+  },
+  "0390": {
+    "id": 390,
+    "driveFileId": "1tSPndDHF2SLA1rFVbCfyM6jmrXktkGs3",
+    "driveFileName": "0390_निर्वाणसुखदायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2709123,
+    "targetR2Path": "/video/hi/0390.mp4"
+  },
+  "0391": {
+    "id": 391,
+    "driveFileId": "1iFIaTctrcEwqiGAu7DawDUgqdNvlYRSn",
+    "driveFileName": "0391_नित्याषोडशिकारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3433397,
+    "targetR2Path": "/video/hi/0391.mp4"
+  },
+  "0392": {
+    "id": 392,
+    "driveFileId": "1KseIN7ei36dx_9epRBaOkQuIo1e1AnGd",
+    "driveFileName": "0392_श्रीकण्ठार्धशरीरिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3552840,
+    "targetR2Path": "/video/hi/0392.mp4"
+  },
+  "0393": {
+    "id": 393,
+    "driveFileId": "1Svay2tfw7OAsMB6lee3mgfQZn4-Nib_W",
+    "driveFileName": "0393_प्रभावती_Dhyana_Video.mp4",
+    "sizeBytes": 2951594,
+    "targetR2Path": "/video/hi/0393.mp4"
+  },
+  "0394": {
+    "id": 394,
+    "driveFileId": "1NVWG4A8CYp0jxAWqjBqsAw8_UHN-m8L8",
+    "driveFileName": "0394_प्रभारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2938592,
+    "targetR2Path": "/video/hi/0394.mp4"
+  },
+  "0395": {
+    "id": 395,
+    "driveFileId": "13-doOMcu2p6FggsCeVYYaOtaljpvtFMe",
+    "driveFileName": "0395_प्रसिद्धा_Dhyana_Video.mp4",
+    "sizeBytes": 3279259,
+    "targetR2Path": "/video/hi/0395.mp4"
+  },
+  "0396": {
+    "id": 396,
+    "driveFileId": "1TavIpBPCaXhfPXUFEdq-fdtHip1EJ3UE",
+    "driveFileName": "0396_परमेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 3106601,
+    "targetR2Path": "/video/hi/0396.mp4"
+  },
+  "0397": {
+    "id": 397,
+    "driveFileId": "1xZWDuXjQyzs1OochZ4dtD-ro5n7UFQj1",
+    "driveFileName": "0397_मूलप्रकृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3043146,
+    "targetR2Path": "/video/hi/0397.mp4"
+  },
+  "0398": {
+    "id": 398,
+    "driveFileId": "1CMf1cjz78A_D4eo7iSgsVNuH12Aixd5Z",
+    "driveFileName": "0398_अव्यक्ता_Dhyana_Video.mp4",
+    "sizeBytes": 3423202,
+    "targetR2Path": "/video/hi/0398.mp4"
+  },
+  "0399": {
+    "id": 399,
+    "driveFileId": "1VTWPYMUiMtL3W6aKxMh91dk23WCqoLrY",
+    "driveFileName": "0399_व्यक्ताव्यक्तस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3378766,
+    "targetR2Path": "/video/hi/0399.mp4"
+  },
+  "0400": {
+    "id": 400,
+    "driveFileId": "1qbtE--OClAtUI6-POquPumhRKMs9pRXW",
+    "driveFileName": "0400_व्यापिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3014611,
+    "targetR2Path": "/video/hi/0400.mp4"
+  },
+  "0401": {
+    "id": 401,
+    "driveFileId": "1HRt4e49Gygg2YWC4nwBi2IJcQREMJYJC",
+    "driveFileName": "0401_विविधाकारा_Dhyana_Video.mp4",
+    "sizeBytes": 3704335,
+    "targetR2Path": "/video/hi/0401.mp4"
+  },
+  "0402": {
+    "id": 402,
+    "driveFileId": "1ALzezOFowjg3CUKhS6FFqsKJzMU4DbgW",
+    "driveFileName": "0402_विद्याविद्यास्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3581502,
+    "targetR2Path": "/video/hi/0402.mp4"
+  },
+  "0403": {
+    "id": 403,
+    "driveFileId": "1Ph-TjGjUd3A5SwnyzQou-NObYf5R99JA",
+    "driveFileName": "0403_महाकामेशनयनकुमुदाह्लादकौमुदी_Dhyana_Video.mp4",
+    "sizeBytes": 4141288,
+    "targetR2Path": "/video/hi/0403.mp4"
+  },
+  "0404": {
+    "id": 404,
+    "driveFileId": "1f0jC5WKzKg9mEbfD5UaijDor3Afe3WJK",
+    "driveFileName": "0404_भक्तहार्दतमोभेदभानुमद्भानुसन्ततिः_Dhyana_Video.mp4",
+    "sizeBytes": 3843824,
+    "targetR2Path": "/video/hi/0404.mp4"
+  },
+  "0405": {
+    "id": 405,
+    "driveFileId": "15il1FKEn8VRKNy4nOuAb2KA8NgB8xBTJ",
+    "driveFileName": "0405_शिवदूती_Dhyana_Video.mp4",
+    "sizeBytes": 3353005,
+    "targetR2Path": "/video/hi/0405.mp4"
+  },
+  "0406": {
+    "id": 406,
+    "driveFileId": "1VGA0wg9xJYWYxlszXl0nEvxyO7bKExGd",
+    "driveFileName": "0406_शिवाराध्या_Dhyana_Video.mp4",
+    "sizeBytes": 3650484,
+    "targetR2Path": "/video/hi/0406.mp4"
+  },
+  "0407": {
+    "id": 407,
+    "driveFileId": "1JYS-DPwQ6eNSo3-rfAErBMWWwMwNW5pW",
+    "driveFileName": "0407_शिवमूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3284878,
+    "targetR2Path": "/video/hi/0407.mp4"
+  },
+  "0408": {
+    "id": 408,
+    "driveFileId": "1Kpdpj-4zg8NjOTqyz5I_9KmV6o5eIR0N",
+    "driveFileName": "0408_शिवङ्करी_Dhyana_Video.mp4",
+    "sizeBytes": 3393614,
+    "targetR2Path": "/video/hi/0408.mp4"
+  },
+  "0409": {
+    "id": 409,
+    "driveFileId": "1unlSkx4_SG9FDSx-wrikdm3Ofgvh48sb",
+    "driveFileName": "0409_शिवप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3513716,
+    "targetR2Path": "/video/hi/0409.mp4"
+  },
+  "0410": {
+    "id": 410,
+    "driveFileId": "1HfiXc1DtneSBSzqWeO6s3laVIN68in8B",
+    "driveFileName": "0410_शिवपरा_Dhyana_Video.mp4",
+    "sizeBytes": 3152060,
+    "targetR2Path": "/video/hi/0410.mp4"
+  },
+  "0411": {
+    "id": 411,
+    "driveFileId": "17Fq6lfVOCSIxhPiBiLOd2KhqpBAKva4z",
+    "driveFileName": "0411_शिष्टेष्टा_Dhyana_Video.mp4",
+    "sizeBytes": 2898670,
+    "targetR2Path": "/video/hi/0411.mp4"
+  },
+  "0412": {
+    "id": 412,
+    "driveFileId": "1DavGc1mzW1GRGMJmVaZ_T7HjpeZJB5mt",
+    "driveFileName": "0412_शिष्टपूजिता_Dhyana_Video.mp4",
+    "sizeBytes": 2972854,
+    "targetR2Path": "/video/hi/0412.mp4"
+  },
+  "0413": {
+    "id": 413,
+    "driveFileId": "19kQlc6EkV79Q2e-ZF1ERSIByghiyqTR2",
+    "driveFileName": "0413_अप्रमेया_Dhyana_Video.mp4",
+    "sizeBytes": 3190265,
+    "targetR2Path": "/video/hi/0413.mp4"
+  },
+  "0414": {
+    "id": 414,
+    "driveFileId": "1uvPX2Z3nacpJZp5rPnzpvv7yaJKvadoT",
+    "driveFileName": "0414_स्वप्रकाशा_Dhyana_Video.mp4",
+    "sizeBytes": 3420497,
+    "targetR2Path": "/video/hi/0414.mp4"
+  },
+  "0415": {
+    "id": 415,
+    "driveFileId": "1jeJo4W8a1BWxymAgwbWt8hSjq_vAphJs",
+    "driveFileName": "0415_मनोवाचामगोचरा_Dhyana_Video.mp4",
+    "sizeBytes": 3376547,
+    "targetR2Path": "/video/hi/0415.mp4"
+  },
+  "0416": {
+    "id": 416,
+    "driveFileId": "1oE5mK4lGM1CR-V36Mk0i50COe97zYoZO",
+    "driveFileName": "0416_चिच्छक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3222454,
+    "targetR2Path": "/video/hi/0416.mp4"
+  },
+  "0417": {
+    "id": 417,
+    "driveFileId": "1CG1ZhUffCTbGi8KppEtxodLDu12IMbYr",
+    "driveFileName": "0417_चेतनारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3014860,
+    "targetR2Path": "/video/hi/0417.mp4"
+  },
+  "0418": {
+    "id": 418,
+    "driveFileId": "169HiaDFfEOsIr6TXUiU9oJzMuvY-6TPR",
+    "driveFileName": "0418_जडशक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3066263,
+    "targetR2Path": "/video/hi/0418.mp4"
+  },
+  "0419": {
+    "id": 419,
+    "driveFileId": "1kGOzxYStY5XG_gyn-7IuVpFyS0g7Kjcq",
+    "driveFileName": "0419_जडात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 3098975,
+    "targetR2Path": "/video/hi/0419.mp4"
+  },
+  "0420": {
+    "id": 420,
+    "driveFileId": "1YD777rQ0nFz0TE4wBOQP0CJgEaDxCNAH",
+    "driveFileName": "0420_गायत्री_Dhyana_Video.mp4",
+    "sizeBytes": 2944001,
+    "targetR2Path": "/video/hi/0420.mp4"
+  },
+  "0421": {
+    "id": 421,
+    "driveFileId": "1IjMbqG-kzWMqdOJWYitbKaAScPAj_z13",
+    "driveFileName": "0421_व्याहृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 2979968,
+    "targetR2Path": "/video/hi/0421.mp4"
+  },
+  "0422": {
+    "id": 422,
+    "driveFileId": "1UdDa8htkrZ8o4dccz7mEwEufFzPxOB3A",
+    "driveFileName": "0422_सन्ध्या_Dhyana_Video.mp4",
+    "sizeBytes": 3238585,
+    "targetR2Path": "/video/hi/0422.mp4"
+  },
+  "0423": {
+    "id": 423,
+    "driveFileId": "1JYmyzjlBEaCbENdtKEq8qD3g4KmVtfsW",
+    "driveFileName": "0423_द्विजवृन्दनिषेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3676860,
+    "targetR2Path": "/video/hi/0423.mp4"
+  },
+  "0424": {
+    "id": 424,
+    "driveFileId": "1wvYD6WgCtExBVM9VGm8if-hUKfKGLl21",
+    "driveFileName": "0424_तत्त्वासना_Dhyana_Video.mp4",
+    "sizeBytes": 3441365,
+    "targetR2Path": "/video/hi/0424.mp4"
+  },
+  "0425": {
+    "id": 425,
+    "driveFileId": "1n2uX1ru-H3CNGrCv-Lm6O9XVapwrYKWL",
+    "driveFileName": "0425_तत्_Dhyana_Video.mp4",
+    "sizeBytes": 3076411,
+    "targetR2Path": "/video/hi/0425.mp4"
+  },
+  "0426": {
+    "id": 426,
+    "driveFileId": "1ODwlXfKq7b_Hd0S2vw0GpUnbgrk5gVG2",
+    "driveFileName": "0426_त्वम्_Dhyana_Video.mp4",
+    "sizeBytes": 3181593,
+    "targetR2Path": "/video/hi/0426.mp4"
+  },
+  "0427": {
+    "id": 427,
+    "driveFileId": "1p6wgYU6cI-EEJgDDX9pkeaFwdqIcNJeX",
+    "driveFileName": "0427_अयी_Dhyana_Video.mp4",
+    "sizeBytes": 3703074,
+    "targetR2Path": "/video/hi/0427.mp4"
+  },
+  "0428": {
+    "id": 428,
+    "driveFileId": "1J8EkuRBXTqHIAtoCfZiMxzkMkXo_1NmM",
+    "driveFileName": "0428_पञ्चकोशान्तरस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 3600860,
+    "targetR2Path": "/video/hi/0428.mp4"
+  },
+  "0429": {
+    "id": 429,
+    "driveFileId": "1IJrjbMrHdU8IX8IgI8UJwJpEz9k5iJJq",
+    "driveFileName": "0429_निःसीममहिमा_Dhyana_Video.mp4",
+    "sizeBytes": 2766539,
+    "targetR2Path": "/video/hi/0429.mp4"
+  },
+  "0430": {
+    "id": 430,
+    "driveFileId": "15qUgfkg4oCoXyvdLQfG9S8OIq3Nux3Ca",
+    "driveFileName": "0430_नित्ययौवना_Dhyana_Video.mp4",
+    "sizeBytes": 3318723,
+    "targetR2Path": "/video/hi/0430.mp4"
+  },
+  "0431": {
+    "id": 431,
+    "driveFileId": "1FQx4xVrG8QEp35cx5d_4vIuT0Opt-2gt",
+    "driveFileName": "0431_मदशालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3307551,
+    "targetR2Path": "/video/hi/0431.mp4"
+  },
+  "0432": {
+    "id": 432,
+    "driveFileId": "1ehqG3-nwk_mZfapC7VjnXI66Z8wFCmk1",
+    "driveFileName": "0432_मदघूर्णितरक्ताक्षी_Dhyana_Video.mp4",
+    "sizeBytes": 3353367,
+    "targetR2Path": "/video/hi/0432.mp4"
+  },
+  "0433": {
+    "id": 433,
+    "driveFileId": "1t_c3b2qNjbUqaQVb__vlRtiLSFD4xZqI",
+    "driveFileName": "0433_मदपाटलगण्डभूः_Dhyana_Video.mp4",
+    "sizeBytes": 3055075,
+    "targetR2Path": "/video/hi/0433.mp4"
+  },
+  "0434": {
+    "id": 434,
+    "driveFileId": "19tKnOhhIXoh3VpEW2R5RvSs6mWjoQvs9",
+    "driveFileName": "0434_चन्दनद्रवदिग्धाङ्गी_Dhyana_Video.mp4",
+    "sizeBytes": 2719311,
+    "targetR2Path": "/video/hi/0434.mp4"
+  },
+  "0435": {
+    "id": 435,
+    "driveFileId": "1jr89Jn_YZbTcPh5dxaROiLjn1W1ou943",
+    "driveFileName": "0435_चाम्पेयकुसुमप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2793165,
+    "targetR2Path": "/video/hi/0435.mp4"
+  },
+  "0436": {
+    "id": 436,
+    "driveFileId": "1tBJhzf1A_lk1TuXuFb2GVIuECJo1Xxtd",
+    "driveFileName": "0436_कुशला_Dhyana_Video.mp4",
+    "sizeBytes": 2901258,
+    "targetR2Path": "/video/hi/0436.mp4"
+  },
+  "0437": {
+    "id": 437,
+    "driveFileId": "1J4OwscRGJQGVmPcHQjGZMds4hTehwiVm",
+    "driveFileName": "0437_कोमलाकारा_Dhyana_Video.mp4",
+    "sizeBytes": 2849264,
+    "targetR2Path": "/video/hi/0437.mp4"
+  },
+  "0438": {
+    "id": 438,
+    "driveFileId": "1LelDfCMyRNz7C94KeCOA3EHSl8_YB8Z8",
+    "driveFileName": "0438_कुरुकुल्ला_Dhyana_Video.mp4",
+    "sizeBytes": 3098041,
+    "targetR2Path": "/video/hi/0438.mp4"
+  },
+  "0439": {
+    "id": 439,
+    "driveFileId": "1ADmSTTdAVnTo137Uviw_NH0NbuPeHwwT",
+    "driveFileName": "0439_कुलेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 3322773,
+    "targetR2Path": "/video/hi/0439.mp4"
+  },
+  "0440": {
+    "id": 440,
+    "driveFileId": "1ZnD4qpcQY52PCyr1UTuEvobrykriwFV_",
+    "driveFileName": "0440_कुलकुण्डालया_Dhyana_Video.mp4",
+    "sizeBytes": 2882751,
+    "targetR2Path": "/video/hi/0440.mp4"
+  },
+  "0441": {
+    "id": 441,
+    "driveFileId": "1aPFaBcIZ0za92rf02O6LYXXJpn-W94yk",
+    "driveFileName": "0441_कौलमार्गतत्परसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3095176,
+    "targetR2Path": "/video/hi/0441.mp4"
+  },
+  "0442": {
+    "id": 442,
+    "driveFileId": "1ZNswvQ1uHZkHwXOAvEDPSqi0Y6PpvwHh",
+    "driveFileName": "0442_कुमारगणनाथाम्बा_Dhyana_Video.mp4",
+    "sizeBytes": 3248815,
+    "targetR2Path": "/video/hi/0442.mp4"
+  },
+  "0443": {
+    "id": 443,
+    "driveFileId": "1RQ0y29x_1fCeoyeUskuEBgIB3Mq96Ze2",
+    "driveFileName": "0443_तुष्टिः_Dhyana_Video.mp4",
+    "sizeBytes": 3071098,
+    "targetR2Path": "/video/hi/0443.mp4"
+  },
+  "0444": {
+    "id": 444,
+    "driveFileId": "1BzlCSCoZt3MGizuSCEexk6To2gWpqHMG",
+    "driveFileName": "0444_पुष्टिः_Dhyana_Video.mp4",
+    "sizeBytes": 3008570,
+    "targetR2Path": "/video/hi/0444.mp4"
+  },
+  "0445": {
+    "id": 445,
+    "driveFileId": "11RejzNCzELzafnJTtC0z_4nkj8Te9lKM",
+    "driveFileName": "0445_मतिः_Dhyana_Video.mp4",
+    "sizeBytes": 2824857,
+    "targetR2Path": "/video/hi/0445.mp4"
+  },
+  "0446": {
+    "id": 446,
+    "driveFileId": "1fTVHkiv8YhIAyf8Vxsobez-xTCwp5HUY",
+    "driveFileName": "0446_धृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 2732025,
+    "targetR2Path": "/video/hi/0446.mp4"
+  },
+  "0447": {
+    "id": 447,
+    "driveFileId": "1dPFN5cz0p6LdyoXInvrgebX9yo_6hOeG",
+    "driveFileName": "0447_शान्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2889333,
+    "targetR2Path": "/video/hi/0447.mp4"
+  },
+  "0448": {
+    "id": 448,
+    "driveFileId": "11jocHz1Y8XGZLjeECoT9m7tEEYZAE4zC",
+    "driveFileName": "0448_स्वस्तिमती_Dhyana_Video.mp4",
+    "sizeBytes": 2698891,
+    "targetR2Path": "/video/hi/0448.mp4"
+  },
+  "0449": {
+    "id": 449,
+    "driveFileId": "1SNNoN7IINJPOhLqac27m5Jhix5rcHaSz",
+    "driveFileName": "0449_कान्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2371392,
+    "targetR2Path": "/video/hi/0449.mp4"
+  },
+  "0450": {
+    "id": 450,
+    "driveFileId": "15C-VH0rRPB4_9IPUHLoncgnb5jq2eEkM",
+    "driveFileName": "0450_नन्दिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3186587,
+    "targetR2Path": "/video/hi/0450.mp4"
+  },
+  "0451": {
+    "id": 451,
+    "driveFileId": "1-5xZ_0Upapk9Cyxj6M-Jd8iGTrZ_Yh4k",
+    "driveFileName": "0451_विघ्ननाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2717372,
+    "targetR2Path": "/video/hi/0451.mp4"
+  },
+  "0452": {
+    "id": 452,
+    "driveFileId": "1UXCKRrHidIjbwUMnvwRXkh9CWtsmUYJV",
+    "driveFileName": "0452_तेजोवती_Dhyana_Video.mp4",
+    "sizeBytes": 3093375,
+    "targetR2Path": "/video/hi/0452.mp4"
+  },
+  "0453": {
+    "id": 453,
+    "driveFileId": "1p877_8xOMbshaHWJwuOYil9Jt8dGpYjI",
+    "driveFileName": "0453_त्रिनयना_Dhyana_Video.mp4",
+    "sizeBytes": 3201268,
+    "targetR2Path": "/video/hi/0453.mp4"
+  },
+  "0454": {
+    "id": 454,
+    "driveFileId": "1GXTnJtXLYBxB7Lgw_Sui1UpGfJpXhst3",
+    "driveFileName": "0454_लोलाक्षीकामरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3414995,
+    "targetR2Path": "/video/hi/0454.mp4"
+  },
+  "0455": {
+    "id": 455,
+    "driveFileId": "1ikvlsmrr0Lo7BYu3kKTP6yPyW3a4RD2u",
+    "driveFileName": "0455_मालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3274746,
+    "targetR2Path": "/video/hi/0455.mp4"
+  },
+  "0456": {
+    "id": 456,
+    "driveFileId": "10nrng3Kkv_djXqnjKbBf7DDWvL7-2I_w",
+    "driveFileName": "0456_हंसिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3450356,
+    "targetR2Path": "/video/hi/0456.mp4"
+  },
+  "0457": {
+    "id": 457,
+    "driveFileId": "12khMKRf1G_PTo6XG9eoedTvvnXpqVx3R",
+    "driveFileName": "0457_माता_Dhyana_Video.mp4",
+    "sizeBytes": 2850210,
+    "targetR2Path": "/video/hi/0457.mp4"
+  },
+  "0458": {
+    "id": 458,
+    "driveFileId": "1g-I7_AyBZaWuzsRRjbGm96fZtH_J2cti",
+    "driveFileName": "0458_मलयाचलवासिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2659600,
+    "targetR2Path": "/video/hi/0458.mp4"
+  },
+  "0459": {
+    "id": 459,
+    "driveFileId": "1QSrtdotUAw4V6TK07jCTzXtsiWiWcZRU",
+    "driveFileName": "0459_सुमुखी_Dhyana_Video.mp4",
+    "sizeBytes": 3186227,
+    "targetR2Path": "/video/hi/0459.mp4"
+  },
+  "0460": {
+    "id": 460,
+    "driveFileId": "16uCGeRIBhij_zb1srdsIZN0JDQyfKSJQ",
+    "driveFileName": "0460_नलिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3117225,
+    "targetR2Path": "/video/hi/0460.mp4"
+  },
+  "0461": {
+    "id": 461,
+    "driveFileId": "1LAftezoITnGrzj1AGXyWlqL228fc7n0A",
+    "driveFileName": "0461_सुभ्रूः_Dhyana_Video.mp4",
+    "sizeBytes": 2607125,
+    "targetR2Path": "/video/hi/0461.mp4"
+  },
+  "0462": {
+    "id": 462,
+    "driveFileId": "1ITdu0OXztqeAq7L3DttIhMTrZsWpsnPp",
+    "driveFileName": "0462_शोभना_Dhyana_Video.mp4",
+    "sizeBytes": 2814977,
+    "targetR2Path": "/video/hi/0462.mp4"
+  },
+  "0463": {
+    "id": 463,
+    "driveFileId": "1xVIsEE-iFY5GNivfhFyg0aaTwgnAwq7W",
+    "driveFileName": "0463_सुरनायिका_Dhyana_Video.mp4",
+    "sizeBytes": 2953461,
+    "targetR2Path": "/video/hi/0463.mp4"
+  },
+  "0464": {
+    "id": 464,
+    "driveFileId": "1TYKeZgmA8IGxGx2wp5-I9WAM0ysTV_Eu",
+    "driveFileName": "0464_कालकण्ठी_Dhyana_Video.mp4",
+    "sizeBytes": 2803189,
+    "targetR2Path": "/video/hi/0464.mp4"
+  },
+  "0465": {
+    "id": 465,
+    "driveFileId": "1kPqTHfn1W5K-xSYU170rxCMHDSbQ7_ii",
+    "driveFileName": "0465_कान्तिमती_Dhyana_Video.mp4",
+    "sizeBytes": 2346663,
+    "targetR2Path": "/video/hi/0465.mp4"
+  },
+  "0466": {
+    "id": 466,
+    "driveFileId": "1IRhXst0Uh-1CluWtdKEyngZF4xY4t6Zv",
+    "driveFileName": "0466_क्षोभिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2858519,
+    "targetR2Path": "/video/hi/0466.mp4"
+  },
+  "0467": {
+    "id": 467,
+    "driveFileId": "1JJyiRsVj5K6c5xP_adqlA1sBrz4gxmQf",
+    "driveFileName": "0467_सूक्ष्मरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3145685,
+    "targetR2Path": "/video/hi/0467.mp4"
+  },
+  "0468": {
+    "id": 468,
+    "driveFileId": "1X0edmV8-2FqKLFjB5glL0f-yaT_KfYi_",
+    "driveFileName": "0468_वज्रेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2950925,
+    "targetR2Path": "/video/hi/0468.mp4"
+  },
+  "0469": {
+    "id": 469,
+    "driveFileId": "18_0rinACCAv5snID9mdHO5lVKoHw8X9I",
+    "driveFileName": "0469_वामदेवी_Dhyana_Video.mp4",
+    "sizeBytes": 2426642,
+    "targetR2Path": "/video/hi/0469.mp4"
+  },
+  "0470": {
+    "id": 470,
+    "driveFileId": "1JGUAAz00KXFZVoVmeibxpULgAakOaQp3",
+    "driveFileName": "0470_वयोऽवस्थाविवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3000468,
+    "targetR2Path": "/video/hi/0470.mp4"
+  },
+  "0471": {
+    "id": 471,
+    "driveFileId": "1hMf2tPileswK3SP4yU476AJczH9MkDv4",
+    "driveFileName": "0471_सिद्धेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2540209,
+    "targetR2Path": "/video/hi/0471.mp4"
+  },
+  "0472": {
+    "id": 472,
+    "driveFileId": "1MZ1MQWXnUXZN7E7_2uTI3m0mPq7Fa-mY",
+    "driveFileName": "0472_सिद्धविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 3456039,
+    "targetR2Path": "/video/hi/0472.mp4"
+  },
+  "0473": {
+    "id": 473,
+    "driveFileId": "1P_mQswQb3rKoEIYKF3XP_w3GppaRuTP6",
+    "driveFileName": "0473_सिद्धमाता_Dhyana_Video.mp4",
+    "sizeBytes": 2458732,
+    "targetR2Path": "/video/hi/0473.mp4"
+  },
+  "0474": {
+    "id": 474,
+    "driveFileId": "1Q5vZYwGVDsndM0E9aKFlCyY5yYEsklEf",
+    "driveFileName": "0474_यशस्विनी_Dhyana_Video.mp4",
+    "sizeBytes": 2972947,
+    "targetR2Path": "/video/hi/0474.mp4"
+  },
+  "0475": {
+    "id": 475,
+    "driveFileId": "1d-Y-ZMPlVCR7Ry_w9ghSWu5rK09g6JfW",
+    "driveFileName": "0475_विशुद्धचक्रनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3257618,
+    "targetR2Path": "/video/hi/0475.mp4"
+  },
+  "0476": {
+    "id": 476,
+    "driveFileId": "16J38M5IW8Q4V4tFs1mcT_t_j4kCt-_ek",
+    "driveFileName": "0476_आरक्तवर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 3070724,
+    "targetR2Path": "/video/hi/0476.mp4"
+  },
+  "0477": {
+    "id": 477,
+    "driveFileId": "1Cfg_yhnPYuSmKPzKxAlg2TwgTqr1dvFW",
+    "driveFileName": "0477_त्रिलोचना_Dhyana_Video.mp4",
+    "sizeBytes": 2697802,
+    "targetR2Path": "/video/hi/0477.mp4"
+  },
+  "0478": {
+    "id": 478,
+    "driveFileId": "1pwfE2RbiDbTyewz1Foc157zWLl3p-ibT",
+    "driveFileName": "0478_खट्वाङ्गादिप्रहरणा_Dhyana_Video.mp4",
+    "sizeBytes": 3328098,
+    "targetR2Path": "/video/hi/0478.mp4"
+  },
+  "0479": {
+    "id": 479,
+    "driveFileId": "1cJVAW5AoNE83UKI7WzwVRZuPFNqh-spF",
+    "driveFileName": "0479_वदनैकसमन्विता_Dhyana_Video.mp4",
+    "sizeBytes": 2621832,
+    "targetR2Path": "/video/hi/0479.mp4"
+  },
+  "0480": {
+    "id": 480,
+    "driveFileId": "126jkILFSX2gEfqoxdLN0-OCyQZIiq5gw",
+    "driveFileName": "0480_पायसान्नप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2287373,
+    "targetR2Path": "/video/hi/0480.mp4"
+  },
+  "0481": {
+    "id": 481,
+    "driveFileId": "1A6ZLGMqD2mMcnUyBmlzVNgSm1vrfifNF",
+    "driveFileName": "0481_त्वक्स्था_Dhyana_Video.mp4",
+    "sizeBytes": 2769623,
+    "targetR2Path": "/video/hi/0481.mp4"
+  },
+  "0482": {
+    "id": 482,
+    "driveFileId": "1zjxBhgxEsLhKAtpoT4rxhVj7rV81XAZr",
+    "driveFileName": "0482_पशुलोकभयङ्करी_Dhyana_Video.mp4",
+    "sizeBytes": 3227378,
+    "targetR2Path": "/video/hi/0482.mp4"
+  },
+  "0483": {
+    "id": 483,
+    "driveFileId": "1keLTjXTOj1Fan0fKJa6x_StEtYT6YANM",
+    "driveFileName": "0483_अमृतादिमहाशक्तिसंवृता_Dhyana_Video.mp4",
+    "sizeBytes": 2887752,
+    "targetR2Path": "/video/hi/0483.mp4"
+  },
+  "0484": {
+    "id": 484,
+    "driveFileId": "14OCruzcoP9edR8zEotRia7BQmFyt4iVr",
+    "driveFileName": "0484_डाकिनीश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2849880,
+    "targetR2Path": "/video/hi/0484.mp4"
+  },
+  "0485": {
+    "id": 485,
+    "driveFileId": "12gVADwkhOIns5lSy7K3QlgScx6s2AXEo",
+    "driveFileName": "0485_अनाहताब्जनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3018241,
+    "targetR2Path": "/video/hi/0485.mp4"
+  },
+  "0486": {
+    "id": 486,
+    "driveFileId": "1-426V9YjV1i_scsO7gPCdIhaa3S7P82L",
+    "driveFileName": "0486_श्यामाभा_Dhyana_Video.mp4",
+    "sizeBytes": 3098996,
+    "targetR2Path": "/video/hi/0486.mp4"
+  },
+  "0487": {
+    "id": 487,
+    "driveFileId": "1zd0Bdn7hKot8J9kTcw3VXOlDEre6qr92",
+    "driveFileName": "0487_वदनद्वया_Dhyana_Video.mp4",
+    "sizeBytes": 2596452,
+    "targetR2Path": "/video/hi/0487.mp4"
+  },
+  "0488": {
+    "id": 488,
+    "driveFileId": "1j80SN_m6Ehg8vv_rfL32-YrFEql7R497",
+    "driveFileName": "0488_दंष्ट्रोज्ज्वला_Dhyana_Video.mp4",
+    "sizeBytes": 3129763,
+    "targetR2Path": "/video/hi/0488.mp4"
+  },
+  "0489": {
+    "id": 489,
+    "driveFileId": "1FSYp5dzKNz7r2O_BF8rBzZ-7dTVksWaO",
+    "driveFileName": "0489_अक्षमालादिधरा_Dhyana_Video.mp4",
+    "sizeBytes": 2800376,
+    "targetR2Path": "/video/hi/0489.mp4"
+  },
+  "0490": {
+    "id": 490,
+    "driveFileId": "15m5wwiOKNZiUjzA2PwA-YnLNR0tZMxGG",
+    "driveFileName": "0490_रुधिरसंस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 2791193,
+    "targetR2Path": "/video/hi/0490.mp4"
+  },
+  "0491": {
+    "id": 491,
+    "driveFileId": "1aTmB_j0b6K3g01T2Rszf8JBUZarjc09j",
+    "driveFileName": "0491_कालरात्र्यादिशक्त्यौघवृता_Dhyana_Video.mp4",
+    "sizeBytes": 2711453,
+    "targetR2Path": "/video/hi/0491.mp4"
+  },
+  "0492": {
+    "id": 492,
+    "driveFileId": "1_iH7KT5a4RLp9dndcN67iW1WJEqUboQs",
+    "driveFileName": "0492_स्निग्धौदनप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 2913529,
+    "targetR2Path": "/video/hi/0492.mp4"
+  },
+  "0493": {
+    "id": 493,
+    "driveFileId": "1RVtTOtXuVpa-1PKHwqmAD5dZlKtYdzj4",
+    "driveFileName": "0493_महावीरेन्द्रवरदा_Dhyana_Video.mp4",
+    "sizeBytes": 2694945,
+    "targetR2Path": "/video/hi/0493.mp4"
+  },
+  "0494": {
+    "id": 494,
+    "driveFileId": "1YP3Fd94c_xDA1rqmqbyo_JGwAukWsqj4",
+    "driveFileName": "0494_राकिण्यम्बास्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2513500,
+    "targetR2Path": "/video/hi/0494.mp4"
+  },
+  "0495": {
+    "id": 495,
+    "driveFileId": "1vwR93cagXfl0qpVcsIm417d4lDIiyUtD",
+    "driveFileName": "0495_मणिपूराब्जनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3141277,
+    "targetR2Path": "/video/hi/0495.mp4"
+  },
+  "0496": {
+    "id": 496,
+    "driveFileId": "1hn7V8nUcCCAl7Uic2kPVUpP_1_abDpeK",
+    "driveFileName": "0496_वदनत्रयसंयुता_Dhyana_Video.mp4",
+    "sizeBytes": 2359496,
+    "targetR2Path": "/video/hi/0496.mp4"
+  },
+  "0497": {
+    "id": 497,
+    "driveFileId": "1NPhrvILt7sq_i0WZit09rRfyQ8sUSpRS",
+    "driveFileName": "0497_वज्रादिकायुधोपेता_Dhyana_Video.mp4",
+    "sizeBytes": 2934001,
+    "targetR2Path": "/video/hi/0497.mp4"
+  },
+  "0498": {
+    "id": 498,
+    "driveFileId": "1dnIQ5XPEIN4PVIa526imSjfZ9Yh2o4Zb",
+    "driveFileName": "0498_डामर्यादिभिरावृता_Dhyana_Video.mp4",
+    "sizeBytes": 2644192,
+    "targetR2Path": "/video/hi/0498.mp4"
+  },
+  "0499": {
+    "id": 499,
+    "driveFileId": "1j8t6HDLMu7qXt7OkCq0I1aDxHyHXs9s8",
+    "driveFileName": "0499_रक्तवर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 2779104,
+    "targetR2Path": "/video/hi/0499.mp4"
+  },
+  "0500": {
+    "id": 500,
+    "driveFileId": "13Lfu1_cG57DcXIxBTvFfwC4kvit-XLlJ",
+    "driveFileName": "0500_मांसनिष्ठा_Dhyana_Video.mp4",
+    "sizeBytes": 2845145,
+    "targetR2Path": "/video/hi/0500.mp4"
+  },
+  "0501": {
+    "id": 501,
+    "driveFileId": "11-l5y1K6QjgeJbsLpIYea4hnXJA_sDmu",
+    "driveFileName": "0501_गुडान्नप्रीतमानसा_Dhyana_Video.mp4",
+    "sizeBytes": 2660372,
+    "targetR2Path": "/video/hi/0501.mp4"
+  },
+  "0502": {
+    "id": 502,
+    "driveFileId": "18JWrk1rQ-vshTw7IPpCjxBP-DoCxKWfC",
+    "driveFileName": "0502_समस्तभक्तसुखदा_Dhyana_Video.mp4",
+    "sizeBytes": 3172666,
+    "targetR2Path": "/video/hi/0502.mp4"
+  },
+  "0503": {
+    "id": 503,
+    "driveFileId": "1QVpO5KHLc-VCydq6ahN4SMXbc0wbLyKb",
+    "driveFileName": "0503_लाकिन्यम्बास्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3027147,
+    "targetR2Path": "/video/hi/0503.mp4"
+  },
+  "0504": {
+    "id": 504,
+    "driveFileId": "1DN1rA79ocB1F28jAdcZIDiF9j7HyT2bq",
+    "driveFileName": "0504_स्वाधिष्ठानाम्बुजगता_Dhyana_Video.mp4",
+    "sizeBytes": 2929709,
+    "targetR2Path": "/video/hi/0504.mp4"
+  },
+  "0505": {
+    "id": 505,
+    "driveFileId": "1Dyo1eTr7ovhk7Hf7enFRnsX2lroRIRY6",
+    "driveFileName": "0505_चतुर्वक्त्रमनोहरा_Dhyana_Video.mp4",
+    "sizeBytes": 2675955,
+    "targetR2Path": "/video/hi/0505.mp4"
+  },
+  "0506": {
+    "id": 506,
+    "driveFileId": "1R8jYubGd6yFA0rlTqcx9EZcUr3-d12wt",
+    "driveFileName": "0506_शूलाद्यायुधसम्पन्ना_Dhyana_Video.mp4",
+    "sizeBytes": 2846775,
+    "targetR2Path": "/video/hi/0506.mp4"
+  },
+  "0507": {
+    "id": 507,
+    "driveFileId": "1tkQqMyKxTlx8CC423GfS52zlAkSYJkfD",
+    "driveFileName": "0507_पीतवर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 2761694,
+    "targetR2Path": "/video/hi/0507.mp4"
+  },
+  "0508": {
+    "id": 508,
+    "driveFileId": "1v3dk54UjH_kDBZ776FlglyYdJ_Tun74n",
+    "driveFileName": "0508_अतिगर्विता_Dhyana_Video.mp4",
+    "sizeBytes": 3417520,
+    "targetR2Path": "/video/hi/0508.mp4"
+  },
+  "0509": {
+    "id": 509,
+    "driveFileId": "186k5bxzYRi4huBMfYyj8H3F3rc5ITRBf",
+    "driveFileName": "0509_मेदोनिष्ठा_Dhyana_Video.mp4",
+    "sizeBytes": 2797659,
+    "targetR2Path": "/video/hi/0509.mp4"
+  },
+  "0510": {
+    "id": 510,
+    "driveFileId": "1du6ZnYAO7llQeh7iJkBH39UL0Fc1hnO5",
+    "driveFileName": "0510_मधुप्रीता_Dhyana_Video.mp4",
+    "sizeBytes": 2304254,
+    "targetR2Path": "/video/hi/0510.mp4"
+  },
+  "0511": {
+    "id": 511,
+    "driveFileId": "11qaPE90728suPpP8VXLzwewt-XWtHtQm",
+    "driveFileName": "0511_बन्धिन्यादिसमन्विता_Dhyana_Video.mp4",
+    "sizeBytes": 2833008,
+    "targetR2Path": "/video/hi/0511.mp4"
+  },
+  "0512": {
+    "id": 512,
+    "driveFileId": "1rZAHI8540UMfDEgLjrmHX0ZOrz4hu2oa",
+    "driveFileName": "0512_दध्यन्नासक्तहृदया_Dhyana_Video.mp4",
+    "sizeBytes": 2916182,
+    "targetR2Path": "/video/hi/0512.mp4"
+  },
+  "0513": {
+    "id": 513,
+    "driveFileId": "1H1AfrZ8nMksVjYn8IagHDYvXI7KnUniA",
+    "driveFileName": "0513_काकिनीरूपधारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2712708,
+    "targetR2Path": "/video/hi/0513.mp4"
+  },
+  "0514": {
+    "id": 514,
+    "driveFileId": "1PhK1wp6NXjcGokQSi1m61HEXiT_8i5ky",
+    "driveFileName": "0514_मूलाधाराम्बुजारूढा_Dhyana_Video.mp4",
+    "sizeBytes": 2943149,
+    "targetR2Path": "/video/hi/0514.mp4"
+  },
+  "0515": {
+    "id": 515,
+    "driveFileId": "16g-mbTOOTthjzAHDIdVHphZNhRt_eits",
+    "driveFileName": "0515_पञ्चवक्त्रा_Dhyana_Video.mp4",
+    "sizeBytes": 2478925,
+    "targetR2Path": "/video/hi/0515.mp4"
+  },
+  "0516": {
+    "id": 516,
+    "driveFileId": "1fRYRBDo1z4IoOjAdInTLB8_F-jZolF7k",
+    "driveFileName": "0516_अस्थिसंस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 2977054,
+    "targetR2Path": "/video/hi/0516.mp4"
+  },
+  "0517": {
+    "id": 517,
+    "driveFileId": "1OaLqKdkfeauT00YNSB7ZuKELr9jBMwIi",
+    "driveFileName": "0517_अङ्कुशादिप्रहरणा_Dhyana_Video.mp4",
+    "sizeBytes": 2480396,
+    "targetR2Path": "/video/hi/0517.mp4"
+  },
+  "0518": {
+    "id": 518,
+    "driveFileId": "1_SM4yc3Di3QFQz4O3nH1BYPV9DBtYMVQ",
+    "driveFileName": "0518_वरदादिनिषेविता_Dhyana_Video.mp4",
+    "sizeBytes": 2930605,
+    "targetR2Path": "/video/hi/0518.mp4"
+  },
+  "0519": {
+    "id": 519,
+    "driveFileId": "1X_Wg-8Dv9VDVWZUULX61vs9KtClF9wF1",
+    "driveFileName": "0519_मुद्गौदनासक्तचित्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2632331,
+    "targetR2Path": "/video/hi/0519.mp4"
+  },
+  "0520": {
+    "id": 520,
+    "driveFileId": "1ufO2pjAQpjfKhqZ9Pmi04gUBqCEhSlhe",
+    "driveFileName": "0520_साकिन्यम्बास्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2452010,
+    "targetR2Path": "/video/hi/0520.mp4"
+  },
+  "0521": {
+    "id": 521,
+    "driveFileId": "1zyECmI1OLTC_csvmJEpEYDwXeyuUeOOB",
+    "driveFileName": "0521_आज्ञाचक्राब्जनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3176007,
+    "targetR2Path": "/video/hi/0521.mp4"
+  },
+  "0522": {
+    "id": 522,
+    "driveFileId": "1ygeUb4PUzEILrKJw1-I-UpSzMiOZG_DU",
+    "driveFileName": "0522_शुक्लवर्णा_Dhyana_Video.mp4",
+    "sizeBytes": 2976694,
+    "targetR2Path": "/video/hi/0522.mp4"
+  },
+  "0523": {
+    "id": 523,
+    "driveFileId": "1X3M2Y6WNKt3eUKlZ3WqXwCO9eUZLQxYb",
+    "driveFileName": "0523_षडानना_Dhyana_Video.mp4",
+    "sizeBytes": 2425318,
+    "targetR2Path": "/video/hi/0523.mp4"
+  },
+  "0524": {
+    "id": 524,
+    "driveFileId": "1ksOjMYAhAS4mtpQP6v-S1Qh68e2wjSXB",
+    "driveFileName": "0524_मज्जासंस्था_Dhyana_Video.mp4",
+    "sizeBytes": 2541425,
+    "targetR2Path": "/video/hi/0524.mp4"
+  },
+  "0525": {
+    "id": 525,
+    "driveFileId": "1sVp0xpYZIYQBQfUg-4iu9LdqHFCq93QQ",
+    "driveFileName": "0525_हंसवतीमुख्यशक्तिसमन्विता_Dhyana_Video.mp4",
+    "sizeBytes": 2917980,
+    "targetR2Path": "/video/hi/0525.mp4"
+  },
+  "0526": {
+    "id": 526,
+    "driveFileId": "17FBYwhoL_W8hk26Ob7rGkhEijbHaM7mY",
+    "driveFileName": "0526_हरिद्रान्नैकरसिका_Dhyana_Video.mp4",
+    "sizeBytes": 3211220,
+    "targetR2Path": "/video/hi/0526.mp4"
+  },
+  "0527": {
+    "id": 527,
+    "driveFileId": "1_fEJ1JyDldvQ5X3lk-WybdR_609FynoA",
+    "driveFileName": "0527_हाकिनीरूपधारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2518653,
+    "targetR2Path": "/video/hi/0527.mp4"
+  },
+  "0528": {
+    "id": 528,
+    "driveFileId": "1A4_aBPNvA_qzWSboEcRa-vz_gNO3qJkv",
+    "driveFileName": "0528_सहस्रदलपद्मस्था_Dhyana_Video.mp4",
+    "sizeBytes": 3419324,
+    "targetR2Path": "/video/hi/0528.mp4"
+  },
+  "0529": {
+    "id": 529,
+    "driveFileId": "1l_VLV_NyboxwDqrgh1ntbD6LFt9MjYGe",
+    "driveFileName": "0529_सर्ववर्णोपशोभिता_Dhyana_Video.mp4",
+    "sizeBytes": 2985635,
+    "targetR2Path": "/video/hi/0529.mp4"
+  },
+  "0530": {
+    "id": 530,
+    "driveFileId": "1Kj7Lr0hMLK6blcPJIpHYqajkSAh8lGkH",
+    "driveFileName": "0530_सर्वायुधधरा_Dhyana_Video.mp4",
+    "sizeBytes": 2647473,
+    "targetR2Path": "/video/hi/0530.mp4"
+  },
+  "0531": {
+    "id": 531,
+    "driveFileId": "1XmxM6lBm6EBL4vF2Q0fCyN5-jKhsEYIC",
+    "driveFileName": "0531_शुक्लसंस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 2923587,
+    "targetR2Path": "/video/hi/0531.mp4"
+  },
+  "0532": {
+    "id": 532,
+    "driveFileId": "1NY8AC0F2l4nUjuFpHNqkjesz4o1TwU62",
+    "driveFileName": "0532_सर्वतोमुखी_Dhyana_Video.mp4",
+    "sizeBytes": 2993050,
+    "targetR2Path": "/video/hi/0532.mp4"
+  },
+  "0533": {
+    "id": 533,
+    "driveFileId": "1a7dZlo3wgwnWFlqKWPTe5Rv0Y3Shww6X",
+    "driveFileName": "0533_सर्वौदनप्रीतचित्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2858658,
+    "targetR2Path": "/video/hi/0533.mp4"
+  },
+  "0534": {
+    "id": 534,
+    "driveFileId": "1aeIlPddo4K2ZVD-N6o3axHiXMkJyb6lB",
+    "driveFileName": "0534_याकिन्यम्बास्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2807509,
+    "targetR2Path": "/video/hi/0534.mp4"
+  },
+  "0535": {
+    "id": 535,
+    "driveFileId": "1LmJ7key_5Ff3Tnv5MaAEBoobvoF0g7d4",
+    "driveFileName": "0535_स्वाहा_Dhyana_Video.mp4",
+    "sizeBytes": 3096397,
+    "targetR2Path": "/video/hi/0535.mp4"
+  },
+  "0536": {
+    "id": 536,
+    "driveFileId": "1EprVOB8a0r7-v5AgUBi6hasOgj6rYeb0",
+    "driveFileName": "0536_स्वधा_Dhyana_Video.mp4",
+    "sizeBytes": 2795583,
+    "targetR2Path": "/video/hi/0536.mp4"
+  },
+  "0537": {
+    "id": 537,
+    "driveFileId": "1eNe8SHA_KxZyggHhAsjRnUPsJrCpQOPd",
+    "driveFileName": "0537_अमतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3186962,
+    "targetR2Path": "/video/hi/0537.mp4"
+  },
+  "0538": {
+    "id": 538,
+    "driveFileId": "1QAFhwYizxeKIhBVxdBOmwbGTjC0X7fOS",
+    "driveFileName": "0538_मेधा_Dhyana_Video.mp4",
+    "sizeBytes": 2973677,
+    "targetR2Path": "/video/hi/0538.mp4"
+  },
+  "0539": {
+    "id": 539,
+    "driveFileId": "1zblVzRejIKa9JJLL5ztv_KgbGlemANS8",
+    "driveFileName": "0539_श्रुतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3002204,
+    "targetR2Path": "/video/hi/0539.mp4"
+  },
+  "0540": {
+    "id": 540,
+    "driveFileId": "1h_2mJiqEtUKkIWZGAGPSAmRLxX_6uzfm",
+    "driveFileName": "0540_स्मृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3153172,
+    "targetR2Path": "/video/hi/0540.mp4"
+  },
+  "0541": {
+    "id": 541,
+    "driveFileId": "1_wHAtvaqHp1JQvXp6FkWYGLP2o7d9RQ9",
+    "driveFileName": "0541_अनुत्तमा_Dhyana_Video.mp4",
+    "sizeBytes": 2852087,
+    "targetR2Path": "/video/hi/0541.mp4"
+  },
+  "0542": {
+    "id": 542,
+    "driveFileId": "1wJFbywnPleU5lExIROtCwgMXrJzoZVfR",
+    "driveFileName": "0542_पुण्यकीर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2593932,
+    "targetR2Path": "/video/hi/0542.mp4"
+  },
+  "0543": {
+    "id": 543,
+    "driveFileId": "1VoMvMYfKtDcvARn0BHw2jwkM8kw-Mw2N",
+    "driveFileName": "0543_पुण्यलभ्या_Dhyana_Video.mp4",
+    "sizeBytes": 2886097,
+    "targetR2Path": "/video/hi/0543.mp4"
+  },
+  "0544": {
+    "id": 544,
+    "driveFileId": "1b9341gc9jEB36zdT9saSp09VNufb4WfH",
+    "driveFileName": "0544_पुण्यश्रवणकीर्तना_Dhyana_Video.mp4",
+    "sizeBytes": 3082354,
+    "targetR2Path": "/video/hi/0544.mp4"
+  },
+  "0545": {
+    "id": 545,
+    "driveFileId": "16PQvzduNqEUynQRfKC-w0xDEceNt1AAW",
+    "driveFileName": "0545_पुलोमजार्चिता_Dhyana_Video.mp4",
+    "sizeBytes": 2867474,
+    "targetR2Path": "/video/hi/0545.mp4"
+  },
+  "0546": {
+    "id": 546,
+    "driveFileId": "1Ma_qGLPPMsFVcZH9RHjsk7GPKoVVEb6b",
+    "driveFileName": "0546_बन्धमोचनी_Dhyana_Video.mp4",
+    "sizeBytes": 2977808,
+    "targetR2Path": "/video/hi/0546.mp4"
+  },
+  "0547": {
+    "id": 547,
+    "driveFileId": "1z6qSjld-cLlawIz5KWRYTKQWwZjqD4kN",
+    "driveFileName": "0547_बर्बरालका_Dhyana_Video.mp4",
+    "sizeBytes": 2767133,
+    "targetR2Path": "/video/hi/0547.mp4"
+  },
+  "0548": {
+    "id": 548,
+    "driveFileId": "1BRX7zUTwebOTx00UvdVjqjlM2EH3ljpz",
+    "driveFileName": "0548_विमर्शरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3157500,
+    "targetR2Path": "/video/hi/0548.mp4"
+  },
+  "0549": {
+    "id": 549,
+    "driveFileId": "1rovHoujzJcMweXcgDiLGlDlE_pHuWIJS",
+    "driveFileName": "0549_विद्या_Dhyana_Video.mp4",
+    "sizeBytes": 3044598,
+    "targetR2Path": "/video/hi/0549.mp4"
+  },
+  "0550": {
+    "id": 550,
+    "driveFileId": "1ozZZMEmi8AAfiFJrQTKJ7iqdtvnXxna6",
+    "driveFileName": "0550_वियदादिजगत्प्रसूः_Dhyana_Video.mp4",
+    "sizeBytes": 3295835,
+    "targetR2Path": "/video/hi/0550.mp4"
+  },
+  "0551": {
+    "id": 551,
+    "driveFileId": "1cnyNmDGU0XCeKtr1c0YSCvPZrbwmH2Yv",
+    "driveFileName": "0551_सर्वव्याधिप्रशमनी_Dhyana_Video.mp4",
+    "sizeBytes": 2845786,
+    "targetR2Path": "/video/hi/0551.mp4"
+  },
+  "0552": {
+    "id": 552,
+    "driveFileId": "1-SNONu6tfef2ht-bOj1i-VWpX4Hekw5X",
+    "driveFileName": "0552_सर्वमृत्युनिवारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3051768,
+    "targetR2Path": "/video/hi/0552.mp4"
+  },
+  "0553": {
+    "id": 553,
+    "driveFileId": "1RsX7XpwTqcki66jLjw4qMBBRxVvx8XNR",
+    "driveFileName": "0553_अग्रगण्या_Dhyana_Video.mp4",
+    "sizeBytes": 2846927,
+    "targetR2Path": "/video/hi/0553.mp4"
+  },
+  "0554": {
+    "id": 554,
+    "driveFileId": "1WIcnqRsLwdZaK1x1DJNcL1JamFsSUHpk",
+    "driveFileName": "0554_अचिन्त्यरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2551177,
+    "targetR2Path": "/video/hi/0554.mp4"
+  },
+  "0555": {
+    "id": 555,
+    "driveFileId": "1KU6QLqtw2R-gpJao5jSN0Vdo5gOyVO_Y",
+    "driveFileName": "0555_कलिकल्मषनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3425692,
+    "targetR2Path": "/video/hi/0555.mp4"
+  },
+  "0556": {
+    "id": 556,
+    "driveFileId": "1LpzbzrwB5EDLalr0A33Tv6aG4AUD7YRY",
+    "driveFileName": "0556_कात्यायनी_Dhyana_Video.mp4",
+    "sizeBytes": 2862126,
+    "targetR2Path": "/video/hi/0556.mp4"
+  },
+  "0557": {
+    "id": 557,
+    "driveFileId": "1qg-jPR4J5WkOYpl8EjJvXqJPp3at9hgw",
+    "driveFileName": "0557_कालहन्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 2949886,
+    "targetR2Path": "/video/hi/0557.mp4"
+  },
+  "0558": {
+    "id": 558,
+    "driveFileId": "1XYPPjSRUO5t44lFAKUnpFGb5Me3C2PNx",
+    "driveFileName": "0558_कमलाक्षनिषेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3250113,
+    "targetR2Path": "/video/hi/0558.mp4"
+  },
+  "0559": {
+    "id": 559,
+    "driveFileId": "1vbyYeQli8MV7BAUyR1bTYm85fbSK0VF7",
+    "driveFileName": "0559_ताम्बूलपूरितमुखी_Dhyana_Video.mp4",
+    "sizeBytes": 2744599,
+    "targetR2Path": "/video/hi/0559.mp4"
+  },
+  "0560": {
+    "id": 560,
+    "driveFileId": "1bjj4ofDaaN6cyslygD0ouwU0SZyCov2C",
+    "driveFileName": "0560_दाडिमीकुसुमप्रभा_Dhyana_Video.mp4",
+    "sizeBytes": 2993202,
+    "targetR2Path": "/video/hi/0560.mp4"
+  },
+  "0561": {
+    "id": 561,
+    "driveFileId": "10U8d8eEdz7XN8M8TJtJPZ9zHkg1JBudK",
+    "driveFileName": "0561_मृगाक्षी_Dhyana_Video.mp4",
+    "sizeBytes": 2565511,
+    "targetR2Path": "/video/hi/0561.mp4"
+  },
+  "0562": {
+    "id": 562,
+    "driveFileId": "1i_prYZnJOyXP70TlLaVIR2QhBkssL01f",
+    "driveFileName": "0562_मोहिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3276180,
+    "targetR2Path": "/video/hi/0562.mp4"
+  },
+  "0563": {
+    "id": 563,
+    "driveFileId": "1xfVrEWCCz_pNxMPUh-38ENxE_RCz1BGu",
+    "driveFileName": "0563_मुख्या_Dhyana_Video.mp4",
+    "sizeBytes": 2852206,
+    "targetR2Path": "/video/hi/0563.mp4"
+  },
+  "0564": {
+    "id": 564,
+    "driveFileId": "1xD7qRGtIGUyWZOYmZ7VTHFP7rxGTsZ7h",
+    "driveFileName": "0564_मृडानी_Dhyana_Video.mp4",
+    "sizeBytes": 2577924,
+    "targetR2Path": "/video/hi/0564.mp4"
+  },
+  "0565": {
+    "id": 565,
+    "driveFileId": "15OLHItVdUGwT0kSQBZ9sOsrDbgofbI2U",
+    "driveFileName": "0565_मित्ररूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3147150,
+    "targetR2Path": "/video/hi/0565.mp4"
+  },
+  "0566": {
+    "id": 566,
+    "driveFileId": "1kUFOgg3mG4Wa14_sG5iUWKsCXucl1Dry",
+    "driveFileName": "0566_नित्यतृप्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2713705,
+    "targetR2Path": "/video/hi/0566.mp4"
+  },
+  "0567": {
+    "id": 567,
+    "driveFileId": "1c1tUxkqwhcrIPbKtyUDqQFH79FLuuVpV",
+    "driveFileName": "0567_भक्तनिधिः_Dhyana_Video.mp4",
+    "sizeBytes": 3000785,
+    "targetR2Path": "/video/hi/0567.mp4"
+  },
+  "0568": {
+    "id": 568,
+    "driveFileId": "1eOi6Fw_zp84WPaZ1y818jAA1Bg7FrRkb",
+    "driveFileName": "0568_नियन्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 2828824,
+    "targetR2Path": "/video/hi/0568.mp4"
+  },
+  "0569": {
+    "id": 569,
+    "driveFileId": "1YxahTy0EN4yZVv-0svWLTzo2yRhSHwzJ",
+    "driveFileName": "0569_निखिलेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2887345,
+    "targetR2Path": "/video/hi/0569.mp4"
+  },
+  "0570": {
+    "id": 570,
+    "driveFileId": "1MM2eGY5jAzDyVqRNErfyGhaVH548HGnu",
+    "driveFileName": "0570_मैत्र्यादिवासनालभ्या_Dhyana_Video.mp4",
+    "sizeBytes": 3470665,
+    "targetR2Path": "/video/hi/0570.mp4"
+  },
+  "0571": {
+    "id": 571,
+    "driveFileId": "1YpjL0HltpotAoLSB2kT5jj0U8EIvOQya",
+    "driveFileName": "0571_महाप्रलयसाक्षिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2799993,
+    "targetR2Path": "/video/hi/0571.mp4"
+  },
+  "0572": {
+    "id": 572,
+    "driveFileId": "1UZ7N4nagrd7D2qWyPOiJxk6J70MP8P3z",
+    "driveFileName": "0572_पराशक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2963897,
+    "targetR2Path": "/video/hi/0572.mp4"
+  },
+  "0573": {
+    "id": 573,
+    "driveFileId": "107JE9L6pRUfa4RP9GPDB2HHa9vz3o0H-",
+    "driveFileName": "0573_परानिष्ठा_Dhyana_Video.mp4",
+    "sizeBytes": 2781220,
+    "targetR2Path": "/video/hi/0573.mp4"
+  },
+  "0574": {
+    "id": 574,
+    "driveFileId": "1mvH66l1TofzWpSIV9qO6YNqRBKTM3urq",
+    "driveFileName": "0574_प्रज्ञानघनरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2885633,
+    "targetR2Path": "/video/hi/0574.mp4"
+  },
+  "0575": {
+    "id": 575,
+    "driveFileId": "1CatPpGRrEkNZ8DfepP6id09B36UeIRTi",
+    "driveFileName": "0575_माध्वीपानालसा_Dhyana_Video.mp4",
+    "sizeBytes": 2857562,
+    "targetR2Path": "/video/hi/0575.mp4"
+  },
+  "0576": {
+    "id": 576,
+    "driveFileId": "1IDA_FK1w3RWf5dTfgRCNkCc8JGJ-aX95",
+    "driveFileName": "0576_मत्ता_Dhyana_Video.mp4",
+    "sizeBytes": 2985500,
+    "targetR2Path": "/video/hi/0576.mp4"
+  },
+  "0577": {
+    "id": 577,
+    "driveFileId": "1x3OqGVY-uiMYLD_mlO7alP2wZpwluSU8",
+    "driveFileName": "0577_मातृकावर्णरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2895798,
+    "targetR2Path": "/video/hi/0577.mp4"
+  },
+  "0578": {
+    "id": 578,
+    "driveFileId": "1nAmIdxI-VoKYPRAP23clyzYXVJN2LdzP",
+    "driveFileName": "0578_महाकैलासनिलया_Dhyana_Video.mp4",
+    "sizeBytes": 3279788,
+    "targetR2Path": "/video/hi/0578.mp4"
+  },
+  "0579": {
+    "id": 579,
+    "driveFileId": "1OKbeZ9fVhneqOCJgjkxrmA6no3xcPNuR",
+    "driveFileName": "0579_मृणालमृदुदोर्लता_Dhyana_Video.mp4",
+    "sizeBytes": 2996269,
+    "targetR2Path": "/video/hi/0579.mp4"
+  },
+  "0580": {
+    "id": 580,
+    "driveFileId": "1WVwoNOCls7FT41cLRENcnQvbdZJeT6J7",
+    "driveFileName": "0580_महनीया_Dhyana_Video.mp4",
+    "sizeBytes": 2505933,
+    "targetR2Path": "/video/hi/0580.mp4"
+  },
+  "0581": {
+    "id": 581,
+    "driveFileId": "1LsF31Y17_kwGSkHw1kPORCyCiG23XFr7",
+    "driveFileName": "0581_दयामूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3088408,
+    "targetR2Path": "/video/hi/0581.mp4"
+  },
+  "0582": {
+    "id": 582,
+    "driveFileId": "1pD4WxSOjFPtjxrho0o0Sh-LRil7sN9L3",
+    "driveFileName": "0582_महासाम्राज्यशालिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3229526,
+    "targetR2Path": "/video/hi/0582.mp4"
+  },
+  "0583": {
+    "id": 583,
+    "driveFileId": "1TQgZvB0cUBCiO3tPGMz66KCYbqDlMliI",
+    "driveFileName": "0583_आत्मविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 3120570,
+    "targetR2Path": "/video/hi/0583.mp4"
+  },
+  "0584": {
+    "id": 584,
+    "driveFileId": "1XYXp5G_r5iAwQCAaCSQ0-aWhcdvOgDTC",
+    "driveFileName": "0584_महाविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2827654,
+    "targetR2Path": "/video/hi/0584.mp4"
+  },
+  "0585": {
+    "id": 585,
+    "driveFileId": "1MwU_zDklh7Wh3zuKqBRdc4md7CPy9iFm",
+    "driveFileName": "0585_श्रीविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2719803,
+    "targetR2Path": "/video/hi/0585.mp4"
+  },
+  "0586": {
+    "id": 586,
+    "driveFileId": "1C8_XJauHFBGsxUMhEKMZ5Qe2V6K7MsJG",
+    "driveFileName": "0586_कामसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 2911545,
+    "targetR2Path": "/video/hi/0586.mp4"
+  },
+  "0587": {
+    "id": 587,
+    "driveFileId": "12tzmiVr7n31W4u5lzRh7qvpkDdXha4Jv",
+    "driveFileName": "0587_श्रीषोडशाक्षरीविद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2893490,
+    "targetR2Path": "/video/hi/0587.mp4"
+  },
+  "0588": {
+    "id": 588,
+    "driveFileId": "1o3lol1os4Kf7DzXRPW6pvQXb7N4PuYoQ",
+    "driveFileName": "0588_त्रिकूटा_Dhyana_Video.mp4",
+    "sizeBytes": 2973091,
+    "targetR2Path": "/video/hi/0588.mp4"
+  },
+  "0589": {
+    "id": 589,
+    "driveFileId": "1Qqnwz3TWjs7Hlu5ptlumsVJFywzk6kbm",
+    "driveFileName": "0589_कामकोटिका_Dhyana_Video.mp4",
+    "sizeBytes": 2727143,
+    "targetR2Path": "/video/hi/0589.mp4"
+  },
+  "0590": {
+    "id": 590,
+    "driveFileId": "1_Ax786Xz88EjRGQFoZC0wVAr5sILFUXb",
+    "driveFileName": "0590_कटाक्षकिङ्करीभूतकमलाकोटिसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3044801,
+    "targetR2Path": "/video/hi/0590.mp4"
+  },
+  "0591": {
+    "id": 591,
+    "driveFileId": "1AAYQpmtEcavNWWRE0kCOIMmUHcirrOyl",
+    "driveFileName": "0591_शिरःस्थिता_Dhyana_Video.mp4",
+    "sizeBytes": 2823798,
+    "targetR2Path": "/video/hi/0591.mp4"
+  },
+  "0592": {
+    "id": 592,
+    "driveFileId": "1PKyreET9P3HbQC3xtAcLE5ZI_UbUIOQx",
+    "driveFileName": "0592_चन्द्रनिभा_Dhyana_Video.mp4",
+    "sizeBytes": 2807138,
+    "targetR2Path": "/video/hi/0592.mp4"
+  },
+  "0593": {
+    "id": 593,
+    "driveFileId": "12WUZhkNp4dKCP0fqA-BVzPGwaTXLnIqv",
+    "driveFileName": "0593_भालस्था_Dhyana_Video.mp4",
+    "sizeBytes": 2693659,
+    "targetR2Path": "/video/hi/0593.mp4"
+  },
+  "0594": {
+    "id": 594,
+    "driveFileId": "1Rt0RSj84D_FHxU5IU7kHmfW5ZvHIaH9f",
+    "driveFileName": "0594_इन्द्रधनुःप्रभा_Dhyana_Video.mp4",
+    "sizeBytes": 2867533,
+    "targetR2Path": "/video/hi/0594.mp4"
+  },
+  "0595": {
+    "id": 595,
+    "driveFileId": "1-IiN8h8syiBUobA-PbJl85eP4wBWkviW",
+    "driveFileName": "0595_हृदयस्था_Dhyana_Video.mp4",
+    "sizeBytes": 2835968,
+    "targetR2Path": "/video/hi/0595.mp4"
+  },
+  "0596": {
+    "id": 596,
+    "driveFileId": "1qBKMDjxegx-9gvGr8TqPAS3RkCcgspAe",
+    "driveFileName": "0596_रविप्रख्या_Dhyana_Video.mp4",
+    "sizeBytes": 2911577,
+    "targetR2Path": "/video/hi/0596.mp4"
+  },
+  "0597": {
+    "id": 597,
+    "driveFileId": "1XG3RoJu5H6fuaELts15MyAUkWY5Pt9N4",
+    "driveFileName": "0597_त्रिकोणान्तरदीपिका_Dhyana_Video.mp4",
+    "sizeBytes": 3055430,
+    "targetR2Path": "/video/hi/0597.mp4"
+  },
+  "0598": {
+    "id": 598,
+    "driveFileId": "19uSgusXVSC-DEKX4vNnWhnhe4YUtmjHW",
+    "driveFileName": "0598_दाक्षायणी_Dhyana_Video.mp4",
+    "sizeBytes": 2889776,
+    "targetR2Path": "/video/hi/0598.mp4"
+  },
+  "0599": {
+    "id": 599,
+    "driveFileId": "1alQJz0ZT8rakHJeUhQs0bXeiLINErkkR",
+    "driveFileName": "0599_दैत्यहन्त्री_Dhyana_Video.mp4",
+    "sizeBytes": 2689061,
+    "targetR2Path": "/video/hi/0599.mp4"
+  },
+  "0600": {
+    "id": 600,
+    "driveFileId": "1sN_ryjbpC3xWRqMEAq-o_Qb8CyYsrHjg",
+    "driveFileName": "0600_दक्षयज्ञविनाशिनी_Dhyana_Video.mp4",
+    "sizeBytes": 3218399,
+    "targetR2Path": "/video/hi/0600.mp4"
+  },
+  "0601": {
+    "id": 601,
+    "driveFileId": "1zF7SbdU7M7zUkQpwM9oqXuNRbMaQzukN",
+    "driveFileName": "0601_दरान्दोलितदीर्घाक्षी_Dhyana_Video.mp4",
+    "sizeBytes": 3339566,
+    "targetR2Path": "/video/hi/0601.mp4"
+  },
+  "0602": {
+    "id": 602,
+    "driveFileId": "1-rpruSBrFqhZfyQn4-Sg1BaqMYaEPIvD",
+    "driveFileName": "0602_दरहासोज्ज्वलन्मुखी_Dhyana_Video.mp4",
+    "sizeBytes": 3030452,
+    "targetR2Path": "/video/hi/0602.mp4"
+  },
+  "0603": {
+    "id": 603,
+    "driveFileId": "14WgMklvJVidBoH6eMOHMLsCGpZxt64x8",
+    "driveFileName": "0603_गुरुमूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 2781912,
+    "targetR2Path": "/video/hi/0603.mp4"
+  },
+  "0604": {
+    "id": 604,
+    "driveFileId": "14EzljC3FdE_NIFD4GkJuP8KRfnfdQgyE",
+    "driveFileName": "0604_गुणनिधिः_Dhyana_Video.mp4",
+    "sizeBytes": 3067263,
+    "targetR2Path": "/video/hi/0604.mp4"
+  },
+  "0605": {
+    "id": 605,
+    "driveFileId": "1FlI4ITJZIRmHcoPfhbwSgIraMvYPwtZx",
+    "driveFileName": "0605_गोमाता_Dhyana_Video.mp4",
+    "sizeBytes": 2757263,
+    "targetR2Path": "/video/hi/0605.mp4"
+  },
+  "0606": {
+    "id": 606,
+    "driveFileId": "1nQUBE4I3dsQbNT4ZIin4Nla1NZe_v15T",
+    "driveFileName": "0606_गुहजन्मभूः_Dhyana_Video.mp4",
+    "sizeBytes": 3140201,
+    "targetR2Path": "/video/hi/0606.mp4"
+  },
+  "0607": {
+    "id": 607,
+    "driveFileId": "1hFTYsPu0IB2GApLKQdsVAQOCmP1Gj4x8",
+    "driveFileName": "0607_देवेशी_Dhyana_Video.mp4",
+    "sizeBytes": 2841553,
+    "targetR2Path": "/video/hi/0607.mp4"
+  },
+  "0608": {
+    "id": 608,
+    "driveFileId": "1CGeiHdvJ_O_r5rJQgwfKb5R_pug0SoHk",
+    "driveFileName": "0608_दण्डनीतिस्था_Dhyana_Video.mp4",
+    "sizeBytes": 2717856,
+    "targetR2Path": "/video/hi/0608.mp4"
+  },
+  "0609": {
+    "id": 609,
+    "driveFileId": "1Oj4GBT1lwu87iH4ptosQtXQRyuPTMpEe",
+    "driveFileName": "0609_दहराकाशरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3302917,
+    "targetR2Path": "/video/hi/0609.mp4"
+  },
+  "0610": {
+    "id": 610,
+    "driveFileId": "1f2937WSS6eXAOJ72pmPWgtDgHgojFJJC",
+    "driveFileName": "0610_प्रतिपन्मुख्यराकान्ततिथिमण्डलपूजिता_Dhyana_Video.mp4",
+    "sizeBytes": 3337153,
+    "targetR2Path": "/video/hi/0610.mp4"
+  },
+  "0611": {
+    "id": 611,
+    "driveFileId": "1H6cZF26gZ-BQrN1BQW-u6oAC8EhNAL_k",
+    "driveFileName": "0611_कलात्मिका_Dhyana_Video.mp4",
+    "sizeBytes": 3248952,
+    "targetR2Path": "/video/hi/0611.mp4"
+  },
+  "0612": {
+    "id": 612,
+    "driveFileId": "1-jr_Uc_LlN_BpodEU_SszUZb0HgsNe9b",
+    "driveFileName": "0612_कलानाथा_Dhyana_Video.mp4",
+    "sizeBytes": 3033900,
+    "targetR2Path": "/video/hi/0612.mp4"
+  },
+  "0613": {
+    "id": 613,
+    "driveFileId": "1nxjXYzQvQHk4BeNLq21lLOd1UZfIednN",
+    "driveFileName": "0613_काव्यालापविनोदिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2812029,
+    "targetR2Path": "/video/hi/0613.mp4"
+  },
+  "0614": {
+    "id": 614,
+    "driveFileId": "1yqUn60_2lgZxIslnEA0mRwAkdmW6HaY1",
+    "driveFileName": "0614_सचामररमावाणीसव्यदक्षिणसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 3325736,
+    "targetR2Path": "/video/hi/0614.mp4"
+  },
+  "0615": {
+    "id": 615,
+    "driveFileId": "1-YbxPdti1eQdgeTeafurH4mnc5yzkNiT",
+    "driveFileName": "0615_आदिशक्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3028312,
+    "targetR2Path": "/video/hi/0615.mp4"
+  },
+  "0616": {
+    "id": 616,
+    "driveFileId": "18EFZQmOqpJs06GbEnarKbzs3KrajnX5d",
+    "driveFileName": "0616_अमेया_Dhyana_Video.mp4",
+    "sizeBytes": 2914323,
+    "targetR2Path": "/video/hi/0616.mp4"
+  },
+  "0617": {
+    "id": 617,
+    "driveFileId": "1z7LiIMaFlkqdXQQzQBreyQ0pk7X3_dY6",
+    "driveFileName": "0617_आत्मा_Dhyana_Video.mp4",
+    "sizeBytes": 2617938,
+    "targetR2Path": "/video/hi/0617.mp4"
+  },
+  "0618": {
+    "id": 618,
+    "driveFileId": "1vSy4Wsco-eveU_gs3kVVb4miklPw3ZN2",
+    "driveFileName": "0618_परमा_Dhyana_Video.mp4",
+    "sizeBytes": 2848271,
+    "targetR2Path": "/video/hi/0618.mp4"
+  },
+  "0619": {
+    "id": 619,
+    "driveFileId": "1Z9Yc0rCA6F19gM-rgH6C7Eokn8G1mZAS",
+    "driveFileName": "0619_पावनाकृतिः_Dhyana_Video.mp4",
+    "sizeBytes": 3047072,
+    "targetR2Path": "/video/hi/0619.mp4"
+  },
+  "0620": {
+    "id": 620,
+    "driveFileId": "1EXDlA9RrJEc6TdtzSzDHjDIls1ztlGQf",
+    "driveFileName": "0620_अनेककोटिब्रह्माण्डजननी_Dhyana_Video.mp4",
+    "sizeBytes": 3016667,
+    "targetR2Path": "/video/hi/0620.mp4"
+  },
+  "0621": {
+    "id": 621,
+    "driveFileId": "1FSgmtZ5q7Z0PwDQ2I6G9Vmq5fgk__Y1k",
+    "driveFileName": "0621_दिव्यविग्रहा_Dhyana_Video.mp4",
+    "sizeBytes": 2939686,
+    "targetR2Path": "/video/hi/0621.mp4"
+  },
+  "0622": {
+    "id": 622,
+    "driveFileId": "1TonfmTx4tMS014sHVzIIb2bOXv9DIb6H",
+    "driveFileName": "0622_क्लींकारी_Dhyana_Video.mp4",
+    "sizeBytes": 2719431,
+    "targetR2Path": "/video/hi/0622.mp4"
+  },
+  "0623": {
+    "id": 623,
+    "driveFileId": "1MncF31_AsuHVcUqA_p_4NxJ6Gp70TibU",
+    "driveFileName": "0623_केवला_Dhyana_Video.mp4",
+    "sizeBytes": 2660331,
+    "targetR2Path": "/video/hi/0623.mp4"
+  },
+  "0624": {
+    "id": 624,
+    "driveFileId": "10C3ukfmzdvpr2qk7hsjWtvVbkhx43XwU",
+    "driveFileName": "0624_गुह्या_Dhyana_Video.mp4",
+    "sizeBytes": 2773135,
+    "targetR2Path": "/video/hi/0624.mp4"
+  },
+  "0625": {
+    "id": 625,
+    "driveFileId": "1IelV9TBs4A__qDNJ_jTu5NnN9rU197JJ",
+    "driveFileName": "0625_कैवल्यपददायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2817955,
+    "targetR2Path": "/video/hi/0625.mp4"
+  },
+  "0626": {
+    "id": 626,
+    "driveFileId": "1ZAF7O4M-DRVlQRY327QeFc9BTtgrluv4",
+    "driveFileName": "0626_त्रिपुरा_Dhyana_Video.mp4",
+    "sizeBytes": 2863230,
+    "targetR2Path": "/video/hi/0626.mp4"
+  },
+  "0627": {
+    "id": 627,
+    "driveFileId": "1oMJmfD5XC9sFIf_grcN2U4ccC4Azr8Lu",
+    "driveFileName": "0627_त्रिजगद्वन्द्या_Dhyana_Video.mp4",
+    "sizeBytes": 2837682,
+    "targetR2Path": "/video/hi/0627.mp4"
+  },
+  "0628": {
+    "id": 628,
+    "driveFileId": "1IqwAos88t72QZrESJwpty37t7qn5GXrI",
+    "driveFileName": "0628_त्रिमूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3308139,
+    "targetR2Path": "/video/hi/0628.mp4"
+  },
+  "0629": {
+    "id": 629,
+    "driveFileId": "1cdQRpUy3ZlGxHQCaJYNQYd8uibfha0PI",
+    "driveFileName": "0629_त्रिदशेश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2661057,
+    "targetR2Path": "/video/hi/0629.mp4"
+  },
+  "0630": {
+    "id": 630,
+    "driveFileId": "1I205Yrp37mDo3_-RcMeVyY-9Ix07iOtU",
+    "driveFileName": "0630_त्र्यक्षरी_Dhyana_Video.mp4",
+    "sizeBytes": 2441372,
+    "targetR2Path": "/video/hi/0630.mp4"
+  },
+  "0631": {
+    "id": 631,
+    "driveFileId": "16hIv2nfNwJiyxANp1hhY8IyG0Q3snuQt",
+    "driveFileName": "0631_दिव्यगन्धाढ्या_Dhyana_Video.mp4",
+    "sizeBytes": 2980634,
+    "targetR2Path": "/video/hi/0631.mp4"
+  },
+  "0632": {
+    "id": 632,
+    "driveFileId": "19HU2OdGWpr3cw7bOpmX6LAw1u9hWQjfw",
+    "driveFileName": "0632_सिन्दूरतिलकाञ्चिता_Dhyana_Video.mp4",
+    "sizeBytes": 2846073,
+    "targetR2Path": "/video/hi/0632.mp4"
+  },
+  "0633": {
+    "id": 633,
+    "driveFileId": "1_5wFsF60sMkB4HhFibIRtNkQXfh22kaJ",
+    "driveFileName": "0633_उमा_Dhyana_Video.mp4",
+    "sizeBytes": 3140278,
+    "targetR2Path": "/video/hi/0633.mp4"
+  },
+  "0634": {
+    "id": 634,
+    "driveFileId": "1-JmkWQBndVCKVPyvZLfLx_2gxDzXnuPl",
+    "driveFileName": "0634_शैलेन्द्रतनया_Dhyana_Video.mp4",
+    "sizeBytes": 2707216,
+    "targetR2Path": "/video/hi/0634.mp4"
+  },
+  "0635": {
+    "id": 635,
+    "driveFileId": "1VaawZNvUCzzYZ66wAVl5Y3FPzIpNJKHU",
+    "driveFileName": "0635_गौरी_Dhyana_Video.mp4",
+    "sizeBytes": 2776616,
+    "targetR2Path": "/video/hi/0635.mp4"
+  },
+  "0636": {
+    "id": 636,
+    "driveFileId": "1cjtJUasO0akuSyIOlAkxZKUKj_H7deS-",
+    "driveFileName": "0636_गन्धर्वसेविता_Dhyana_Video.mp4",
+    "sizeBytes": 2890949,
+    "targetR2Path": "/video/hi/0636.mp4"
+  },
+  "0637": {
+    "id": 637,
+    "driveFileId": "1KUoNEfhAccexw5QZr_7AGsPwgkVOD3D6",
+    "driveFileName": "0637_विश्वगर्भा_Dhyana_Video.mp4",
+    "sizeBytes": 2944235,
+    "targetR2Path": "/video/hi/0637.mp4"
+  },
+  "0638": {
+    "id": 638,
+    "driveFileId": "1RA1LUUqzKA6729ziH9UFAxZAs7Nnb5-k",
+    "driveFileName": "0638_स्वर्णगर्भा_Dhyana_Video.mp4",
+    "sizeBytes": 2835335,
+    "targetR2Path": "/video/hi/0638.mp4"
+  },
+  "0639": {
+    "id": 639,
+    "driveFileId": "1FHRPuuEUPMfT6bjM4cZOQaW-c9OnHCzT",
+    "driveFileName": "0639_अवरदा_Dhyana_Video.mp4",
+    "sizeBytes": 3315316,
+    "targetR2Path": "/video/hi/0639.mp4"
+  },
+  "0640": {
+    "id": 640,
+    "driveFileId": "1o_uT_zR_FjxgoQ5gnxRwZjb2GCnBpv0M",
+    "driveFileName": "0640_वागधीश्वरी_Dhyana_Video.mp4",
+    "sizeBytes": 2739227,
+    "targetR2Path": "/video/hi/0640.mp4"
+  },
+  "0641": {
+    "id": 641,
+    "driveFileId": "1W-kL3XYnDyf5U_mRQHnUEJopjjEzWksZ",
+    "driveFileName": "0641_ध्यानगम्या_Dhyana_Video.mp4",
+    "sizeBytes": 2621122,
+    "targetR2Path": "/video/hi/0641.mp4"
+  },
+  "0642": {
+    "id": 642,
+    "driveFileId": "1t3sWCMqXaOGhu76kHNvvGLw_o3decIN3",
+    "driveFileName": "0642_अपरिच्छेद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2680010,
+    "targetR2Path": "/video/hi/0642.mp4"
+  },
+  "0643": {
+    "id": 643,
+    "driveFileId": "1_2iep83jkzTRRq7E0WAZKRVAsTG2sK8p",
+    "driveFileName": "0643_ज्ञानदा_Dhyana_Video.mp4",
+    "sizeBytes": 2585231,
+    "targetR2Path": "/video/hi/0643.mp4"
+  },
+  "0644": {
+    "id": 644,
+    "driveFileId": "1uojaWhIqACfDonuFftz9lW0w0VYYICcD",
+    "driveFileName": "0644_ज्ञानविग्रहा_Dhyana_Video.mp4",
+    "sizeBytes": 2838083,
+    "targetR2Path": "/video/hi/0644.mp4"
+  },
+  "0645": {
+    "id": 645,
+    "driveFileId": "1ySB58RkNejrluFkKb3zzPI1Z46xjec_j",
+    "driveFileName": "0645_सर्ववेदान्तसंवेद्या_Dhyana_Video.mp4",
+    "sizeBytes": 2618460,
+    "targetR2Path": "/video/hi/0645.mp4"
+  },
+  "0646": {
+    "id": 646,
+    "driveFileId": "1aJowyIvMn-WYjEGzfGx3J0KbsoKg5zQC",
+    "driveFileName": "0646_सत्यानन्दस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 2977057,
+    "targetR2Path": "/video/hi/0646.mp4"
+  },
+  "0647": {
+    "id": 647,
+    "driveFileId": "1qbN5jpkk07iT_zhWN9mxplyotw0E3L7S",
+    "driveFileName": "0647_लोपामुद्रार्चिता_Dhyana_Video.mp4",
+    "sizeBytes": 3057651,
+    "targetR2Path": "/video/hi/0647.mp4"
+  },
+  "0648": {
+    "id": 648,
+    "driveFileId": "1TfoZYrmChZZjITXHGFTDYh0eXo0RPXTt",
+    "driveFileName": "0648_लीलाक्लृप्तब्रह्माण्डमण्डला_Dhyana_Video.mp4",
+    "sizeBytes": 3285413,
+    "targetR2Path": "/video/hi/0648.mp4"
+  },
+  "0649": {
+    "id": 649,
+    "driveFileId": "1iHWP0jT2Hxg1oRkdTbeZ8CqqNyVU-axm",
+    "driveFileName": "0649_अदृश्या_Dhyana_Video.mp4",
+    "sizeBytes": 2703408,
+    "targetR2Path": "/video/hi/0649.mp4"
+  },
+  "0650": {
+    "id": 650,
+    "driveFileId": "1yOI0a3hJMxKAOxwo9uw4laUDVgx7bxQ7",
+    "driveFileName": "0650_दृश्यरहिता_Dhyana_Video.mp4",
+    "sizeBytes": 2550228,
+    "targetR2Path": "/video/hi/0650.mp4"
+  },
+  "0651": {
+    "id": 651,
+    "driveFileId": "1DFP6o3FAcjgtQQurEBQA7m3tW0VmKB7M",
+    "driveFileName": "0651_विज्ञात्री_Dhyana_Video.mp4",
+    "sizeBytes": 3053417,
+    "targetR2Path": "/video/hi/0651.mp4"
+  },
+  "0652": {
+    "id": 652,
+    "driveFileId": "1JB9lVo3W8Z3Wjaf8Hw7rEZGU264eXFe-",
+    "driveFileName": "0652_वेद्यवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3160369,
+    "targetR2Path": "/video/hi/0652.mp4"
+  },
+  "0653": {
+    "id": 653,
+    "driveFileId": "1dF9mhgVEp4Cbs-yMbI4AHwoL4XPQPS9b",
+    "driveFileName": "0653_योगिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2637921,
+    "targetR2Path": "/video/hi/0653.mp4"
+  },
+  "0654": {
+    "id": 654,
+    "driveFileId": "1mN8MS29vK1Xtz98n4YsTLow2NIGqvBBY",
+    "driveFileName": "0654_योगदा_Dhyana_Video.mp4",
+    "sizeBytes": 2777014,
+    "targetR2Path": "/video/hi/0654.mp4"
+  },
+  "0655": {
+    "id": 655,
+    "driveFileId": "1vyRXeUvY3Hh2sJAP6Ftv1h_BcATpeuJr",
+    "driveFileName": "0655_योग्या_Dhyana_Video.mp4",
+    "sizeBytes": 2773221,
+    "targetR2Path": "/video/hi/0655.mp4"
+  },
+  "0656": {
+    "id": 656,
+    "driveFileId": "1yj35qc5o5Hb8L0npvqnb4FOSEdA7x2cr",
+    "driveFileName": "0656_योगानन्दा_Dhyana_Video.mp4",
+    "sizeBytes": 2585628,
+    "targetR2Path": "/video/hi/0656.mp4"
+  },
+  "0657": {
+    "id": 657,
+    "driveFileId": "1pg-AVy6qwiigUZfXKgfxaYZjJ8dDac0_",
+    "driveFileName": "0657_युगन्धरा_Dhyana_Video.mp4",
+    "sizeBytes": 2894922,
+    "targetR2Path": "/video/hi/0657.mp4"
+  },
+  "0658": {
+    "id": 658,
+    "driveFileId": "12IgA0h3L6B3uAvFaMesqYOQ5UNFnYiNL",
+    "driveFileName": "0658_इच्छाशक्तिज्ञानशक्तिक्रियाशक्तिस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3315784,
+    "targetR2Path": "/video/hi/0658.mp4"
+  },
+  "0659": {
+    "id": 659,
+    "driveFileId": "1EjebOf75hjzGypoTMpPJRGq52RtR7Q6K",
+    "driveFileName": "0659_सर्वाधारा_Dhyana_Video.mp4",
+    "sizeBytes": 2766694,
+    "targetR2Path": "/video/hi/0659.mp4"
+  },
+  "0660": {
+    "id": 660,
+    "driveFileId": "1-VuD5xZBx1iKhsMZUD20442UnmuWsb_4",
+    "driveFileName": "0660_सुप्रतिष्ठा_Dhyana_Video.mp4",
+    "sizeBytes": 3206425,
+    "targetR2Path": "/video/hi/0660.mp4"
+  },
+  "0661": {
+    "id": 661,
+    "driveFileId": "1GZEarsuYZI8Wm9oPLXIP0Y0Ly19WxJSE",
+    "driveFileName": "0661_सदसद्रूपधारिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3052935,
+    "targetR2Path": "/video/hi/0661.mp4"
+  },
+  "0662": {
+    "id": 662,
+    "driveFileId": "1CziegjzSCfF2Yi1rEdvdhwVWiC_anfPv",
+    "driveFileName": "0662_अष्टमूर्तिः_Dhyana_Video.mp4",
+    "sizeBytes": 3352466,
+    "targetR2Path": "/video/hi/0662.mp4"
+  },
+  "0663": {
+    "id": 663,
+    "driveFileId": "1c77m7ZlgHhzNmFpZE2BJ5z2XLFfgsZLX",
+    "driveFileName": "0663_अजाजैत्री_Dhyana_Video.mp4",
+    "sizeBytes": 2870166,
+    "targetR2Path": "/video/hi/0663.mp4"
+  },
+  "0664": {
+    "id": 664,
+    "driveFileId": "1h46OFgZeBzxh1l5MlgFVwQ_yccth5OCz",
+    "driveFileName": "0664_लोकयात्राविधायिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2801789,
+    "targetR2Path": "/video/hi/0664.mp4"
+  },
+  "0665": {
+    "id": 665,
+    "driveFileId": "1OYnDUImMRMcXPxF9WPfw4ougRSEF_R7K",
+    "driveFileName": "0665_एकाकिनी_Dhyana_Video.mp4",
+    "sizeBytes": 2444065,
+    "targetR2Path": "/video/hi/0665.mp4"
+  },
+  "0666": {
+    "id": 666,
+    "driveFileId": "1SfZOHS_Kzo37d_i81uw09XSeHoE-ExNW",
+    "driveFileName": "0666_भूमरूपा_Dhyana_Video.mp4",
+    "sizeBytes": 2849395,
+    "targetR2Path": "/video/hi/0666.mp4"
+  },
+  "0667": {
+    "id": 667,
+    "driveFileId": "15aWVS666yXVQmndbHCrPGv8qc17fhlHb",
+    "driveFileName": "0667_निर्द्वैता_Dhyana_Video.mp4",
+    "sizeBytes": 2706838,
+    "targetR2Path": "/video/hi/0667.mp4"
+  },
+  "0668": {
+    "id": 668,
+    "driveFileId": "1KpZgKIVJuy4OeoNUWVyEsDz2o9n2bKpB",
+    "driveFileName": "0668_द्वैतवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 2954974,
+    "targetR2Path": "/video/hi/0668.mp4"
+  },
+  "0669": {
+    "id": 669,
+    "driveFileId": "1eJR0b-fN1zMFbizWJoRE2Cm593C4kc5L",
+    "driveFileName": "0669_अन्नदा_Dhyana_Video.mp4",
+    "sizeBytes": 2603243,
+    "targetR2Path": "/video/hi/0669.mp4"
+  },
+  "0670": {
+    "id": 670,
+    "driveFileId": "14GTo11FDACE4CxyjQMhqw8T6kLkRo4EK",
+    "driveFileName": "0670_वसुदा_Dhyana_Video.mp4",
+    "sizeBytes": 3077291,
+    "targetR2Path": "/video/hi/0670.mp4"
+  },
+  "0671": {
+    "id": 671,
+    "driveFileId": "1NMGEXPTUumaqPUOjgN68coXzPdhyIpFT",
+    "driveFileName": "0671_वृद्धा_Dhyana_Video.mp4",
+    "sizeBytes": 2828399,
+    "targetR2Path": "/video/hi/0671.mp4"
+  },
+  "0672": {
+    "id": 672,
+    "driveFileId": "1D7xMtAvaoweax9lUqHxUn-wMCnZuQRMw",
+    "driveFileName": "0672_ब्रह्मात्मैक्यस्वरूपिणी_Dhyana_Video.mp4",
+    "sizeBytes": 3246291,
+    "targetR2Path": "/video/hi/0672.mp4"
+  },
+  "0673": {
+    "id": 673,
+    "driveFileId": "1-yGvc17pfVmThkjHAIbk0mAbBZFnxsZB",
+    "driveFileName": "0673_बृहती_Dhyana_Video.mp4",
+    "sizeBytes": 2831416,
+    "targetR2Path": "/video/hi/0673.mp4"
+  },
+  "0674": {
+    "id": 674,
+    "driveFileId": "1uabUnsJuIgTq7Ak4yhgYa38OorYSgCXZ",
+    "driveFileName": "0674_ब्राह्मणी_Dhyana_Video.mp4",
+    "sizeBytes": 2794726,
+    "targetR2Path": "/video/hi/0674.mp4"
+  },
+  "0675": {
+    "id": 675,
+    "driveFileId": "1A_th_xDUQoEV1Am_kS8XHtPcD5Xtvaks",
+    "driveFileName": "0675_ब्राह्मी_Dhyana_Video.mp4",
+    "sizeBytes": 2436718,
+    "targetR2Path": "/video/hi/0675.mp4"
+  },
+  "0676": {
+    "id": 676,
+    "driveFileId": "1OvkMGXlLe4nH7GpNXqIAcb_v7rIO8KbD",
+    "driveFileName": "0676_ब्रह्मानन्दा_Dhyana_Video.mp4",
+    "sizeBytes": 2532010,
+    "targetR2Path": "/video/hi/0676.mp4"
+  },
+  "0677": {
+    "id": 677,
+    "driveFileId": "1oBCAbH1oAACQeaXzkwPY--pz4YLCF8N8",
+    "driveFileName": "0677_बलिप्रिया_Dhyana_Video.mp4",
+    "sizeBytes": 3208045,
+    "targetR2Path": "/video/hi/0677.mp4"
+  },
+  "0678": {
+    "id": 678,
+    "driveFileId": "1pT5xqgowhe_XZ3s_Alowqi6s6yt3qSyX",
+    "driveFileName": "0678_भाषारूपा_Dhyana_Video.mp4",
+    "sizeBytes": 3286416,
+    "targetR2Path": "/video/hi/0678.mp4"
+  },
+  "0679": {
+    "id": 679,
+    "driveFileId": "1-grYyGq5xKbIUjATbBuBVUfhzPsgGdPU",
+    "driveFileName": "0679_बृहत्सेना_Dhyana_Video.mp4",
+    "sizeBytes": 3088937,
+    "targetR2Path": "/video/hi/0679.mp4"
+  },
+  "0680": {
+    "id": 680,
+    "driveFileId": "1Q6JTsWFU0ReCy4SvevQVZ9KEoC2RtRbM",
+    "driveFileName": "0680_भावाभावविवर्जिता_Dhyana_Video.mp4",
+    "sizeBytes": 3221173,
+    "targetR2Path": "/video/hi/0680.mp4"
+  }
+}

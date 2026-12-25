@@ -1,11 +1,34 @@
 "use client";
 
-import { ChevronDown, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { useState } from "react";
+import {
+  ChevronDown,
+  ListMusic,
+  Moon,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  SkipBack,
+  SkipForward,
+  Trash2,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
-import { getNameById } from "@/lib/data";
+import { NAMES_DATA, getNameById } from "@/lib/data";
+import type { SleepTimerOption } from "@/lib/types";
 
-const SPEEDS = [0.75, 1, 1.25];
+const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
+const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
+  { id: "off", label: "Off" },
+  { id: "5", label: "5m" },
+  { id: "15", label: "15m" },
+  { id: "30", label: "30m" },
+  { id: "chapter", label: "End of Chapter" },
+];
 
 export function FocusPlayerSheet() {
   const {
@@ -21,7 +44,15 @@ export function FocusPlayerSheet() {
     togglePlayPause,
     playNext,
     playPrev,
+    playFromHere,
     seekTo,
+    skipBy,
+    queue,
+    removeFromQueue,
+    clearQueue,
+    sleepTimer,
+    sleepRemainingSec,
+    setSleepTimer,
     tanpuraOn,
     toggleTanpura,
     tanpuraVolume,
@@ -29,17 +60,18 @@ export function FocusPlayerSheet() {
     lang,
   } = useSanctuary();
 
+  const [panelTab, setPanelTab] = useState<"focus" | "queue">("focus");
+
   if (!focusOpen) return null;
 
   const activeName = currentTrack?.nameId ? getNameById(currentTrack.nameId) : undefined;
+  const autoUpNext = activeName
+    ? Array.from({ length: 5 }, (_, i) => NAMES_DATA[(activeName.id + i) % NAMES_DATA.length])
+    : [];
 
   return (
-    <div className="focus-overlay" role="dialog" aria-modal="true" aria-label="Focus Sanctuary Mode">
-      <img
-        src="/images/lahari-dark.jpg"
-        alt=""
-        className="focus-bg-img"
-      />
+    <div className="focus-overlay" role="dialog" aria-modal="true" aria-label="Now Playing & Focus Sanctuary">
+      <img src="/images/lahari-dark.jpg" alt="" className="focus-bg-img" />
 
       {/* Top row */}
       <div
@@ -52,6 +84,7 @@ export function FocusPlayerSheet() {
           maxWidth: 640,
           width: "100%",
           margin: "0 auto",
+          gap: 10,
         }}
       >
         <button
@@ -72,88 +105,274 @@ export function FocusPlayerSheet() {
           }}
         >
           <ChevronDown size={16} />
-          Close Focus Mode
+          Close
         </button>
 
-        <span
-          className="font-mono-label"
-          style={{ fontSize: "0.72rem", color: "#D4AF37", letterSpacing: "0.08em" }}
-        >
-          SANCTUARY MODE
-        </span>
-      </div>
-
-      {/* Center breathing meditation visual & active sacred text */}
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          maxWidth: 520,
-          width: "100%",
-          margin: "0 auto",
-          gap: 24,
-          padding: "20px 0",
-        }}
-      >
-        <div className="focus-breath-ring">
-          <svg width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="28" stroke="#D4AF37" strokeWidth="0.9" opacity="0.7" />
-            <polygon points="32,10 50,42 14,42" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.85" />
-            <polygon points="32,54 14,22 50,22" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.65" />
-            <circle cx="32" cy="32" r="2.8" fill="#D4AF37" />
-          </svg>
-        </div>
-
-        <div>
-          <h2
-            className="font-sacred"
+        <div style={{ display: "flex", gap: 6 }}>
+          <button
+            type="button"
+            onClick={() => setPanelTab("focus")}
+            className="font-mono-label"
             style={{
-              fontSize: "clamp(1.65rem, 4.4vw, 2.3rem)",
-              fontWeight: 600,
-              color: "#F5ECE2",
-              margin: "0 0 8px",
-              lineHeight: 1.35,
+              borderRadius: 999,
+              border: "1px solid rgba(212,175,55,0.3)",
+              background: panelTab === "focus" ? "rgba(212,175,55,0.24)" : "transparent",
+              color: panelTab === "focus" ? "#F5D77A" : "#BDB2A6",
+              padding: "6px 12px",
+              fontSize: "0.72rem",
+              cursor: "pointer",
+              fontWeight: 700,
             }}
           >
-            {activeName ? activeName.sanskrit : currentTrack?.title ?? "Silent Contemplation"}
-          </h2>
-          {activeName && (
-            <p
+            Focus
+          </button>
+          <button
+            type="button"
+            id="btn-focus-queue-tab"
+            onClick={() => setPanelTab("queue")}
+            className="font-mono-label"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              borderRadius: 999,
+              border: "1px solid rgba(212,175,55,0.3)",
+              background: panelTab === "queue" ? "rgba(212,175,55,0.24)" : "transparent",
+              color: panelTab === "queue" ? "#F5D77A" : "#BDB2A6",
+              padding: "6px 12px",
+              fontSize: "0.72rem",
+              cursor: "pointer",
+              fontWeight: 700,
+            }}
+          >
+            <ListMusic size={13} />
+            Up Next {queue.length > 0 ? `(${queue.length})` : ""}
+          </button>
+        </div>
+      </div>
+
+      {/* Center Content: Focus View OR Spotify-style Up Next Queue */}
+      {panelTab === "focus" ? (
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            maxWidth: 520,
+            width: "100%",
+            margin: "0 auto",
+            gap: 20,
+            padding: "16px 0",
+            overflowY: "auto",
+          }}
+        >
+          <div className="focus-breath-ring">
+            <svg width="82" height="82" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke="#D4AF37" strokeWidth="0.9" opacity="0.7" />
+              <polygon points="32,10 50,42 14,42" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.85" />
+              <polygon points="32,54 14,22 50,22" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.65" />
+              <circle cx="32" cy="32" r="2.8" fill="#D4AF37" />
+            </svg>
+          </div>
+
+          <div>
+            <h2
+              className="font-sacred"
               style={{
-                fontSize: "0.88rem",
-                color: "#D4AF37",
-                margin: "0 0 14px",
-                letterSpacing: "0.02em",
+                fontSize: "clamp(1.6rem, 4.4vw, 2.25rem)",
+                fontWeight: 600,
+                color: "#F5ECE2",
+                margin: "0 0 6px",
+                lineHeight: 1.35,
               }}
             >
-              #{activeName.id} · {activeName.iast}
+              {activeName ? activeName.sanskrit : currentTrack?.title ?? "Silent Contemplation"}
+            </h2>
+            {activeName && (
+              <p
+                style={{
+                  fontSize: "0.86rem",
+                  color: "#D4AF37",
+                  margin: "0 0 12px",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                #{activeName.id} · {activeName.iast}
+              </p>
+            )}
+            <p
+              className={lang === "hi" ? "font-dev" : ""}
+              style={{
+                fontSize: "0.96rem",
+                lineHeight: 1.72,
+                color: "#CFC5B9",
+                margin: 0,
+              }}
+            >
+              {activeName
+                ? lang === "hi"
+                  ? activeName.hindiMeaning
+                  : activeName.englishMeaning
+                : "Close your eyes, soften the breath, and rest gently in the warmth of Mother’s presence."}
             </p>
-          )}
-          <p
-            className={lang === "hi" ? "font-dev" : ""}
-            style={{
-              fontSize: "0.98rem",
-              lineHeight: 1.72,
-              color: "#CFC5B9",
-              margin: 0,
-            }}
-          >
-            {activeName
-              ? lang === "hi"
-                ? activeName.hindiMeaning
-                : activeName.englishMeaning
-              : "Close your eyes, soften the breath, and rest gently in the warmth of Mother’s presence."}
-          </p>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            flex: 1,
+            maxWidth: 520,
+            width: "100%",
+            margin: "14px auto",
+            overflowY: "auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "#DFBC4A", fontWeight: 700 }}>
+              CUSTOM UP NEXT QUEUE ({queue.length})
+            </span>
+            {queue.length > 0 && (
+              <button
+                type="button"
+                onClick={clearQueue}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  background: "none",
+                  border: "none",
+                  color: "#E8924C",
+                  fontSize: "0.76rem",
+                  cursor: "pointer",
+                }}
+              >
+                <Trash2 size={13} />
+                Clear
+              </button>
+            )}
+          </div>
 
-      {/* Bottom controls + Tanpura Drone */}
+          {queue.length === 0 ? (
+            <div
+              style={{
+                padding: "14px 16px",
+                borderRadius: 14,
+                background: "rgba(255,255,255,0.05)",
+                color: "#ABA095",
+                fontSize: "0.84rem",
+              }}
+            >
+              No custom chapters queued yet. Tap <strong>+ Queue</strong> on any name to build your own listening flow.
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              {queue.map((nid, idx) => {
+                const nm = getNameById(nid);
+                if (!nm) return null;
+                return (
+                  <div
+                    key={`${nid}-${idx}`}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 10,
+                      padding: "10px 12px",
+                      borderRadius: 12,
+                      background: "rgba(255,255,255,0.07)",
+                      border: "1px solid rgba(212,175,55,0.2)",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeFromQueue(idx);
+                        playFromHere(nm.id);
+                      }}
+                      style={{
+                        flex: 1,
+                        textAlign: "left",
+                        background: "none",
+                        border: "none",
+                        color: "#F5ECE2",
+                        cursor: "pointer",
+                        padding: 0,
+                      }}
+                    >
+                      <div className="font-sacred" style={{ fontSize: "1.02rem" }}>
+                        {nm.id}. {nm.sanskrit}
+                      </div>
+                      <div style={{ fontSize: "0.74rem", color: "#B8ADA1" }}>{nm.iast}</div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeFromQueue(idx)}
+                      aria-label="Remove from queue"
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "#B8ADA1",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {autoUpNext.length > 0 && (
+            <>
+              <div className="font-mono-label" style={{ fontSize: "0.72rem", color: "#9A9086", marginTop: 6 }}>
+                CONTINUOUS FLOW NEXT
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {autoUpNext.map((nm) => (
+                  <button
+                    key={nm.id}
+                    type="button"
+                    onClick={() => playFromHere(nm.id)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "9px 12px",
+                      borderRadius: 12,
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(255,255,255,0.08)",
+                      color: "#E8DFD5",
+                      cursor: "pointer",
+                      textAlign: "left",
+                    }}
+                  >
+                    <div>
+                      <div className="font-sacred" style={{ fontSize: "0.98rem" }}>
+                        {nm.id}. {nm.sanskrit}
+                      </div>
+                      <div style={{ fontSize: "0.72rem", color: "#9A9086" }}>{nm.iast}</div>
+                    </div>
+                    <Play size={14} color="#DFBC4A" />
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Bottom controls + Sleep Timer + Tanpura Drone */}
       <div
         style={{
           position: "relative",
@@ -163,7 +382,7 @@ export function FocusPlayerSheet() {
           margin: "0 auto",
           display: "flex",
           flexDirection: "column",
-          gap: 18,
+          gap: 14,
         }}
       >
         {currentTrack && (
@@ -187,13 +406,11 @@ export function FocusPlayerSheet() {
                   justifyContent: "space-between",
                   fontSize: "0.72rem",
                   color: "#9A9086",
-                  marginTop: 6,
+                  marginTop: 5,
                 }}
               >
                 <span>{formatSeconds(currentTime)}</span>
-                <span>
-                  {isPreviewMode ? "Preview Audio" : "Original Audio"}
-                </span>
+                <span>{isPreviewMode ? "Preview Audio" : "Original Audio"}</span>
                 <span>{formatSeconds(duration)}</span>
               </div>
             </div>
@@ -203,7 +420,7 @@ export function FocusPlayerSheet() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 24,
+                gap: 18,
               }}
             >
               <button
@@ -218,7 +435,16 @@ export function FocusPlayerSheet() {
                   cursor: currentTrack.nameId ? "pointer" : "default",
                 }}
               >
-                <SkipBack size={24} />
+                <SkipBack size={22} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => skipBy(-10)}
+                aria-label="Rewind 10s"
+                style={{ background: "none", border: "none", color: "#EDE5DC", cursor: "pointer" }}
+              >
+                <RotateCcw size={20} />
               </button>
 
               <button
@@ -230,7 +456,7 @@ export function FocusPlayerSheet() {
                   height: 62,
                   borderRadius: "50%",
                   border: "none",
-                  background: "#D4AF37",
+                  background: isPlaying ? "#E8924C" : "#D4AF37",
                   color: "#14110E",
                   display: "inline-flex",
                   alignItems: "center",
@@ -244,21 +470,31 @@ export function FocusPlayerSheet() {
 
               <button
                 type="button"
+                onClick={() => skipBy(10)}
+                aria-label="Forward 10s"
+                style={{ background: "none", border: "none", color: "#EDE5DC", cursor: "pointer" }}
+              >
+                <RotateCw size={20} />
+              </button>
+
+              <button
+                type="button"
                 onClick={playNext}
-                disabled={!currentTrack.nameId}
+                disabled={!currentTrack.nameId && queue.length === 0}
                 aria-label="Next"
                 style={{
                   background: "none",
                   border: "none",
-                  color: currentTrack.nameId ? "#EDE5DC" : "#554D47",
-                  cursor: currentTrack.nameId ? "pointer" : "default",
+                  color: currentTrack.nameId || queue.length > 0 ? "#EDE5DC" : "#554D47",
+                  cursor: currentTrack.nameId || queue.length > 0 ? "pointer" : "default",
                 }}
               >
-                <SkipForward size={24} />
+                <SkipForward size={22} />
               </button>
             </div>
 
-            <div style={{ display: "flex", justifyContent: "center", gap: 8 }}>
+            {/* Speed & Sleep Timer pills */}
+            <div style={{ display: "flex", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
               {SPEEDS.map((s) => (
                 <button
                   key={s}
@@ -268,15 +504,39 @@ export function FocusPlayerSheet() {
                   style={{
                     borderRadius: 999,
                     border: "1px solid rgba(212,175,55,0.28)",
-                    background:
-                      playbackRate === s ? "rgba(212,175,55,0.2)" : "transparent",
+                    background: playbackRate === s ? "rgba(212,175,55,0.22)" : "transparent",
                     color: playbackRate === s ? "#E4C55F" : "#9A9086",
-                    fontSize: "0.74rem",
-                    padding: "4px 12px",
+                    fontSize: "0.72rem",
+                    padding: "4px 10px",
                     cursor: "pointer",
                   }}
                 >
                   {s}x
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
+              <Moon size={13} color="#DFBC4A" />
+              {SLEEP_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setSleepTimer(opt.id)}
+                  className="font-mono-label"
+                  style={{
+                    borderRadius: 999,
+                    border: "1px solid rgba(232,146,76,0.3)",
+                    background: sleepTimer === opt.id ? "rgba(232,146,76,0.25)" : "transparent",
+                    color: sleepTimer === opt.id ? "#F5B882" : "#9A9086",
+                    fontSize: "0.7rem",
+                    padding: "4px 9px",
+                    cursor: "pointer",
+                  }}
+                >
+                  {opt.id !== "off" && opt.id !== "chapter" && sleepTimer === opt.id && sleepRemainingSec !== null
+                    ? formatSeconds(sleepRemainingSec)
+                    : opt.label}
                 </button>
               ))}
             </div>
@@ -289,7 +549,7 @@ export function FocusPlayerSheet() {
             display: "flex",
             alignItems: "center",
             gap: 12,
-            padding: "12px 16px",
+            padding: "10px 14px",
             borderRadius: 16,
             background: "rgba(255,255,255,0.06)",
             border: "1px solid rgba(212,175,55,0.22)",
@@ -306,14 +566,14 @@ export function FocusPlayerSheet() {
               background: "none",
               border: "none",
               color: tanpuraOn ? "#E4C55F" : "#CFC5B9",
-              fontSize: "0.84rem",
+              fontSize: "0.82rem",
               fontWeight: 600,
               cursor: "pointer",
               whiteSpace: "nowrap",
             }}
           >
-            {tanpuraOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
-            Tanpura Drone {tanpuraOn ? "ON" : "OFF"}
+            {tanpuraOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            Tanpura {tanpuraOn ? "ON" : "OFF"}
           </button>
           <input
             type="range"

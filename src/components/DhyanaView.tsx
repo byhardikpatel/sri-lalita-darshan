@@ -16,6 +16,7 @@ import { useSanctuary } from "@/context/SanctuaryContext";
 import { DHYANA_DATA } from "@/lib/data";
 
 type DhyanaSection = "keshadi" | "lahari" | "prayers";
+type PrayerFilter = "all" | "morning" | "evening" | "stotra";
 
 export function DhyanaView() {
   const {
@@ -35,15 +36,24 @@ export function DhyanaView() {
   const [section, setSection] = useState<DhyanaSection>("keshadi");
   const [stepIdx, setStepIdx] = useState(0);
   const [activeDialogueId, setActiveDialogueId] = useState(1);
+  const [prayerFilter, setPrayerFilter] = useState<PrayerFilter>("all");
 
   const keshadi = DHYANA_DATA.keshadiPada;
   const lahari = DHYANA_DATA.lalitanandaLahari;
   const currentStep = keshadi.steps[stepIdx] ?? keshadi.steps[0];
-  const activeDialogue =
-    lahari.dialogues.find((d) => d.id === activeDialogueId) ?? lahari.dialogues[0];
+  const activeDialogueIdx = Math.max(
+    0,
+    lahari.dialogues.findIndex((d) => d.id === activeDialogueId)
+  );
+  const activeDialogue = lahari.dialogues[activeDialogueIdx] ?? lahari.dialogues[0];
 
   const isKeshadiPlaying = currentTrack?.kind === "dhyana" && isPlaying;
   const isLahariPlaying = currentTrack?.kind === "lahari" && isPlaying;
+
+  const visiblePrayers =
+    prayerFilter === "all"
+      ? DHYANA_DATA.prayers
+      : DHYANA_DATA.prayers.filter((p) => (p.category || "stotra") === prayerFilter);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -69,8 +79,8 @@ export function DhyanaView() {
           </h1>
           <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
             {lang === "hi"
-              ? "एक बार में एक शांत चरण पढ़ें और अपना असली ध्यान ऑडियो सुनें।"
-              : "Read one serene step at a time with your original guided audio."}
+              ? "केशादि-पाद ध्यान, श्रीललितानन्दलहरी के सभी 24 संवाद और पावन स्तोत्र।"
+              : "Keshadi-Pada Dhyana, all 24 Sri Lalitananda Lahari dialogues, and devotional prayers."}
           </p>
         </div>
 
@@ -101,8 +111,8 @@ export function DhyanaView() {
       >
         {[
           { id: "keshadi" as DhyanaSection, label: lang === "hi" ? "केशादि-पाद (7)" : "Keshadi-Pada" },
-          { id: "lahari" as DhyanaSection, label: lang === "hi" ? "ललितानन्दलहरी" : "Lahari" },
-          { id: "prayers" as DhyanaSection, label: lang === "hi" ? "प्रार्थनाएँ" : "Prayers" },
+          { id: "lahari" as DhyanaSection, label: lang === "hi" ? `लहरी (${lahari.dialogues.length})` : `Lahari (${lahari.dialogues.length})` },
+          { id: "prayers" as DhyanaSection, label: lang === "hi" ? `प्रार्थनाएँ (${DHYANA_DATA.prayers.length})` : `Prayers (${DHYANA_DATA.prayers.length})` },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -114,8 +124,8 @@ export function DhyanaView() {
             style={{
               border: "none",
               borderRadius: 12,
-              padding: "10px 8px",
-              fontSize: "0.84rem",
+              padding: "10px 6px",
+              fontSize: "0.8rem",
               fontWeight: 700,
               cursor: "pointer",
               background: section === tab.id ? "var(--surface-solid)" : "transparent",
@@ -146,47 +156,21 @@ export function DhyanaView() {
                   "linear-gradient(180deg, rgba(24,18,12,0.05) 0%, rgba(24,18,12,0.68) 100%)",
               }}
             />
-            <div
-              style={{
-                position: "absolute",
-                left: 24,
-                right: 24,
-                bottom: 16,
-                display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "space-between",
-                gap: 12,
-              }}
-            >
-              <div>
-                <div
-                  className="font-mono-label"
-                  style={{ fontSize: "0.7rem", color: "#F7D28B", letterSpacing: "0.08em", marginBottom: 4 }}
-                >
-                  STEP {stepIdx + 1} OF {keshadi.steps.length} · {currentStep.range}
-                </div>
-                <h2
-                  className="font-sacred"
-                  style={{ fontSize: "1.45rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}
-                >
-                  {lang === "hi" ? keshadi.titleHi : keshadi.titleEn}
-                </h2>
+            <div style={{ position: "absolute", left: 22, right: 22, bottom: 16 }}>
+              <div
+                className="font-mono-label"
+                style={{ fontSize: "0.7rem", color: "#F7D28B", letterSpacing: "0.08em", marginBottom: 4 }}
+              >
+                STEP {stepIdx + 1} OF {keshadi.steps.length} · {currentStep.range}
               </div>
+              <h2 className="font-sacred" style={{ fontSize: "1.42rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
+                {lang === "hi" ? keshadi.titleHi : keshadi.titleEn}
+              </h2>
             </div>
           </div>
 
-          <div style={{ padding: "24px 24px 26px" }}>
-            {/* Step Progress Dots */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                marginBottom: 22,
-                flexWrap: "wrap",
-              }}
-              aria-label="Choose meditation step"
-            >
+          <div style={{ padding: "22px 22px 24px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20, flexWrap: "wrap" }} aria-label="Choose meditation step">
               {keshadi.steps.map((s, i) => (
                 <button
                   key={s.id}
@@ -211,46 +195,23 @@ export function DhyanaView() {
               ))}
             </div>
 
-            {/* Active Step Reading Canvas (large, bold, ultra-easy to read) */}
-            <div style={{ minHeight: 160, marginBottom: 22 }}>
-              <h3
-                className="font-sacred"
-                style={{
-                  fontSize: "1.48rem",
-                  fontWeight: 700,
-                  color: "var(--ink)",
-                  margin: "0 0 14px",
-                  lineHeight: 1.4,
-                }}
-              >
+            <div style={{ minHeight: 150, marginBottom: 20 }}>
+              <h3 className="font-sacred" style={{ fontSize: "1.44rem", fontWeight: 700, color: "var(--ink)", margin: "0 0 12px", lineHeight: 1.4 }}>
                 {lang === "hi" ? currentStep.labelHi : currentStep.labelEn}
               </h3>
               <p
                 className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`}
-                style={{
-                  fontSize: "calc(1.12rem * var(--font-scale))",
-                  lineHeight: 1.92,
-                  color: "var(--ink-2)",
-                  margin: "0 0 16px",
-                }}
+                style={{ fontSize: "calc(1.1rem * var(--font-scale))", lineHeight: 1.92, color: "var(--ink-2)", margin: "0 0 14px" }}
               >
                 {lang === "hi" ? currentStep.reflectionHi : currentStep.reflectionEn}
               </p>
 
-              <button
-                type="button"
-                className="btn-ghost"
-                style={{ paddingLeft: 0 }}
-                onClick={() => openNameDetail(currentStep.startId)}
-              >
-                {lang === "hi"
-                  ? `संबंधित नाम पढ़ें (${currentStep.range})`
-                  : `Read related names (${currentStep.range})`}
+              <button type="button" className="btn-ghost" style={{ paddingLeft: 0 }} onClick={() => openNameDetail(currentStep.startId)}>
+                {lang === "hi" ? `संबंधित नाम पढ़ें (${currentStep.range})` : `Read related names (${currentStep.range})`}
                 <ArrowRight size={15} />
               </button>
             </div>
 
-            {/* Audio Play / Soft Saffron Pause Control */}
             <div
               style={{
                 display: "flex",
@@ -258,7 +219,7 @@ export function DhyanaView() {
                 gap: 10,
                 flexWrap: "wrap",
                 paddingTop: 16,
-                paddingBottom: 18,
+                paddingBottom: 16,
                 borderTop: "1px solid var(--hair)",
                 borderBottom: "1px solid var(--hair)",
                 marginBottom: 18,
@@ -269,11 +230,8 @@ export function DhyanaView() {
                 id="btn-play-keshadi"
                 className={isKeshadiPlaying ? "btn-pause-saffron" : "btn-primary"}
                 onClick={() => {
-                  if (isKeshadiPlaying) {
-                    togglePlayPause();
-                  } else {
-                    playDhyanaAudio("keshadi");
-                  }
+                  if (isKeshadiPlaying) togglePlayPause();
+                  else playDhyanaAudio("keshadi");
                 }}
               >
                 {isKeshadiPlaying ? <Pause size={15} /> : <Play size={14} fill="currentColor" />}
@@ -291,7 +249,6 @@ export function DhyanaView() {
               </button>
             </div>
 
-            {/* Big Obvious Prev / Next Navigation */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <button
                 type="button"
@@ -301,18 +258,15 @@ export function DhyanaView() {
                 style={{ opacity: stepIdx === 0 ? 0.4 : 1 }}
               >
                 <ChevronLeft size={16} />
-                Previous Step
+                Previous
               </button>
 
               <button
                 type="button"
                 className="btn-primary"
                 onClick={() => {
-                  if (stepIdx < keshadi.steps.length - 1) {
-                    setStepIdx((i) => i + 1);
-                  } else {
-                    setSection("lahari");
-                  }
+                  if (stepIdx < keshadi.steps.length - 1) setStepIdx((i) => i + 1);
+                  else setSection("lahari");
                 }}
               >
                 {stepIdx < keshadi.steps.length - 1 ? "Next Step" : "Continue to Lahari"}
@@ -323,7 +277,7 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* SRI LALITANANDA LAHARI */}
+      {/* SRI LALITANANDA LAHARI (ALL 24 DIALOGUES) */}
       {section === "lahari" && (
         <section
           style={{
@@ -349,24 +303,18 @@ export function DhyanaView() {
                 background: "linear-gradient(180deg, rgba(22,18,16,0.18), rgba(22,18,16,0.96))",
               }}
             />
-            <div style={{ position: "absolute", left: 24, right: 24, bottom: 16 }}>
-              <div
-                className="font-mono-label"
-                style={{ fontSize: "0.7rem", color: "#DFBC4A", letterSpacing: "0.08em", marginBottom: 4 }}
-              >
-                HEART-TO-HEART DIALOGUES · {lahari.duration}
+            <div style={{ position: "absolute", left: 22, right: 22, bottom: 16 }}>
+              <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "#DFBC4A", letterSpacing: "0.08em", marginBottom: 4 }}>
+                ALL {lahari.dialogues.length} HEART-TO-HEART DIALOGUES · {lahari.duration}
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.55rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.52rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
                 {lang === "hi" ? lahari.titleHi : lahari.titleEn}
               </h2>
             </div>
           </div>
 
-          <div style={{ padding: "20px 24px 26px" }}>
-            <div
-              className="no-scrollbar"
-              style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 14 }}
-            >
+          <div style={{ padding: "18px 22px 24px" }}>
+            <div className="no-scrollbar" style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 14 }}>
               {lahari.dialogues.map((d) => (
                 <button
                   key={d.id}
@@ -375,37 +323,82 @@ export function DhyanaView() {
                   className="font-mono-label"
                   style={{
                     borderRadius: 999,
-                    border:
-                      activeDialogueId === d.id
-                        ? "1.5px solid #DFBC4A"
-                        : "1px solid rgba(255,255,255,0.18)",
-                    background:
-                      activeDialogueId === d.id
-                        ? "rgba(223,188,74,0.2)"
-                        : "rgba(255,255,255,0.05)",
+                    border: activeDialogueId === d.id ? "1.5px solid #DFBC4A" : "1px solid rgba(255,255,255,0.18)",
+                    background: activeDialogueId === d.id ? "rgba(223,188,74,0.2)" : "rgba(255,255,255,0.05)",
                     color: activeDialogueId === d.id ? "#F5D77A" : "#CBC0B4",
-                    fontSize: "0.76rem",
-                    padding: "7px 14px",
+                    fontSize: "0.74rem",
+                    padding: "6px 12px",
                     cursor: "pointer",
                     whiteSpace: "nowrap",
                     fontWeight: 600,
                   }}
                 >
-                  Dialogue {d.id}
+                  #{d.id}
                 </button>
               ))}
             </div>
 
-            <div style={{ padding: "18px 0 22px", borderTop: "1px solid rgba(255,255,255,0.12)" }}>
-              <div style={{ fontSize: "0.94rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 10 }}>
+            <div style={{ padding: "16px 0 20px", borderTop: "1px solid rgba(255,255,255,0.12)" }}>
+              <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "#B8ADA1", marginBottom: 4 }}>
+                DIALOGUE {activeDialogue.id} OF {lahari.dialogues.length}
+              </div>
+              <div style={{ fontSize: "0.96rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 10 }}>
                 {lang === "hi" ? activeDialogue.titleHi : activeDialogue.titleEn}
               </div>
-              <p
-                className="font-sacred"
-                style={{ fontSize: "1.18rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 600 }}
-              >
+              <p className="font-sacred" style={{ fontSize: "1.16rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 600 }}>
                 “{lang === "hi" ? activeDialogue.textHi : activeDialogue.textEn}”
               </p>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <button
+                type="button"
+                disabled={activeDialogueIdx <= 0}
+                onClick={() => {
+                  const prev = lahari.dialogues[activeDialogueIdx - 1];
+                  if (prev) setActiveDialogueId(prev.id);
+                }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  background: "rgba(255,255,255,0.08)",
+                  color: "#F2EAE1",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  borderRadius: 999,
+                  padding: "8px 14px",
+                  fontSize: "0.8rem",
+                  cursor: activeDialogueIdx > 0 ? "pointer" : "default",
+                  opacity: activeDialogueIdx > 0 ? 1 : 0.4,
+                }}
+              >
+                <ChevronLeft size={15} />
+                Prev
+              </button>
+              <button
+                type="button"
+                disabled={activeDialogueIdx >= lahari.dialogues.length - 1}
+                onClick={() => {
+                  const next = lahari.dialogues[activeDialogueIdx + 1];
+                  if (next) setActiveDialogueId(next.id);
+                }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  background: "rgba(255,255,255,0.08)",
+                  color: "#F2EAE1",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  borderRadius: 999,
+                  padding: "8px 14px",
+                  fontSize: "0.8rem",
+                  cursor: activeDialogueIdx < lahari.dialogues.length - 1 ? "pointer" : "default",
+                  opacity: activeDialogueIdx < lahari.dialogues.length - 1 ? 1 : 0.4,
+                }}
+              >
+                Next
+                <ChevronRight size={15} />
+              </button>
             </div>
 
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -414,11 +407,8 @@ export function DhyanaView() {
                 id="btn-play-lahari"
                 className={isLahariPlaying ? "btn-pause-saffron" : ""}
                 onClick={() => {
-                  if (isLahariPlaying) {
-                    togglePlayPause();
-                  } else {
-                    playDhyanaAudio("lahari");
-                  }
+                  if (isLahariPlaying) togglePlayPause();
+                  else playDhyanaAudio("lahari");
                 }}
                 style={
                   isLahariPlaying
@@ -439,7 +429,7 @@ export function DhyanaView() {
                 }
               >
                 {isLahariPlaying ? <Pause size={15} /> : <Headphones size={15} />}
-                {isLahariPlaying ? "Pause Audio" : "Play Full Audio (19:48)"}
+                {isLahariPlaying ? "Pause Audio" : "Listen Contemplation"}
               </button>
               <button
                 type="button"
@@ -465,57 +455,92 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* PRAYERS */}
+      {/* PRAYERS & STOTRAS (ALL 6 VERIFIED PRAYERS) */}
       {section === "prayers" && (
-        <section style={{ display: "flex", flexDirection: "column", gap: 16 }} aria-label="Closing Prayers">
-          {DHYANA_DATA.prayers.map((p) => {
+        <section style={{ display: "flex", flexDirection: "column", gap: 14 }} aria-label="Devotional Prayers and Stotras">
+          <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
+            {(
+              [
+                { id: "all", label: `All (${DHYANA_DATA.prayers.length})` },
+                { id: "morning", label: "Morning" },
+                { id: "evening", label: "Evening" },
+                { id: "stotra", label: "Stotras" },
+              ] as const
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className={`chip ${prayerFilter === f.id ? "active" : ""}`}
+                onClick={() => setPrayerFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          {visiblePrayers.map((p) => {
             const pActive = currentTrack?.id === `prayer-${p.id}-${lang}` && isPlaying;
             return (
               <div key={p.id} className="card">
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-start",
-                    gap: 12,
-                    marginBottom: 14,
-                  }}
-                >
-                  <h3 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
-                    {lang === "hi" ? p.titleHi : p.titleEn}
-                  </h3>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 12 }}>
+                  <div>
+                    {p.category && (
+                      <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "var(--gold)", textTransform: "uppercase", fontWeight: 700, marginBottom: 4 }}>
+                        {p.category}
+                      </div>
+                    )}
+                    <h3 className="font-sacred" style={{ fontSize: "1.26rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+                      {lang === "hi" ? p.titleHi : p.titleEn}
+                    </h3>
+                  </div>
                   <button
                     type="button"
                     className={`icon-btn ${pActive ? "is-playing-saffron" : ""}`}
                     onClick={() => {
                       if (pActive) togglePlayPause();
-                      else playDhyanaAudio(p.id as "chanchal-man" | "soundarya-27");
+                      else playDhyanaAudio(p.id);
                     }}
                     aria-label={pActive ? `Pause ${p.titleEn}` : `Play ${p.titleEn}`}
                   >
                     {pActive ? <Pause size={15} /> : <Play size={14} fill="currentColor" style={{ marginLeft: 1 }} />}
                   </button>
                 </div>
+
                 <p
-                  className="font-sacred"
+                  className="font-shloka-serif"
                   style={{
                     whiteSpace: "pre-line",
-                    fontSize: "1.12rem",
-                    lineHeight: 1.94,
+                    fontSize: "calc(1.12rem * var(--font-scale))",
+                    lineHeight: 1.98,
                     color: "var(--ink)",
                     margin: "0 0 12px",
                   }}
                 >
                   {p.sanskrit}
                 </p>
+
                 {p.iast && lang === "en" && (
-                  <p style={{ whiteSpace: "pre-line", fontSize: "0.86rem", lineHeight: 1.65, color: "var(--mute)", fontStyle: "italic", margin: "0 0 10px" }}>
+                  <p style={{ whiteSpace: "pre-line", fontSize: "0.84rem", lineHeight: 1.65, color: "var(--mute)", fontStyle: "italic", margin: "0 0 12px" }}>
                     {p.iast}
                   </p>
                 )}
-                <p style={{ fontSize: "0.92rem", lineHeight: 1.68, color: "var(--ink-2)", margin: 0 }}>
-                  {p.english}
-                </p>
+
+                {lang === "hi" && p.hindiMeaning && (
+                  <div className="meaning-panel" style={{ padding: "12px 14px", marginBottom: 0 }}>
+                    <div className="label-pill-meaning" style={{ marginBottom: 6 }}>
+                      भावार्थ
+                    </div>
+                    <p className="font-dev" style={{ whiteSpace: "pre-line", fontSize: "0.94rem", lineHeight: 1.78, color: "var(--ink-2)", margin: 0 }}>
+                      {p.hindiMeaning}
+                    </p>
+                  </div>
+                )}
+
+                {(lang === "en" || !p.hindiMeaning) && (
+                  <p style={{ whiteSpace: "pre-line", fontSize: "0.92rem", lineHeight: 1.7, color: "var(--ink-2)", margin: 0 }}>
+                    {p.english}
+                  </p>
+                )}
               </div>
             );
           })}

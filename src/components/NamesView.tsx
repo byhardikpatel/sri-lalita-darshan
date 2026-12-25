@@ -1,21 +1,12 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { Bookmark, Check, Pause, Play, Search, Video, X } from "lucide-react";
+import { Bookmark, Check, ListPlus, Pause, Play, Search, Video, X } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { NAMES_DATA, NAMES_META, SHLOKAS_DATA, getNameById, searchNames } from "@/lib/data";
-import { hasBundledAudioHi, hasBundledVideo } from "@/lib/audio";
+import { hasBundledAudioHi, isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
 
 type ViewMode = "name" | "shloka";
-
-const QUICK_CHIPS = [
-  { id: "all", label: "All (1–1000)", query: "" },
-  { id: "videos", label: "Videos (1–5)", query: "__videos__" },
-  { id: "real-audio", label: "Audio (1–50)", query: "__audio__" },
-  { id: "kamakshi", label: "Kamakshi (62)", query: "62" },
-  { id: "brahma", label: "Name 100", query: "100" },
-  { id: "lalita", label: "Lalita (1000)", query: "1000" },
-];
 
 export function NamesView() {
   const {
@@ -24,6 +15,7 @@ export function NamesView() {
     completedIds,
     openNameDetail,
     playNameMeaning,
+    addToQueue,
     togglePlayPause,
     isPlaying,
     currentTrack,
@@ -35,19 +27,30 @@ export function NamesView() {
   const [visibleCount, setVisibleCount] = useState(50);
   const [sliderVal, setSliderVal] = useState(1);
 
+  const videoCount = useMemo(() => NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length, []);
+
+  const quickChips = useMemo(
+    () => [
+      { id: "all", label: "All (1–1000)", query: "" },
+      ...(videoCount > 0 ? [{ id: "videos", label: `Videos (${videoCount})`, query: "__videos__" }] : []),
+      { id: "kamakshi", label: "Kamakshi (62)", query: "62" },
+      { id: "brahma", label: "Name 100", query: "100" },
+      { id: "tripura", label: "Name 500", query: "500" },
+      { id: "lalita", label: "Lalita (1000)", query: "1000" },
+    ],
+    [videoCount]
+  );
+
   const filteredNames = useMemo(() => {
     if (query === "__videos__") {
-      return NAMES_DATA.filter((n) => hasBundledVideo(n.id));
-    }
-    if (query === "__audio__") {
-      return NAMES_DATA.filter((n) => hasBundledAudioHi(n.id));
+      return NAMES_DATA.filter((n) => isVideoAvailableForName(n));
     }
     return searchNames(query);
   }, [query]);
 
   const filteredShlokas = useMemo(() => {
     const q = query.trim();
-    if (!q || q === "__videos__" || q === "__audio__") return SHLOKAS_DATA;
+    if (!q || q === "__videos__") return SHLOKAS_DATA;
     if (/^\d+$/.test(q)) {
       const n = Number(q);
       return SHLOKAS_DATA.filter((s) => s.id === n || s.nameIds.includes(n));
@@ -64,7 +67,7 @@ export function NamesView() {
   const shownNames = filteredNames.slice(0, visibleCount);
   const shownShlokas = filteredShlokas.slice(0, Math.max(25, Math.floor(visibleCount / 2)));
 
-  // Submit Search button: if user enters an exact number (1..1000) or gets 1 result, open the full Name Reader immediately!
+  // Submit Search button: exact number (1..1000) or single result opens the Audible Name Player immediately
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = query.trim();
@@ -101,16 +104,9 @@ export function NamesView() {
       </div>
 
       {/* Real Search Form with Explicit Search Button */}
-      <form
-        onSubmit={handleSearchSubmit}
-        style={{ display: "flex", gap: 8, alignItems: "center" }}
-      >
+      <form onSubmit={handleSearchSubmit} style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <div style={{ position: "relative", flex: 1, display: "flex", alignItems: "center" }}>
-          <Search
-            size={17}
-            color="var(--mute)"
-            style={{ position: "absolute", left: 15, pointerEvents: "none" }}
-          />
+          <Search size={17} color="var(--mute)" style={{ position: "absolute", left: 14, pointerEvents: "none" }} />
           <input
             id="input-search-names"
             type="search"
@@ -123,12 +119,12 @@ export function NamesView() {
             aria-label="Search names by exact number, Devanagari, or English"
             style={{
               width: "100%",
-              padding: "13px 40px 13px 44px",
+              padding: "12px 38px 12px 42px",
               borderRadius: 16,
               border: "1px solid var(--hair-strong)",
               background: "var(--surface-solid)",
               color: "var(--ink)",
-              fontSize: "0.95rem",
+              fontSize: "0.94rem",
               fontWeight: 500,
               outline: "none",
               boxShadow: "0 4px 18px -10px rgba(0,0,0,0.08)",
@@ -144,7 +140,7 @@ export function NamesView() {
               aria-label="Clear search"
               style={{
                 position: "absolute",
-                right: 12,
+                right: 10,
                 background: "var(--surface-soft)",
                 border: "none",
                 borderRadius: "50%",
@@ -162,18 +158,13 @@ export function NamesView() {
           )}
         </div>
 
-        <button
-          type="submit"
-          id="btn-search-submit"
-          className="btn-primary"
-          style={{ padding: "13px 20px", flexShrink: 0 }}
-        >
+        <button type="submit" id="btn-search-submit" className="btn-primary" style={{ padding: "12px 18px", flexShrink: 0 }}>
           Search
         </button>
       </form>
 
       {/* Smooth 1–1000 Name Scroller Bar */}
-      <div className="card-tinted" style={{ padding: "14px 18px" }}>
+      <div className="card-tinted" style={{ padding: "14px 16px" }}>
         <div
           style={{
             display: "flex",
@@ -240,7 +231,7 @@ export function NamesView() {
 
       {/* Quick Jump Chips */}
       <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
-        {QUICK_CHIPS.map((c) => (
+        {quickChips.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -257,14 +248,12 @@ export function NamesView() {
         ))}
       </div>
 
-      {/* Clean Open Editorial List (zero cramped boxes) */}
+      {/* Clean Open Editorial List */}
       {mode === "name" ? (
         <div className="editorial-list">
           {filteredNames.length === 0 ? (
             <div style={{ textAlign: "center", padding: "36px 20px" }}>
-              <p style={{ color: "var(--ink)", fontWeight: 700, margin: "0 0 6px" }}>
-                No matching name found
-              </p>
+              <p style={{ color: "var(--ink)", fontWeight: 700, margin: "0 0 6px" }}>No matching name found</p>
               <p style={{ color: "var(--mute)", fontSize: "0.86rem", margin: 0 }}>
                 Try searching an exact number (1–1000), Devanagari, or English name (e.g., 1, 62, Kamakshi, Lalita).
               </p>
@@ -276,8 +265,8 @@ export function NamesView() {
                 const rowPlaying = active && isPlaying;
                 const bookmarked = bookmarks.includes(n.id);
                 const done = completedIds.includes(n.id);
-                const hasVid = hasBundledVideo(n.id);
-                const hasAud = hasBundledAudioHi(n.id);
+                const hasVid = isVideoAvailableForName(n);
+                const hasAud = isCdnConfigured() || hasBundledAudioHi(n.id);
                 return (
                   <div
                     key={n.id}
@@ -299,11 +288,7 @@ export function NamesView() {
                       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                         <span
                           className="font-sacred verse-ink"
-                          style={{
-                            fontSize: "1.34rem",
-                            lineHeight: 1.38,
-                            wordBreak: "break-word",
-                          }}
+                          style={{ fontSize: "1.3rem", lineHeight: 1.38, wordBreak: "break-word" }}
                         >
                           {n.sanskrit}
                         </span>
@@ -341,33 +326,43 @@ export function NamesView() {
                           </span>
                         ) : null}
                       </div>
-                      <div style={{ fontSize: "0.82rem", color: "var(--gold)", fontWeight: 600, marginBottom: 5 }}>
+                      <div style={{ fontSize: "0.8rem", color: "var(--gold)", fontWeight: 600, marginBottom: 5 }}>
                         {n.iast} · Shloka {n.shlokaId}
                       </div>
                       <div
                         className={lang === "hi" ? "font-dev" : ""}
-                        style={{ fontSize: "0.92rem", color: "var(--ink-2)", lineHeight: 1.62, fontWeight: 500 }}
+                        style={{ fontSize: "0.9rem", color: "var(--ink-2)", lineHeight: 1.62, fontWeight: 500 }}
                       >
                         {lang === "hi" ? n.hindiMeaning : n.englishMeaning}
                       </div>
                     </div>
 
-                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flexShrink: 0 }}>
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
                       <button
                         type="button"
                         className={`icon-btn ${rowPlaying ? "is-playing-saffron" : ""}`}
                         style={{ width: 38, height: 38 }}
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (rowPlaying) {
-                            togglePlayPause();
-                          } else {
-                            playNameMeaning(n.id);
-                          }
+                          if (rowPlaying) togglePlayPause();
+                          else playNameMeaning(n.id);
                         }}
                         aria-label={rowPlaying ? `Pause audio for name ${n.id}` : `Play Name + Meaning for name ${n.id}`}
                       >
                         {rowPlaying ? <Pause size={16} /> : <Play size={15} fill="currentColor" style={{ marginLeft: 1 }} />}
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ width: 30, height: 30, border: "none", background: "transparent" }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToQueue(n.id);
+                        }}
+                        aria-label={`Add name ${n.id} to Up Next Queue`}
+                        title="Add to Up Next"
+                      >
+                        <ListPlus size={14} />
                       </button>
                       <div style={{ display: "flex", gap: 4 }}>
                         {bookmarked && <Bookmark size={12} fill="var(--gold)" color="var(--gold)" />}
@@ -402,7 +397,7 @@ export function NamesView() {
                 <span style={{ fontSize: "0.78rem", color: "var(--mute)", fontWeight: 600 }}>{s.theme}</span>
               </div>
 
-              <p className="font-sacred verse-ink" style={{ whiteSpace: "pre-line", fontSize: "1.3rem", lineHeight: 2.1, margin: "0 0 10px", fontWeight: 700 }}>
+              <p className="font-shloka-serif verse-ink" style={{ whiteSpace: "pre-line", fontSize: "1.3rem", lineHeight: 2.1, margin: "0 0 10px", fontWeight: 700 }}>
                 {s.sanskrit}
               </p>
               <p style={{ whiteSpace: "pre-line", fontSize: "0.84rem", lineHeight: 1.65, color: "var(--mute)", fontStyle: "italic", margin: s.nameIds.length > 0 ? "0 0 14px" : 0 }}>

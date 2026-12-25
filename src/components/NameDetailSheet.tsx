@@ -8,10 +8,14 @@ import {
   ChevronUp,
   Headphones,
   ListMusic,
+  ListPlus,
+  Moon,
   Pause,
   Play,
   RotateCcw,
   RotateCw,
+  Sparkles,
+  StickyNote,
   Video,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
@@ -23,8 +27,16 @@ import {
   isVideoAvailableForName,
   resolveVideoUrl,
 } from "@/lib/audio";
+import type { SleepTimerOption } from "@/lib/types";
 
 const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
+const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
+  { id: "off", label: "Off" },
+  { id: "5", label: "5m" },
+  { id: "15", label: "15m" },
+  { id: "30", label: "30m" },
+  { id: "chapter", label: "End of Chapter" },
+];
 const CENTURY_COUNT = Math.ceil(NAMES_DATA.length / 100);
 
 function renderHighlightedShloka(text: string, target: string) {
@@ -56,6 +68,8 @@ export function NameDetailSheet() {
     toggleBookmark,
     completedIds,
     toggleCompleted,
+    notes,
+    setNote,
     currentTrack,
     isPlaying,
     currentTime,
@@ -65,6 +79,10 @@ export function NameDetailSheet() {
     togglePlayPause,
     playNameMeaning,
     playFromHere,
+    addToQueue,
+    sleepTimer,
+    sleepRemainingSec,
+    setSleepTimer,
     seekTo,
     skipBy,
     pauseMainAudio,
@@ -72,6 +90,8 @@ export function NameDetailSheet() {
 
   const [viewTab, setViewTab] = useState<"player" | "chapters">("player");
   const [showShloka, setShowShloka] = useState(true);
+  const [showSleepPicker, setShowSleepPicker] = useState(false);
+  const [showNoteBox, setShowNoteBox] = useState(false);
   const [mediaMode, setMediaMode] = useState<"audio" | "video">("audio");
   const [centuryIdx, setCenturyIdx] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -86,7 +106,6 @@ export function NameDetailSheet() {
       if (targetItem && !isVideoAvailableForName(targetItem)) {
         setMediaMode("audio");
       }
-      // Keep user's current century visible if they're already browsing Chapters
       if (viewTab === "player") {
         setCenturyIdx(Math.floor((selectedNameId - 1) / 100));
       }
@@ -122,6 +141,7 @@ export function NameDetailSheet() {
   const shloka = getShlokaById(item.shlokaId);
   const isBookmarked = bookmarks.includes(item.id);
   const isCompleted = completedIds.includes(item.id);
+  const existingNote = notes[String(item.id)] ?? "";
   const videoAvailable = isVideoAvailableForName(item);
   const realAudioAvailable = hasBundledAudioHi(item.id) || isCdnConfigured();
   const videoSrc = videoAvailable ? resolveVideoUrl(item.id, item.hasVideo) : "";
@@ -148,6 +168,15 @@ export function NameDetailSheet() {
     setMediaMode(mode);
   };
 
+  const sleepLabel =
+    sleepTimer === "off"
+      ? "Sleep"
+      : sleepTimer === "chapter"
+      ? "End Ch."
+      : sleepRemainingSec !== null
+      ? formatSeconds(sleepRemainingSec)
+      : `${sleepTimer}m`;
+
   return (
     <div
       role="dialog"
@@ -169,7 +198,7 @@ export function NameDetailSheet() {
           background: "var(--glass)",
           backdropFilter: "blur(20px)",
           borderBottom: "1px solid var(--hair)",
-          padding: "12px 18px",
+          padding: "12px 16px",
           flexShrink: 0,
         }}
       >
@@ -180,7 +209,7 @@ export function NameDetailSheet() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 10,
+            gap: 8,
           }}
         >
           <button
@@ -199,7 +228,7 @@ export function NameDetailSheet() {
           <div style={{ textAlign: "center", flex: 1, minWidth: 0 }}>
             <div
               className="font-mono-label"
-              style={{ fontSize: "0.66rem", letterSpacing: "0.1em", color: "var(--mute)", textTransform: "uppercase" }}
+              style={{ fontSize: "0.64rem", letterSpacing: "0.1em", color: "var(--mute)", textTransform: "uppercase" }}
             >
               {lang === "hi" ? "श्रीललिता सहस्रनाम" : "SRI LALITA SAHASRANAMA"}
             </div>
@@ -249,7 +278,7 @@ export function NameDetailSheet() {
           </div>
         </div>
 
-        {/* Audible 2-Tab Bar: Player & Text | Chapters (1–1000) */}
+        {/* Audible 2-Tab Bar: Player & Meaning | Chapters (1–1000) */}
         <div style={{ maxWidth: 680, margin: "12px auto 0" }}>
           <div className="segmented" role="tablist" aria-label="Player view">
             <button
@@ -259,7 +288,7 @@ export function NameDetailSheet() {
               aria-selected={viewTab === "player"}
               className={viewTab === "player" ? "active" : ""}
               onClick={() => setViewTab("player")}
-              style={{ whiteSpace: "nowrap" }}
+              style={{ whiteSpace: "nowrap", fontSize: "0.82rem" }}
             >
               Player &amp; Meaning
             </button>
@@ -270,7 +299,7 @@ export function NameDetailSheet() {
               aria-selected={viewTab === "chapters"}
               className={viewTab === "chapters" ? "active" : ""}
               onClick={() => setViewTab("chapters")}
-              style={{ whiteSpace: "nowrap" }}
+              style={{ whiteSpace: "nowrap", fontSize: "0.82rem" }}
             >
               Chapters (1–1000)
             </button>
@@ -278,18 +307,18 @@ export function NameDetailSheet() {
         </div>
       </div>
 
-      {/* TAB 1: AMAZON AUDIBLE-STYLE PLAYER + MEANING + SHLOKA */}
+      {/* TAB 1: AMAZON AUDIBLE-STYLE PLAYER + MEANING + DHYANA TIP + NOTE + SHLOKA */}
       {viewTab === "player" && (
         <div
           className="audible-scroll"
           style={{
             flex: 1,
             overflowY: "auto",
-            padding: "22px 20px 120px",
+            padding: "20px 18px 120px",
           }}
         >
           <div style={{ maxWidth: 620, margin: "0 auto" }}>
-            {/* Audible-style Artwork Card (default: Only Audio with picture) OR Video Player (when Watch Video is tapped) */}
+            {/* Audible-style Artwork Card (default: Only Audio with picture) OR Video Player */}
             {videoAvailable && mediaMode === "video" && videoSrc ? (
               <div
                 style={{
@@ -342,14 +371,14 @@ export function NameDetailSheet() {
                   }}
                 />
                 <div className="audible-cover-scrim" />
-                <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 20px" }}>
+                <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 18px" }}>
                   <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
                     {realAudioAvailable ? "ORIGINAL AUDIO" : "AUDIO PREVIEW"}
                   </div>
                   <h1
                     className="font-sacred verse-ink"
                     style={{
-                      fontSize: "clamp(1.8rem, 5.6vw, 2.5rem)",
+                      fontSize: "clamp(1.7rem, 5.4vw, 2.45rem)",
                       fontWeight: 700,
                       margin: "0 0 6px",
                       lineHeight: 1.3,
@@ -358,14 +387,14 @@ export function NameDetailSheet() {
                   >
                     {item.sanskrit}
                   </h1>
-                  <div style={{ fontSize: "0.92rem", color: "var(--ink-2)", fontWeight: 700 }}>
+                  <div style={{ fontSize: "0.9rem", color: "var(--ink-2)", fontWeight: 700 }}>
                     {item.iast}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Explicit Audible Media Buttons: Always show "Only Audio"; show "Watch Video" whenever video exists */}
+            {/* Explicit Audible Media Mode Buttons: Always "Only Audio"; conditional "Watch Video" */}
             <div
               style={{
                 display: "flex",
@@ -424,10 +453,9 @@ export function NameDetailSheet() {
               )}
             </div>
 
-            {/* Video mode: show bold title + clean Chapters jump (no duplicate audio scrubber) */}
             {videoAvailable && mediaMode === "video" ? (
               <div style={{ textAlign: "center", marginBottom: 22 }}>
-                <h1 className="font-sacred verse-ink" style={{ fontSize: "1.9rem", fontWeight: 700, margin: "0 0 4px" }}>
+                <h1 className="font-sacred verse-ink" style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 4px" }}>
                   {item.sanskrit}
                 </h1>
                 <div style={{ fontSize: "0.88rem", color: "var(--mute)", fontWeight: 600, marginBottom: 12 }}>
@@ -448,7 +476,7 @@ export function NameDetailSheet() {
               </div>
             ) : (
               <>
-                {/* Iconic Audible Scrubber + Time */}
+                {/* Audible Scrubber + Time */}
                 <div style={{ marginBottom: 18 }}>
                   <input
                     type="range"
@@ -478,13 +506,13 @@ export function NameDetailSheet() {
                   </div>
                 </div>
 
-                {/* Iconic Audible Transport Row: -10s | Big Listen/Saffron-Pause | +10s */}
+                {/* Iconic Audible Transport Row: -10s | Big Listen / Soft Saffron Pause | +10s */}
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 26,
+                    gap: 28,
                     marginBottom: 18,
                   }}
                 >
@@ -521,7 +549,7 @@ export function NameDetailSheet() {
                       borderRadius: "50%",
                       padding: 0,
                       boxShadow: isThisPlaying
-                        ? "0 10px 26px rgba(217, 107, 39, 0.25)"
+                        ? "0 10px 26px rgba(217, 107, 39, 0.28)"
                         : "0 12px 28px rgba(155, 28, 36, 0.25)",
                     }}
                   >
@@ -542,19 +570,17 @@ export function NameDetailSheet() {
                   </button>
                 </div>
 
-                {/* Clean Audible Utility Strip: Speed | Continuous | Chapters */}
+                {/* Audible Bottom Utility Dock (mobile-safe 360px grid) */}
                 <div
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 8,
-                    padding: "10px 14px",
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))",
+                    gap: 6,
+                    padding: "10px",
                     borderRadius: 16,
                     background: "var(--surface-soft)",
                     border: "1px solid var(--hair)",
-                    marginBottom: 22,
-                    flexWrap: "wrap",
+                    marginBottom: showSleepPicker ? 10 : 20,
                   }}
                 >
                   <button
@@ -562,9 +588,9 @@ export function NameDetailSheet() {
                     id="btn-audible-speed"
                     onClick={cycleSpeed}
                     className="btn-ghost font-mono-label"
-                    style={{ fontSize: "0.8rem", fontWeight: 700 }}
+                    style={{ fontSize: "0.76rem", fontWeight: 700, justifyContent: "center", padding: "8px 6px" }}
                   >
-                    Speed {playbackRate}x
+                    {playbackRate}x Speed
                   </button>
 
                   <button
@@ -580,27 +606,143 @@ export function NameDetailSheet() {
                       }
                     }}
                     className={isStreamPlaying ? "btn-pause-saffron" : "btn-ghost"}
-                    style={{ padding: "6px 12px", fontSize: "0.8rem" }}
+                    style={{ padding: "8px 6px", fontSize: "0.76rem", justifyContent: "center" }}
                   >
-                    {isStreamPlaying ? <Pause size={14} /> : <ListMusic size={14} />}
-                    {isStreamPlaying ? "Pause Continuous" : "Continuous Play"}
+                    {isStreamPlaying ? <Pause size={13} /> : <ListMusic size={13} />}
+                    {isStreamPlaying ? "Pause Flow" : "Continuous"}
                   </button>
 
                   <button
                     type="button"
-                    id="btn-open-chapters-inline"
-                    onClick={() => setViewTab("chapters")}
+                    id="btn-audible-sleep"
+                    onClick={() => setShowSleepPicker((s) => !s)}
                     className="btn-ghost"
-                    style={{ fontSize: "0.8rem" }}
+                    style={{
+                      fontSize: "0.76rem",
+                      justifyContent: "center",
+                      padding: "8px 6px",
+                      color: sleepTimer !== "off" ? "var(--crimson-deep)" : undefined,
+                      fontWeight: sleepTimer !== "off" ? 700 : undefined,
+                    }}
                   >
-                    All Chapters →
+                    <Moon size={13} />
+                    {sleepLabel}
+                  </button>
+
+                  <button
+                    type="button"
+                    id="btn-audible-queue-add"
+                    onClick={() => addToQueue(item.id)}
+                    className="btn-ghost"
+                    style={{ fontSize: "0.76rem", justifyContent: "center", padding: "8px 6px" }}
+                  >
+                    <ListPlus size={14} />
+                    + Queue
+                  </button>
+
+                  <button
+                    type="button"
+                    id="btn-audible-note-toggle"
+                    onClick={() => setShowNoteBox((s) => !s)}
+                    className="btn-ghost"
+                    style={{
+                      fontSize: "0.76rem",
+                      justifyContent: "center",
+                      padding: "8px 6px",
+                      color: existingNote ? "var(--gold)" : undefined,
+                    }}
+                  >
+                    <StickyNote size={13} />
+                    {existingNote ? "Note ✓" : "Note"}
                   </button>
                 </div>
+
+                {/* Sleep Timer Picker Strip */}
+                {showSleepPicker && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                      flexWrap: "wrap",
+                      padding: "10px 12px",
+                      borderRadius: 14,
+                      background: "var(--surface-tint)",
+                      border: "1px solid var(--hair-strong)",
+                      marginBottom: 18,
+                    }}
+                  >
+                    <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--mute)", marginRight: 4 }}>
+                      SLEEP TIMER:
+                    </span>
+                    {SLEEP_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`chip ${sleepTimer === opt.id ? "active" : ""}`}
+                        style={{ padding: "5px 11px", fontSize: "0.74rem" }}
+                        onClick={() => {
+                          setSleepTimer(opt.id);
+                          setShowSleepPicker(false);
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </>
             )}
 
-            {/* Meaning Panel (clean separate contrast) */}
-            <div className="meaning-panel" style={{ marginBottom: 18 }}>
+            {/* Personal Chapter Note (Audible Clip/Note) */}
+            {showNoteBox && (
+              <div
+                className="card-flat"
+                style={{ marginBottom: 18, padding: "14px 16px" }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 8,
+                  }}
+                >
+                  <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 700 }}>
+                    PERSONAL CHAPTER NOTE · #{item.id}
+                  </span>
+                  <span style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
+                    Auto-saved privately
+                  </span>
+                </div>
+                <textarea
+                  id="textarea-chapter-note"
+                  rows={3}
+                  value={existingNote}
+                  onChange={(e) => setNote(item.id, e.target.value)}
+                  placeholder={
+                    lang === "hi"
+                      ? "इस नाम पर अपना व्यक्तिगत भाव, प्रार्थना या अनुभव लिखें..."
+                      : "Write a personal reflection, prayer, or contemplation note for this name..."
+                  }
+                  style={{
+                    width: "100%",
+                    borderRadius: 12,
+                    border: "1px solid var(--hair-strong)",
+                    background: "var(--surface-solid)",
+                    color: "var(--ink)",
+                    padding: "10px 12px",
+                    fontSize: "0.9rem",
+                    lineHeight: 1.6,
+                    resize: "vertical",
+                    outline: "none",
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Meaning Panel (Noto Sans Devanagari — clean contrast separation) */}
+            <div className="meaning-panel" style={{ marginBottom: 14 }}>
               <div className="label-pill-meaning">
                 {lang === "hi" ? "अर्थ · MEANING" : "MEANING"}
               </div>
@@ -608,7 +750,7 @@ export function NameDetailSheet() {
                 className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`}
                 style={{
                   margin: 0,
-                  fontSize: "calc(1.1rem * var(--font-scale))",
+                  fontSize: "calc(1.08rem * var(--font-scale))",
                   lineHeight: 1.9,
                   color: "var(--ink)",
                   fontWeight: 500,
@@ -618,7 +760,47 @@ export function NameDetailSheet() {
               </p>
             </div>
 
-            {/* Collapsible Full Shloka Panel */}
+            {/* Contemplation Tip ("पाठ के समय ध्यान" — from verified Bhaskararaya chunks) */}
+            {item.dhyanaTipHi && (
+              <div
+                style={{
+                  borderLeft: "3px solid var(--crimson)",
+                  background: "var(--surface-tint)",
+                  borderRadius: "0 16px 16px 0",
+                  padding: "12px 16px",
+                  marginBottom: 18,
+                }}
+              >
+                <div
+                  className="font-mono-label"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    fontSize: "0.68rem",
+                    color: "var(--crimson-deep)",
+                    fontWeight: 700,
+                    marginBottom: 4,
+                  }}
+                >
+                  <Sparkles size={12} />
+                  {lang === "hi" ? "पाठ के समय ध्यान" : "CONTEMPLATION CUE (HINDI)"}
+                </div>
+                <p
+                  className="font-dev"
+                  style={{
+                    margin: 0,
+                    fontSize: "calc(0.95rem * var(--font-scale))",
+                    lineHeight: 1.75,
+                    color: "var(--ink-2)",
+                  }}
+                >
+                  {item.dhyanaTipHi}
+                </p>
+              </div>
+            )}
+
+            {/* Collapsible Full Shloka Panel (Tiro Devanagari Hindi Serif) */}
             {shloka && (
               <div>
                 <button
@@ -657,7 +839,17 @@ export function NameDetailSheet() {
                     >
                       {renderHighlightedShloka(shloka.sanskrit, item.sanskrit)}
                     </p>
-                    <p style={{ whiteSpace: "pre-line", fontSize: "0.82rem", lineHeight: 1.64, color: "var(--mute)", margin: 0, textAlign: "center", fontStyle: "italic" }}>
+                    <p
+                      style={{
+                        whiteSpace: "pre-line",
+                        fontSize: "0.82rem",
+                        lineHeight: 1.64,
+                        color: "var(--mute)",
+                        margin: 0,
+                        textAlign: "center",
+                        fontStyle: "italic",
+                      }}
+                    >
                       {shloka.iast}
                     </p>
                   </div>
@@ -676,7 +868,7 @@ export function NameDetailSheet() {
           style={{
             flex: 1,
             overflowY: "auto",
-            padding: "12px 18px 120px",
+            padding: "12px 16px 120px",
           }}
         >
           <div style={{ maxWidth: 680, margin: "0 auto" }}>
@@ -718,7 +910,7 @@ export function NameDetailSheet() {
                 const isSelected = n.id === item.id;
                 const isPlayingRow = currentTrack?.nameId === n.id && isPlaying;
                 const hasVid = isVideoAvailableForName(n);
-                const hasAud = hasBundledAudioHi(n.id);
+                const hasAud = isCdnConfigured() || hasBundledAudioHi(n.id);
                 return (
                   <button
                     key={n.id}
@@ -774,7 +966,7 @@ export function NameDetailSheet() {
             </div>
           </div>
 
-          {/* Sticky Audible-style bar showing selected chapter — tap to open its Player & Meaning without losing list position */}
+          {/* Sticky Audible-style bar showing selected chapter */}
           <div
             style={{
               position: "fixed",
@@ -801,22 +993,40 @@ export function NameDetailSheet() {
                 gap: 12,
                 padding: "13px 18px",
                 borderRadius: 18,
-                border: "1.5px solid var(--gold)",
+                border: "1px solid var(--gold)",
                 background: "var(--surface-solid)",
                 color: "var(--ink)",
                 boxShadow: "var(--shadow-float)",
                 cursor: "pointer",
+                textAlign: "left",
               }}
             >
-              <div style={{ textAlign: "left", minWidth: 0 }}>
+              <div style={{ minWidth: 0 }}>
                 <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "var(--gold)", fontWeight: 700 }}>
                   SELECTED · CHAPTER #{item.id}
                 </div>
-                <div className="font-sacred verse-ink" style={{ fontSize: "1.05rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <div
+                  className="font-sacred"
+                  style={{
+                    fontSize: "1.06rem",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
                   {item.sanskrit}
                 </div>
               </div>
-              <span className="btn-primary" style={{ padding: "8px 14px", fontSize: "0.8rem", flexShrink: 0 }}>
+              <span
+                className="font-mono-label"
+                style={{
+                  fontSize: "0.78rem",
+                  fontWeight: 700,
+                  color: "var(--crimson-deep)",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 Open Player →
               </span>
             </button>

@@ -1,7 +1,8 @@
 "use client";
 
-import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
+import { ListMusic, Moon, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
+import { formatSeconds } from "@/lib/audio";
 
 export function MiniPlayer() {
   const {
@@ -10,6 +11,9 @@ export function MiniPlayer() {
     currentTime,
     duration,
     isPreviewMode,
+    queue,
+    sleepTimer,
+    sleepRemainingSec,
     togglePlayPause,
     playNext,
     playPrev,
@@ -22,7 +26,7 @@ export function MiniPlayer() {
   const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <div className="mini-player" role="region" aria-label="Audio Player">
+    <div className="mini-player" role="region" aria-label="Now Playing">
       <div className="mini-player-inner">
         <div className="mini-progress-track">
           <div className="mini-progress-bar" style={{ width: `${pct}%` }} />
@@ -32,8 +36,8 @@ export function MiniPlayer() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "9px 12px 9px 16px",
-            gap: 10,
+            padding: "9px 10px 9px 14px",
+            gap: 8,
           }}
         >
           <button
@@ -53,31 +57,49 @@ export function MiniPlayer() {
             <div
               className="font-sacred"
               style={{
-                fontSize: "0.95rem",
+                fontSize: "0.94rem",
                 color: "var(--ink)",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 lineHeight: 1.25,
+                fontWeight: 700,
               }}
             >
               {currentTrack.title}
             </div>
             <div
               style={{
-                fontSize: "0.72rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: "0.71rem",
                 color: "var(--mute)",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
               }}
             >
-              {currentTrack.subtitle}
-              {isPreviewMode ? " · Preview" : " · Original Audio"}
+              <span>
+                {currentTrack.subtitle}
+                {isPreviewMode ? " · Preview" : ""}
+              </span>
+              {queue.length > 0 && (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--gold)", fontWeight: 700 }}>
+                  <ListMusic size={11} />
+                  {queue.length}
+                </span>
+              )}
+              {sleepTimer !== "off" && (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--crimson-deep)", fontWeight: 700 }}>
+                  <Moon size={11} />
+                  {sleepTimer === "chapter" ? "1 Ch" : sleepRemainingSec !== null ? formatSeconds(sleepRemainingSec) : `${sleepTimer}m`}
+                </span>
+              )}
             </div>
           </button>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 3, flexShrink: 0 }}>
             {currentTrack.nameId && (
               <button
                 type="button"
@@ -93,13 +115,18 @@ export function MiniPlayer() {
             <button
               type="button"
               id="btn-mini-play-pause"
-              className="mini-play-btn"
+              className={isPlaying ? "btn-pause-saffron" : "mini-play-btn"}
+              style={
+                isPlaying
+                  ? { width: 36, height: 36, padding: 0, borderRadius: "50%" }
+                  : undefined
+              }
               onClick={togglePlayPause}
               aria-label={isPlaying ? "Pause" : "Play"}
             >
               {isPlaying ? <Pause size={16} /> : <Play size={16} style={{ marginLeft: 1 }} />}
             </button>
-            {currentTrack.nameId && (
+            {(currentTrack.nameId || queue.length > 0) && (
               <button
                 type="button"
                 className="icon-btn"
@@ -114,7 +141,7 @@ export function MiniPlayer() {
             <button
               type="button"
               className="icon-btn"
-              style={{ width: 30, height: 30, border: "none", background: "transparent" }}
+              style={{ width: 28, height: 28, border: "none", background: "transparent" }}
               onClick={closePlayer}
               aria-label="Close player"
               id="btn-mini-close"

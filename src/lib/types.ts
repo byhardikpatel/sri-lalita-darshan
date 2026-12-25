@@ -2,6 +2,7 @@ export type Language = "hi" | "en";
 export type ThemeMode = "light" | "dark";
 export type TabId = "home" | "names" | "dhyana" | "progress";
 export type NameTheme = "param" | "form" | "peace" | "chakra";
+export type SleepTimerOption = "off" | "5" | "15" | "30" | "chapter";
 
 export interface LalitaName {
   id: number;
@@ -11,6 +12,7 @@ export interface LalitaName {
   iast: string;
   plain: string;
   hindiMeaning: string;
+  dhyanaTipHi?: string;
   englishMeaning: string;
   archanaMantra?: string;
   meaningVerified?: boolean;
@@ -55,9 +57,11 @@ export interface PrayerItem {
   titleEn: string;
   sanskrit: string;
   iast?: string;
+  hindiMeaning?: string;
   english: string;
   audioHi: string;
   audioEn: string;
+  category?: "morning" | "evening" | "stotra";
 }
 
 export interface DhyanaData {
@@ -105,13 +109,26 @@ export interface AudioTrack {
   durationHintSec?: number;
 }
 
+export interface CustomPlaylist {
+  id: string;
+  name: string;
+  nameIds: number[];
+  createdAt: number;
+}
+
 export interface PersistedState {
   lastReadId: number;
   dailyBatchSize: 10 | 25;
   completedIds: number[];
   bookmarks: number[];
+  recentlyPlayed: number[];
+  notes: Record<string, string>;
+  streakDays: number;
+  lastPracticeDate: string;
+  customPlaylists: CustomPlaylist[];
   lang: Language;
   theme: ThemeMode;
   fontScale: number;
   playbackRate: number;
+  updatedAt?: number;
 }

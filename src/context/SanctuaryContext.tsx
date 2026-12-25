@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import type { User } from "firebase/auth";
 import {
   DHYANA_DATA,
   NAMES_DATA,
@@ -16,17 +17,52 @@ import {
 import {
   DEFAULT_STATE,
   loadPersistedState,
+  mergeSanctuaryStates,
   savePersistedState,
 } from "@/lib/storage";
 import { hasBundledAudioHi, isCdnConfigured, resolveAudioUrl } from "@/lib/audio";
+import {
+  isFirebaseConfigured,
+  loadCloudSyncState,
+  saveCloudSyncState,
+  signInWithGoogleOptional,
+  signOutOptional,
+  subscribeAuth,
+} from "@/lib/firebase";
 import { tanpura } from "@/lib/tanpura";
 import type {
   AudioTrack,
+  CustomPlaylist,
   Language,
   PersistedState,
+  SleepTimerOption,
   TabId,
   ThemeMode,
 } from "@/lib/types";
+
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getYesterdayIso(): string {
+  const d = new Date(Date.now() - 86400000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function computeStreakUpdate(prev: PersistedState): { streakDays: number; lastPracticeDate: string } {
+  const today = getTodayIso();
+  if (prev.lastPracticeDate === today) {
+    return { streakDays: Math.max(1, prev.streakDays), lastPracticeDate: today };
+  }
+  if (prev.lastPracticeDate === getYesterdayIso()) {
+    return { streakDays: prev.streakDays + 1, lastPracticeDate: today };
+  }
+  return { streakDays: 1, lastPracticeDate: today };
+}
 
 interface SanctuaryContextValue {
   hydrated: boolean;
@@ -46,6 +82,15 @@ interface SanctuaryContextValue {
   markVisited: (id: number) => void;
   bookmarks: number[];
   toggleBookmark: (id: number) => void;
+  recentlyPlayed: number[];
+  notes: Record<string, string>;
+  setNote: (id: number, text: string) => void;
+  streakDays: number;
+  customPlaylists: CustomPlaylist[];
+  createPlaylist: (name: string, nameIds: number[]) => void;
+  deletePlaylist: (id: string) => void;
+  addNameToPlaylist: (playlistId: string, nameId: number) => void;
+  playPlaylist: (nameIds: number[]) => void;
   selectedNameId: number | null;
   openNameDetail: (id: number) => void;
   closeNameDetail: () => void;
@@ -60,7 +105,7 @@ interface SanctuaryContextValue {
   playNameSanskrit: (id: number) => void;
   playNameMeaning: (id: number) => void;
   playFromHere: (startId: number) => void;
-  playDhyanaAudio: (kind: "keshadi" | "lahari" | "chanchal-man" | "soundarya-27") => void;
+  playDhyanaAudio: (kind: string) => void;
   togglePlayPause: () => void;
   playNext: () => void;
   playPrev: () => void;
@@ -68,6 +113,14 @@ interface SanctuaryContextValue {
   skipBy: (deltaSec: number) => void;
   pauseMainAudio: () => void;
   closePlayer: () => void;
+  // Spotify-grade Queue & Sleep Timer
+  queue: number[];
+  addToQueue: (id: number) => void;
+  removeFromQueue: (idx: number) => void;
+  clearQueue: () => void;
+  sleepTimer: SleepTimerOption;
+  sleepRemainingSec: number | null;
+  setSleepTimer: (opt: SleepTimerOption) => void;
   // Focus + Tanpura
   focusOpen: boolean;
   setFocusOpen: (open: boolean) => void;
@@ -75,7 +128,13 @@ interface SanctuaryContextValue {
   toggleTanpura: () => void;
   tanpuraVolume: number;
   setTanpuraVolume: (v: number) => void;
-  // Optional deep link to jump directly to a name in names view
+  // Optional Firebase Cloud Sync (100% optional, zero login wall)
+  firebaseReady: boolean;
+  cloudUser: { uid: string; email: string | null; displayName: string | null } | null;
+  cloudSyncStatus: "idle" | "syncing" | "synced" | "error";
+  signInForSync: () => Promise<void>;
+  signOutForSync: () => Promise<void>;
+  // Notice toast
   jumpNotice: string | null;
 }
 
@@ -105,13 +164,28 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [tanpuraVolume, setTanpuraVolumeState] = useState(0.08);
   const [jumpNotice, setJumpNotice] = useState<string | null>(null);
 
+  // Up Next Queue & Sleep Timer
+  const [queue, setQueue] = useState<number[]>([]);
+  const [sleepTimer, setSleepTimerState] = useState<SleepTimerOption>("off");
+  const [sleepRemainingSec, setSleepRemainingSec] = useState<number | null>(null);
+
+  // Optional Firebase Sync State
+  const firebaseReady = isFirebaseConfigured();
+  const [cloudUser, setCloudUser] = useState<{ uid: string; email: string | null; displayName: string | null } | null>(null);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<"idle" | "syncing" | "synced" | "error">("idle");
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
   const previewTimerRef = useRef<number | null>(null);
   const trackRef = useRef<AudioTrack | null>(null);
   const langRef = useRef<Language>("hi");
+  const queueRef = useRef<number[]>([]);
+  const sleepTimerRef = useRef<SleepTimerOption>("off");
   const playNextRef = useRef<() => void>(() => {});
   const playPrevRef = useRef<() => void>(() => {});
+  const skipByRef = useRef<(d: number) => void>(() => {});
+  const seekToRef = useRef<(s: number) => void>(() => {});
+  const cloudSyncDebounceRef = useRef<number | null>(null);
 
   useEffect(() => {
     trackRef.current = currentTrack;
@@ -120,6 +194,14 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     langRef.current = persisted.lang;
   }, [persisted.lang]);
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
+
+  useEffect(() => {
+    sleepTimerRef.current = sleepTimer;
+  }, [sleepTimer]);
 
   // Load persisted settings on mount & register Service Worker
   useEffect(() => {
@@ -134,18 +216,59 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Persist changes
+  // Persist changes locally + optional debounced cloud sync
   useEffect(() => {
     if (!hydrated) return;
     savePersistedState(persisted);
     document.documentElement.setAttribute("data-theme", persisted.theme);
     document.documentElement.style.setProperty("--font-scale", String(persisted.fontScale));
-  }, [persisted, hydrated]);
+
+    if (cloudUser?.uid) {
+      if (cloudSyncDebounceRef.current) window.clearTimeout(cloudSyncDebounceRef.current);
+      cloudSyncDebounceRef.current = window.setTimeout(() => {
+        setCloudSyncStatus("syncing");
+        saveCloudSyncState(cloudUser.uid, persisted).then((ok) => {
+          setCloudSyncStatus(ok ? "synced" : "error");
+        });
+      }, 1500);
+    }
+  }, [persisted, hydrated, cloudUser]);
+
+  // Subscribe to optional Firebase Auth (never blocks or forces login)
+  useEffect(() => {
+    if (!firebaseReady) return;
+    const unsub = subscribeAuth(async (user: User | null) => {
+      if (!user) {
+        setCloudUser(null);
+        setCloudSyncStatus("idle");
+        return;
+      }
+      setCloudUser({ uid: user.uid, email: user.email, displayName: user.displayName });
+      setCloudSyncStatus("syncing");
+      const remote = await loadCloudSyncState(user.uid);
+      if (remote) {
+        setPersisted((local) => {
+          const merged = mergeSanctuaryStates(local, remote);
+          savePersistedState(merged);
+          saveCloudSyncState(user.uid, merged).catch(() => {});
+          return merged;
+        });
+      } else {
+        setPersisted((local) => {
+          saveCloudSyncState(user.uid, local).catch(() => {});
+          return local;
+        });
+      }
+      setCloudSyncStatus("synced");
+    });
+    return unsub;
+  }, [firebaseReady]);
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (previewTimerRef.current) window.clearInterval(previewTimerRef.current);
+      if (cloudSyncDebounceRef.current) window.clearTimeout(cloudSyncDebounceRef.current);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -170,40 +293,105 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     }, 3000);
   }, []);
 
-  const updateMediaSession = useCallback((track: AudioTrack, playing: boolean) => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: track.title,
-        artist: track.subtitle || "Sri Lalita Darshan",
-        album: "Sri Lalita Sahasranama",
-        artwork: [
-          { src: "/images/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/images/icon-512.png", sizes: "512x512", type: "image/png" },
-        ],
-      });
-      navigator.mediaSession.playbackState = playing ? "playing" : "paused";
-      navigator.mediaSession.setActionHandler("play", () => {
-        audioRef.current?.play().catch(() => {});
-        setIsPlaying(true);
-      });
-      navigator.mediaSession.setActionHandler("pause", () => {
-        audioRef.current?.pause();
-        stopPreviewTimer();
-        setIsPlaying(false);
-      });
-      navigator.mediaSession.setActionHandler("nexttrack", () => playNextRef.current());
-      navigator.mediaSession.setActionHandler("previoustrack", () => playPrevRef.current());
-    } catch {
-      // Ignore on unsupported browsers
+  // Sleep timer countdown
+  useEffect(() => {
+    if (sleepTimer === "off" || sleepTimer === "chapter") {
+      setSleepRemainingSec(null);
+      return;
     }
-  }, [stopPreviewTimer]);
+    const total = Number(sleepTimer) * 60;
+    setSleepRemainingSec(total);
+    const id = window.setInterval(() => {
+      setSleepRemainingSec((prev) => {
+        if (prev === null) return null;
+        if (prev <= 1) {
+          window.clearInterval(id);
+          audioRef.current?.pause();
+          stopPreviewTimer();
+          setIsPlaying(false);
+          setSleepTimerState("off");
+          showNotice("Sleep timer ended — audio paused peacefully");
+          return null;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [sleepTimer, stopPreviewTimer, showNotice]);
+
+  const setSleepTimer = useCallback(
+    (opt: SleepTimerOption) => {
+      setSleepTimerState(opt);
+      if (opt === "off") showNotice("Sleep timer turned off");
+      else if (opt === "chapter") showNotice("Will pause after this chapter");
+      else showNotice(`Sleep timer set for ${opt} min`);
+    },
+    [showNotice]
+  );
+
+  const updateMediaSession = useCallback(
+    (track: AudioTrack, playing: boolean) => {
+      if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.subtitle || "Sri Lalita Darshan",
+          album: "Sri Lalita Sahasranama",
+          artwork: [
+            { src: "/images/icon-192.png", sizes: "192x192", type: "image/png" },
+            { src: "/images/icon-512.png", sizes: "512x512", type: "image/png" },
+          ],
+        });
+        navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+        navigator.mediaSession.setActionHandler("play", () => {
+          audioRef.current?.play().catch(() => {});
+          setIsPlaying(true);
+        });
+        navigator.mediaSession.setActionHandler("pause", () => {
+          audioRef.current?.pause();
+          stopPreviewTimer();
+          setIsPlaying(false);
+        });
+        navigator.mediaSession.setActionHandler("nexttrack", () => playNextRef.current());
+        navigator.mediaSession.setActionHandler("previoustrack", () => playPrevRef.current());
+        navigator.mediaSession.setActionHandler("seekbackward", (d) =>
+          skipByRef.current(-(d.seekOffset || 10))
+        );
+        navigator.mediaSession.setActionHandler("seekforward", (d) =>
+          skipByRef.current(d.seekOffset || 10)
+        );
+        navigator.mediaSession.setActionHandler("seekto", (d) => {
+          if (typeof d.seekTime === "number") seekToRef.current(d.seekTime);
+        });
+      } catch {
+        // Ignore on unsupported browsers
+      }
+    },
+    [stopPreviewTimer]
+  );
+
+  const recordRecentlyPlayed = useCallback((nameId?: number) => {
+    if (!nameId) return;
+    setPersisted((prev) => {
+      const nextRecent = [nameId, ...prev.recentlyPlayed.filter((x) => x !== nameId)].slice(0, 16);
+      const streak = computeStreakUpdate(prev);
+      return {
+        ...prev,
+        lastReadId: nameId,
+        recentlyPlayed: nextRecent,
+        streakDays: streak.streakDays,
+        lastPracticeDate: streak.lastPracticeDate,
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
 
   const startTrack = useCallback(
     (track: AudioTrack) => {
       stopPreviewTimer();
       setCurrentTrack(track);
       setCurrentTime(0);
+      if (track.nameId) recordRecentlyPlayed(track.nameId);
 
       const url = resolveAudioUrl(track.src);
       if (url && audioRef.current) {
@@ -215,16 +403,17 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
           .then(() => {
             setIsPlaying(true);
             updateMediaSession(track, true);
-            // Warm the next track in the background for smooth lock-screen transitions
-            if (track.continuous && track.nameId && preloadAudioRef.current) {
-              const idx = NAMES_DATA.findIndex((n) => n.id === track.nameId);
-              const nextItem = NAMES_DATA[idx + 1];
+            // Preload next queued or sequential track for smooth lock-screen transitions
+            if (track.continuous && preloadAudioRef.current) {
+              const nextId =
+                queueRef.current.length > 0
+                  ? queueRef.current[0]
+                  : track.nameId
+                  ? (track.nameId % NAMES_DATA.length) + 1
+                  : null;
+              const nextItem = nextId ? getNameById(nextId) : undefined;
               if (nextItem) {
-                const nextRawSrc =
-                  langRef.current === "hi" || hasBundledAudioHi(nextItem.id)
-                    ? nextItem.audio.hi
-                    : nextItem.audio.en;
-                const nextUrl = resolveAudioUrl(nextRawSrc);
+                const nextUrl = resolveAudioUrl(nextItem.audio.hi);
                 if (nextUrl) {
                   preloadAudioRef.current.src = nextUrl;
                   preloadAudioRef.current.load();
@@ -233,7 +422,6 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
             }
           })
           .catch(() => {
-            // Fallback gracefully to gentle preview timer if CDN file missing
             setIsPreviewMode(true);
             const fallbackDur = track.durationHintSec ?? 12;
             setDuration(fallbackDur);
@@ -243,7 +431,10 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
               setCurrentTime((prev) => {
                 if (prev + 0.5 >= fallbackDur) {
                   stopPreviewTimer();
-                  if (track.continuous && track.nameId) {
+                  if (sleepTimerRef.current === "chapter") {
+                    setSleepTimerState("off");
+                    setIsPlaying(false);
+                  } else if (track.continuous && (track.nameId || queueRef.current.length > 0)) {
                     playNextRef.current();
                   } else {
                     setIsPlaying(false);
@@ -255,7 +446,6 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
             }, 500);
           });
       } else {
-        // Honest preview mode until Cloudflare R2 NEXT_PUBLIC_AUDIO_BASE_URL is configured
         setIsPreviewMode(true);
         const fallbackDur = track.durationHintSec ?? 10;
         setDuration(fallbackDur);
@@ -275,7 +465,10 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
           setCurrentTime((prev) => {
             if (prev + 0.25 >= fallbackDur) {
               stopPreviewTimer();
-              if (track.continuous && track.nameId) {
+              if (sleepTimerRef.current === "chapter") {
+                setSleepTimerState("off");
+                setIsPlaying(false);
+              } else if (track.continuous && (track.nameId || queueRef.current.length > 0)) {
                 window.setTimeout(() => playNextRef.current(), 250);
               } else {
                 setIsPlaying(false);
@@ -287,40 +480,103 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         }, 250);
       }
     },
-    [persisted.playbackRate, stopPreviewTimer, updateMediaSession]
+    [persisted.playbackRate, recordRecentlyPlayed, stopPreviewTimer, updateMediaSession]
   );
 
   const markVisited = useCallback((id: number) => {
     setPersisted((prev) => ({
       ...prev,
       lastReadId: id,
+      updatedAt: Date.now(),
     }));
   }, []);
 
   const toggleCompleted = useCallback((id: number) => {
     setPersisted((prev) => {
       const exists = prev.completedIds.includes(id);
+      const streak = !exists ? computeStreakUpdate(prev) : { streakDays: prev.streakDays, lastPracticeDate: prev.lastPracticeDate };
       return {
         ...prev,
         completedIds: exists
           ? prev.completedIds.filter((x) => x !== id)
           : [...prev.completedIds, id].sort((a, b) => a - b),
+        streakDays: streak.streakDays,
+        lastPracticeDate: streak.lastPracticeDate,
+        updatedAt: Date.now(),
       };
     });
   }, []);
 
-  const toggleBookmark = useCallback((id: number) => {
+  const toggleBookmark = useCallback(
+    (id: number) => {
+      setPersisted((prev) => {
+        const exists = prev.bookmarks.includes(id);
+        showNotice(exists ? "Removed from bookmarks" : "Saved to bookmarks");
+        return {
+          ...prev,
+          bookmarks: exists
+            ? prev.bookmarks.filter((x) => x !== id)
+            : [...prev.bookmarks, id].sort((a, b) => a - b),
+          updatedAt: Date.now(),
+        };
+      });
+    },
+    [showNotice]
+  );
+
+  const setNote = useCallback((id: number, text: string) => {
     setPersisted((prev) => {
-      const exists = prev.bookmarks.includes(id);
-      showNotice(exists ? "Removed from bookmarks" : "Saved to bookmarks");
-      return {
-        ...prev,
-        bookmarks: exists
-          ? prev.bookmarks.filter((x) => x !== id)
-          : [...prev.bookmarks, id].sort((a, b) => a - b),
-      };
+      const nextNotes = { ...prev.notes };
+      const clean = text.trim();
+      if (clean) nextNotes[String(id)] = text.slice(0, 1200);
+      else delete nextNotes[String(id)];
+      return { ...prev, notes: nextNotes, updatedAt: Date.now() };
     });
-  }, [showNotice]);
+  }, []);
+
+  const createPlaylist = useCallback(
+    (name: string, nameIds: number[]) => {
+      const cleanName = name.trim().slice(0, 60);
+      if (!cleanName) return;
+      const pl: CustomPlaylist = {
+        id: `pl-${Date.now()}`,
+        name: cleanName,
+        nameIds: Array.from(new Set(nameIds)).slice(0, 100),
+        createdAt: Date.now(),
+      };
+      setPersisted((prev) => ({
+        ...prev,
+        customPlaylists: [pl, ...prev.customPlaylists].slice(0, 20),
+        updatedAt: Date.now(),
+      }));
+      showNotice(`Created playlist "${cleanName}"`);
+    },
+    [showNotice]
+  );
+
+  const deletePlaylist = useCallback((id: string) => {
+    setPersisted((prev) => ({
+      ...prev,
+      customPlaylists: prev.customPlaylists.filter((p) => p.id !== id),
+      updatedAt: Date.now(),
+    }));
+  }, []);
+
+  const addNameToPlaylist = useCallback(
+    (playlistId: string, nameId: number) => {
+      setPersisted((prev) => ({
+        ...prev,
+        customPlaylists: prev.customPlaylists.map((p) =>
+          p.id === playlistId && !p.nameIds.includes(nameId)
+            ? { ...p, nameIds: [...p.nameIds, nameId] }
+            : p
+        ),
+        updatedAt: Date.now(),
+      }));
+      showNotice("Added to playlist");
+    },
+    [showNotice]
+  );
 
   const openNameDetail = useCallback(
     (id: number) => {
@@ -339,8 +595,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       const item = getNameById(id);
       if (!item) return;
       markVisited(id);
-      // Until dedicated Sanskrit-only clips are added, play the real Orus MP3 for Names 1-50 (it begins by chanting the exact Sanskrit name)
-      const useRealOrus = !isCdnConfigured() && hasBundledAudioHi(id);
+      const useRealOrus = isCdnConfigured() || hasBundledAudioHi(id);
       startTrack({
         id: useRealOrus ? `hi-orus-${id}` : `sa-${id}`,
         kind: "name-sa",
@@ -362,7 +617,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       if (!item) return;
       markVisited(id);
       const isHi = langRef.current === "hi";
-      const useRealOrus = hasBundledAudioHi(id) && (isHi || !isCdnConfigured());
+      // All 1,000 Orus Hindi MP3s live on Cloudflare R2; play original Orus Hindi audio cleanly in both languages
+      const useRealOrus = isCdnConfigured() || hasBundledAudioHi(id);
       startTrack({
         id: `meaning-${langRef.current}-${id}`,
         kind: "name-meaning",
@@ -375,7 +631,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
           : isHi
           ? "Hindi Meaning"
           : "English Meaning",
-        src: isHi || useRealOrus ? item.audio.hi : item.audio.en,
+        src: useRealOrus ? item.audio.hi : isHi ? item.audio.hi : item.audio.en,
         fallbackText: isHi ? item.hindiMeaning : item.englishMeaning,
         fallbackLang: isHi ? "hi-IN" : "en-IN",
         durationHintSec: 12,
@@ -390,18 +646,14 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       if (!item) return;
       markVisited(startId);
       const isHi = langRef.current === "hi";
-      const useRealOrus = hasBundledAudioHi(startId) && (isHi || !isCdnConfigured());
+      const useRealOrus = isCdnConfigured() || hasBundledAudioHi(startId);
       startTrack({
         id: `stream-${langRef.current}-${startId}`,
         kind: "name-meaning",
         nameId: startId,
         title: `${item.id}. ${item.sanskrit}`,
-        subtitle: useRealOrus
-          ? "Continuous · Hindi"
-          : isHi
-          ? "Continuous · Hindi"
-          : "Continuous · English",
-        src: isHi || useRealOrus ? item.audio.hi : item.audio.en,
+        subtitle: "Continuous · Original Audio",
+        src: useRealOrus ? item.audio.hi : isHi ? item.audio.hi : item.audio.en,
         fallbackText: `${item.sanskrit}. ${isHi ? item.hindiMeaning : item.englishMeaning}`,
         fallbackLang: isHi ? "hi-IN" : "en-IN",
         continuous: true,
@@ -411,17 +663,45 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     [markVisited, startTrack]
   );
 
+  const playPlaylist = useCallback(
+    (nameIds: number[]) => {
+      if (!nameIds.length) return;
+      const [first, ...rest] = nameIds;
+      setQueue(rest);
+      playFromHere(first);
+      showNotice(`Playing ${nameIds.length} chapters`);
+    },
+    [playFromHere, showNotice]
+  );
+
+  const addToQueue = useCallback(
+    (id: number) => {
+      setQueue((prev) => [...prev, id]);
+      const nm = getNameById(id);
+      showNotice(nm ? `Added #${nm.id} ${nm.sanskrit} to Up Next` : "Added to Up Next");
+    },
+    [showNotice]
+  );
+
+  const removeFromQueue = useCallback((idx: number) => {
+    setQueue((prev) => prev.filter((_, i) => i !== idx));
+  }, []);
+
+  const clearQueue = useCallback(() => {
+    setQueue([]);
+    showNotice("Up Next queue cleared");
+  }, [showNotice]);
+
   const playDhyanaAudio = useCallback(
-    (kind: "keshadi" | "lahari" | "chanchal-man" | "soundarya-27") => {
+    (kind: string) => {
       const isHi = langRef.current === "hi";
       if (kind === "keshadi") {
-        const useRealKeshadi = isHi || !isCdnConfigured();
         startTrack({
           id: `dhyana-keshadi-${langRef.current}`,
           kind: "dhyana",
           title: DHYANA_DATA.keshadiPada.titleEn,
-          subtitle: useRealKeshadi ? "Original Pratah Dhyana Audio" : "Guided Dhyana • English",
-          src: useRealKeshadi ? DHYANA_DATA.keshadiPada.audioHi : DHYANA_DATA.keshadiPada.audioEn,
+          subtitle: "Original Pratah Dhyana Audio",
+          src: DHYANA_DATA.keshadiPada.audioHi,
           fallbackText: isHi
             ? DHYANA_DATA.keshadiPada.openingVerse.meaningHi
             : DHYANA_DATA.keshadiPada.openingVerse.meaningEn,
@@ -452,7 +732,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
           title: prayer.titleEn,
           subtitle: isHi ? "Prayer • Hindi" : "Prayer • English",
           src: isHi ? prayer.audioHi : prayer.audioEn,
-          fallbackText: isHi ? prayer.sanskrit : prayer.english,
+          fallbackText: isHi ? prayer.hindiMeaning || prayer.sanskrit : prayer.english,
           fallbackLang: isHi ? "hi-IN" : "en-IN",
           durationHintSec: 15,
         });
@@ -463,19 +743,29 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const playNext = useCallback(() => {
     const active = trackRef.current;
-    if (!active?.nameId) return;
-    const idx = NAMES_DATA.findIndex((n) => n.id === active.nameId);
-    const next = NAMES_DATA[idx + 1] ?? NAMES_DATA[0];
-    if (next) {
-      // Mark previous complete softly during continuous flow
+    if (active?.nameId) {
       setPersisted((prev) =>
         prev.completedIds.includes(active.nameId!)
           ? prev
           : {
               ...prev,
               completedIds: [...prev.completedIds, active.nameId!].sort((a, b) => a - b),
+              updatedAt: Date.now(),
             }
       );
+    }
+
+    if (queueRef.current.length > 0) {
+      const [nextQueuedId, ...rest] = queueRef.current;
+      setQueue(rest);
+      playFromHere(nextQueuedId);
+      return;
+    }
+
+    if (!active?.nameId) return;
+    const idx = NAMES_DATA.findIndex((n) => n.id === active.nameId);
+    const next = NAMES_DATA[idx + 1] ?? NAMES_DATA[0];
+    if (next) {
       playFromHere(next.id);
     }
   }, [playFromHere]);
@@ -487,11 +777,6 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     const prev = NAMES_DATA[idx - 1] ?? NAMES_DATA[NAMES_DATA.length - 1];
     if (prev) playFromHere(prev.id);
   }, [playFromHere]);
-
-  useEffect(() => {
-    playNextRef.current = playNext;
-    playPrevRef.current = playPrev;
-  }, [playNext, playPrev]);
 
   const togglePlayPause = useCallback(() => {
     if (!currentTrack) return;
@@ -511,12 +796,13 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const seekTo = useCallback(
     (sec: number) => {
-      setCurrentTime(sec);
+      const clamped = Math.max(0, Math.min(duration, sec));
+      setCurrentTime(clamped);
       if (!isPreviewMode && audioRef.current) {
-        audioRef.current.currentTime = sec;
+        audioRef.current.currentTime = clamped;
       }
     },
-    [isPreviewMode]
+    [duration, isPreviewMode]
   );
 
   const skipBy = useCallback(
@@ -531,6 +817,13 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     },
     [duration, isPreviewMode]
   );
+
+  useEffect(() => {
+    playNextRef.current = playNext;
+    playPrevRef.current = playPrev;
+    skipByRef.current = skipBy;
+    seekToRef.current = seekTo;
+  }, [playNext, playPrev, skipBy, seekTo]);
 
   const pauseMainAudio = useCallback(() => {
     audioRef.current?.pause();
@@ -549,11 +842,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const toggleTanpura = useCallback(() => {
     setTanpuraOn((prev) => {
       const next = !prev;
-      if (next) {
-        tanpura.start(tanpuraVolume);
-      } else {
-        tanpura.stop();
-      }
+      if (next) tanpura.start(tanpuraVolume);
+      else tanpura.stop();
       return next;
     });
   }, [tanpuraVolume]);
@@ -564,33 +854,61 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setPlaybackRate = useCallback((rate: number) => {
-    setPersisted((prev) => ({ ...prev, playbackRate: rate }));
+    setPersisted((prev) => ({ ...prev, playbackRate: rate, updatedAt: Date.now() }));
     if (audioRef.current) audioRef.current.playbackRate = rate;
   }, []);
+
+  const signInForSync = useCallback(async () => {
+    try {
+      setCloudSyncStatus("syncing");
+      await signInWithGoogleOptional();
+      showNotice("Google Sync connected");
+    } catch {
+      setCloudSyncStatus("error");
+      showNotice("Sign-in canceled or unavailable");
+    }
+  }, [showNotice]);
+
+  const signOutForSync = useCallback(async () => {
+    await signOutOptional();
+    setCloudUser(null);
+    setCloudSyncStatus("idle");
+    showNotice("Signed out — local progress remains safe on device");
+  }, [showNotice]);
 
   const value: SanctuaryContextValue = {
     hydrated,
     activeTab,
     setActiveTab,
     lang: persisted.lang,
-    setLang: (lang) => setPersisted((prev) => ({ ...prev, lang })),
+    setLang: (lang) => setPersisted((prev) => ({ ...prev, lang, updatedAt: Date.now() })),
     theme: persisted.theme,
     toggleTheme: () =>
       setPersisted((prev) => ({
         ...prev,
         theme: prev.theme === "light" ? "dark" : "light",
+        updatedAt: Date.now(),
       })),
     fontScale: persisted.fontScale,
-    setFontScale: (v) => setPersisted((prev) => ({ ...prev, fontScale: v })),
+    setFontScale: (v) => setPersisted((prev) => ({ ...prev, fontScale: v, updatedAt: Date.now() })),
     lastReadId: persisted.lastReadId,
     dailyBatchSize: persisted.dailyBatchSize,
     setDailyBatchSize: (dailyBatchSize) =>
-      setPersisted((prev) => ({ ...prev, dailyBatchSize })),
+      setPersisted((prev) => ({ ...prev, dailyBatchSize, updatedAt: Date.now() })),
     completedIds: persisted.completedIds,
     toggleCompleted,
     markVisited,
     bookmarks: persisted.bookmarks,
     toggleBookmark,
+    recentlyPlayed: persisted.recentlyPlayed,
+    notes: persisted.notes,
+    setNote,
+    streakDays: persisted.streakDays,
+    customPlaylists: persisted.customPlaylists,
+    createPlaylist,
+    deletePlaylist,
+    addNameToPlaylist,
+    playPlaylist,
     selectedNameId,
     openNameDetail,
     closeNameDetail,
@@ -612,12 +930,24 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     skipBy,
     pauseMainAudio,
     closePlayer,
+    queue,
+    addToQueue,
+    removeFromQueue,
+    clearQueue,
+    sleepTimer,
+    sleepRemainingSec,
+    setSleepTimer,
     focusOpen,
     setFocusOpen,
     tanpuraOn,
     toggleTanpura,
     tanpuraVolume,
     setTanpuraVolume,
+    firebaseReady,
+    cloudUser,
+    cloudSyncStatus,
+    signInForSync,
+    signOutForSync,
     jumpNotice,
   };
 
@@ -629,11 +959,46 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         preload="none"
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
-          if (Number.isFinite(d) && d > 0) setDuration(d);
+          if (Number.isFinite(d) && d > 0) {
+            setDuration(d);
+            try {
+              if ("mediaSession" in navigator && "setPositionState" in navigator.mediaSession) {
+                navigator.mediaSession.setPositionState({
+                  duration: d,
+                  playbackRate: e.currentTarget.playbackRate || 1,
+                  position: 0,
+                });
+              }
+            } catch {}
+          }
         }}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          setCurrentTime(t);
+          try {
+            const d = e.currentTarget.duration;
+            if (
+              "mediaSession" in navigator &&
+              "setPositionState" in navigator.mediaSession &&
+              Number.isFinite(d) &&
+              d > 0
+            ) {
+              navigator.mediaSession.setPositionState({
+                duration: d,
+                playbackRate: e.currentTarget.playbackRate || 1,
+                position: Math.min(t, d),
+              });
+            }
+          } catch {}
+        }}
         onEnded={() => {
-          if (trackRef.current?.continuous) {
+          if (sleepTimerRef.current === "chapter") {
+            setSleepTimerState("off");
+            setIsPlaying(false);
+            showNotice("Paused at end of chapter");
+            return;
+          }
+          if (trackRef.current?.continuous || queueRef.current.length > 0) {
             playNextRef.current();
           } else {
             setIsPlaying(false);
