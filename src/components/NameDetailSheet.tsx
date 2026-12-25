@@ -19,12 +19,13 @@ import { NAMES_DATA, getNameById, getShlokaById } from "@/lib/data";
 import {
   formatSeconds,
   hasBundledAudioHi,
-  hasBundledVideo,
   isCdnConfigured,
+  isVideoAvailableForName,
   resolveVideoUrl,
 } from "@/lib/audio";
 
-const SPEEDS = [0.75, 1, 1.25];
+const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
+const CENTURY_COUNT = Math.ceil(NAMES_DATA.length / 100);
 
 function renderHighlightedShloka(text: string, target: string) {
   if (!target || !text.includes(target)) {
@@ -72,32 +73,46 @@ export function NameDetailSheet() {
   const [viewTab, setViewTab] = useState<"player" | "chapters">("player");
   const [showShloka, setShowShloka] = useState(true);
   const [mediaMode, setMediaMode] = useState<"audio" | "video">("audio");
-  const [chapterLimit, setChapterLimit] = useState(80);
+  const [centuryIdx, setCenturyIdx] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chaptersScrollRef = useRef<HTMLDivElement | null>(null);
   const activeChapterRef = useRef<HTMLButtonElement | null>(null);
+  const prevTabRef = useRef<"player" | "chapters">("player");
 
   // When switching to a name without video, gently fall back to audio cover — NEVER jump scroll to top!
   useEffect(() => {
-    if (selectedNameId !== null && !hasBundledVideo(selectedNameId) && !isCdnConfigured()) {
-      setMediaMode("audio");
+    if (selectedNameId !== null) {
+      const targetItem = getNameById(selectedNameId);
+      if (targetItem && !isVideoAvailableForName(targetItem)) {
+        setMediaMode("audio");
+      }
+      // Keep user's current century visible if they're already browsing Chapters
+      if (viewTab === "player") {
+        setCenturyIdx(Math.floor((selectedNameId - 1) / 100));
+      }
     }
-    if (selectedNameId !== null && selectedNameId > chapterLimit) {
-      setChapterLimit(Math.min(NAMES_DATA.length, selectedNameId + 40));
-    }
-  }, [selectedNameId, chapterLimit]);
+  }, [selectedNameId, viewTab]);
 
-  // Inside Audible Chapters list, gently center the active row only when opening Chapters tab
+  // Inside Audible Chapters list, center the active row instantaneously ONLY when entering the Chapters tab
   useEffect(() => {
-    if (viewTab === "chapters" && activeChapterRef.current) {
-      activeChapterRef.current.scrollIntoView({ block: "center", behavior: "auto" });
+    if (viewTab === "chapters" && prevTabRef.current !== "chapters") {
+      if (selectedNameId !== null) {
+        setCenturyIdx(Math.floor((selectedNameId - 1) / 100));
+      }
+      window.requestAnimationFrame(() => {
+        activeChapterRef.current?.scrollIntoView({
+          block: "center",
+          behavior: "instant" as ScrollBehavior,
+        });
+      });
     }
-  }, [viewTab]);
+    prevTabRef.current = viewTab;
+  }, [viewTab, selectedNameId]);
 
-  const chapterItems = useMemo(
-    () => NAMES_DATA.slice(0, chapterLimit),
-    [chapterLimit]
-  );
+  const chapterItems = useMemo(() => {
+    const start = centuryIdx * 100;
+    return NAMES_DATA.slice(start, start + 100);
+  }, [centuryIdx]);
 
   if (selectedNameId === null) return null;
 
@@ -107,9 +122,9 @@ export function NameDetailSheet() {
   const shloka = getShlokaById(item.shlokaId);
   const isBookmarked = bookmarks.includes(item.id);
   const isCompleted = completedIds.includes(item.id);
-  const videoAvailable = hasBundledVideo(item.id) || isCdnConfigured();
+  const videoAvailable = isVideoAvailableForName(item);
   const realAudioAvailable = hasBundledAudioHi(item.id) || isCdnConfigured();
-  const videoSrc = videoAvailable ? resolveVideoUrl(item.id) : "";
+  const videoSrc = videoAvailable ? resolveVideoUrl(item.id, item.hasVideo) : "";
 
   const isThisNameActive = currentTrack?.nameId === item.id;
   const isThisPlaying = isThisNameActive && isPlaying;
@@ -257,6 +272,7 @@ export function NameDetailSheet() {
       {/* TAB 1: AMAZON AUDIBLE-STYLE PLAYER + MEANING + SHLOKA */}
       {viewTab === "player" && (
         <div
+          className="audible-scroll"
           style={{
             flex: 1,
             overflowY: "auto",
@@ -621,14 +637,13 @@ export function NameDetailSheet() {
                 {showShloka && (
                   <div className="shloka-panel" style={{ borderTop: "none", borderRadius: "0 0 18px 18px" }}>
                     <p
-                      className="font-sacred verse-ink"
+                      className="font-shloka-serif verse-ink"
                       style={{
                         whiteSpace: "pre-line",
-                        fontSize: "calc(1.28rem * var(--font-scale))",
-                        lineHeight: 2.1,
+                        fontSize: "calc(1.32rem * var(--font-scale))",
+                        lineHeight: 2.15,
                         margin: "0 0 10px",
                         textAlign: "center",
-                        fontWeight: 700,
                       }}
                     >
                       {renderHighlightedShloka(shloka.sanskrit, item.sanskrit)}
@@ -644,10 +659,11 @@ export function NameDetailSheet() {
         </div>
       )}
 
-      {/* TAB 2: AMAZON AUDIBLE-STYLE SCROLLABLE CHAPTERS LIST (Zero jump-to-top!) */}
+      {/* TAB 2: AMAZON AUDIBLE-STYLE SCROLLABLE CHAPTERS LIST (100-name quick jump, zero jump-to-top!) */}
       {viewTab === "chapters" && (
         <div
           ref={chaptersScrollRef}
+          className="audible-scroll"
           style={{
             flex: 1,
             overflowY: "auto",
@@ -657,15 +673,42 @@ export function NameDetailSheet() {
           <div style={{ maxWidth: 680, margin: "0 auto" }}>
             <div style={{ fontSize: "0.82rem", color: "var(--mute)", marginBottom: 10, padding: "0 4px" }}>
               {lang === "hi"
-                ? "आसानी से स्क्रॉल करें और किसी भी नाम पर टैप करें—वह सीधे खुल जाएगा।"
-                : "Scroll smoothly and tap any chapter to switch instantly without jumping."}
+                ? "100–100 के टैब चुनें या आराम से स्क्रॉल करके किसी भी नाम पर टैप करें।"
+                : "Jump to any 100-name range or scroll smoothly and tap a chapter."}
+            </div>
+
+            {/* 100-100 Quick Jump Century Tabs */}
+            <div className="chapter-century-strip" role="tablist" aria-label="Jump to name range">
+              {Array.from({ length: CENTURY_COUNT }, (_, idx) => {
+                const startNum = idx * 100 + 1;
+                const endNum = Math.min(NAMES_DATA.length, (idx + 1) * 100);
+                const active = centuryIdx === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    id={`btn-century-${idx}`}
+                    role="tab"
+                    aria-selected={active}
+                    className={`chapter-century-pill ${active ? "active" : ""}`}
+                    onClick={() => {
+                      setCenturyIdx(idx);
+                      if (chaptersScrollRef.current) {
+                        chaptersScrollRef.current.scrollTop = 0;
+                      }
+                    }}
+                  >
+                    {startNum}–{endNum}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="editorial-list">
               {chapterItems.map((n) => {
                 const isSelected = n.id === item.id;
                 const isPlayingRow = currentTrack?.nameId === n.id && isPlaying;
-                const hasVid = hasBundledVideo(n.id);
+                const hasVid = isVideoAvailableForName(n);
                 const hasAud = hasBundledAudioHi(n.id);
                 return (
                   <button
@@ -678,7 +721,6 @@ export function NameDetailSheet() {
                     onClick={() => {
                       videoRef.current?.pause();
                       openNameDetail(n.id);
-                      // Keep user right inside Chapters list if scrolling through, or let them switch cleanly!
                     }}
                   >
                     <div
@@ -721,18 +763,6 @@ export function NameDetailSheet() {
                 );
               })}
             </div>
-
-            {chapterLimit < NAMES_DATA.length && (
-              <div style={{ textAlign: "center", marginTop: 18 }}>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setChapterLimit((l) => Math.min(NAMES_DATA.length, l + 150))}
-                >
-                  Load more chapters ({chapterLimit} of {NAMES_DATA.length})
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Sticky Audible-style bar showing selected chapter — tap to open its Player & Meaning without losing list position */}

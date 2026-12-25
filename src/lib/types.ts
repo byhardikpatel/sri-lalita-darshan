@@ -14,6 +14,7 @@ export interface LalitaName {
   englishMeaning: string;
   archanaMantra?: string;
   meaningVerified?: boolean;
+  hasVideo?: boolean;
   theme: NameTheme;
   audio: {
     sa: string;

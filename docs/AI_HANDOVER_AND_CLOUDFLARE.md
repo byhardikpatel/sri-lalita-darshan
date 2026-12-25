@@ -6,12 +6,12 @@ This document is written so **any developer or AI assistant** opening this repos
 
 ## 1. Quick Links
 
-- **GitHub Repository (Private):** https://github.com/byhardikpatel/sri-lalita-darshan
+- **GitHub Repository (Public):** https://github.com/byhardikpatel/sri-lalita-darshan
 - **Live App (Google Cloud Run, `asia-east1`):** https://sri-lalita-darshan-874305899191.asia-east1.run.app
 - **Original Master Plan:** [`docs/MASTER_PLAN_HI.html`](./MASTER_PLAN_HI.html)
 - **Seva Dedication:** [`DEDICATION.md`](../DEDICATION.md)
 
-*(Note: The Cloud Run service is deployed from Google Cloud project `true-terminus-hlhpf`, revision `sri-lalita-darshan-00004-qf4`. It currently serves the live PWA with bundled sample audio `#1–#50`, `keshadi_hi.mp3`, and sample videos `#1–#5`.)*
+*(Note: The Cloud Run service is deployed from Google Cloud project `true-terminus-hlhpf` with bundled sample audio `#1–#50`, `keshadi_hi.mp3`, and sample videos `#1–#5`.)*
 
 ---
 
@@ -74,10 +74,11 @@ sri-lalita-darshan/
 - **Exact Scriptural Text:** 1,000 / 1,000 pure-Unicode Sanskrit names + 183 / 183 pure-Unicode Devanagari shlokas + 7-step Keshadi-Pada Dhyana + Chanchal Man prayer.
 - **Audible-style Name Reader (`NameDetailSheet.tsx`):**
   - Default **`Only Audio`** mode displays sanctuary cover artwork + Sanskrit name + IAST.
-  - Conditional **`Watch Video`** button appears whenever a video exists (currently `#1–#5`), switches to the native `<video>` player with poster artwork (no autoplay), and hides the duplicate audio scrubber.
+  - Conditional **`Watch Video`** button driven by `hasVideo` flag (safe fallback to bundled `#1–#5`), switches to the native `<video>` player with poster artwork (no autoplay), and hides the duplicate audio scrubber.
   - Explicit **`Listen`** trigger (zero autoplay) turning into a soft warm saffron-orange **`Pause`** button (`#D96B27` light / `#E8924C` dark).
-  - Scrubber, `-10s` / `+10s`, speed toggle (`0.75x / 1x / 1.25x`), Continuous Play.
-  - **`Chapters (Scroll 1–1000)`** tab with **zero jump-to-top**, gold row highlight, and sticky bottom bar (`SELECTED · CHAPTER #N · Open Player →`).
+  - Scrubber, `-10s` / `+10s`, speed toggle (`0.75x / 0.85x / 1x / 1.15x / 1.25x`), Continuous Play with hidden next-track `<audio preload="auto">` preloader.
+  - **`Chapters (Scroll 1–1000)`** tab with **`1–100 ... 901–1000` quick-jump century tabs**, `overscroll-behavior: contain`, **zero jump-to-top**, gold row highlight, and sticky bottom bar (`SELECTED · CHAPTER #N · Open Player →`).
+  - **Typography Separation:** Classical **`Tiro Devanagari Hindi`** serif font for parent Sanskrit Shlokas (crimson edge + gold highlight) vs **`Noto Sans Devanagari`** for Meaning panels.
 - **Clear Navigation & Ambient Themes:** Desktop pill menu + mobile 4-tab bar, Morning Ivory & Dark Sanctuary themes, per-section ambient background shift (`data-section`), bolder `Noto Sans Devanagari` (500–700), clear contrast separation between Sanskrit Shloka and Meaning panels.
 - **Exact Numeric Search:** Typing `"1"` + pressing Search returns only `#1 श्रीमाता` and opens the player cleanly.
 - **Offline Tanpura Drone:** Pure Web Audio API `Sa–Pa–Sa` drone synthesizer.

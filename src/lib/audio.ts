@@ -36,8 +36,14 @@ export function resolveAudioUrl(path: string): string {
   return "";
 }
 
-export function resolveVideoUrl(id: number): string {
-  if (!hasBundledVideo(id) && !isCdnConfigured()) return "";
+export function isVideoAvailableForName(item: { id: number; hasVideo?: boolean }): boolean {
+  if (typeof item.hasVideo === "boolean") return item.hasVideo;
+  return hasBundledVideo(item.id);
+}
+
+export function resolveVideoUrl(id: number, hasVideoFlag?: boolean): string {
+  const allowed = typeof hasVideoFlag === "boolean" ? hasVideoFlag : hasBundledVideo(id);
+  if (!allowed) return "";
   const code = String(id).padStart(4, "0");
   const base = getAudioBaseUrl();
   return base ? `${base}/video/hi/${code}.mp4` : `/video/hi/${code}.mp4`;

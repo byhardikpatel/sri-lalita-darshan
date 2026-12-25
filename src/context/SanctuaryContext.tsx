@@ -106,6 +106,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [jumpNotice, setJumpNotice] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
   const previewTimerRef = useRef<number | null>(null);
   const trackRef = useRef<AudioTrack | null>(null);
   const langRef = useRef<Language>("hi");
@@ -214,6 +215,22 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
           .then(() => {
             setIsPlaying(true);
             updateMediaSession(track, true);
+            // Warm the next track in the background for smooth lock-screen transitions
+            if (track.continuous && track.nameId && preloadAudioRef.current) {
+              const idx = NAMES_DATA.findIndex((n) => n.id === track.nameId);
+              const nextItem = NAMES_DATA[idx + 1];
+              if (nextItem) {
+                const nextRawSrc =
+                  langRef.current === "hi" || hasBundledAudioHi(nextItem.id)
+                    ? nextItem.audio.hi
+                    : nextItem.audio.en;
+                const nextUrl = resolveAudioUrl(nextRawSrc);
+                if (nextUrl) {
+                  preloadAudioRef.current.src = nextUrl;
+                  preloadAudioRef.current.load();
+                }
+              }
+            }
           })
           .catch(() => {
             // Fallback gracefully to gentle preview timer if CDN file missing
@@ -622,6 +639,12 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
             setIsPlaying(false);
           }
         }}
+      />
+      <audio
+        ref={preloadAudioRef}
+        preload="auto"
+        aria-hidden="true"
+        style={{ display: "none" }}
       />
     </SanctuaryContext.Provider>
   );
