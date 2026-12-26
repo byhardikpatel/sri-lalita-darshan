@@ -973,6 +973,87 @@ export function NameDetailSheet() {
                 );
               })}
             </div>
+
+            {/* Bottom 100-Range Switcher (Previous 100 / Next 100 + Range Chips) */}
+            <div
+              className="pb-24"
+              style={{
+                marginTop: 18,
+                paddingTop: 16,
+                borderTop: "1px solid var(--hair)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+                <button
+                  type="button"
+                  id="btn-century-prev-bottom"
+                  className="btn-secondary"
+                  disabled={centuryIdx === 0}
+                  style={{
+                    padding: "8px 14px",
+                    fontSize: "0.78rem",
+                    opacity: centuryIdx === 0 ? 0.45 : 1,
+                    cursor: centuryIdx === 0 ? "not-allowed" : "pointer",
+                  }}
+                  onClick={() => {
+                    if (centuryIdx > 0) {
+                      setCenturyIdx(centuryIdx - 1);
+                      chaptersScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  ← Previous 100
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-century-next-bottom"
+                  className="btn-primary"
+                  disabled={centuryIdx >= CENTURY_COUNT - 1}
+                  style={{
+                    padding: "8px 16px",
+                    fontSize: "0.78rem",
+                    opacity: centuryIdx >= CENTURY_COUNT - 1 ? 0.45 : 1,
+                    cursor: centuryIdx >= CENTURY_COUNT - 1 ? "not-allowed" : "pointer",
+                  }}
+                  onClick={() => {
+                    if (centuryIdx < CENTURY_COUNT - 1) {
+                      setCenturyIdx(centuryIdx + 1);
+                      chaptersScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  Next 100 →
+                </button>
+              </div>
+
+              <div className="chapter-century-strip" role="tablist" aria-label="Jump to name range (bottom)">
+                {Array.from({ length: CENTURY_COUNT }, (_, idx) => {
+                  const startNum = idx * 100 + 1;
+                  const endNum = Math.min(NAMES_DATA.length, (idx + 1) * 100);
+                  const active = centuryIdx === idx;
+                  return (
+                    <button
+                      key={`bottom-${idx}`}
+                      type="button"
+                      id={`btn-century-bottom-${idx}`}
+                      role="tab"
+                      aria-selected={active}
+                      className={`chapter-century-pill ${active ? "active" : ""}`}
+                      onClick={() => {
+                        setCenturyIdx(idx);
+                        chaptersScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      {startNum}–{endNum}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Sticky Audible-style bar showing selected chapter */}
