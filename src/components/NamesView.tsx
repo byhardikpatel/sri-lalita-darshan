@@ -104,11 +104,33 @@ export function NamesView() {
         >
           1000 Names
         </h1>
-        <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
+        <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: "0 0 12px" }}>
           {lang === "hi"
             ? "नंबर लिखकर Search दबाएँ या नीचे स्लाइडर से सीधे किसी भी नाम (1–1000) पर जाएँ।"
             : `Search an exact number or drag the scroller to jump smoothly across all ${NAMES_META.curatedCount} names.`}
         </p>
+
+        {/* Dignified Lineage Attribution — Acharya Bhaskararaya Makhin (Saubhagya Bhaskara) */}
+        <div
+          style={{
+            borderLeft: "3px solid var(--gold)",
+            background: "var(--surface-tint)",
+            borderRadius: "0 14px 14px 0",
+            padding: "11px 14px",
+            fontSize: "0.82rem",
+            lineHeight: 1.65,
+            color: "var(--ink-2)",
+          }}
+        >
+          <span className="font-mono-label" style={{ display: "block", fontSize: "0.66rem", color: "var(--crimson-deep)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
+            {lang === "hi" ? "अर्थ-स्रोत एवं भाव-निवेदन" : "SCRIPTURAL LINEAGE & SIMPLE LANGUAGE NOTE"}
+          </span>
+          <span className={lang === "hi" ? "font-dev" : ""}>
+            {lang === "hi"
+              ? "इन 1,000 पावन नामों का अर्थ महान श्रीविद्या आचार्य भास्करराय मखिन् के प्रसिद्ध भाष्य ‘सौभाग्यभास्कर’ (1728 ई.) से प्रेरित है। मूल शास्त्रार्थ को बिल्कुल न बदलते हुए, इन्हें अपने भाव और सरल, सहज हिंदी में लिखा गया है — ताकि हर साधक बिना किसी कठिन शब्दावली के सीधे हृदय से माँ ललिता के साथ जुड़ सके।"
+              : "The meanings of these 1,000 sacred names are respectfully inspired by Acharya Bhaskararaya Makhin’s timeless commentary, Saubhagya Bhaskara (1728 CE). Keeping the traditional meaning completely intact, each explanation is written in gentle, everyday devotional language so every seeker can connect with Maa Lalita directly from the heart."}
+          </span>
+        </div>
       </div>
 
       {/* Resume Where You Left Off Card (right inside 1000 Names!) */}

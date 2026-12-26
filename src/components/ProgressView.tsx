@@ -402,8 +402,8 @@ export function ProgressView() {
 
         <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.88rem", lineHeight: 1.68, color: "var(--ink-2)", margin: "0 0 12px" }}>
           {lang === "hi"
-            ? "यह ऐप बिना किसी शुल्क, विज्ञापन या शर्त के माँ श्रीललिता त्रिपुरसुन्दरी के चरणों और साधकों के सेवा-समर्पण हेतु बनाया गया है। अर्थों की प्रेरणा आचार्य भास्करराय के ‘सौभाग्य भास्कर’ से ली गई है।"
-            : "Sri Lalita Darshan is offered humbly as a selfless, ad-free devotional sanctuary for seekers everywhere—respectfully grounded in Acharya Bhaskararaya’s timeless commentary, Saubhagya Bhaskara."}
+            ? "यह ऐप बिना किसी शुल्क, विज्ञापन या शर्त के माँ श्रीललिता त्रिपुरसुन्दरी के चरणों और साधकों के सेवा-समर्पण हेतु बनाया गया है। सभी 1,000 नामों का भावार्थ महान श्रीविद्या आचार्य भास्करराय मखिन् के प्रसिद्ध भाष्य ‘सौभाग्यभास्कर’ (1728 ई.) से प्रेरित है — मूल अर्थ को अक्षुण्ण रखते हुए इन्हें सरल व भावपूर्ण हिंदी में लिखा गया है ताकि हर साधक सहजता से जुड़ सके।"
+            : "Sri Lalita Darshan is offered humbly as a selfless, ad-free devotional sanctuary for seekers everywhere. All 1,000 name meanings are respectfully inspired by Acharya Bhaskararaya Makhin’s timeless commentary, Saubhagya Bhaskara (1728 CE)—preserving the authentic meaning while expressing it in gentle, accessible devotional language."}
         </p>
 
         <div

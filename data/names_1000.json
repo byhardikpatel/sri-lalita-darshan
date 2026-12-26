@@ -8,7 +8,7 @@
     "verifiedMeaningsCount": 1000,
     "driveAudioFolderId": "1V4ntah4XKqh1alnjRMf05_yDpRhZ2gfI",
     "note": "All 1,000 exact Sanskrit names and all shlokas imported directly from Google Drive. Names 1–65 include full Hindi & English meanings; remaining Drive PDF Hindi meanings require clean Unicode source or OCR before displaying.",
-    "uploadedVideosCount": 308
+    "uploadedVideosCount": 537
   },
   "names": [
     {
@@ -3269,7 +3269,7 @@
       },
       "driveAudioId": "1Mvfw4fYnJowSeL0eJOdGAPPLBd6wrLBi",
       "dhyanaTipHi": "जब आप मोहनाशिनी बोलें, तो यह अनुभव करें कि माँ की कृपा से मेरे मन का सारा भ्रम और उलझन दूर हो रही है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 164,
@@ -3289,7 +3289,7 @@
       },
       "driveAudioId": "1847Kh-s_s8X-40VavOwIaPgFKx9uSkcI",
       "dhyanaTipHi": "जब आप निर्ममा बोलें, तो 'मेरा-तेरा' की संकीर्ण सोच से ऊपर उठकर सबके प्रति प्रेम का भाव जगाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 165,
@@ -3309,7 +3309,7 @@
       },
       "driveAudioId": "1AcAdw33t8ZsKjwxvOpPTo91N9jswkNFp",
       "dhyanaTipHi": "जब आप ममताहन्त्री बोलें, तो यह भाव रखें कि मेरे जीवन में जो कुछ भी है, वह सब माँ का ही दिया हुआ है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 166,
@@ -3329,7 +3329,7 @@
       },
       "driveAudioId": "1zt0Z1DfTxIPP6Ikj7hNOOpYC6MltWbg5",
       "dhyanaTipHi": "जब आप निष्पापा बोलें, तो माँ के परम पवित्र और पावन स्वरूप को अपने हृदय में बसाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 167,
@@ -3349,7 +3349,7 @@
       },
       "driveAudioId": "1a6aKgZNJqco_G9dr1uwMDp-FU_biDRP4",
       "dhyanaTipHi": "जब आप पापनाशिनी बोलें, तो माँ से प्रार्थना करें कि वे मेरी सभी पुरानी भूलों को क्षमा कर हृदय को शुद्ध बना दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 168,
@@ -3369,7 +3369,7 @@
       },
       "driveAudioId": "1uce5tbEvT_qCOF7LK9oN-mzohR41WkgG",
       "dhyanaTipHi": "जब आप निष्क्रोधा बोलें, तो माँ के शान्त, शीतल और क्रोध से रहित सौम्य मुख का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 169,
@@ -3389,7 +3389,7 @@
       },
       "driveAudioId": "1ZUmhUMpWQKSVQ_NvmumcjHxiIvtW4zCd",
       "dhyanaTipHi": "जब आप क्रोधशमनी बोलें, तो यह अनुभव करें कि माँ की शीतल कृपा मेरे भीतर के सारे गुस्से और तनाव को शान्त कर रही है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 170,
@@ -3409,7 +3409,7 @@
       },
       "driveAudioId": "14GdpWkHflZ8Etg9wuPcCdgZJq5tfFIv5",
       "dhyanaTipHi": "जब आप निर्लोभा बोलें, तो माँ के परम उदार और खुले हाथों से देने वाले स्वरूप को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 171,
@@ -3429,7 +3429,7 @@
       },
       "driveAudioId": "1ttDrG5SQFT0pcNeZsv3KP9SeAmgS1Dem",
       "dhyanaTipHi": "जब आप लोभनाशिनी बोलें, तो अपने भीतर सन्तोष और कृतज्ञता के भाव को जागते हुए महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 172,
@@ -3449,7 +3449,7 @@
       },
       "driveAudioId": "1gVxKxpj1b7GHeN5X1fhjPmGZb_d2z5kG",
       "dhyanaTipHi": "जब आप निःसंशया बोलें, तो माँ को अटल सत्य और स्पष्ट प्रकाश के रूप में अपने मन में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 173,
@@ -3469,7 +3469,7 @@
       },
       "driveAudioId": "1IS4928No3zjkZDvlxOGQ9hSLp4fx6Gmj",
       "dhyanaTipHi": "जब आप संशयघ्नी बोलें, तो मन की सारी दुविधाएँ माँ के चरणों में रखकर भीतर स्पष्टता और विश्वास महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 174,
@@ -3489,7 +3489,7 @@
       },
       "driveAudioId": "1ThsyLdEHLUIt85egqO_v2r7hgEfTFVsx",
       "dhyanaTipHi": "जब आप निर्भवा बोलें, तो जन्म-मरण से परे माँ के अनादि और अमर स्वरूप को हृदय से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 175,
@@ -3509,7 +3509,7 @@
       },
       "driveAudioId": "1vPbQc0PERHjDgyFbTK3tlwBdSluOW6LU",
       "dhyanaTipHi": "जब आप भवनाशिनी बोलें, तो माँ से जन्म-मरण के बन्धन से मुक्ति और शाश्वत शान्ति की प्रार्थना करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 176,
@@ -3529,7 +3529,7 @@
       },
       "driveAudioId": "177ChamBu-nk2ApUdDueheFUkb6astinY",
       "dhyanaTipHi": "जब आप निर्विकल्पा बोलें, तो कुछ क्षण के लिए मन के सारे विचारों को शान्त होकर स्थिर होने दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 177,
@@ -3549,7 +3549,7 @@
       },
       "driveAudioId": "1tAnB-7_hTEV3IRXuLcO91gmYA_LjOpLz",
       "dhyanaTipHi": "जब आप निराबाधा बोलें, तो यह भरोसा रखें कि माँ की कृपा से मेरे जीवन की सभी रुकावटें दूर हो रही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 178,
@@ -3569,7 +3569,7 @@
       },
       "driveAudioId": "1wXkhSxqSMCTxsbCoN-9Vr6WFZ96pYrZ-",
       "dhyanaTipHi": "जब आप निर्भेदा बोलें, तो सब जीवों में एक ही माँ की दिव्य चेतना को मौजूद महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 179,
@@ -3589,7 +3589,7 @@
       },
       "driveAudioId": "1fXj1Z7CNpRocwmABnsSiBrozwaFDKM3m",
       "dhyanaTipHi": "जब आप भेदनाशिनी बोलें, तो अपने और माँ के बीच की दूरी को मिटता हुआ और गहरा अपनापन महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 180,
@@ -3609,7 +3609,7 @@
       },
       "driveAudioId": "1VcYCdzpVNVZ-8IHH9ut0QY5HpizGFJx9",
       "dhyanaTipHi": "जब आप निर्नाशा बोलें, तो माँ के अविनाशी और सदा बने रहने वाले स्वरूप में अपने मन को टिकाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 181,
@@ -3629,7 +3629,7 @@
       },
       "driveAudioId": "1Kv2Ne6GfKtH8qPuh8MzWcheRK1FR09Q_",
       "dhyanaTipHi": "जब आप मृत्युमथनी बोलें, तो जीवन और मृत्यु के हर भय से मुक्त होकर माँ की अभय शरण का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 182,
@@ -3649,7 +3649,7 @@
       },
       "driveAudioId": "11eq51pobJN3_WgXrjA90Wksprv5NE8-N",
       "dhyanaTipHi": "जब आप निष्क्रिया बोलें, तो बिना किसी भागदौड़ के पूरी सृष्टि को चलाने वाली माँ की शान्त शक्ति का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 183,
@@ -3669,7 +3669,7 @@
       },
       "driveAudioId": "1t3tG3aM7vNRl170wfD_2MtTZTVPFogX8",
       "dhyanaTipHi": "जब आप निष्परिग्रहा बोलें, तो यह समझें कि माँ को बाहरी चीज़ें नहीं, केवल मेरा सच्चा और सरल हृदय चाहिए।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 184,
@@ -3689,7 +3689,7 @@
       },
       "driveAudioId": "1Z5FE_TqsQk1PoMNbCP41zY_UeadZNCFT",
       "dhyanaTipHi": "जब आप निस्तुला बोलें, तो माँ के अद्वितीय और सबसे श्रेष्ठ स्वरूप को पूरे विस्मय और श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 185,
@@ -3709,7 +3709,7 @@
       },
       "driveAudioId": "1gjQRdRsBFfGWbGfcwQz6CALewdzC1rg4",
       "dhyanaTipHi": "जब आप नीलचिकुरा बोलें, तो माँ के गहरे काले, घने और सुगन्धित बालों के सौन्दर्य का शान्त मन से ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 186,
@@ -3729,7 +3729,7 @@
       },
       "driveAudioId": "1-g36x96ZdSz6js1FabAyyFr5E2zHRBfb",
       "dhyanaTipHi": "जब आप निरपाया बोलें, तो यह भरोसा महसूस करें कि माँ की कृपा मेरे जीवन से हर हानि और संकट को दूर रखती है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 187,
@@ -3749,7 +3749,7 @@
       },
       "driveAudioId": "1CGTcrJ7WjAWbSKF7aU-pszVF8MUcO-xQ",
       "dhyanaTipHi": "जब आप निरत्यया बोलें, तो माँ के अटल नियम और अनन्त महिमा के आगे विनम्रता से सिर झुकाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 188,
@@ -3769,7 +3769,7 @@
       },
       "driveAudioId": "1DYWM__VokoEQQVVu8MHanj4WWuuH_4Bq",
       "dhyanaTipHi": "जब आप दुर्लभा बोलें, तो इस बात के लिए आभार मानें कि मुझे आज माँ का पावन नाम लेने का सौभाग्य मिला है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 189,
@@ -3789,7 +3789,7 @@
       },
       "driveAudioId": "1HwXklagioTzZaSM18Mn2FyaGaWNa4sFk",
       "dhyanaTipHi": "जब आप दुर्गमा बोलें, तो अपनी सीमित बुद्धि का घमण्ड छोड़कर माँ से स्वयं राह दिखाने की प्रार्थना करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 190,
@@ -3809,7 +3809,7 @@
       },
       "driveAudioId": "1I63qyyKSGJjIt_-M4PbCIT2bbjHkyODb",
       "dhyanaTipHi": "जब आप दुर्गा बोलें, तो माँ को हर संकट से बचाने वाली परम शक्तिशाली रक्षक के रूप में अपने पास अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 191,
@@ -3829,7 +3829,7 @@
       },
       "driveAudioId": "1UeLYZ2xdkShXqEHcpWPtvq2xm021X3e4",
       "dhyanaTipHi": "जब आप दुःखहन्त्री बोलें, तो अपने हृदय की हर पीड़ा और कष्ट को माँ के चरणों में छोड़कर राहत महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 192,
@@ -3849,7 +3849,7 @@
       },
       "driveAudioId": "1KBzACCbuwQPzwJHrKj1a3fCh2Fr-N7xL",
       "dhyanaTipHi": "जब आप सुखप्रदा बोलें, तो माँ के आशीर्वाद से अपने भीतर एक शान्त और निर्मल सुख को भरते हुए अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 193,
@@ -3869,7 +3869,7 @@
       },
       "driveAudioId": "1f0Mft9HeDv3Ofuoznd-hRAeCIgijCiKb",
       "dhyanaTipHi": "जब आप दुष्टदूरा बोलें, तो अपने मन को छल-कपट से दूर रखकर सरल और सच्चे मार्ग पर चलने का संकल्प लें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 194,
@@ -3889,7 +3889,7 @@
       },
       "driveAudioId": "166WQnlBJEEwyysjKRxQeXKejHhjfa0Ca",
       "dhyanaTipHi": "जब आप दुराचारशमनी बोलें, तो माँ से प्रार्थना करें कि वे मेरी हर गलत आदत को मिटाकर मुझे अच्छे आचरण की शक्ति दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 195,
@@ -3909,7 +3909,7 @@
       },
       "driveAudioId": "1PsJLQeTUhK1eomSYW0GgHc5vhlpT0Ura",
       "dhyanaTipHi": "जब आप दोषवर्जिता बोलें, तो माँ के पूरी तरह निर्दोष और परिपूर्ण स्वरूप का शान्त मन से ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 196,
@@ -3929,7 +3929,7 @@
       },
       "driveAudioId": "1Fov-crkQ70J2HvFc914l0BzV86FgmW4_",
       "dhyanaTipHi": "जब आप सर्वज्ञा बोलें, तो यह निश्चिन्तता महसूस करें कि बिना मेरे कहे भी माँ मेरे हृदय की हर बात जानती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 197,
@@ -3949,7 +3949,7 @@
       },
       "driveAudioId": "1X31tws02eE3U-oy6XQj90hZRcCoqiP2_",
       "dhyanaTipHi": "जब आप सान्द्रकरुणा बोलें, तो माँ की गहरी करुणा की कोमल वर्षा में स्वयं को भीगता हुआ महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 198,
@@ -3969,7 +3969,7 @@
       },
       "driveAudioId": "1o233tah0jqHTe8mO-UNgwr25WTajsHcI",
       "dhyanaTipHi": "जब आप समानाधिकवर्जिता बोलें, तो पूरे विश्वास से महसूस करें कि मेरी माँ से बड़ा और समर्थ इस संसार में कोई नहीं है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 199,
@@ -3989,7 +3989,7 @@
       },
       "driveAudioId": "1DfejAKftYL0er8HLA3rhhxzltW5inD-6",
       "dhyanaTipHi": "जब आप सर्वशक्तिमयी बोलें, तो अपने भीतर माँ की असीम शक्ति और उत्साह को जागता हुआ अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 200,
@@ -4009,7 +4009,7 @@
       },
       "driveAudioId": "1h86nTl82KNWUBhjpWmtCpQ1EmoZujk9U",
       "dhyanaTipHi": "जब आप सर्वमङ्गला बोलें, तो अपने परिवार और पूरे संसार के मंगल की प्रार्थना करते हुए माँ के चरणों में प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 201,
@@ -4029,7 +4029,7 @@
       },
       "driveAudioId": "1k6zps3H1xAWqO2vNlLll7-5gcXI8fkiK",
       "dhyanaTipHi": "जब आप सद्गतिप्रदा बोलें, तो माँ से प्रार्थना करें कि वे मेरे जीवन को सदा सही और शुभ दिशा में ले चलें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 202,
@@ -4049,7 +4049,7 @@
       },
       "driveAudioId": "1v2fdw60mHm8skTyvr_MFkUAlEkm72eLK",
       "dhyanaTipHi": "जब आप सर्वेश्वरी बोलें, तो पूरे ब्रह्माण्ड पर प्रेम और करुणा से शासन करने वाली अपनी माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 203,
@@ -4069,7 +4069,7 @@
       },
       "driveAudioId": "1tvL9j57Zz893DRwc-Wm-XvdMHzKqraIj",
       "dhyanaTipHi": "जब आप सर्वमयी बोलें, तो अपने चारों ओर हर प्राणी और हर वस्तु में माँ की ही झलक महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 204,
@@ -4089,7 +4089,7 @@
       },
       "driveAudioId": "1hAUpKM5SDeLZrXr_cj0SLqBTLsEUxEiU",
       "dhyanaTipHi": "जब आप सर्वमन्त्रस्वरूपिणी बोलें, तो यह अनुभव करें कि मेरे मुख से निकलने वाला हर पवित्र मन्त्र माँ की ही शक्ति से जाग्रत है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 205,
@@ -4109,7 +4109,7 @@
       },
       "driveAudioId": "1PbWzz4UlH2zKSfb4vhHNTYDMkxZbAIZN",
       "dhyanaTipHi": "जब आप सर्वयन्त्रात्मिका बोलें, तो अपने हृदय में चमकते हुए दिव्य श्रीचक्र के केन्द्र में माँ को विराजमान देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 206,
@@ -4129,7 +4129,7 @@
       },
       "driveAudioId": "15xTG37VJ7-kexji1Uo_RmUBkAdQhQoy6",
       "dhyanaTipHi": "जब आप सर्वतन्त्ररूपा बोलें, तो हर सच्चे आध्यात्मिक मार्ग और शास्त्र के प्रति श्रद्धा रखते हुए माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 207,
@@ -4149,7 +4149,7 @@
       },
       "driveAudioId": "1JDAbWP9M1b8PQeH2_gQpBFPTZb3JzFQA",
       "dhyanaTipHi": "जब आप मनोन्मनी बोलें, तो मन के विचारों से ऊपर उठकर भीतर की गहरी, मौन और आनन्दमयी शान्ति का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 208,
@@ -4169,7 +4169,7 @@
       },
       "driveAudioId": "1YEdGkoc4b0T2JA5uXWZNnDJ7x1HW_dfD",
       "dhyanaTipHi": "जब आप माहेश्वरी बोलें, तो परम ऐश्वर्य और करुणा से भरी माँ के भव्य स्वरूप को हृदय में धारण करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 209,
@@ -4189,7 +4189,7 @@
       },
       "driveAudioId": "1ilWhe-E6FFmZUazWAtGa9GX2L2ncrseP",
       "dhyanaTipHi": "जब आप महादेवी बोलें, तो पूरी श्रद्धा से सभी देवियों के मूल रूप माँ ललिता के चरणों में सिर झुकाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 210,
@@ -4209,7 +4209,7 @@
       },
       "driveAudioId": "1YbtlTdBkzs90pFNSqmUZspsuB3UhvGgs",
       "dhyanaTipHi": "जब आप महालक्ष्मीः बोलें, तो माँ की कृपा से अपने घर और जीवन में शुभ समृद्धि और सन्तोष भरते हुए महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 211,
@@ -4229,7 +4229,7 @@
       },
       "driveAudioId": "1ntUsV85xiNHjyXGS0gs8bXhp0O7mw1AA",
       "dhyanaTipHi": "जब आप मृडप्रिया बोलें, तो भगवान शिव और माँ ललिता के पवित्र, करुणामय प्रेम का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 212,
@@ -4249,7 +4249,7 @@
       },
       "driveAudioId": "17ZKGxRXRo6q9r22ukhAh2ENneGmmiYVq",
       "dhyanaTipHi": "जब आप महारूपा बोलें, तो पूरे आकाश और ब्रह्माण्ड में फैले हुए माँ के विराट, प्रकाशमय रूप का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 213,
@@ -4269,7 +4269,7 @@
       },
       "driveAudioId": "12r3y6FVrfCmnw0l2lEf-uoJa1gqSku4D",
       "dhyanaTipHi": "जब आप महापूज्या बोलें, तो यह सौभाग्य महसूस करें कि जिनकी पूजा बड़े-बड़े देवता करते हैं, मैं आज उन्हीं माँ का नाम ले रहा हूँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 214,
@@ -4289,7 +4289,7 @@
       },
       "driveAudioId": "1LlVrZN5g91FyrOyYXrnmcO9DRAQWWExy",
       "dhyanaTipHi": "जब आप महापातकनाशिनी बोलें, तो मन को हर अपराध-बोध से मुक्त करके माँ की क्षमा और शुद्धि का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 215,
@@ -4309,7 +4309,7 @@
       },
       "driveAudioId": "1R7t_pO3MtQmh_M5Qlc_ZEPvfstlN3DwS",
       "dhyanaTipHi": "जब आप महामाया बोलें, तो माँ से प्रार्थना करें कि वे मुझे माया के भ्रम से निकालकर सत्य का दर्शन कराएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 216,
@@ -4329,7 +4329,7 @@
       },
       "driveAudioId": "1m5_BgX2j8wfwYZV-Bkpf7ETM-j0YceKa",
       "dhyanaTipHi": "जब आप महासत्त्वा बोलें, तो अपने मन में गहरा धैर्य, साहस और सकारात्मक ऊर्जा भरते हुए महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 217,
@@ -4349,7 +4349,7 @@
       },
       "driveAudioId": "1K9L1yjL9xlIqjK-lS6LNKMVT4xXscYWz",
       "dhyanaTipHi": "जब आप महाशक्तिः बोलें, तो अपनी हर कमज़ोरी को छोड़कर माँ की असीम शक्ति को अपने भीतर महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 218,
@@ -4369,7 +4369,7 @@
       },
       "driveAudioId": "1Utc9vFYjBc8Yjo5rDASbDzRwxljFNjW-",
       "dhyanaTipHi": "जब आप महारतिः बोलें, तो अपने हृदय में माँ के प्रति एक गहरे, निर्मल और आनन्द से भरे प्रेम का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 219,
@@ -4389,7 +4389,7 @@
       },
       "driveAudioId": "1oAD-hUxIr9Ru26JFA6lpwl87tizLOuiL",
       "dhyanaTipHi": "जब आप महाभोगा बोलें, तो जीवन में मिले हर सुख को माँ का ही प्रसाद मानकर कृतज्ञता महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 220,
@@ -4409,7 +4409,7 @@
       },
       "driveAudioId": "1CSCNzL8J_7wofKY1eCwu8AIuvRctDBcK",
       "dhyanaTipHi": "जब आप महैश्वर्या बोलें, तो माँ के असीम वैभव का ध्यान करते हुए मन में भरपूरता और निश्चिन्तता अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 221,
@@ -4429,7 +4429,7 @@
       },
       "driveAudioId": "1ABzSIxhiFwit7uHak2gwwCLBRM2f5mjS",
       "dhyanaTipHi": "जब आप महावीर्या बोलें, तो अपने भीतर चुनौतियों का डटकर सामना करने का अदम्य साहस जागता हुआ महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 222,
@@ -4449,7 +4449,7 @@
       },
       "driveAudioId": "1HbRE8nxYD5MTxlOZIJfcxhiPy3Qt5w0h",
       "dhyanaTipHi": "जब आप महाबला बोलें, तो यह भरोसा महसूस करें कि माँ का अनन्त बल हर कदम पर मेरे साथ खड़ा है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 223,
@@ -4469,7 +4469,7 @@
       },
       "driveAudioId": "19qFNHvIWxNDT7dfD1X_v8JvQjo7oWdMy",
       "dhyanaTipHi": "जब आप महाबुद्धिः बोलें, तो माँ से प्रार्थना करें कि वे मेरी बुद्धि को शुद्ध, स्पष्ट और सही मार्ग पर चलने वाली बनाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 224,
@@ -4489,7 +4489,7 @@
       },
       "driveAudioId": "1sPXLlVgiQ8kycZPQhDIAeaxrlMAG6hev",
       "dhyanaTipHi": "जब आप महासिद्धिः बोलें, तो माँ से अपने शुभ कार्यों की सिद्धि और आध्यात्मिक उन्नति का आशीर्वाद माँगें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 225,
@@ -4509,7 +4509,7 @@
       },
       "driveAudioId": "1xZsoHyndhr3xgOcaTaid_nyBzFD2s3lC",
       "dhyanaTipHi": "जब आप महायोगेश्वरेश्वरी बोलें, तो माँ को योग और ध्यान की सर्वोच्च गुरु मानकर उनके चरणों में प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 226,
@@ -4529,7 +4529,7 @@
       },
       "driveAudioId": "10VbKAKPKaz15Duu3McqR0ojs-nnYoSh-",
       "dhyanaTipHi": "जब आप महातन्त्रा बोलें, तो बन्धनों से मुक्त करने वाले माँ के पावन ज्ञान के प्रति गहरी श्रद्धा रखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 227,
@@ -4549,7 +4549,7 @@
       },
       "driveAudioId": "1Bwnavj97pIW2awdRGmNLrYd-g9OxGZlL",
       "dhyanaTipHi": "जब आप महामन्त्रा बोलें, तो यह अनुभव करें कि माँ का नाम ही मेरे जीवन की सबसे बड़ी रक्षा करने वाला महामन्त्र है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 228,
@@ -4569,7 +4569,7 @@
       },
       "driveAudioId": "10DknZ9p0onAegoKKlPKeQRHqOi_zmqS4",
       "dhyanaTipHi": "जब आप महायन्त्रा बोलें, तो अपने भीतर एक पूर्ण, सन्तुलित और प्रकाशमय श्रीचक्र का शान्त ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 229,
@@ -4589,7 +4589,7 @@
       },
       "driveAudioId": "1HSRyoYQaBSwYUMeeOzU-zijE1jSAkbUC",
       "dhyanaTipHi": "जब आप महासना बोलें, तो अपने हृदय को ही माँ के विराजने के लिए एक पवित्र और शान्त आसन के रूप में अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 230,
@@ -4609,7 +4609,7 @@
       },
       "driveAudioId": "1o2Yjc_9xkAjVP6GahgF3eIaOeoDP9cbG",
       "dhyanaTipHi": "जब आप महायागक्रमाराध्या बोलें, तो अपने हर दिन के शुभ कर्म को माँ की पूजा और महायाग के रूप में अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 231,
@@ -4629,7 +4629,7 @@
       },
       "driveAudioId": "1koXA92jxp6PXOl_Q5YNP1IDt7lkm8wFU",
       "dhyanaTipHi": "जब आप महाभैरवपूजिता बोलें, तो यह अनुभव करें कि समय के स्वामी महाभैरव भी जिनकी पूजा करते हैं, मैं उन्हीं माँ की शरण में हूँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 232,
@@ -4649,7 +4649,7 @@
       },
       "driveAudioId": "1jFed8LsysTPGQkLkcORDDhHIqi8G8HaJ",
       "dhyanaTipHi": "जब आप महेश्वरमहाकल्पमहाताण्डवसाक्षिणी बोलें, तो जीवन के बड़े से बड़े बदलाव के बीच भी माँ की शान्त और अचल साक्षी चेतना को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 233,
@@ -4669,7 +4669,7 @@
       },
       "driveAudioId": "1osqqyMlrUZA86SDmev6aYV39STvXU2_S",
       "dhyanaTipHi": "जब आप महाकामेशमहिषी बोलें, तो भगवान महाकामेश्वर के साथ सिंहासन पर विराजमान तेजस्वी महारानी माँ ललिता का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 234,
@@ -4689,7 +4689,7 @@
       },
       "driveAudioId": "1sB3Xhd3bFpkaef9hjH8LTIhy6fcs1mDN",
       "dhyanaTipHi": "जब आप महात्रिपुरसुन्दरी बोलें, तो पूरे ब्रह्माण्ड में सबसे सुन्दर, सौम्य और करुणामयी माँ के दिव्य मुख का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 235,
@@ -4709,7 +4709,7 @@
       },
       "driveAudioId": "1PScChU3pbbtdzWSrK-ubf-5Ab1g9vDzA",
       "dhyanaTipHi": "जब आप चतुःषष्ट्युपचाराढ्या बोलें, तो मन ही मन श्रद्धा के फूल, दीप और प्रेम की सेवा माँ के चरणों में अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 236,
@@ -4729,7 +4729,7 @@
       },
       "driveAudioId": "1ZMiGHPXnTkW0N9vLQEcueFtVf9dfd6BA",
       "dhyanaTipHi": "जब आप चतुःषष्टिकलामयी बोलें, तो अपने भीतर की हर अच्छी कला, कौशल और रचनात्मकता के लिए माँ का आभार मानें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 237,
@@ -4749,7 +4749,7 @@
       },
       "driveAudioId": "11-OARE-KkYtmi8c7Hh9YoJ7-s7Bxuhuv",
       "dhyanaTipHi": "जब आप महाचतुःषष्टिकोटियोगिनीगणसेविता बोलें, तो अनगिनत दिव्य योगिनियों से घिरी हुई परम तेजस्वी माँ ललिता का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 238,
@@ -4769,7 +4769,7 @@
       },
       "driveAudioId": "1UJ2BBhYIrFX4mzR3cdU74E7ancktVRFZ",
       "dhyanaTipHi": "जब आप मनुविद्या बोलें, तो प्राचीन ऋषियों और मनु की पावन गुरु परम्परा को प्रणाम करते हुए माँ का स्मरण करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 239,
@@ -4789,7 +4789,7 @@
       },
       "driveAudioId": "18syxjF0Bkt903tz7nP6axIcQZ73ixtv1",
       "dhyanaTipHi": "जब आप चन्द्रविद्या बोलें, तो चन्द्रमा जैसी शीतल, शान्त और निर्मल भक्ति को अपने हृदय में अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 240,
@@ -4809,7 +4809,7 @@
       },
       "driveAudioId": "1IuETTfTFb1qfRIIod1FNa3C-Itu_vJ_b",
       "dhyanaTipHi": "जब आप चन्द्रमण्डलमध्यगा बोलें, तो शीतल चाँदनी से भरे गोल चन्द्रमण्डल के ठीक बीच में मुस्कराती हुई माँ को देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 241,
@@ -4829,7 +4829,7 @@
       },
       "driveAudioId": "1dnW9g2Yst2AAkwDbYXEwvwShTYO69Mf_",
       "dhyanaTipHi": "जब आप चारुरूपा बोलें, तो मन की आँखों से माँ के अत्यन्त सुन्दर, कोमल और तेजस्वी रूप का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 242,
@@ -4849,7 +4849,7 @@
       },
       "driveAudioId": "160LTWa71bwY-6f_375rwOgsZiuK6SGTH",
       "dhyanaTipHi": "जब आप चारुहासा बोलें, तो माँ को अपनी ओर देखकर कोमलता से मुस्कराते हुए महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 243,
@@ -4869,7 +4869,7 @@
       },
       "driveAudioId": "1fyYP0giIMOb_AkX1mjoqzoq9lOunlssP",
       "dhyanaTipHi": "जब आप चारुचन्द्रकलाधरा बोलें, तो माँ के मुकुट पर चमकती हुई सुन्दर और शीतल चन्द्रकला का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 244,
@@ -4889,7 +4889,7 @@
       },
       "driveAudioId": "1Xt95-n9Owno8xv4iRKYhn_AMX0CuY0eX",
       "dhyanaTipHi": "जब आप चराचरजगन्नाथा बोलें, तो पूरे संसार और प्रकृति की रक्षा करने वाली जगज्जननी माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 245,
@@ -4909,7 +4909,7 @@
       },
       "driveAudioId": "1kOqU1G1blF5dmJ3Lrv4_AjdvgEvdbyL9",
       "dhyanaTipHi": "जब आप चक्रराजनिकेतना बोलें, तो श्रीचक्र के सबसे भीतरी पावन केन्द्र में माँ ललिता को विराजमान देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 246,
@@ -4929,7 +4929,7 @@
       },
       "driveAudioId": "1XV--mRlloC1IJ6QPLx09vqJOBThR3V8X",
       "dhyanaTipHi": "जब आप पार्वती बोलें, तो हिमालय की पावन पुत्री और भगवान शिव की अर्धाङ्गिनी माँ पार्वती को श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 247,
@@ -4949,7 +4949,7 @@
       },
       "driveAudioId": "1tMpL4GD0CNQYDDMa01xFTg7yXE9m3xLx",
       "dhyanaTipHi": "जब आप पद्मनयना बोलें, तो माँ की खिले हुए कमल जैसी कोमल और करुणामयी आँखों का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 248,
@@ -4969,7 +4969,7 @@
       },
       "driveAudioId": "1Edwg5e_F22rCum5ngssVb13fj3Bk-INd",
       "dhyanaTipHi": "जब आप पद्मरागसमप्रभा बोलें, तो माँ को श्रेष्ठ लाल माणिक्य जैसी उज्ज्वल और मंगलमयी लाल चमक में दमकते हुए देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 249,
@@ -4989,7 +4989,7 @@
       },
       "driveAudioId": "1L6ZHg2XcytB0rmD7-UM0OJfCEgaJCxOl",
       "dhyanaTipHi": "जब आप पञ्चप्रेतासनासीना बोलें, तो यह सत्य महसूस करें कि माँ की शक्ति के बिना सृष्टि में एक पत्ता भी नहीं हिल सकता।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 250,
@@ -5009,7 +5009,7 @@
       },
       "driveAudioId": "1xva8rxKn6C6sMIsOzvK9Dr7FLdxls1Sk",
       "dhyanaTipHi": "जब आप पञ्चब्रह्मस्वरूपिणी बोलें, तो सृष्टि, पालन और कल्याण के सभी पाँचों कार्यों को माँ की ही दिव्य लीला मानकर प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 251,
@@ -5029,7 +5029,7 @@
       },
       "driveAudioId": "1QxYqIYV3h8868RtmrY5wkZ5xdJf9Q0ZU",
       "dhyanaTipHi": "जब आप चिन्मयी बोलें, तो अपने भीतर जागृत शुद्ध चेतना के प्रकाश को ही माँ का स्वरूप मानकर अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 252,
@@ -5049,7 +5049,7 @@
       },
       "driveAudioId": "14SvFJ6e4m2x1BpkO1lLN7c0slU0qCthA",
       "dhyanaTipHi": "जब आप परमानन्दा बोलें, तो बिना किसी बाहरी कारण के अपने हृदय में एक शान्त, मीठे आनन्द को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 253,
@@ -5069,7 +5069,7 @@
       },
       "driveAudioId": "1qN-en3pkZzDV7K3dsTigYB6DznsjRzW9",
       "dhyanaTipHi": "जब आप विज्ञानघनरूपिणी बोलें, तो माँ को एक अखण्ड, उज्ज्वल ज्ञान के प्रकाश-पुञ्ज के रूप में अपने मन में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 254,
@@ -5089,7 +5089,7 @@
       },
       "driveAudioId": "13YHv9BKFxFrQ8giLvVGD_-Ucv0SAiK1G",
       "dhyanaTipHi": "जब आप ध्यानध्यातृध्येयरूपा बोलें, तो यह अनुभव करें कि मैं, मेरा ध्यान और मेरी माँ — तीनों वास्तव में एक ही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 255,
@@ -5109,7 +5109,7 @@
       },
       "driveAudioId": "1aKzAguPFdnkcq7q3ioR31uEVB0mngn6l",
       "dhyanaTipHi": "जब आप धर्माधर्मविवर्जिता बोलें, तो हर कर्म का फल माँ को समर्पित करके भीतर से हल्का और मुक्त महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 256,
@@ -5129,7 +5129,7 @@
       },
       "driveAudioId": "1FOl53b9GraXggxlAG7LDjg-Th2gBIG0r",
       "dhyanaTipHi": "जब आप विश्वरूपा बोलें, तो जागते हुए दिखाई देने वाले इस पूरे संसार को माँ का ही दिव्य रूप मानकर प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 257,
@@ -5149,7 +5149,7 @@
       },
       "driveAudioId": "1sJ436z3ri2EuSuD-3pYk4j6t2fa-rIff",
       "dhyanaTipHi": "जब आप जागरिणी बोलें, तो अपने पूरे दिन के जागृत समय में माँ के सजग साथ को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 258,
@@ -5169,7 +5169,7 @@
       },
       "driveAudioId": "1pXweXnWMiW4RK9pEwHuQTK89qwlEK53e",
       "dhyanaTipHi": "जब आप स्वपन्ती बोलें, तो यह भरोसा महसूस करें कि सपने की अवस्था में भी माँ की चेतना मेरे भीतर जागती रहती है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 259,
@@ -5189,7 +5189,7 @@
       },
       "driveAudioId": "19-dP_qacx_6Rmd_mZHWI4z8nCr7x50Mu",
       "dhyanaTipHi": "जब आप तैजसात्मिका बोलें, तो अपने मन के भीतर चमकने वाले सूक्ष्म और शान्त प्रकाश के रूप में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 260,
@@ -5209,7 +5209,7 @@
       },
       "driveAudioId": "18cOiEmPeVVwriiSfJHkf2d3uN0SlIUhP",
       "dhyanaTipHi": "जब आप सुप्ता बोलें, तो गहरी नींद जैसे गहरे विश्राम और शान्ति को माँ की ही गोद मानकर अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 261,
@@ -5229,7 +5229,7 @@
       },
       "driveAudioId": "1jKFd_il06Tr-ehKMCHt8rQ0qIvqpzefL",
       "dhyanaTipHi": "जब आप प्राज्ञात्मिका बोलें, तो अपने भीतर की उस गहरी, विचार-रहित आनन्दमयी शान्ति को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 262,
@@ -5249,7 +5249,7 @@
       },
       "driveAudioId": "1MJ8XIdpn_9xKTszc8tO_vktoFI6Sji4x",
       "dhyanaTipHi": "जब आप तुर्या बोलें, तो मन के बदलते अनुभवों के पीछे खड़ी शान्त और अचल साक्षी चेतना का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 263,
@@ -5269,7 +5269,7 @@
       },
       "driveAudioId": "1hj2EHTy5-xIaCn_LVUc_pPZEqZQguJ1H",
       "dhyanaTipHi": "जब आप सर्वावस्थाविवर्जिता बोलें, तो हर सीमा और अवस्था से ऊपर उठकर माँ के अनन्त स्वरूप को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 264,
@@ -5289,7 +5289,7 @@
       },
       "driveAudioId": "1LIp2eufMdzn7FBtu7fTKdTUmPFP9E9K-",
       "dhyanaTipHi": "जब आप सृष्टिकर्त्री बोलें, तो इस सुन्दर सृष्टि और अपने जीवन की रचना के लिए माँ के प्रति आभार महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 265,
@@ -5309,7 +5309,7 @@
       },
       "driveAudioId": "16f-yEQgPXNvdJnpEzLYRn2aM5v5GRCKC",
       "dhyanaTipHi": "जब आप ब्रह्मरूपा बोलें, तो हर नए और शुभ सृजन के पीछे माँ ललिता की ही शक्ति को कार्य करते हुए देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 266,
@@ -5329,7 +5329,7 @@
       },
       "driveAudioId": "1YVB4Ehb55OGy-hJgZb03UeP5ne5a8CdS",
       "dhyanaTipHi": "जब आप गोप्त्री बोलें, तो यह निश्चिन्तता अनुभव करें कि माँ हर पल मेरा और मेरे परिवार का पालन व रक्षा कर रही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 267,
@@ -5349,7 +5349,7 @@
       },
       "driveAudioId": "1wDT4qSdNWZojQHM33RrSb1Y6wTtjStfA",
       "dhyanaTipHi": "जब आप गोविन्दरूपिणी बोलें, तो भगवान विष्णु और माँ ललिता की एक ही करुणामयी पालन शक्ति को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 268,
@@ -5369,7 +5369,7 @@
       },
       "driveAudioId": "1cAo2dj4zw7neLD3ZDgc7O_rl7VtGM9WC",
       "dhyanaTipHi": "जब आप संहारिणी बोलें, तो माँ से प्रार्थना करें कि वे मेरे भीतर की सभी पुरानी बुरी आदतों और दुःखों को समेटकर समाप्त कर दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 269,
@@ -5389,7 +5389,7 @@
       },
       "driveAudioId": "1xrrUMuG-gGFd3LWcp8mt1oKGpzmjCUUJ",
       "dhyanaTipHi": "जब आप रुद्ररूपा बोलें, तो अपने भीतर के हर अज्ञान और नकारात्मकता को माँ की रुद्र शक्ति से नष्ट होते हुए देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 270,
@@ -5409,7 +5409,7 @@
       },
       "driveAudioId": "1CSsQmyuUvBfqlTg1hwsfodh3_vDoC4p7",
       "dhyanaTipHi": "जब आप तिरोधानकरी बोलें, तो यह समझें कि संसार के पर्दे के ठीक पीछे मेरी माँ ही मुस्करा रही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 271,
@@ -5429,7 +5429,7 @@
       },
       "driveAudioId": "1_grTa48fKPKRVLJuiSUdtFCO9TzmDoWI",
       "dhyanaTipHi": "जब आप ईश्वरी बोलें, तो पूरी सृष्टि के नियम चलाने वाली अपनी परमेश्वरी माँ के आगे श्रद्धा से सिर झुकाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 272,
@@ -5449,7 +5449,7 @@
       },
       "driveAudioId": "1dgMNApXn-4iSUfg_wGIP1ebk1bq6SV0T",
       "dhyanaTipHi": "जब आप सदाशिवा बोलें, तो सदा कल्याण करने वाले सदाशिव और माँ ललिता को एक ही परम ज्योति के रूप में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 273,
@@ -5469,7 +5469,7 @@
       },
       "driveAudioId": "1s_cgKxsV6eVaHEAxvdSwSgT5bITJ0zVr",
       "dhyanaTipHi": "जब आप अनुग्रहदा बोलें, तो माँ की कोमल कृपा को अपने सिर पर आशीर्वाद के रूप में उतरते हुए महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 274,
@@ -5489,7 +5489,7 @@
       },
       "driveAudioId": "1KlYBd_3vspVYkLzBqr40vt4p18ucppBp",
       "dhyanaTipHi": "जब आप पञ्चकृत्यपरायणा बोलें, तो जीवन के हर जन्म, पालन, बदलाव और कृपा को माँ के ही पावन हाथ में सुरक्षित मानें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 275,
@@ -5509,7 +5509,7 @@
       },
       "driveAudioId": "1I8tW34eYmkguRW9SWOPwDRpt9tT5GVtq",
       "dhyanaTipHi": "जब आप भानुमण्डलमध्यस्था बोलें, तो उगते हुए सुनहरे सूर्य के ठीक बीच में तेजस्वी माँ ललिता को विराजमान देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 276,
@@ -5529,7 +5529,7 @@
       },
       "driveAudioId": "1VzkKxR7ahjzPbbDW90gZAeShbe5zk2xt",
       "dhyanaTipHi": "जब आप भैरवी बोलें, तो माँ के निर्भय, तेजस्वी और रक्षा करने वाले शक्ति स्वरूप को अपने भीतर महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 277,
@@ -8409,7 +8409,7 @@
       },
       "driveAudioId": "19M1oC-YBR9qMc5TwgeCMbxfTjgxxI949",
       "dhyanaTipHi": "जब आप गायत्री बोलें, तो सूर्य के प्रकाश जैसी तेजस्वी वेदमाता गायत्री के रूप में माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 421,
@@ -8429,7 +8429,7 @@
       },
       "driveAudioId": "1j67eakYPw8l2tMJej2civ_qB1m9b524y",
       "dhyanaTipHi": "जब आप व्याहृतिः बोलें, तो भाव रखें कि सभी पवित्र वैदिक मंत्रों और शब्दों की शक्ति स्वयं माँ हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 422,
@@ -8449,7 +8449,7 @@
       },
       "driveAudioId": "1bWr2CsBnRdfGJ4kGpXvkEihleLyVc8EJ",
       "dhyanaTipHi": "जब आप सन्ध्या बोलें, तो सुबह और शाम की शांत बेला में माँ के साथ अपने हृदय का जुड़ाव महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 423,
@@ -8469,7 +8469,7 @@
       },
       "driveAudioId": "1lJH2OIQVy0AGp2UojiiQ4H8a_5v4MRAi",
       "dhyanaTipHi": "जब आप द्विजवृन्दनिषेविता बोलें, तो भाव रखें कि मेरी प्रतिदिन की पूजा और संध्या सीधे माँ के चरणों तक पहुँचती है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 424,
@@ -8489,7 +8489,7 @@
       },
       "driveAudioId": "1gPF2hlwzWMTvpgZs1GuBAbxDDKZ8G2lL",
       "dhyanaTipHi": "जब आप तत्त्वासना बोलें, तो सृष्टि के सभी तत्वों के ऊपर शांत और अचल आसन पर विराजमान माँ को देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 425,
@@ -8509,7 +8509,7 @@
       },
       "driveAudioId": "1MDbeiDW5Ez2l_wz2fD3UMDbIa70O0Nme",
       "dhyanaTipHi": "जब आप तत् बोलें, तो वेदों में जिसे 'वह परम सत्य' कहा गया है, उसे अपनी माँ के रूप में पहचानें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 426,
@@ -8529,7 +8529,7 @@
       },
       "driveAudioId": "1r0lL0ZEYBUsNd_-69zmd8vdqW1JxKNiO",
       "dhyanaTipHi": "जब आप त्वम् बोलें, तो माँ को दूर नहीं, बल्कि अपने बिल्कुल पास और अपने ही भीतर महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 427,
@@ -8549,7 +8549,7 @@
       },
       "driveAudioId": "1o894tK8H94KZbGWxLkKpso_qX1FM3kck",
       "dhyanaTipHi": "जब आप अयी बोलें, तो एक छोटे बच्चे की तरह पूरे प्रेम और भरोसे से दिल से माँ को पुकारें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 428,
@@ -8569,7 +8569,7 @@
       },
       "driveAudioId": "1XpjjlriG9UpiBFhWbmLAoBYu2p1fwFDd",
       "dhyanaTipHi": "जब आप पञ्चकोशान्तरस्थिता बोलें, तो शरीर, साँस और विचारों की परतों के पार अपने सबसे भीतर माँ के शांत वास को अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 429,
@@ -8589,7 +8589,7 @@
       },
       "driveAudioId": "1UEbguJ0Ff8OjtPcvQrWrZPadw-TSGCbp",
       "dhyanaTipHi": "जब आप निःसीममहिमा बोलें, तो माँ की अनंत महिमा और असीम कृपा के प्रति हृदय में गहरा आदर लाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 430,
@@ -8609,7 +8609,7 @@
       },
       "driveAudioId": "1xkzR5y4cr_rD6PBYPYR6IFG3x0o8ZmOj",
       "dhyanaTipHi": "जब आप नित्ययौवना बोलें, तो सदा खिली हुई, तेजस्वी और नई ऊर्जा से भरी माँ की छवि देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 431,
@@ -8629,7 +8629,7 @@
       },
       "driveAudioId": "1dQceCAFajEACrHlMZqFO2tl2XCdPYyC3",
       "dhyanaTipHi": "जब आप मदशालिनी बोलें, तो दुनिया की चिंताओं से मुक्त, अपने ही शुद्ध आनंद में मग्न माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 432,
@@ -8649,7 +8649,7 @@
       },
       "driveAudioId": "1iMpyb-a4V0DCEd0VWeMVt2XfW_yEPehR",
       "dhyanaTipHi": "जब आप मदघूर्णितरक्ताक्षी बोलें, तो भीतर के परम आनंद से भरी माँ की करुणामयी आँखों का सुंदर ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 433,
@@ -8669,7 +8669,7 @@
       },
       "driveAudioId": "1OsYomWLu_Tp6nseob3Ac-q-Z8oDmmOgZ",
       "dhyanaTipHi": "जब आप मदपाटलगण्डभूः बोलें, तो प्रसन्नता और दिव्य तेज से दमकते हुए माँ के कोमल मुख और गालों की छवि मन में लाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 434,
@@ -8689,7 +8689,7 @@
       },
       "driveAudioId": "1v_R7-bnKZq0nV6UH3LQXogkOJz5krx_8",
       "dhyanaTipHi": "जब आप चन्दनद्रवदिग्धाङ्गी बोलें, तो शीतल चंदन की भीनी खुशबू के साथ माँ के पावन स्वरूप का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 435,
@@ -8709,7 +8709,7 @@
       },
       "driveAudioId": "1QgYyy8RwkqkZqIzkmv6goU5AF8UF_OX9",
       "dhyanaTipHi": "जब आप चाम्पेयकुसुमप्रिया बोलें, तो मन-ही-मन सुगंधित चंपा के ताज़ा फूल माँ के चरणों में अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 436,
@@ -8729,7 +8729,7 @@
       },
       "driveAudioId": "16aTNIYXuNB93bCx7fwCfHro0EGJUbwA3",
       "dhyanaTipHi": "जब आप कुशला बोलें, तो माँ से अपने जीवन और कामों को सही व कुशल ढंग से करने की समझ माँगें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 437,
@@ -8749,7 +8749,7 @@
       },
       "driveAudioId": "1cVAwFcRl0nWRrUV4SqK9YUKlMyqa-qlf",
       "dhyanaTipHi": "जब आप कोमलाकारा बोलें, तो माँ की अत्यंत कोमल, स्नेहभरी और शांत छवि अपने हृदय में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 438,
@@ -8769,7 +8769,7 @@
       },
       "driveAudioId": "1Awg2pwo_aIpX-nf24jGrMOA50WHkUYb2",
       "dhyanaTipHi": "जब आप कुरुकुल्ला बोलें, तो श्रीचक्र के दिव्य ज्ञान-सरोवर की स्वामिनी माँ को श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 439,
@@ -8789,7 +8789,7 @@
       },
       "driveAudioId": "1LVQIHziubR5G01r6tjzpLwiagOsz2GY-",
       "dhyanaTipHi": "जब आप कुलेश्वरी बोलें, तो माँ को अपने परिवार, परंपरा और भीतर के ज्ञान-चक्र की स्वामिनी मानकर नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 440,
@@ -8809,7 +8809,7 @@
       },
       "driveAudioId": "1cAjMoRQ_twTNNzQ7eJ6y-SZ9GkqJVI76",
       "dhyanaTipHi": "जब आप कुलकुण्डालया बोलें, तो अपने भीतर मूलाधार के सूक्ष्म केंद्र में शक्ति बनकर बैठी हुई माँ को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 441,
@@ -8829,7 +8829,7 @@
       },
       "driveAudioId": "1dkGtNi6uNSa_Xj8WjbBr2s9GioTicker",
       "dhyanaTipHi": "जब आप कौलमार्गतत्परसेविता बोलें, तो सच्ची परंपरा और गुरु-मार्ग के प्रति आदर रखते हुए माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 442,
@@ -8849,7 +8849,7 @@
       },
       "driveAudioId": "1SSocwMGstimG6PgbJYm7UeznKYpGIo_Q",
       "dhyanaTipHi": "जब आप कुमारगणनाथाम्बा बोलें, तो गणेश जी और कार्तिकेय जी की स्नेहमयी माता के रूप में माँ का सुंदर ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 443,
@@ -8869,7 +8869,7 @@
       },
       "driveAudioId": "1TB57YMqPGzyuEEUd2q3MdvdFCubKW-0O",
       "dhyanaTipHi": "जब आप तुष्टिः बोलें, तो जीवन में जो कुछ मिला है उसके प्रति माँ का धन्यवाद करते हुए सच्चा संतोष महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 444,
@@ -8889,7 +8889,7 @@
       },
       "driveAudioId": "14UGNm92lq_zvTujhw9nJsrq6gxnEAt7Y",
       "dhyanaTipHi": "जब आप पुष्टिः बोलें, तो माँ से अच्छे स्वास्थ्य, मानसिक बल और शुभ समृद्धि का आशीर्वाद महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 445,
@@ -8909,7 +8909,7 @@
       },
       "driveAudioId": "1vrkpXE7kB0ptiC9XK0H08KlYahiN3JsL",
       "dhyanaTipHi": "जब आप मतिः बोलें, तो माँ से प्रार्थना करें कि वे मेरी बुद्धि को सदा निर्मल, शांत और सही दिशा में रखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 446,
@@ -8929,7 +8929,7 @@
       },
       "driveAudioId": "1UmYGcPqU7N79lLXW-b00zY6M4G58acz9",
       "dhyanaTipHi": "जब आप धृतिः बोलें, तो अपने भीतर एक मज़बूत धैर्य और शांत हिम्मत को जागता हुआ महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 447,
@@ -8949,7 +8949,7 @@
       },
       "driveAudioId": "1iv0jP5dk_a1tvWG7mZ259z8Abl49Cu0A",
       "dhyanaTipHi": "जब आप शान्तिः बोलें, तो एक गहरी साँस लें और अपने मन व घर में माँ की कोमल शांति फैलती हुई महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 448,
@@ -8969,7 +8969,7 @@
       },
       "driveAudioId": "1--WGBVWLRLSaNqMuXjhFzZjldbLMsSWO",
       "dhyanaTipHi": "जब आप स्वस्तिमती बोलें, तो भाव रखें कि माँ का मंगलकारी आशीर्वाद हर पल मेरे साथ है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 449,
@@ -8989,7 +8989,7 @@
       },
       "driveAudioId": "1ZzMWcx6_50FxGoxxCo14KmqvbkzrSP9b",
       "dhyanaTipHi": "जब आप कान्तिः बोलें, तो माँ के मुख की कोमल चमक और सौंदर्य को अपने हृदय में निहारें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 450,
@@ -9009,7 +9009,7 @@
       },
       "driveAudioId": "1tcd7uWiYEIbyIT-ZJAoAWVR7AJWlVs0f",
       "dhyanaTipHi": "जब आप नन्दिनी बोलें, तो हर तरफ पवित्रता और सच्चा आनंद फैलाने वाली माँ को प्रेम से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 451,
@@ -9029,7 +9029,7 @@
       },
       "driveAudioId": "1pC64Z0lr_K5toPGWzHtfdiQLaMbH6qwR",
       "dhyanaTipHi": "जब आप विघ्ननाशिनी बोलें, तो प्रार्थना करें कि माँ मेरे जीवन और साधना की सारी रुकावटें दूर कर दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 452,
@@ -9049,7 +9049,7 @@
       },
       "driveAudioId": "1_KlXTatvZqyWPk-kWta5ECz-sBpw6pqY",
       "dhyanaTipHi": "जब आप तेजोवती बोलें, तो सूर्य और चंद्रमा को भी प्रकाश देने वाले माँ के दिव्य तेज को महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 453,
@@ -9069,7 +9069,7 @@
       },
       "driveAudioId": "1Ce3g2i-5o8pz0vqwHSREJbNPuI6VkWH7",
       "dhyanaTipHi": "जब आप त्रिनयना बोलें, तो सूर्य, चंद्रमा और अग्नि रूपी तीन करुणामयी आँखों से देखती हुई माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 454,
@@ -9089,7 +9089,7 @@
       },
       "driveAudioId": "1OkzEz3kbx6qVZZHibiNK8dcbQdz2k6SC",
       "dhyanaTipHi": "जब आप लोलाक्षीकामरूपिणी बोलें, तो सृष्टि के हर शुद्ध प्रेम और जीवन-शक्ति के पीछे माँ को ही पहचानें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 455,
@@ -9109,7 +9109,7 @@
       },
       "driveAudioId": "1aWm8NHL_7FFjaka8Hd3T66xd9mMvF0R9",
       "dhyanaTipHi": "जब आप मालिनी बोलें, तो सुगंधित फूलों और पावन अक्षरों की माला से सुशोभित माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 456,
@@ -9129,7 +9129,7 @@
       },
       "driveAudioId": "1tTJSe3fsZeikexmJKajUsZYaRgPij0sC",
       "dhyanaTipHi": "जब आप हंसिनी बोलें, तो अपनी आती-जाती हर शांत साँस में माँ की उपस्थिति महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 457,
@@ -9149,7 +9149,7 @@
       },
       "driveAudioId": "1lt89qlWoYV1t9ALjJ-smLlIAZBSfXadt",
       "dhyanaTipHi": "जब आप माता बोलें, तो सरल बच्चे की तरह पूरे प्रेम और भरोसे से माँ को अपने पास महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 458,
@@ -9169,7 +9169,7 @@
       },
       "driveAudioId": "1kech28wY-aAnovjCRpjVJ6gdulfppi3W",
       "dhyanaTipHi": "जब आप मलयाचलवासिनी बोलें, तो चंदन की शीतल हवा से भरे शांत मलय पर्वत पर विराजमान माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 459,
@@ -9189,7 +9189,7 @@
       },
       "driveAudioId": "1GUno-IfZSLDrJPeuA9PrCg0ZnfY1F07V",
       "dhyanaTipHi": "जब आप सुमुखी बोलें, तो ज्ञान और करुणा की मुस्कान से दमकते हुए माँ के सुंदर चेहरे का दर्शन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 460,
@@ -9209,7 +9209,7 @@
       },
       "driveAudioId": "1pFQF3vd6afMz-9eTqQGKkFFTWs3xk9mE",
       "dhyanaTipHi": "जब आप नलिनी बोलें, तो ताज़ा खिले हुए कमल जैसी कोमलता और पवित्रता में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 461,
@@ -9229,7 +9229,7 @@
       },
       "driveAudioId": "1sPyOqfQQBFh48sAOeq837NDAJvlWRAd9",
       "dhyanaTipHi": "जब आप सुभ्रूः बोलें, तो माँ के सुंदर माथे और धनुष जैसी कोमल भौंहों की छवि मन में लाएँ।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 462,
@@ -9249,7 +9249,7 @@
       },
       "driveAudioId": "1aUW8QMSQMstGI1wSW3zqZ75NktydjgGD",
       "dhyanaTipHi": "जब आप शोभना बोलें, तो माँ के अनुपम सौंदर्य और शुभता को अपने हृदय में निहारें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 463,
@@ -9269,7 +9269,7 @@
       },
       "driveAudioId": "11I287l89Q6KbJFtIASSex0paVsrWkRTl",
       "dhyanaTipHi": "जब आप सुरनायिका बोलें, तो सभी देवताओं की सर्वोच्च स्वामिनी माँ के चरणों में प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 464,
@@ -9289,7 +9289,7 @@
       },
       "driveAudioId": "13RsqJlVnk05tc5dgfWUtGocUHKaposRT",
       "dhyanaTipHi": "जब आप कालकण्ठी बोलें, तो भगवान नीलकंठ की अर्धांगिनी और मधुर वाणी वाली माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 465,
@@ -9309,7 +9309,7 @@
       },
       "driveAudioId": "1cdtlmbQVLwUFV1Ouc6D-e4EFgsXnUa2W",
       "dhyanaTipHi": "जब आप कान्तिमती बोलें, तो कोमल रोशनी से चमकते हुए माँ के दिव्य स्वरूप को मन में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 466,
@@ -9329,7 +9329,7 @@
       },
       "driveAudioId": "1Gp8TKG8d42_C39fLT42RhC1eAMClIs0k",
       "dhyanaTipHi": "जब आप क्षोभिणी बोलें, तो सृष्टि को गति और जीवन देने वाली माँ की सक्रिय शक्ति को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 467,
@@ -9349,7 +9349,7 @@
       },
       "driveAudioId": "1gr5WTOpZGID18GiLVP7yw2fExV3rCL3n",
       "dhyanaTipHi": "जब आप सूक्ष्मरूपिणी बोलें, तो आँखों से न दिखने वाली, पर मेरे भीतर बसी माँ की सूक्ष्म उपस्थिति महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 468,
@@ -9369,7 +9369,7 @@
       },
       "driveAudioId": "1JL-qpqAg10kOsPHX-z-NYhdkVm5LFFVy",
       "dhyanaTipHi": "जब आप वज्रेश्वरी बोलें, तो अपने मन में वज्र जैसा अटूट संकल्प और माँ की सुरक्षा का अनुभव करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 469,
@@ -9389,7 +9389,7 @@
       },
       "driveAudioId": "13nb5IAcOabMg0IsjnmJCQ__ILwotKrj2",
       "dhyanaTipHi": "जब आप वामदेवी बोलें, तो भगवान वामदेव शिव की पावन शक्ति के रूप में माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 470,
@@ -9409,7 +9409,7 @@
       },
       "driveAudioId": "1Y7tLUmmBFFWHFLe-tvzem0WEoZXtrJuD",
       "dhyanaTipHi": "जब आप वयोऽवस्थाविवर्जिता बोलें, तो समय और उम्र से परे, सदा एकरस रहने वाली माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 471,
@@ -9429,7 +9429,7 @@
       },
       "driveAudioId": "1ofVPt99etgLPNQiHFscl3yVAH8gTCg0r",
       "dhyanaTipHi": "जब आप सिद्धेश्वरी बोलें, तो सभी सिद्ध संतों और योगियों की आराध्य माँ को श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 472,
@@ -9449,7 +9449,7 @@
       },
       "driveAudioId": "1I8vyzHmn_tLAfmap6iT870ivn_Mj9JYY",
       "dhyanaTipHi": "जब आप सिद्धविद्या बोलें, तो माँ के मंत्र और नाम को अपने आप में पूरी तरह सिद्ध और कल्याणकारी मानें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 473,
@@ -9469,7 +9469,7 @@
       },
       "driveAudioId": "1xPnG8MIYScUDpZMO5299aP2tLJgXcexO",
       "dhyanaTipHi": "जब आप सिद्धमाता बोलें, तो भाव रखें कि माँ हर साधक की तरह मेरी भी एक सच्ची माता बनकर रक्षा करती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 474,
@@ -9489,7 +9489,7 @@
       },
       "driveAudioId": "1CHiJ6YY_EmWR9i-YAnAPVZXlKhOeEXaQ",
       "dhyanaTipHi": "जब आप यशस्विनी बोलें, तो माँ की कीर्ति का स्मरण करते हुए जीवन में अच्छे कर्मों का यश माँगें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 475,
@@ -9509,7 +9509,7 @@
       },
       "driveAudioId": "1HEC_a7TvaFALNhGkansjvY4uhOKlA1yx",
       "dhyanaTipHi": "जब आप विशुद्धचक्रनिलया बोलें, तो अपने कंठ के स्थान पर 16 पंखुड़ियों वाले पवित्र कमल में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 476,
@@ -9529,7 +9529,7 @@
       },
       "driveAudioId": "1rTWKr37R1sRNxwB7mTFlK378CmJSghJy",
       "dhyanaTipHi": "जब आप आरक्तवर्णा बोलें, तो अपने कंठ में कोमल लालिमा के प्रकाश से चमकती हुई माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 477,
@@ -9549,7 +9549,7 @@
       },
       "driveAudioId": "1YZD1Ni8APIZbW4B9wuzIq7YSpcui4-kL",
       "dhyanaTipHi": "जब आप त्रिलोचना बोलें, तो कंठ-कमल में विराजमान तीन नेत्रों वाली सजग शक्ति का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 478,
@@ -9569,7 +9569,7 @@
       },
       "driveAudioId": "13MNgD7eBehWYV63eV_V2AAd_gyGONSB4",
       "dhyanaTipHi": "जब आप खट्वाङ्गादिप्रहरणा बोलें, तो भाव रखें कि माँ के दिव्य अस्त्र मेरे भीतर की हर बुराई और डर को नष्ट कर रहे हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 479,
@@ -9589,7 +9589,7 @@
       },
       "driveAudioId": "1MfiCS2bpT1gfCmo7NLXlDam7M3lR17CL",
       "dhyanaTipHi": "जब आप वदनैकसमन्विता बोलें, तो कंठ चक्र में शांत एक मुख वाली माँ डाकिनी की छवि मन में देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 480,
@@ -9609,7 +9609,7 @@
       },
       "driveAudioId": "1c1ZxInw0l8Gmf1i4HwC1nPnz4jXcd85J",
       "dhyanaTipHi": "जब आप पायसान्नप्रिया बोलें, तो भाव से माँ को शुद्ध और मीठी खीर का भोग अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 481,
@@ -9629,7 +9629,7 @@
       },
       "driveAudioId": "1IaaaNBM-7lSQ6yHAHmn75eENK_4P6A3I",
       "dhyanaTipHi": "जब आप त्वक्स्था बोलें, तो महसूस करें कि मेरे पूरे शरीर की त्वचा और स्पर्श-शक्ति में माँ की रक्षा है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 482,
@@ -9649,7 +9649,7 @@
       },
       "driveAudioId": "1gDKzJnL3l8Uzcr0AGApiQNIY2hqDwggY",
       "dhyanaTipHi": "जब आप पशुलोकभयङ्करी बोलें, तो माँ से प्रार्थना करें कि वे मेरे भीतर की अज्ञानी और स्वार्थी प्रवृत्तियों को मिटा दें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 483,
@@ -9669,7 +9669,7 @@
       },
       "driveAudioId": "1_PzQCfEhylej5Mxu_W-xiMMQhW3ZWTqq",
       "dhyanaTipHi": "जब आप अमृतादिमहाशक्तिसंवृता बोलें, तो अमृता आदि 16 दिव्य शक्तियों के बीच विराजमान माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 484,
@@ -9689,7 +9689,7 @@
       },
       "driveAudioId": "165YRYDek3fA_HGs9kczSljm4V7cABabz",
       "dhyanaTipHi": "जब आप डाकिनीश्वरी बोलें, तो अपने कंठ चक्र की रक्षक और वाणी को शुद्ध करने वाली माँ डाकिनी को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 485,
@@ -9709,7 +9709,7 @@
       },
       "driveAudioId": "1Pud58lVwbDIw8Yuy4R2Nm_RGH5sU4_3U",
       "dhyanaTipHi": "जब आप अनाहताब्जनिलया बोलें, तो अपने हृदय में खिले 12 पंखुड़ियों वाले कमल के बीच माँ का वास महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 486,
@@ -9729,7 +9729,7 @@
       },
       "driveAudioId": "1Ry7WZaQweLlQxFVr8t9KlbNE_v5CT18u",
       "dhyanaTipHi": "जब आप श्यामाभा बोलें, तो अपने हृदय-कमल में कोमल श्याम आभा से चमकती हुई माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 487,
@@ -9749,7 +9749,7 @@
       },
       "driveAudioId": "1DAM20-a5REeASD3Pz_dFcerv9nhs2zTD",
       "dhyanaTipHi": "जब आप वदनद्वया बोलें, तो हृदय चक्र में विराजमान दो मुखों वाली माँ राकिनी को श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 488,
@@ -9769,7 +9769,7 @@
       },
       "driveAudioId": "1Xs7VqRQwXq1fhcSBSiZghE57SHdEnqHO",
       "dhyanaTipHi": "जब आप दंष्ट्रोज्ज्वला बोलें, तो भरोसा रखें कि माँ का यह तेजस्वी रूप मेरी हर संकट से रक्षा करता है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 489,
@@ -9789,7 +9789,7 @@
       },
       "driveAudioId": "1reeIJhAljh4m6WX1pbisS8zSghlhbhT7",
       "dhyanaTipHi": "जब आप अक्षमालादिधरा बोलें, तो दिव्य जपमाला और रक्षा-अस्त्र धारण किए हुए माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 490,
@@ -9809,7 +9809,7 @@
       },
       "driveAudioId": "1zQjlM6qXH7vjgrrGviIdsjmNMuWng3aP",
       "dhyanaTipHi": "जब आप रुधिरसंस्थिता बोलें, तो भाव रखें कि मेरे शरीर में बहने वाले रक्त और जीवन-ऊर्जा को माँ ही स्वस्थ रखती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 491,
@@ -9829,7 +9829,7 @@
       },
       "driveAudioId": "1-YC4zBpzKjdA6pK4clJTQSZh1fiI17GD",
       "dhyanaTipHi": "जब आप कालरात्र्यादिशक्त्यौघवृता बोलें, तो अपने हृदय में 12 दिव्य रक्षा-शक्तियों से घिरी माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 492,
@@ -9849,7 +9849,7 @@
       },
       "driveAudioId": "1D0ewlClTSaWKxczjz1fPH6KexDWRmKCH",
       "dhyanaTipHi": "जब आप स्निग्धौदनप्रिया बोलें, तो श्रद्धा से माँ को अपने घर का शुद्ध और सात्विक भोजन अर्पित करने का भाव रखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 493,
@@ -9869,7 +9869,7 @@
       },
       "driveAudioId": "1wdn1eMWy__HJoDyFh_uHPT3upBH2MmGE",
       "dhyanaTipHi": "जब आप महावीरेन्द्रवरदा बोलें, तो माँ से अपने मन और इंद्रियों पर संयम रखने का वरदान माँगें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 494,
@@ -9889,7 +9889,7 @@
       },
       "driveAudioId": "1stWhjtP-A5sGjLLGDC_uEwgrS84yXHDN",
       "dhyanaTipHi": "जब आप राकिण्यम्बास्वरूपिणी बोलें, तो अपने हृदय-कमल में बसी हुई रक्षक माँ राकिनी को प्रेम से नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 495,
@@ -9909,7 +9909,7 @@
       },
       "driveAudioId": "1VAekwsiIoTBknj3IHadSvEKueCq-X-g_",
       "dhyanaTipHi": "जब आप मणिपूराब्जनिलया बोलें, तो अपनी नाभि के पास 10 पंखुड़ियों वाले ऊर्जा-कमल में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 496,
@@ -9929,7 +9929,7 @@
       },
       "driveAudioId": "1Hu3Ugu8JbAOP5b25xegrCGZ9cRBuEzZ0",
       "dhyanaTipHi": "जब आप वदनत्रयसंयुता बोलें, तो नाभि चक्र में विराजमान तीन मुखों वाली माँ लाकिनी को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 497,
@@ -9949,7 +9949,7 @@
       },
       "driveAudioId": "1tQPLQJKYybsePh2pyFK1VDx_G5Eyg9xF",
       "dhyanaTipHi": "जब आप वज्रादिकायुधोपेता बोलें, तो वज्र जैसे बल और अभय मुद्रा से मुझे निडर बनाती हुई माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 498,
@@ -9969,7 +9969,7 @@
       },
       "driveAudioId": "1LwJk8YOxNLiMDkVFLhZygKSceiRP_uuT",
       "dhyanaTipHi": "जब आप डामर्यादिभिरावृता बोलें, तो 10 दिव्य शक्तियों से सुशोभित नाभि चक्र की स्वामिनी माँ को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 499,
@@ -9989,7 +9989,7 @@
       },
       "driveAudioId": "1_Oq7SsegXnztdMD_GIaHres5-HRcGDBi",
       "dhyanaTipHi": "जब आप रक्तवर्णा बोलें, तो अपनी नाभि में ऊर्जा और तेज से भरे लाल प्रकाश के रूप में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 500,
@@ -10009,7 +10009,7 @@
       },
       "driveAudioId": "1gOzbOvw7RHHVPNZ1j1Gx_aljxYOz1LUu",
       "dhyanaTipHi": "जब आप मांसनिष्ठा बोलें, तो आभार महसूस करें कि मेरे शरीर के हर अंग और मांसपेशी को माँ की ही शक्ति स्वस्थ रखती है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 501,
@@ -10029,7 +10029,7 @@
       },
       "driveAudioId": "11a_NVZW09JsDaQ1TAqj-B4eSRIMTARiC",
       "dhyanaTipHi": "जब आप गुडान्नप्रीतमानसा बोलें, तो प्रेम से मन-ही-मन गुड़ के मीठे चावल का भोग माँ को अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 502,
@@ -10049,7 +10049,7 @@
       },
       "driveAudioId": "1Hxmk4OCHRTKYZU_KP99ipqSqOfiHGmY5",
       "dhyanaTipHi": "जब आप समस्तभक्तसुखदा बोलें, तो विश्वास रखें कि माँ अपने हर सच्चे भक्त को सुख और शांति देती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 503,
@@ -10069,7 +10069,7 @@
       },
       "driveAudioId": "18QSJawexqKIUpZXmqWPUiN2tKOvleFHC",
       "dhyanaTipHi": "जब आप लाकिन्यम्बास्वरूपिणी बोलें, तो अपनी नाभि में विराजमान शक्तिशाली माता लाकिनी को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 504,
@@ -10089,7 +10089,7 @@
       },
       "driveAudioId": "1gn9MwgA9B8i6A2Kmi7sURRbEZNfXiICA",
       "dhyanaTipHi": "जब आप स्वाधिष्ठानाम्बुजगता बोलें, तो स्वाधिष्ठान चक्र के 6 पंखुड़ियों वाले कमल में माँ का वास महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 505,
@@ -10109,7 +10109,7 @@
       },
       "driveAudioId": "1Q38vPbQ_nebYmdIbvjH6LWvDLD-DUE08",
       "dhyanaTipHi": "जब आप चतुर्वक्त्रमनोहरा बोलें, तो चारों दिशाओं में कृपा बरसाती चार मुखों वाली सुंदर माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 506,
@@ -10129,7 +10129,7 @@
       },
       "driveAudioId": "16KMYOk0kkjWojSFhnZi4dHKdYywsLyAA",
       "dhyanaTipHi": "जब आप शूलाद्यायुधसम्पन्ना बोलें, तो भाव रखें कि माँ के दिव्य त्रिशूल और अभय मुद्रा से मेरा जीवन सुरक्षित है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 507,
@@ -10149,7 +10149,7 @@
       },
       "driveAudioId": "1w02w0rI_L7_muDsjyjytQ0cgDt5zmqi3",
       "dhyanaTipHi": "जब आप पीतवर्णा बोलें, तो शुभ और चमकदार सुनहरे पीले प्रकाश में विराजमान माँ की छवि देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 508,
@@ -10169,7 +10169,7 @@
       },
       "driveAudioId": "1D7X73kNCNXk9gr1340olfnF50QB6Ytjk",
       "dhyanaTipHi": "जब आप अतिगर्विता बोलें, तो पूरे ब्रह्मांड की सर्वशक्तिमान और तेजस्वी स्वामिनी के गौरव को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 509,
@@ -10189,7 +10189,7 @@
       },
       "driveAudioId": "1WGusSIt7FoffrbWlFtJ4D14uAMDNJVSv",
       "dhyanaTipHi": "जब आप मेदोनिष्ठा बोलें, तो भाव रखें कि मेरे शरीर के भीतर के सभी तत्वों को माँ ही स्वस्थ और संतुलित रखती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 510,
@@ -10209,7 +10209,7 @@
       },
       "driveAudioId": "1QphFepWbnUN4odfzxaRg9ymaX-870Wo0",
       "dhyanaTipHi": "जब आप मधुप्रीता बोलें, तो शहद जैसी मिठास के साथ प्रेम और भक्ति माँ के चरणों में अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 511,
@@ -10229,7 +10229,7 @@
       },
       "driveAudioId": "1sNTAE1FWOcgr5hjBzCJX9qQYLHcUOri4",
       "dhyanaTipHi": "जब आप बन्धिन्यादिसमन्विता बोलें, तो 6 दिव्य शक्तियों के साथ स्वाधिष्ठान चक्र में विराजमान माँ को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 512,
@@ -10249,7 +10249,7 @@
       },
       "driveAudioId": "1O-8iH3HXq4z-HKwhL3B6i3XloPSLbP78",
       "dhyanaTipHi": "जब आप दध्यन्नासक्तहृदया बोलें, तो मन-ही-मन शीतल दही-चावल का सादा भोग माँ को प्रेम से अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 513,
@@ -10269,7 +10269,7 @@
       },
       "driveAudioId": "1E3ipgCi6GUFUiCsYl5xFtoKLAEyKWxLO",
       "dhyanaTipHi": "जब आप काकिनीरूपधारिणी बोलें, तो स्वाधिष्ठान चक्र की रक्षक माता काकिनी के रूप में माँ को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 514,
@@ -10289,7 +10289,7 @@
       },
       "driveAudioId": "1q1VfT1Dwg7TT5qVDI2qz6Pl9v2xFNacz",
       "dhyanaTipHi": "जब आप मूलाधाराम्बुजारूढा बोलें, तो अपने शरीर के मूल आधार यानी मूलाधार कमल में स्थिर शक्ति के रूप में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 515,
@@ -10309,7 +10309,7 @@
       },
       "driveAudioId": "1kNjshLr17qNs0FPLFktXZ745p1zDXJz6",
       "dhyanaTipHi": "जब आप पञ्चवक्त्रा बोलें, तो मूलाधार कमल में विराजमान पाँच मुखों वाली माता साकिनी को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 516,
@@ -10329,7 +10329,7 @@
       },
       "driveAudioId": "18zXZC73QOT068A7rJ5MuhQCt3Dm-cPZ2",
       "dhyanaTipHi": "जब आप अस्थिसंस्थिता बोलें, तो अनुभव करें कि मेरे शरीर की हर हड्डी और मज़बूती में माँ की ही शक्ति समाई है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 517,
@@ -10349,7 +10349,7 @@
       },
       "driveAudioId": "109kAUtugd5iCIH8fHhcLdGVXIXGAa5qh",
       "dhyanaTipHi": "जब आप अङ्कुशादिप्रहरणा बोलें, तो ज्ञान की पुस्तक और अंकुश धारण किए हुए माँ से संयम और बुद्धि माँगें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 518,
@@ -10369,7 +10369,7 @@
       },
       "driveAudioId": "19bI4uTCzYXvzxPo0vuoKNy6daUxa1gMu",
       "dhyanaTipHi": "जब आप वरदादिनिषेविता बोलें, तो वरदा आदि 4 शुभ शक्तियों से घिरी हुई माँ को श्रद्धा से प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 519,
@@ -10389,7 +10389,7 @@
       },
       "driveAudioId": "19gefKp66dA-3bC4rCryIEdocOJj7bnPb",
       "dhyanaTipHi": "जब आप मुद्गौदनासक्तचित्ता बोलें, तो भाव रखें कि माँ प्रेम से अर्पित सादा खिचड़ी जैसे सरल भोजन से भी रीझ जाती हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 520,
@@ -10409,7 +10409,7 @@
       },
       "driveAudioId": "136oidW-K6hIx8mF-Eyp9m_6cdoS6d9gX",
       "dhyanaTipHi": "जब आप साकिन्यम्बास्वरूपिणी बोलें, तो मूलाधार में स्थिरता और रक्षा देने वाली माता साकिनी को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 521,
@@ -10429,7 +10429,7 @@
       },
       "driveAudioId": "1w6_MPM8XWoebpX8MvjynvTLbGGYDfGgF",
       "dhyanaTipHi": "जब आप आज्ञाचक्राब्जनिलया बोलें, तो अपनी दोनों भौंहों के बीच शांत प्रकाश में माँ का वास महसूस करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 522,
@@ -10449,7 +10449,7 @@
       },
       "driveAudioId": "15vwNd5Mr4ft_UtQyu9uLjFS4i9MzKNQI",
       "dhyanaTipHi": "जब आप शुक्लवर्णा बोलें, तो अपनी दोनों भौंहों के बीच शुद्ध सफेद प्रकाश के रूप में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 523,
@@ -10469,7 +10469,7 @@
       },
       "driveAudioId": "1a1olwZaICPIU4AeVl5AfFRbR1fRPST4T",
       "dhyanaTipHi": "जब आप षडानना बोलें, तो आज्ञाचक्र में विराजमान छह मुखों वाली ज्ञानमयी माता हाकिनी को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 524,
@@ -10489,7 +10489,7 @@
       },
       "driveAudioId": "1d2CRPCQ9AQ5maogwz7nYqcNDf1xTwN72",
       "dhyanaTipHi": "जब आप मज्जासंस्था बोलें, तो महसूस करें कि मेरे शरीर के सबसे भीतरी केंद्रों तक माँ की ही जीवन-शक्ति काम कर रही है।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 525,
@@ -10509,7 +10509,7 @@
       },
       "driveAudioId": "18SKQRLoWemAnVYPHsYcCaqOfyyYtFP3J",
       "dhyanaTipHi": "जब आप हंसवतीमुख्यशक्तिसमन्विता बोलें, तो हंसवती और क्षमावती शक्तियों से सुशोभित आज्ञाचक्र की स्वामिनी को नमन करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 526,
@@ -10529,7 +10529,7 @@
       },
       "driveAudioId": "1iqT6e3NadRTGXC6PpnyI2K27e7Mj-gGn",
       "dhyanaTipHi": "जब आप हरिद्रान्नैकरसिका बोलें, तो श्रद्धा से हल्दी वाले शुभ पीले चावल का भोग मन-ही-मन माँ को अर्पित करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 527,
@@ -10549,7 +10549,7 @@
       },
       "driveAudioId": "1SGjwpvzQnPfXtGjZyKtJpKudELQ9TNfw",
       "dhyanaTipHi": "जब आप हाकिनीरूपधारिणी बोलें, तो अपने मन और विवेक को उज्ज्वल बनाने वाली माता हाकिनी को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 528,
@@ -10569,7 +10569,7 @@
       },
       "driveAudioId": "1vEsNtr26wlfRB-gb8dnUrwVCvwGFl9D9",
       "dhyanaTipHi": "जब आप सहस्रदलपद्मस्था बोलें, तो अपने सिर के शीर्ष पर हज़ार पंखुड़ियों वाले विशाल प्रकाश-कमल में माँ का ध्यान करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 529,
@@ -10589,7 +10589,7 @@
       },
       "driveAudioId": "1iMTnFQqcRS3Y0l7TctC8-caqUHjKpak1",
       "dhyanaTipHi": "जब आप सर्ववर्णोपशोभिता बोलें, तो इंद्रधनुष जैसे सभी दिव्य रंगों और मंत्र-अक्षरों से दमकती माँ को देखें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 530,
@@ -10609,7 +10609,7 @@
       },
       "driveAudioId": "1I6af39EiHLUkimsa8EvqvGpomhBDU-vY",
       "dhyanaTipHi": "जब आप सर्वायुधधरा बोलें, तो निश्चिंत महसूस करें कि हर शक्ति से संपन्न माँ मेरी पूरी रक्षा कर रही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 531,
@@ -10629,7 +10629,7 @@
       },
       "driveAudioId": "1ePHWH0HCVKChavYFRDABGZnKSBmcKGll",
       "dhyanaTipHi": "जब आप शुक्लसंस्थिता बोलें, तो भाव रखें कि मेरे शरीर के सबसे शुद्ध ओज और जीवन-तेज की रक्षक माँ ही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 532,
@@ -10649,7 +10649,7 @@
       },
       "driveAudioId": "1VTdZgzbuNA5F53K6mrNa0i5swyi0WGc0",
       "dhyanaTipHi": "जब आप सर्वतोमुखी बोलें, तो भरोसा महसूस करें कि मैं जहाँ भी देखूँ और जब भी पुकारूँ, माँ मेरे सामने ही हैं।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 533,
@@ -10669,7 +10669,7 @@
       },
       "driveAudioId": "1Ls5r2oNLt6bQMlFqcj9MnyMatkZnAiEN",
       "dhyanaTipHi": "जब आप सर्वौदनप्रीतचित्ता बोलें, तो यह नियम बना लें कि रोज़ का सात्विक भोजन ग्रहण करने से पहले माँ को याद करके अर्पित करूँगा।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 534,
@@ -10689,7 +10689,7 @@
       },
       "driveAudioId": "1JgSRlgPqzCPmtt_VlZPURZsR_KrJIXfJ",
       "dhyanaTipHi": "जब आप याकिन्यम्बास्वरूपिणी बोलें, तो अपने पूरे शरीर के सातों चक्रों में बसी माँ की पूर्ण शक्ति को प्रणाम करें।",
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "id": 535,
