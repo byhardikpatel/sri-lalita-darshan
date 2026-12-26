@@ -719,11 +719,9 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         startTrack({
           id: `dhyana-lahari-${langRef.current}`,
           kind: "lahari",
-          title: DHYANA_DATA.lalitanandaLahari.titleEn,
-          subtitle: isHi ? "19:48 Contemplation • Hindi" : "19:48 Contemplation • English",
-          src: isHi
-            ? DHYANA_DATA.lalitanandaLahari.audioHi
-            : DHYANA_DATA.lalitanandaLahari.audioEn,
+          title: isHi ? DHYANA_DATA.lalitanandaLahari.titleHi : DHYANA_DATA.lalitanandaLahari.titleEn,
+          subtitle: isHi ? "सम्पूर्ण हिंदी ऑडियो · 24 हृदय-संवाद" : "Complete Hindi Audio · 24 Dialogues",
+          src: DHYANA_DATA.lalitanandaLahari.audioHi,
           fallbackText: isHi
             ? DHYANA_DATA.lalitanandaLahari.dialogues[0].textHi
             : DHYANA_DATA.lalitanandaLahari.dialogues[0].textEn,

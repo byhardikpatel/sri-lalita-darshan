@@ -83,180 +83,180 @@
   "lalitanandaLahari": {
     "titleHi": "श्रीललितानन्दलहरी",
     "titleEn": "Sri Lalitananda Lahari",
-    "subtitleHi": "माँ ललिता के साथ 24 आत्मीय हृदय-संवाद—चंचल मन को धीरे-धीरे करुणा और समर्पण की गोद में लाने के लिए।",
-    "subtitleEn": "24 intimate heart-to-heart dialogues guiding the wandering mind home into the Mother’s embrace.",
-    "duration": "19:48",
+    "subtitleHi": "माँ ललिता महात्रिपुरसुन्दरी से प्रातःकालीन सीधा हृदय-संवाद — आदि शंकराचार्य की शिवानन्दलहरी से प्रेरित (सरल हिंदी में By Hardik Patel)।",
+    "subtitleEn": "24 original morning heart-to-heart dialogues with Maa Lalita Mahatripurasundari, inspired by Adi Shankaracharya’s Shivananda Lahari (in simple Hindi by Hardik Patel).",
+    "duration": "15:00",
     "image": "/images/lahari-dark.jpg",
-    "audioHi": "",
-    "audioEn": "",
+    "audioHi": "/audio/dhyana/lalitananda_lahari.mp3",
+    "audioEn": "/audio/dhyana/lalitananda_lahari.mp3",
     "dialogues": [
       {
         "id": 1,
-        "titleHi": "आह्वान — माँ, मैं लौट आया हूँ",
-        "titleEn": "The Return — Mother, I am here",
-        "textHi": "हे श्रीमाता! आज मैं कोई बहुत बड़ी सिद्धि माँगने नहीं बैठा हूँ। बस अपने थके हुए मन को थोड़ी देर के लिए तुम्हारी शांत छाया में रखना चाहता हूँ।",
-        "textEn": "O Divine Mother, today I do not sit asking for great powers. I only wish to lay my weary mind down in your quiet shade for a little while."
+        "titleHi": "भ्रम छोड़कर अपने हृदय की माँ को पहचानना",
+        "titleEn": "Leaving Illusion to Recognize the Mother Within",
+        "textHi": "हे माँ ललिता! जैसे भ्रम में पड़ा व्यक्ति सीप को चाँदी समझ बैठता है, काँच के टुकड़े को कीमती मणि मान लेता है, आटे घुले पानी को दूध समझ लेता है और रेगिस्तान की मृगतृष्णा को सचमुच का जल मानकर दौड़ पड़ता है — ठीक वैसे ही यह नादान मन भी संसार के भ्रम में भटककर बाहर के झूठे और छोटे आश्रयों को पूजता फिरता है, और अपने ही हृदय के भीतर विराजमान आप पराशक्ति महात्रिपुरसुन्दरी को नहीं पहचान पाता। हे माँ, मेरा यह सारा भ्रम मिटा दीजिए, ताकि मैं हर पल अपने भीतर बस आप ही को पहचान सकूँ।",
+        "textEn": "O Maa Lalita! Just as a deluded person mistakes a seashell for silver, a shard of glass for a precious gem, flour-mixed water for milk, and chases a desert mirage thinking it real water—so too this innocent mind wanders in worldly illusion worshipping small outer refuges, failing to recognize you, Supreme Mahatripurasundari, seated within my very own heart. Erase all my illusion, Mother, so I recognize only you within me at every moment."
       },
       {
         "id": 2,
-        "titleHi": "चंचलता की स्वीकृति",
-        "titleEn": "Accepting Restlessness",
-        "textHi": "जब मन भटके तो उससे लड़ना नहीं—बस एक कोमल मुस्कान के साथ कहना: ‘देखो माँ, ये छोटा-सा मन फिर से दूर चला गया, इसे स्वयं बुला लो।’",
-        "textEn": "When the mind wanders, do not fight it—simply smile and whisper: ‘Look, Mother, this little mind drifted away again; call it gently back.’"
+        "titleHi": "जन्म कोई भी हो, बस हृदय आपके चरणों में रमा रहे",
+        "titleEn": "Whatever Birth I Take, May My Heart Rest at Your Feet",
+        "textHi": "हे जगदम्बे माँ! चाहे अगले जन्म में मैं मनुष्य बनूँ या देवता, चाहे पहाड़ या जंगल का कोई प्राणी बनूँ, छोटा-सा मच्छर बनूँ, कोई पशु, कीड़ा या आकाश में उड़ने वाला पक्षी बनूँ — मेरा जन्म किसी भी योनि में क्यों न हो। यदि मेरा यह हृदय हर पल आपके अरुण चरण-कमलों के स्मरण से उठने वाली परमानन्द की लहर में ही डूबा और रमा रहे, तो फिर इस संसार में शरीर के किसी भी रूप से मुझे भला क्या अंतर पड़ता है?",
+        "textEn": "O Jagadambe Maa! Whether in my next birth I am born human or celestial, a creature of mountains or forests, a tiny mosquito, an animal, an insect, or a bird flying across the sky—whatever form I may take—if my heart stays forever immersed in the wave of supreme bliss rising from remembering your crimson lotus feet, what difference does any bodily form make to me?"
       },
       {
         "id": 3,
-        "titleHi": "मौन का आलिंगन",
-        "titleEn": "Embrace of Silence",
-        "textHi": "जहाँ शब्दों की गति रुकती है और साँस अपने-आप धीमी हो जाती है, ठीक वहीं तुम्हारा चिन्तामणि गृह है।",
-        "textEn": "Right where words pause and the breath softens on its own, there stands your luminous sanctum."
+        "titleHi": "रूप-वेष और स्थान का भेद नहीं — जिसका मन माँ के चरणों में है, वही परम योगी है",
+        "titleEn": "No Distinction of Dress or Place — Whose Mind Rests at Her Feet Is the True Yogi",
+        "textHi": "हे करुणामयी माँ! कोई व्यक्ति चाहे ब्रह्मचारी हो या गृहस्थ, संन्यासी हो, जटाधारी हो या इन सबसे अलग कोई भी सीधा-सादा साधारण मनुष्य हो — इससे आपको क्या अंतर पड़ता है? हे माँ ललिता, जिसका हृदय-कमल सच्चे प्रेम से आपके अधीन हो जाता है, आप पूरी तरह उसी की हो जाती हैं और उसके जीवन तथा संसार का सारा भार स्वयं अपने कंधों पर उठा लेती हैं।\n\nकोई चाहे एकांत गुफा में रहे या अपने घर में, खुले बाहर रहे, घने जंगल या पहाड़ की चोटी पर रहे, जल में रहे या अग्नि के बीच — बताइए माँ, केवल किसी खास जगह पर रहने भर से क्या फल मिलता है? जिसका अंतःकरण हर परिस्थिति में सदा आपके श्रीचरणों में टिका रहता है, सचमुच वही सच्चा योग है, वही व्यक्ति परम योगी है और इस पूरी सृष्टि में वही सबसे सुखी है।",
+        "textEn": "O Compassionate Mother! Whether someone is a celibate, householder, renunciate, matted-haired ascetic, or an ordinary simple human being—what difference does outer attire make to you? Whoever surrenders their lotus heart to you in true love becomes wholly yours, and you carry the entire burden of their life upon your own shoulders.\n\nWhether one lives in a solitary cave or at home, outdoors, in a deep forest or on a mountain peak, in water or amidst fire—what gain is there merely in a location? Whose inner mind remains anchored at your sacred feet in every circumstance—that alone is true yoga, that person is the supreme yogi and the happiest soul in all creation."
       },
       {
         "id": 4,
-        "titleHi": "शरण का विश्वास",
-        "titleEn": "Trust in Surrender",
-        "textHi": "तुम वही कामाक्षी हो जिसकी केवल एक करुण दृष्टि मेरे जन्मों के भय को शांत करने के लिए पर्याप्त है।",
-        "textEn": "You are Kamakshi, whose single compassionate glance is enough to quiet every fear."
+        "titleHi": "मुझे बड़े-बड़े लोक या पद नहीं, बस आपके प्रत्यक्ष दर्शन चाहिए",
+        "titleEn": "Not High Worlds or Positions, Only Your Direct Presence",
+        "textHi": "हे सर्वव्यापी माँ! मैं बड़े प्रेम से आपकी पूजा और स्मरण करता हूँ — कृपया मुझे शीघ्र ही अपनी निकटता का परम सुख दे दीजिए। यदि आप मेरी इस भक्ति के फल में मुझे ब्रह्मा, विष्णु या इन्द्र जैसा ऊँचा पद भी दे दें, पर उसके बाद भी मुझे तीनों लोकों में आपकी अनंत महिमा का ओर-छोर खोजते हुए भटकना पड़े और फिर भी आपके प्रत्यक्ष दर्शन न मिलें — तो हे माँ, आपसे दूर रहने का वह दुख मैं भला कैसे सह पाऊँगा? मुझे कोई ऊँचा पद नहीं, बस आपके श्रीचरणों की सहज शरण चाहिए।",
+        "textEn": "O All-Pervading Mother! I worship and remember you with deep love—please grant me swiftly the supreme joy of your closeness. Even if in reward for my devotion you gave me the lofty station of Brahma, Vishnu, or Indra, yet I still had to wander the three worlds searching for the limits of your infinite glory without beholding you directly—how could I bear the sorrow of separation? I want no high throne, only the simple refuge of your lotus feet."
       },
       {
         "id": 5,
-        "titleHi": "अपूर्णता से प्रेम",
-        "titleEn": "Love Amidst Imperfection",
-        "textHi": "मुझे अपने ध्यान के ‘सही’ होने का अभिमान नहीं चाहिए; मुझे तो बस तुम्हारे सामने सच्चे और सरल होने की कृपा चाहिए।",
-        "textEn": "I do not seek pride in a ‘perfect’ meditation; I ask only for the grace to remain honest and simple before you."
+        "titleHi": "श्रीनगर के चिंतामणि महल में कल्पों को एक पल की तरह बिताना",
+        "titleEn": "Spending Aeons Like a Single Moment in Chintamani Griha",
+        "textHi": "हे श्रीमाता! आखिर वह पावन दिन कब आएगा जब मैं सुमेरु पर्वत की सबसे ऊँची चोटी पर बसे आपके श्रीनगर के जगमगाते चिंतामणि महल में, सुधासागर और कदम्बवन की शीतल छाया में, आपकी पावन शक्तियों और सखियों के साथ रहते हुए, पञ्चब्रह्म आसन पर श्री कामेश्वर की गोद में विराजमान आपके सामने अपने सिर पर दोनों हाथ जोड़कर — “हे माँ ललिता! हे जगदम्बे! हे राजराजेश्वरी! मेरी रक्षा कीजिए” — बस यही पुकारता हुआ अनेक कल्पों को भी परम सुख से एक छोटे-से पल की तरह बिता दूँगा?",
+        "textEn": "O Sri Mata! When will that sacred day arrive when, dwelling in your radiant Chintamani palace in Srinagara atop Mount Sumeru, in the cool shade of the Nectar Ocean and Kadamba grove among your attendants, standing before you seated in Sri Kameshvara’s lap upon the Panchabrahma throne with folded hands above my head, I call out—‘O Maa Lalita! O Jagadambe! O Rajarajeshwari! Protect me’—and pass countless aeons in supreme bliss like a single fleeting moment?"
       },
       {
         "id": 6,
-        "titleHi": "हृदय में श्रीचक्र",
-        "titleEn": "The Inner Sri Chakra",
-        "textHi": "तुम केवल किसी दूर पर्वत शिखर पर नहीं हो—हर धड़कन के शांत अवकाश में तुम्हारा ही सूक्ष्म स्पन्दन है।",
-        "textEn": "You do not dwell only on a distant peak; in the quiet pause of every heartbeat lives your gentle presence."
+        "titleHi": "आपके कोमल श्रीचरणों को सिर, आँखों और हृदय से लगाने की साध",
+        "titleEn": "Longing to Hold Your Tender Feet to My Head, Eyes, and Heart",
+        "textHi": "हे मेरी अपनी माँ ललिता! आखिर वह घड़ी कब आएगी जब मैं आपके प्रत्यक्ष दर्शन करके अपने दोनों हाथों से आपके दोनों अरुण, दिव्य श्रीचरणों को थाम लूँगा, उन्हें बड़े प्रेम से पहले अपने सिर से, फिर अपनी आँखों से और फिर अपने हृदय से लगाऊँगा, उनसे लिपट जाऊँगा, और उनसे आती हुई ताज़े खिले कमलों जैसी अलौकिक सुगंध का अनुभव करते हुए अपने हृदय में उस परम आनंद को पाऊँगा — जो स्वयं ब्रह्मा आदि देवताओं के लिए भी दुर्लभ है?",
+        "textEn": "O my own Maa Lalita! When will that blessed hour come when I behold you directly, clasp your crimson divine feet in both hands, press them lovingly first to my head, then to my eyes, and then to my heart, embrace them closely, and breathing in their heavenly fragrance of freshly bloomed lotuses, taste that supreme joy rare even for Brahma and the gods?"
       },
       {
         "id": 7,
-        "titleHi": "अरुण उषा का स्पर्श",
-        "titleEn": "Touch of Dawn",
-        "textHi": "हे सर्वारुणा माँ! जब भोर की पहली कोमल लाली आकाश में फैलती है, तो मुझे लगता है मानो तुम चुपचाप मेरे आँगन में उतर आई हो—मेरा पूरा दिन तुम्हारी इसी शांत प्रभा से आरम्भ हो।",
-        "textEn": "O Dawn-Radiant Mother, when the first gentle crimson light spreads across the sky, it feels as though you have quietly stepped into my courtyard—may my entire day begin in this peaceful glow."
+        "titleHi": "जिसके घर में सब कुछ है, उसे मैं क्या भेंट करूँ — बस मेरा मन ही आपका हो जाए",
+        "titleEn": "What Can I Offer One Who Owns Everything — Let My Mind Alone Be Yours",
+        "textHi": "हे राजराजेश्वरी माँ! जब सोने का विशाल सुमेरु पर्वत ही आपका धाम है, अमृत का महासागर सुधासागर आपके चारों ओर लहराता है, साक्षात् माँ लक्ष्मी और माँ सरस्वती हाथ में चँवर लेकर आपकी सेवा में खड़ी रहती हैं, चिंतामणि रत्नों का महल आपका अपना घर है, लाल माणिक्यों के मुकुट पर शीतल अर्धचंद्र दमक रहा है और तीनों लोकों का सारा सौभाग्य व मंगल आपके दोनों श्रीचरणों में बसा हुआ है — तो भला मैं छोटा-सा बालक आपको कौन-सी वस्तु भेंट करूँ? मेरे पास देने को कुछ भी नहीं है माँ — बस, मेरा यह मन ही आज पूरी तरह आपका हो जाए।",
+        "textEn": "O Rajarajeshwari Maa! When the vast golden Mount Sumeru is your abode, the Ocean of Nectar surrounds you, Maa Lakshmi and Maa Saraswati themselves stand serving you, the palace of wish-fulfilling gems is your home, the cooling crescent gleams upon your ruby crown, and all auspiciousness of the three worlds rests at your feet—what gift can a tiny child like me offer you? I have nothing at all to give, Mother—only let this mind of mine become completely yours today."
       },
       {
         "id": 8,
-        "titleHi": "नाम की शीतल छाया",
-        "titleEn": "Cool Shade of the Name",
-        "textHi": "जब विचारों की धूप बहुत तेज़ हो जाए, तब बस एक बार धीमे से ‘श्रीमाता’ कह देना—जैसे किसी तपे हुए पथिक को अचानक बरगद की ठंडी छाँव मिल जाए।",
-        "textEn": "When the midday heat of thoughts grows intense, whispering ‘Sri Mata’ even once is like a weary traveler suddenly finding the cool shade of a banyan tree."
+        "titleHi": "आपके योग्य सेवा की मेरी क्या सामर्थ्य!",
+        "titleEn": "What Capacity Have I to Serve You Worthily!",
+        "textHi": "हे अपने मुकुट पर शीतल अर्धचंद्र धारण करने वाली, तीनों लोकों की स्वामिनी माँ ललिता! ज़रा सोचिए — यदि मुझमें आपको उगते सूर्य जैसे अरुण रेशमी वस्त्र अर्पित करने के लिए हज़ारों हाथों वाले सूर्य की शक्ति हो, चंपा-अशोक-पुन्नाग और सौगन्धिक के ताज़े फूल चढ़ाने के लिए सर्वव्यापी विष्णु का भाव हो, शीतल चंदन और कदम्ब की सुगंध अर्पित करने के लिए वायु की सामर्थ्य हो, सुधासागर का दिव्य नैवेद्य तैयार करने के लिए देवराज इन्द्र की योग्यता हो और स्वर्ण-पात्र रखने के लिए ब्रह्मा का सामर्थ्य हो — तभी तो शायद मैं आपके योग्य सेवा कर सकूँगा! मुझमें तो इनमें से कुछ भी नहीं है माँ, इसलिए मेरी इस छोटी और सरल भाव-सेवा को ही प्रेम से स्वीकार कर लीजिए।",
+        "textEn": "O Sovereign of the Three Worlds wearing the cool crescent upon your crown! Think of it—only if I had the Sun’s thousand rays to offer dawn-crimson silk, all-pervading Vishnu’s devotion to offer fresh celestial blossoms, the Wind’s reach to bring sandalwood and kadamba fragrance, Indra’s skill to prepare nectar offerings, and Brahma’s power to set golden vessels could I ever serve you worthily! I possess none of these, Mother—so please accept my small, simple offering of love."
       },
       {
         "id": 9,
-        "titleHi": "थकान का विश्राम",
-        "titleEn": "Resting My Weariness",
-        "textHi": "दिन भर दुनिया को सँभालने की कोशिश में कंधे थक जाते हैं, माँ। आज मैं यह सारा बोझ तुम्हारे चरणों में रखकर बस एक छोटे बच्चे की तरह चैन की साँस लेना चाहता हूँ।",
-        "textEn": "My shoulders grow tired trying to hold the world together all day, Mother. Today I lay this entire weight at your feet and simply wish to breathe easy like a little child."
+        "titleHi": "आपकी थोड़ी-सी भक्ति ही मुक्ति के लिए पर्याप्त है",
+        "titleEn": "Even a Little Sincere Devotion to You Suffices for Liberation",
+        "textHi": "हे दयावती माँ! क्या मुझ जैसे साधारण भक्त के लिए एक बार भी सच्चे मन से आपकी सेवा, प्रणाम, स्तुति, पूजा, स्मरण, आपके पावन नाम सुन लेना या आपके अरुण रूप का ध्यान कर लेना ही पर्याप्त नहीं है? हे जगज्जननी, अस्थिर और क्षणिक फल देने वाले आश्रयों के पीछे भटकने के व्यर्थ परिश्रम से भला क्या मिलता है? उनसे मुक्ति कैसे और कहाँ से मिलेगी? और जब आपकी थोड़ी-सी सच्ची भक्ति से ही परम शांति और मुक्ति सुलभ हो जाती है, तो फिर मुझे और क्या प्रार्थना करने को शेष रह जाता है?",
+        "textEn": "O Merciful Mother! For an ordinary devotee like me, is it not enough even once with a sincere heart to serve you, bow to you, praise, worship, remember, hear your sacred names, or meditate on your crimson form? What is gained by exhausting oneself chasing fleeting, unstable refuges? When even a little genuine devotion to you effortlessly brings supreme peace and liberation, what more remains for me to ask?"
       },
       {
         "id": 10,
-        "titleHi": "भय से अभय की ओर",
-        "titleEn": "From Fear to Fearlessness",
-        "textHi": "कल क्या होगा, यह अनदेखी चिंता बार-बार मन को घेर लेती है। पर जब तुम्हारी चारों अभय-भुजाओं का ध्यान आता है, तो भीतर का सारा डर अपने-आप पिघल जाता है।",
-        "textEn": "The unseen worry of tomorrow often crowds my heart. Yet the moment I remember your four protective arms, every fear within gently melts away."
+        "titleHi": "मेरा हर अंग आपकी सेवा के लिए पुकार रहा है",
+        "titleEn": "Every Limb of My Body Longs to Serve You",
+        "textHi": "हे हर संकट और जन्म-मृत्यु के भय को हरने वाली माँ ललिता! पापों से आने वाले सारे कष्टों से मुक्ति और जीवन के सच्चे मंगल के लिए, आज मेरे अपने ही अंग मुझसे प्रार्थना कर रहे हैं — मेरी जीभ आपका नाम और स्तुति गाने को, मेरा मन आपका ध्यान करने को, मेरा सिर आपके चरणों में झुककर प्रणाम करने को, मेरे पैर आपकी परिक्रमा करने को, मेरे हाथ आपकी पूजा करने को, मेरी आँखें आपके दिव्य रूप का दर्शन करने को और मेरे कान आपकी पावन कथा सुनने को व्याकुल हैं। हे माँ! मुझे बार-बार इसी सेवा की आज्ञा दीजिए, मुझे ही इस पावन कार्य में लगाए रखिए और मुझसे कभी मौन मत रहिए।",
+        "textEn": "O Maa Lalita, remover of every peril and fear of birth and death! Today my own limbs plead with me—my tongue longs to sing your names, my mind to meditate on you, my head to bow at your feet, my feet to walk around you, my hands to worship you, my eyes to behold your divine form, and my ears to listen to your sacred glory. Command me again and again in this sacred service, Mother, and never stay silent with me."
       },
       {
         "id": 11,
-        "titleHi": "आँसुओं का अर्घ्य",
-        "titleEn": "Offering of Tears",
-        "textHi": "कई बार हृदय इतना भरा होता है कि शब्द भी नहीं निकलते। हे करुणामयी! मैं जानता हूँ कि मेरी अनकही पीड़ा और चुपचाप बहे आँसुओं को भी तुम ताज़े फूलों की तरह स्वीकार कर लेती हो।",
-        "textEn": "Sometimes the heart is so full that not even words can come out. O Compassionate One, I know you accept even my unspoken ache and quiet tears as fresh flowers."
+        "titleHi": "मेरे मन के जंगल में बस जाइए और सारे दोषों का संहार कर दीजिए",
+        "titleEn": "Dwell in the Forest of My Mind and Vanquish Every Flaw",
+        "textHi": "हे चिदग्निकुण्ड से प्रकट होने वाली श्रीमाता! अब आप इधर-उधर कहीं दूर मत जाइए, बस मेरे ही भीतर निवास कीजिए। मेरे इस मन रूपी घने जंगल के भीतर ईर्ष्या, मोह, क्रोध और अहंकार के न जाने कितने मदमस्त और बेकाबू हिरण घूम रहे हैं। आपके चारों कोमल हाथों में तो प्रेम का पाश, उज्ज्वल अंकुश, गन्ने का धनुष और पाँच पुष्प-बाण सदा सजे ही रहते हैं — बस मेरे भीतर विराजकर इन सारे दोषों का सहज संहार कर दीजिए। इससे आपकी दिव्य लीला भी पूरी हो जाएगी और मेरे मन का यह जंगल भी सदा के लिए शांत व निर्मल हो जाएगा।",
+        "textEn": "O Sri Mata born from the sacred fire of Consciousness! Wander nowhere far away—simply dwell within me. Inside this dense forest of my mind roam countless wild, unruly deer of envy, delusion, anger, and ego. Your four gentle hands already hold the noose of love, bright goad, sugarcane bow, and five flower arrows—simply abide within me and effortlessly vanquish all these flaws, making this forest of my mind forever serene and pure."
       },
       {
         "id": 12,
-        "titleHi": "क्रोध और जलन का शमन",
-        "titleEn": "Cooling Anger and Heat",
-        "textHi": "जब भीतर कड़वाहट, क्रोध या ईर्ष्या की चिंगारी उठे, तब अपने मुकुट पर सजे उस शीतल अर्धचंद्र की एक किरण मेरे मन पर डाल देना माँ—ताकि मैं किसी को दुखा न बैठूँ।",
-        "textEn": "Whenever a spark of bitterness, anger, or envy rises within me, let a single cool ray from the crescent moon upon your crown fall upon my mind, Mother—so I never wound another."
+        "titleHi": "हे मन-पक्षी, अब माँ के चरण-कमल रूपी घोंसले में ही विश्राम कर",
+        "titleEn": "O Mind-Bird, Rest Now in the Nest of Mother’s Lotus Feet",
+        "textHi": "हे मेरे मन रूपी श्रेष्ठ पक्षी! अब इधर-उधर की व्यर्थ उड़ान और भटकाव छोड़ दे — बाकी सारे ठिकानों से अब बस कर। वेद रूपी वृक्ष की शाखाओं और उपनिषद रूपी शिखरों पर श्रेष्ठ ज्ञानियों द्वारा सदा सेवित, शाश्वत, परम सुख देने वाले, सारे दुखों को जड़ से मिटाने वाले और अमृत-सार रूपी फलों से जगमगाते — माँ ललिता के दोनों चरण-कमल रूपी इस पावन और सुरक्षित घोंसले में ही सदा आनंद से विहार कर।",
+        "textEn": "O noble bird of my mind! Give up all aimless flights and wandering—enough of every other perch. Upon the branches of the Veda-tree and peaks of the Upanishads, cherished by wise sages, eternal, uprooting all sorrow, and glowing with nectar-filled fruit—rest forever in bliss inside the safe, sacred nest of Maa Lalita’s lotus feet."
       },
       {
         "id": 13,
-        "titleHi": "अहंकार का विसर्जन",
-        "titleEn": "Dissolving the Little ‘I’",
-        "textHi": "जब भी मेरे भीतर ‘मैंने यह किया’ का छोटा-सा अभिमान सिर उठाए, तुम अपनी कोमल मुस्कान से मुझे याद दिला देना कि इस शरीर में चलने वाली हर साँस तुम्हारी ही भेंट है।",
-        "textEn": "Whenever the small pride of ‘I did this’ lifts its head inside me, remind me with your gentle smile that every breath moving through this body is your own gift."
+        "titleHi": "हे मन-राजहंस, माँ के ध्यान रूपी सरोवर में बस जा",
+        "titleEn": "O Royal Swan of My Mind, Abide in the Lake of Her Meditation",
+        "textHi": "हे मेरे मन रूपी श्रेष्ठ राजहंस! नित्य आनंद के मीठे रस से भरे हुए, देवताओं और मुनियों के हृदय-कमलों के आश्रय, अत्यंत स्वच्छ, श्रेष्ठ संतों द्वारा सेवित, मन की सारी मलिनता को धो देने वाले और शुभ संस्कारों की सुगंध से महकते हुए — माँ ललिता के ध्यान रूपी इस विशाल, शांत सुधा-सरोवर में स्थिर होकर जा बस। भला तू छोटे-छोटे गड्ढों जैसे तुच्छ सांसारिक आश्रयों में भटककर व्यर्थ की थकान क्यों उठाता है?",
+        "textEn": "O royal swan of my mind! Filled with the sweet nectar of eternal joy, refuge of the lotus hearts of gods and sages, crystal clear, washing away every impurity and fragrant with noble impressions—settle steadily in this vast, tranquil nectar-lake of meditating on Maa Lalita. Why exhaust yourself wandering through tiny puddles of trivial worldly refuges?"
       },
       {
         "id": 14,
-        "titleHi": "दैनिक कर्म में अर्पण",
-        "titleEn": "Offering Everyday Work",
-        "textHi": "केवल पूजा की चौकी पर ही नहीं, माँ—मेरे रोज़ के छोटे-बड़े कामों में, हर कदम और हर निर्णय में तुम्हारी शांत उपस्थिति बनी रहे, यही मेरी सच्ची साधना है।",
-        "textEn": "Not only upon the prayer mat, Mother—may your quiet presence remain in my ordinary daily tasks, in every step and every choice; that is my truest practice."
+        "titleHi": "हर संकट का एकमात्र सुरक्षित सहारा — माँ के श्रीचरण",
+        "titleEn": "The One Safe Shelter in Every Storm — Mother’s Sacred Feet",
+        "textHi": "हे मेरे मन! जैसे बाढ़ के तेज़ पानी में बहा जा रहा व्यक्ति किनारे का सहारा पकड़ लेता है, धूप से थका हुआ यात्री घने पेड़ की छाया में जा बैठता है, तेज़ बारिश से डरा हुआ व्यक्ति सुरक्षित घर के भीतर शरण लेता है, अतिथि गृहस्थ के पास जाता है, दीन-दुखी दयालु स्वामी के पास जाता है, घोर अँधेरे से घबराया व्यक्ति दीपक का सहारा लेता है और ठंड से काँपता हुआ व्यक्ति आग के पास चला जाता है — ठीक वैसे ही, तू भी समस्त भयों को हरने वाले माँ ललिता के श्रीचरण-कमलों की शरण में सुखपूर्वक चला जा।",
+        "textEn": "O my mind! Just as one swept in a fierce flood grasps the riverbank, a sun-weary traveler rests beneath a shady tree, one frightened by heavy rain seeks shelter inside a safe home, a guest turns to a host, the afflicted to a kind protector, one afraid in pitch darkness turns to a lamp, and one shivering in cold draws near a fire—just so, take joyful refuge at Maa Lalita’s lotus feet that dispel every fear."
       },
       {
         "id": 15,
-        "titleHi": "वाणी की मधुरता",
-        "titleEn": "Sweetness of Speech",
-        "textHi": "हे वाग्देवी ललिते! मेरी जीभ पर बस इतना सा वरदान रख दो कि मेरे मुँह से जब भी कोई शब्द निकले, उसमें तुम्हारा सत्य, सरलता और दूसरों को राहत देने वाली मिठास हो।",
-        "textEn": "O Goddess of Speech, Lalita, place just this blessing upon my tongue—that whenever a word leaves my lips, it carries your truth, simplicity, and soothing sweetness."
+        "titleHi": "मेरे मन रूपी कोमल पादुका में सदा विहार कीजिए",
+        "titleEn": "Walk Forever in the Soft Sandals of My Mind",
+        "textHi": "हे सुकुमार चरणों वाली माँ ललिता! अपने भक्तों और देवताओं की रक्षा के लिए भण्डासुर जैसे कठोर असुरों की सेना का मर्दन करना, सुमेरु के ऊँचे और दुर्गम शिखरों पर विचरण करना, और प्रणाम करते समय ब्रह्मा-विष्णु-इन्द्र आदि देवताओं के मस्तक पर लगे कठोर रत्न-मुकुटों से रगड़ खाना — बताइए माँ, क्या ये सब कठिन कष्ट आपके कमल से भी अधिक कोमल चरण-युगल के लिए उचित हैं? अब कृपया इन्हें विश्राम दीजिए और मेरे इस मन रूपी रत्नजड़ित कोमल पादुका को धारण करके सदा उसी में प्रेम से विहार करना स्वीकार कीजिए।",
+        "textEn": "O Maa Lalita of tender feet! Crushing the harsh armies of Bhandasura to protect devotees and gods, treading the steep rugged peaks of Sumeru, and brushing against the hard jeweled crowns of Brahma, Vishnu, and Indra as they bow—are such hardships fitting for feet softer than a lotus? Please rest them now, Mother, and lovingly wear the soft jeweled sandals of my mind to walk in forever."
       },
       {
         "id": 16,
-        "titleHi": "अपलक मातृ-दृष्टि",
-        "titleEn": "The Unblinking Gaze",
-        "textHi": "संत कहते हैं कि अपने बच्चों की रक्षा के लिए तुमने अनन्त काल से पलक झपकाना भी छोड़ दिया है। जब तुम हर घड़ी जागकर मेरी रखवाली कर रही हो, तो मैं निश्चिन्त होकर कैसे न जीऊँ?",
-        "textEn": "The sages say that to protect your children, you have not even blinked since eternity. When you stay awake watching over me at every moment, how could I not live in quiet peace?"
+        "titleHi": "अत्यंत सुलभ और प्रसन्न माँ मेरे हृदय में ही विराजती हैं",
+        "titleEn": "The Easily Reached, Ever-Smiling Mother Dwells in My Own Heart",
+        "textHi": "चाहे सबके बीच में हो या पूर्ण एकांत में, बिना किसी जटिलता के स्वतंत्र और सरल भाव से जिनकी आराधना की जा सकती है, जो अत्यंत सुलभ और सदा मुस्कुराते प्रसन्न स्वरूप वाली हैं, जो अनगिनत मंगल फलों को देने वाली हैं और जो इस पूरे ब्रह्माण्ड से भी बढ़कर हैं — वे शीतल अर्धचंद्र और लाल सिंदूर तिलक से सुशोभित मेरी अपनी माँ ललिता महात्रिपुरसुन्दरी तो मेरे ही हृदय में सदा विराजमान हैं।",
+        "textEn": "Whether amidst a crowd or in complete solitude, who can be worshipped freely with simple love without any complication, who is effortlessly accessible and ever smiling with grace, bestower of countless blessings and vaster than the entire universe—my very own Maa Lalita Mahatripurasundari, adorned with the cool crescent moon and crimson tilak, forever abides right within my own heart."
       },
       {
         "id": 17,
-        "titleHi": "दीन पर समान चाँदनी",
-        "titleEn": "Moonlight on Forest and Palace",
-        "textHi": "जैसे पूनम का चाँद राजमहल और सूने जंगल दोनों पर एक समान ठंडी चाँदनी बरसाता है, वैसे ही हे माँ, मुझ जैसे साधारण और दूर खड़े बालक पर भी अपनी कृपा की एक किरण डाल दो।",
-        "textEn": "Just as the full moon pours its cool light equally upon a grand palace and a lonely forest, O Mother, cast a single ray of grace upon this ordinary, distant child as well."
+        "titleHi": "मुक्ति की महान औषधि देने वाला एकमात्र खेत — माँ का भजन",
+        "titleEn": "The One Field Yielding the Great Medicine of Liberation — Mother’s Devotion",
+        "textHi": "हे मेरे समझदार मन! जिस साधारण धरती की रक्षा और चाह के लिए स्वयं भगवान विष्णु को भी वराह का रूप धारण करना पड़ा, उस क्षणिक भूमि के पीछे भटकने से भला क्या लाभ? इसके बजाय तू परमेश्वरी माँ ललिता के चरण-कमलों के भजन रूपी उस पावन खेत को अपना ले, जहाँ स्वयं परम मुक्ति और अखंड आनंद रूपी महान औषधियाँ उगती हैं।",
+        "textEn": "O wise mind of mine! What gain is there chasing this fleeting ordinary earth for whose rescue even Lord Vishnu had to assume the Boar incarnation? Instead, adopt that sacred field of devotion to Supreme Mother Lalita’s lotus feet, where the great healing herbs of liberation and unbroken bliss grow."
       },
       {
         "id": 18,
-        "titleHi": "अज्ञान से प्रकाश की ओर",
-        "titleEn": "From Confusion to Clarity",
-        "textHi": "जब जीवन के चौराहे पर सही-गलत समझ न आए और भीतर धुंध छा जाए, तब अपने चरण-नखों के उजले प्रकाश से मेरे मन का अँधेरा शांत कर दो माँ।",
-        "textEn": "When I stand at life’s crossroads unable to tell right from wrong and fog settles within, let the soft radiance of your lotus feet gently clear the darkness of my mind."
+        "titleHi": "माँ के स्मरण और नाम-जप से ही बुद्धि को स्थिरता मिलती है",
+        "titleEn": "Through Her Remembrance and Name-Japa Alone the Intellect Finds Stillness",
+        "textHi": "हे माँ! स्थिर और शांत होने की प्यासी मेरी यह बुद्धि, अपने परम प्रिय से बिछुड़े व्याकुल हृदय की तरह, आपके चरण-कमलों में रमकर हर पल बस आपका ही स्मरण करती रहती है। शुद्ध भावना, निरंतर स्मरण, आपके अरुण रूप का दर्शन और आपके पावन नाम-कीर्तन में पूरी तरह मोहित होकर, यह आपके श्रीविद्या नाम-मंत्र के जप से ही परम शांति और अटल स्थिरता प्राप्त करती है।",
+        "textEn": "O Mother! Thirsting for stillness and peace, my intellect—like a longing heart separated from its dearest beloved—absorbs itself in your lotus feet and remembers only you at every moment. Enchanted by pure feeling, constant remembrance, beholding your dawn-radiant form, and chanting your sacred names, it finds supreme peace and unshakable steadiness through your Sri Vidya name-mantra."
       },
       {
         "id": 19,
-        "titleHi": "क्षमा का सागर",
-        "titleEn": "Ocean of Forgiveness",
-        "textHi": "न मुझे विधि का पूरा ज्ञान है, न मन्त्रों का शुद्ध उच्चारण। फिर भी मैं निडर होकर तुम्हारे सामने बैठ जाता हूँ—क्योंकि जानता हूँ कि माँ नियम नहीं, अपने बच्चे का भाव देखती है।",
-        "textEn": "I know neither the full ritual nor flawless pronunciation of mantras. Still I sit fearlessly before you—for I know a Mother looks not at rules, but at the sincerity of her child’s heart."
+        "titleHi": "आपके कोमल चरणों की चिंता — कृपया उन्हें मेरे हाथों से सहलाने दीजिए",
+        "titleEn": "Tender Concern for Your Delicate Feet — Let My Hands Gently Soothe Them",
+        "textHi": "हे करुणामयी माँ! आपके ये दोनों श्रीचरण तो केवल योगियों के कोमल हृदय-कमल की पंखुड़ियों पर चलने योग्य हैं। फिर भला जब आप भक्तों की रक्षा के लिए भण्डासुर आदि क्रूर असुरों के कठोर वक्षस्थल और कठिन बाधाओं को पैरों तले कुचलती हैं, तो उन अत्यंत कोमल चरणों को कितनी चोट लगती होगी! हाय माँ, आपके उन नाजुक चरण-युगल की चिंता करके मेरा मन व्याकुल हो उठता है। हे सर्वव्यापी माँ, कृपया एक बार उन्हें मेरी आँखों के सामने प्रकट कर दीजिए, ताकि मैं अपने हाथों से बड़े प्रेम और धीरे-धीरे उन्हें सहला सकूँ।",
+        "textEn": "O Compassionate Mother! Your two sacred feet are meant to tread only upon the soft lotus petals of yogis’ hearts. How much they must hurt when, protecting your devotees, you crush the hard chests of cruel demons like Bhandasura and heavy obstacles beneath them! My heart aches worrying for those delicate feet—please reveal them once before my eyes, Mother, so I may gently and lovingly soothe them with my own hands."
       },
       {
         "id": 20,
-        "titleHi": "इन्द्रियों का विश्राम",
-        "titleEn": "Rest for the Wandering Senses",
-        "textHi": "बाहर के स्वादों और शोर में भटकते-भटकते मेरी पाँचों इन्द्रियाँ और मन थक गए हैं। हे माँ, अब ये छहों मिलकर भौंरे की तरह बस तुम्हारे चरण-कमलों के रस में डूब जाएँ।",
-        "textEn": "Wandering through outer tastes and noise, my five senses and mind have grown weary. O Mother, let all six now rest like a quiet bee immersed in the nectar of your lotus feet."
+        "titleHi": "अपनी लघुता और माँ की अनंत महिमा का विनम्र बोध",
+        "titleEn": "Humble Awareness of My Smallness and Mother’s Infinite Glory",
+        "textHi": "हे माँ ललिता! आप तो इतनी विराट और अनंत हैं कि जब मैं महासागर पर सेतु बाँधने की शक्ति पा लूँ, विशाल पर्वतराज को अपनी हथेली के नीचे दबा लेने वाला बन जाऊँ और कमल से जन्मे स्वयं ब्रह्मा जी से भी आगे निकल जाऊँ — तभी शायद मैं सचमुच आपकी पूरी पूजा, स्तुति और ध्यान करने में समर्थ हो पाऊँगा। मुझ छोटे बालक की तो इतनी कोई सामर्थ्य ही नहीं है माँ — इसलिए मेरी इस सरल, अधूरी पुकार को ही अपनी कृपा से पूरा मान लीजिए।",
+        "textEn": "O Maa Lalita! You are so vast and infinite that only if I gained the power to bridge the great ocean, press the mighty king of mountains beneath my palm, and surpass lotus-born Brahma himself could I truly worship, praise, and meditate upon you fully. A little child like me has no such strength, Mother—so by your grace, accept this simple, incomplete call as complete."
       },
       {
         "id": 21,
-        "titleHi": "संध्या का दीप",
-        "titleEn": "The Evening Lamp",
-        "textHi": "दिन ढलते ही जब संध्या का दीपक जलता है, तो आज की सारी भूलें, सफलताएँ और अधूरे काम मैं तुम्हारी गोद में सौंप देता हूँ—अब रात की शांति में केवल तुम्हारी स्मृति रहे।",
-        "textEn": "As day fades and the evening lamp is lit, I place all of today’s mistakes, small triumphs, and unfinished tasks into your lap—may only your quiet remembrance remain through the night."
+        "titleHi": "कठिन कर्मकांड नहीं जानता — वाणी, मन और मस्तक से ही आपकी सेवा",
+        "titleEn": "I Know No Complex Rituals — I Serve You Only with Speech, Mind, and Bowed Head",
+        "textHi": "हे मेरी अपनी माँ! मैं आपके लिए कठिन, जटिल और बड़े-बड़े कर्मकांडों के विधान करने में बिल्कुल समर्थ नहीं हूँ। इसलिए अत्यंत सरल भाव से, मैं अपनी वाणी से बस आपके हज़ारों पावन नामों और दिव्य चरित्र का गुणगान करता हूँ, अपने मन से आपके अरुण और करुणामयी स्वरूप की सेवा करता हूँ, और अपने मस्तक से हर पल आपके श्रीचरणों में प्रणाम करता हूँ।",
+        "textEn": "O my own Mother! I am not capable of performing difficult, intricate, grand ritual ceremonies for you. So with utmost simplicity, with my voice I simply sing your thousand sacred names and divine glory, with my mind I serve your crimson compassionate form, and with my head I bow at your sacred feet at every moment."
       },
       {
         "id": 22,
-        "titleHi": "कृतज्ञता का मौन",
-        "titleEn": "Silent Gratitude",
-        "textHi": "आज मुझे तुमसे कुछ भी माँगना नहीं है, माँ। बस इतना कहना है कि जिन अनगिनत संकटों से तुमने मुझे बिना बताए बचाया, उनके लिए मेरा हृदय मौन आभार से भरा है।",
-        "textEn": "Today I have nothing at all to ask of you, Mother. I only want to say that for the countless storms you sheltered me from without my even knowing, my heart overflows with silent gratitude."
+        "titleHi": "वही जीवन सचमुच सार्थक है जो माँ के स्मरण में बीतता है",
+        "titleEn": "That Life Alone Is Truly Fulfilled Which Passes in Mother’s Remembrance",
+        "textHi": "हे माँ महात्रिपुरसुन्दरी! इस संसार में वास्तव में वही जीभ धन्य है जो आपका गुणगान और नाम-स्मरण करती है, वही दोनों नेत्र सार्थक हैं जो हर ओर आपके दिव्य रूप का दर्शन करते हैं, वही दोनों हाथ श्रेष्ठ हैं जो सदा आपकी पूजा और सेवा करते हैं, और वही मनुष्य इस जीवन में सचमुच कृतकृत्य है जो हर पल आपका निरंतर स्मरण करता रहता है।",
+        "textEn": "O Maa Mahatripurasundari! In this world, blessed indeed is the tongue that sings your praise and remembers your names, fulfilled are the eyes that behold your divine presence everywhere, noble are the hands ever engaged in your worship and service, and truly blessed is the human being who remembers you ceaselessly at every moment."
       },
       {
         "id": 23,
-        "titleHi": "तेरा तुझको अर्पण",
-        "titleEn": "Returning Your Own Light",
-        "textHi": "तुम्हारी ही दी हुई वाणी से तुम्हारी स्तुति करना वैसा ही है जैसे छोटे-से दीये से सूरज की आरती उतारना। मेरा अपना कुछ नहीं—यह प्रेम, यह शब्द और यह जीवन सब तुम्हारा ही तुम्हें समर्पित है।",
-        "textEn": "Praising you with the very voice you gave me is like waving a tiny lamp before the sun. Nothing is mine—this love, these words, and this life are all yours, offered back to you."
+        "titleHi": "मेरे मन रूपी मदमस्त हाथी को अपने चरणों से बाँध लीजिए",
+        "titleEn": "Bind the Wild Elephant of My Mind to Your Sacred Feet",
+        "textHi": "हे पाश और अंकुश धारण करने वाली माँ ललिता! मेरा यह हृदय एक मदमस्त और बेकाबू हाथी की तरह इधर-उधर भटकता रहता है। कृपया इसे अपने धैर्य रूपी उज्ज्वल अंकुश से संभाल लीजिए, भक्ति और प्रेम के पाश से तेज़ी से अपनी ओर खींच लीजिए, और शुद्ध ज्ञान के बंधनों से इसे अपने श्रीचरण रूपी अटल स्तंभ के साथ सदा के लिए कसकर बाँध दीजिए।",
+        "textEn": "O Maa Lalita holding the noose and goad! This heart of mine wanders wildly like an unruly elephant. Please steady it with the bright goad of patience, draw it swiftly toward you with the noose of devotion and love, and with the cords of pure wisdom bind it firmly forever to the unshakable pillar of your sacred feet."
       },
       {
         "id": 24,
-        "titleHi": "पूर्ण समर्पण — माँ की गोद में विश्राम",
-        "titleEn": "Complete Surrender — Home in Her Lap",
-        "textHi": "अब न कोई दूरी बची है और न कोई तलाश। हे माँ ललिता! जैसे नदी सागर में मिलकर शांत हो जाती है, वैसे ही मेरा छोटा-सा मन आज तुम्हारी करुणामयी गोद में सदा के लिए विश्राम पा गया है।",
-        "textEn": "Now neither distance nor searching remains. O Mother Lalita, just as a river finds peace upon merging into the ocean, my little mind has come home at last to rest forever in your compassionate lap."
+        "titleHi": "सब कुछ छँट जाता है — अंत में एकमात्र आप ही सर्वोत्तम फल हैं",
+        "titleEn": "Everything Else Falls Away — In the End You Alone Are the Supreme Fruit",
+        "textHi": "हे माँ ललिता! अब मैं अपनी इस स्तुति को यहीं विराम देता हूँ। मैं कोई बढ़ा-चढ़ाकर या झूठी बात नहीं कह रहा — जब भी स्तुति और वंदना के योग्य देवताओं की गणना होती है, तब स्वयं ब्रह्मा, विष्णु आदि सभी देवता आप ही को सबसे प्रथम और सर्वोच्च स्थान पर जानते हैं। और जब भी परम महिमा का गहन विचार होता है, तब बाकी सारी उपलब्धियाँ और आश्रय धान के हल्के छिलकों की तरह उड़ जाते हैं — और आपके सच्चे भक्त केवल आप ही को जीवन का सर्वोत्तम और अंतिम फल मानकर आपके श्रीचरणों में टिके रहते हैं।",
+        "textEn": "O Maa Lalita! Now I bring this hymn of praise to a close. I speak no exaggeration or falsehood—whenever the deities worthy of praise and reverence are counted, Brahma, Vishnu, and all the gods themselves recognize you first and foremost. And when supreme glory is deeply weighed, all other attainments and refuges blow away like light chaff—while your true devotees hold onto you alone as life’s highest and ultimate fruit, resting ever at your lotus feet."
       }
     ]
   },

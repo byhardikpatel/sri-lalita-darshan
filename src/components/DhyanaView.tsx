@@ -68,6 +68,8 @@ export function DhyanaView() {
 
   const isKeshadiActive = currentTrack?.kind === "dhyana";
   const isKeshadiPlaying = isKeshadiActive && isPlaying;
+  const isLahariActive = currentTrack?.kind === "lahari";
+  const isLahariPlaying = isLahariActive && isPlaying;
 
   // Automatically highlight the active Keshadi-Pada section gently as audio plays
   const autoStepIndex =
@@ -327,7 +329,7 @@ export function DhyanaView() {
                   fontWeight: 700,
                 }}
               >
-                {lang === "hi" ? "📖 24 हृदय-संवाद" : "📖 24 Heart Dialogues"}
+                {lang === "hi" ? "🎧 24 संवाद + असली ऑडियो" : "🎧 24 Dialogues + Audio"}
               </span>
             </div>
             <div style={{ padding: "0 20px 20px" }}>
@@ -629,7 +631,7 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* VIEW 2: SRI LALITANANDA LAHARI — ALL 24 DIALOGUES FLOWING (100% BILINGUAL & CLEAN) */}
+      {/* VIEW 2: SRI LALITANANDA LAHARI — ALL 24 DIALOGUES + COMPLETE REAL AUDIO + TRANSPARENT SOURCE NOTE */}
       {section === "lahari" && (
         <section
           style={{
@@ -648,8 +650,8 @@ export function DhyanaView() {
             <div style={{ position: "absolute", left: 20, right: 20, bottom: 14 }}>
               <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "#DFBC4A", letterSpacing: "0.06em", marginBottom: 4 }}>
                 {lang === "hi"
-                  ? `सभी ${lahari.dialogues.length} हृदय-संवाद · शांत पाठ`
-                  : `ALL ${lahari.dialogues.length} HEART-TO-HEART DIALOGUES`}
+                  ? `सभी ${lahari.dialogues.length} हृदय-संवाद · असली हिंदी ऑडियो सहित`
+                  : `ALL ${lahari.dialogues.length} HEART-TO-HEART DIALOGUES · COMPLETE AUDIO`}
               </div>
               <h2 className="font-sacred" style={{ fontSize: "1.48rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
                 {lang === "hi" ? lahari.titleHi : lahari.titleEn}
@@ -658,37 +660,145 @@ export function DhyanaView() {
           </div>
 
           <div style={{ padding: "16px 18px 24px" }}>
-            {/* Single Clean Control Row: Tanpura + Clear Dialogue Jump Label */}
+            {/* Audible-Style Audio Bar for Sri Lalitananda Lahari */}
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 10,
-                flexWrap: "wrap",
-                marginBottom: 12,
+                padding: "14px 14px",
+                borderRadius: 18,
+                background: "rgba(255,255,255,0.06)",
+                border: "1px solid rgba(223,188,74,0.32)",
+                marginBottom: 14,
               }}
             >
-              <span style={{ fontSize: "0.78rem", color: "#C8BEB3", fontWeight: 600 }}>
-                {lang === "hi" ? "सीधे संवाद पर जाएँ (1–24):" : "Jump to dialogue (1–24):"}
-              </span>
-              <button
-                type="button"
-                className={`btn-secondary ${tanpuraOn ? "active-gold" : ""}`}
-                style={{
-                  padding: "6px 13px",
-                  fontSize: "0.78rem",
-                  background: tanpuraOn ? "rgba(223,188,74,0.20)" : "rgba(255,255,255,0.08)",
-                  color: "#F5D77A",
-                  borderColor: "rgba(223,188,74,0.42)",
-                }}
-                onClick={toggleTanpura}
-              >
-                🪕 {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
-              </button>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: isLahariActive ? 10 : 0 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <button
+                    type="button"
+                    id="btn-play-lahari"
+                    className={isLahariPlaying ? "btn-pause-saffron" : "btn-primary"}
+                    style={{ padding: "9px 16px", fontSize: "0.84rem" }}
+                    onClick={() => {
+                      if (isLahariPlaying) togglePlayPause();
+                      else playDhyanaAudio("lahari");
+                    }}
+                  >
+                    {isLahariPlaying ? <Pause size={15} /> : <Play size={14} fill="currentColor" />}
+                    {isLahariPlaying ? (
+                      <>
+                        {lang === "hi" ? "रोकें" : "Pause"} <EqWave />
+                      </>
+                    ) : lang === "hi" ? (
+                      "सम्पूर्ण लहरी सुनें (ऑडियो)"
+                    ) : (
+                      "Listen Complete Lahari"
+                    )}
+                  </button>
+
+                  {isLahariActive && (
+                    <>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ width: 34, height: 34, background: "rgba(255,255,255,0.08)", color: "#F5D77A", borderColor: "rgba(223,188,74,0.35)" }}
+                        onClick={() => skipBy(-10)}
+                        aria-label="Rewind 10s"
+                      >
+                        <RotateCcw size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ width: 34, height: 34, background: "rgba(255,255,255,0.08)", color: "#F5D77A", borderColor: "rgba(223,188,74,0.35)" }}
+                        onClick={() => skipBy(10)}
+                        aria-label="Forward 10s"
+                      >
+                        <RotateCw size={15} />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <button
+                    type="button"
+                    onClick={cycleSpeed}
+                    className="font-mono-label"
+                    style={{
+                      background: "transparent",
+                      border: "1px solid rgba(255,255,255,0.18)",
+                      borderRadius: 999,
+                      color: "#F2EAE1",
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                      padding: "5px 10px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {playbackRate}x
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn-secondary ${tanpuraOn ? "active-gold" : ""}`}
+                    style={{
+                      padding: "6px 12px",
+                      fontSize: "0.76rem",
+                      background: tanpuraOn ? "rgba(223,188,74,0.22)" : "rgba(255,255,255,0.08)",
+                      color: "#F5D77A",
+                      borderColor: "rgba(223,188,74,0.42)",
+                    }}
+                    onClick={toggleTanpura}
+                  >
+                    🪕 {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
+                  </button>
+                </div>
+              </div>
+
+              {isLahariActive && (
+                <div>
+                  <input
+                    type="range"
+                    className="sanctuary-range"
+                    min={0}
+                    max={Math.max(1, duration)}
+                    step={0.5}
+                    value={Math.min(currentTime, Math.max(1, duration))}
+                    onChange={(e) => seekTo(Number(e.target.value))}
+                    aria-label="Seek Sri Lalitananda Lahari audio"
+                  />
+                  <div className="font-mono-label" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.7rem", color: "#B8ADA1", marginTop: 4 }}>
+                    <span>{formatSeconds(currentTime)}</span>
+                    <span>-{formatSeconds(Math.max(0, duration - currentTime))}</span>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Clean Scrollable Number Strip */}
+            {/* Clear Honest Authorship & Inspiration Note (Shivananda Lahari Reference) */}
+            <div
+              style={{
+                padding: "12px 14px",
+                borderRadius: 14,
+                background: "rgba(223,188,74,0.09)",
+                border: "1px solid rgba(223,188,74,0.28)",
+                marginBottom: 16,
+              }}
+            >
+              <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "#DFBC4A", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
+                {lang === "hi" ? "भाव-निवेदन एवं प्रेरणा-स्रोत" : "NOTE ON AUTHORSHIP & INSPIRATION"}
+              </div>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.62, color: "#E6DDD2", margin: 0 }}>
+                {lang === "hi"
+                  ? "यह ‘श्रीललितानन्दलहरी’ किसी प्राचीन शास्त्र का श्लोक-अनुवाद नहीं है, बल्कि जगद्गुरु आदि शंकराचार्य विरचित पावन ‘शिवानन्दलहरी’ की भक्ति-भावना से प्रेरणा लेकर, माँ ललिता महात्रिपुरसुन्दरी के प्रति सरल हिंदी भाषा में लिखा गया एक मौलिक हृदय-संवाद है।"
+                  : "‘Sri Lalitananda Lahari’ is not an ancient scriptural text, but an original devotional heart-to-heart offering to Maa Lalita Mahatripurasundari written in simple Hindi, lovingly inspired by the bhakti spirit of Adi Shankaracharya’s ‘Shivananda Lahari’."}{" "}
+                <strong style={{ color: "#F5D77A", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
+              </p>
+            </div>
+
+            {/* Clean Dialogue Jump Label + Scrollable Number Strip */}
+            <div style={{ fontSize: "0.76rem", color: "#C8BEB3", fontWeight: 600, marginBottom: 8 }}>
+              {lang === "hi" ? "सीधे संवाद पर जाएँ (1–24):" : "Jump to dialogue (1–24):"}
+            </div>
+
             <div
               className="no-scrollbar"
               style={{
@@ -750,14 +860,18 @@ export function DhyanaView() {
                       ? `संवाद ${d.id} / ${lahari.dialogues.length}`
                       : `DIALOGUE ${d.id} OF ${lahari.dialogues.length}`}
                   </div>
-                  <div style={{ fontSize: "0.96rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 8 }}>
-                    {lang === "hi" ? d.titleHi : d.titleEn}
+                  <div style={{ fontSize: "0.98rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 8 }}>
+                    {d.id}. {lang === "hi" ? d.titleHi : d.titleEn}
                   </div>
-                  <p className="font-sacred" style={{ fontSize: "1.1rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 500 }}>
-                    “{lang === "hi" ? d.textHi : d.textEn}”
+                  <p className="font-sacred" style={{ whiteSpace: "pre-line", fontSize: "1.08rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 500 }}>
+                    {lang === "hi" ? d.textHi : d.textEn}
                   </p>
                 </article>
               ))}
+            </div>
+
+            <div className="font-sacred" style={{ textAlign: "center", color: "#DFBC4A", fontSize: "0.96rem", marginTop: 22, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.12)" }}>
+              ॥ श्रीमातृचरणारविन्दार्पणमस्तु • श्रीललिता महात्रिपुरसुन्दर्यै नमः ॥
             </div>
           </div>
         </section>
