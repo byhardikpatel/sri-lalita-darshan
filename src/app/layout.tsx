@@ -10,22 +10,30 @@ export const metadata: Metadata = {
     template: "%s | Sri Lalita Darshan",
   },
   description:
-    "100% free, ad-free devotional web app for Sri Lalita Sahasranama (all 1,000 Sanskrit names with verified Hindi & English meanings, 1,000 original audio tracks & Dhyana videos), Keshadi-Pada Dhyana, 24 Sri Lalitananda Lahari dialogues, and sacred Adi Shankaracharya stotras.",
+    "श्रीललिता दर्शन (Sri Lalita Darshan) — 100% निःशुल्क व विज्ञापन-मुक्त भक्ति ऐप: श्रीललिता सहस्रनाम के सभी 1,000 शुद्ध संस्कृत नाम, सौभाग्यभास्कर से प्रेरित सरल हिंदी व अंग्रेज़ी अर्थ, 1,000 असली हिंदी ऑडियो, 680 ध्यान वीडियो, केशादि-पाद ध्यान, 24 श्रीललितानन्दलहरी संवाद और पावन स्तोत्र।",
   keywords: [
     "Sri Lalita Darshan",
     "श्रीललिता दर्शन",
     "Sri Lalita Sahasranama",
     "श्रीललिता सहस्रनाम",
     "Lalita Sahasranama 1000 names Hindi meaning",
+    "ललिता सहस्रनाम 1000 नाम हिंदी अर्थ सहित",
+    "Lalita Sahasranama audio Hindi",
     "Saubhagya Bhaskara Hindi",
+    "आचार्य भास्करराय सौभाग्यभास्कर",
     "Keshadi Pada Dhyana",
+    "केशादि पाद ध्यान",
     "Sri Lalitananda Lahari",
+    "श्रीललितानन्दलहरी",
+    "Lalita Pancharatnam Hindi",
+    "Soundarya Lahari Hindi meaning",
     "Tripurasundari Manasa Puja",
     "Shivananda Lahari Hindi audio",
     "Maa Lalita devotional app",
+    "Hardik Patel Sri Lalita Darshan",
   ],
   applicationName: "Sri Lalita Darshan",
-  authors: [{ name: "Sri Lalita Darshan Open Seva" }],
+  authors: [{ name: "Hardik Patel — Sri Lalita Darshan Open Seva" }],
   alternates: {
     canonical: "/",
   },
@@ -80,20 +88,69 @@ export const viewport: Viewport = {
 
 const JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Sri Lalita Darshan (श्रीललिता दर्शन)",
-  url: SITE_URL,
-  applicationCategory: "LifestyleApplication",
-  operatingSystem: "Any",
-  isAccessibleForFree: true,
-  inLanguage: ["hi", "sa", "en"],
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "INR",
-  },
-  description:
-    "Free, ad-free Progressive Web App for Sri Lalita Sahasranama (1,000 verified names & meanings with original audio), Keshadi-Pada Dhyana, Sri Lalitananda Lahari, and sacred stotras.",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Sri Lalita Darshan",
+      alternateName: ["श्रीललिता दर्शन", "Sri Lalita Sahasranama 1000 Names Audio"],
+      url: SITE_URL,
+      inLanguage: ["hi", "sa", "en"],
+      description:
+        "100% free, ad-free devotional sanctuary for Sri Lalita Sahasranama (1,000 verified Sanskrit names, simple Hindi & English meanings, 1,000 original Hindi audio tracks, 680 Dhyana videos), Keshadi-Pada Dhyana, Sri Lalitananda Lahari, and sacred stotras.",
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/#app`,
+      name: "Sri Lalita Darshan (श्रीललिता दर्शन)",
+      url: SITE_URL,
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      inLanguage: ["hi", "sa", "en"],
+      author: {
+        "@type": "Person",
+        name: "Hardik Patel",
+      },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+      },
+      description:
+        "Free, ad-free Progressive Web App for Sri Lalita Sahasranama (1,000 verified names & meanings with original audio and Dhyana videos), Keshadi-Pada Dhyana, 24 Sri Lalitananda Lahari dialogues, and 25 sacred stotra audio tracks.",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is available on Sri Lalita Darshan (श्रीललिता दर्शन)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sri Lalita Darshan provides all 1,000 Sanskrit names and 183 shlokas of Sri Lalita Sahasranama with verified simple Hindi and English meanings, 1,000 original Hindi audio explanations, 680 Dhyana videos, Keshadi-Pada Dhyana with audio, all 24 Sri Lalitananda Lahari dialogues, and 25 sacred stotra audio tracks—completely free and ad-free.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "क्या श्रीललिता दर्शन उपयोग करने के लिए लॉगिन या कोई शुल्क आवश्यक है?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "नहीं। श्रीललिता दर्शन 100% निःशुल्क, विज्ञापन-मुक्त और बिना किसी अनिवार्य लॉगिन के उपलब्ध है। यदि कोई साधक अपना प्रोग्रेस और बुकमार्क दूसरे डिवाइस पर सिंक करना चाहे, तो वह वैकल्पिक Google Sync चुन सकता है।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "श्रीललिता सहस्रनाम के हिंदी अर्थ किस ग्रन्थ पर आधारित हैं?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "सभी 1,000 नामों के अर्थ आचार्य भास्करराय (1728 ई.) के प्रामाणिक भाष्य ‘सौभाग्यभास्कर’ से प्रेरित हैं, जिन्हें मूल भाव बनाए रखते हुए सरल और दैनिक बोलचाल की हिंदी में लिखा गया है।",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({

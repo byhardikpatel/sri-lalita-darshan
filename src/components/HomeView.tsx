@@ -14,6 +14,7 @@ import {
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { NAMES_DATA, getNameById } from "@/lib/data";
 import { isVideoAvailableForName } from "@/lib/audio";
+import { OptionalSyncCard } from "./OptionalSyncCard";
 
 export function HomeView() {
   const {
@@ -52,7 +53,7 @@ export function HomeView() {
   const videoNames = NAMES_DATA.filter((n) => isVideoAvailableForName(n));
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
       {/* Spacious Sanctuary Hero */}
       <section className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
         <img
@@ -64,22 +65,30 @@ export function HomeView() {
           <div
             className="font-mono-label"
             style={{
-              fontSize: "0.72rem",
-              letterSpacing: "0.1em",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              fontSize: "0.7rem",
+              letterSpacing: "0.08em",
               color: "var(--crimson-deep)",
-              textTransform: "uppercase",
-              marginBottom: 8,
+              background: "var(--crimson-soft)",
+              padding: "4px 11px",
+              borderRadius: 999,
+              fontWeight: 700,
+              marginBottom: 12,
             }}
           >
-            Sri Vidya Sanctuary · 1,000 Verified Names
+            {lang === "hi"
+              ? "श्रीविद्या साधना · 100% निःशुल्क व विज्ञापन-मुक्त"
+              : "SRI VIDYA SANCTUARY · 100% FREE & AD-FREE"}
           </div>
           <h1
             className="font-sacred"
             style={{
-              fontSize: "clamp(1.8rem, 4.8vw, 2.5rem)",
+              fontSize: "clamp(1.85rem, 4.8vw, 2.55rem)",
               fontWeight: 700,
               lineHeight: 1.24,
-              margin: "0 0 12px",
+              margin: "0 0 10px",
               color: "var(--ink)",
             }}
           >
@@ -88,15 +97,15 @@ export function HomeView() {
           <p
             className={lang === "hi" ? "font-dev" : ""}
             style={{
-              fontSize: "0.95rem",
+              fontSize: "0.94rem",
               lineHeight: 1.66,
               color: "var(--ink-2)",
               margin: "0 0 20px",
             }}
           >
             {lang === "hi"
-              ? "आज बिना उलझन के शांत साधना करें—सुबह केशादि-पाद ध्यान, फिर 1,000 नाम और शुद्ध अर्थ (ऑडियो/वीडियो), और संध्या प्रार्थना।"
-              : "A calm, ad-free devotional sanctuary—morning Keshadi-Pada Dhyana, all 1,000 verified Names with audio & video, and evening prayers."}
+              ? "माँ ललिता सहस्रनाम के सभी 1,000 पावन नाम, सरल हिंदी अर्थ, असली ऑडियो-वीडियो, केशादि-पाद ध्यान और 24 लहरी संवाद—एक शांत स्थान पर।"
+              : "All 1,000 verified names of Sri Lalita Sahasranama with clear meanings, original audio & Dhyana videos, Keshadi-Pada Dhyana, and 24 Lahari dialogues."}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <button
@@ -106,7 +115,7 @@ export function HomeView() {
               onClick={() => openNameDetail(lastRead.id)}
             >
               <Play size={15} fill="currentColor" />
-              Continue Listening (#{lastRead.id})
+              {lang === "hi" ? `नाम #${lastRead.id} से शुरू करें` : `Continue Listening (#${lastRead.id})`}
             </button>
             <button
               type="button"
@@ -114,14 +123,60 @@ export function HomeView() {
               className="btn-secondary"
               onClick={() => setActiveTab("dhyana")}
             >
-              Open Dhyana
+              <Sparkles size={15} color="var(--gold)" />
+              {lang === "hi" ? "ध्यान व स्तोत्र" : "Open Dhyana"}
             </button>
           </div>
         </div>
       </section>
 
+      {/* Instant 1-Glance Quick Access Bar (Makes the whole app obvious in 1 second) */}
+      <section className="hero-stat-grid" aria-label={lang === "hi" ? "मुख्य विभाग" : "Quick Highlights"}>
+        <button
+          type="button"
+          className="hero-stat-pill"
+          onClick={() => setActiveTab("names")}
+        >
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--crimson-deep)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
+            <Headphones size={15} />
+            1,000
+          </span>
+          <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.75rem", color: "var(--mute)", fontWeight: 600, lineHeight: 1.3 }}>
+            {lang === "hi" ? "नाम व ऑडियो" : "Audio Names"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hero-stat-pill"
+          onClick={() => openNameDetail(videoNames[0]?.id ?? 1, "video")}
+        >
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--gold)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
+            <Video size={15} />
+            {videoNames.length}
+          </span>
+          <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.75rem", color: "var(--mute)", fontWeight: 600, lineHeight: 1.3 }}>
+            {lang === "hi" ? "ध्यान वीडियो" : "Dhyana Videos"}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hero-stat-pill"
+          onClick={() => setActiveTab("dhyana")}
+        >
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--crimson-deep)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
+            <Sparkles size={15} />
+            4 + 25
+          </span>
+          <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.75rem", color: "var(--mute)", fontWeight: 600, lineHeight: 1.3 }}>
+            {lang === "hi" ? "ध्यान व स्तोत्र" : "Dhyana & Stotras"}
+          </span>
+        </button>
+      </section>
+
       {/* Continue Listening Card (Audible-style) */}
-      <section className="card" aria-label="Continue Listening">
+      <section className="card" aria-label={lang === "hi" ? "आगे सुनें" : "Continue Listening"}>
         <div
           style={{
             display: "flex",
@@ -132,26 +187,28 @@ export function HomeView() {
             gap: 8,
           }}
         >
-          <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--crimson-deep)", letterSpacing: "0.08em", fontWeight: 700 }}>
-            CONTINUE LISTENING
+          <span className="label-pill-shloka" style={{ marginBottom: 0 }}>
+            {lang === "hi" ? "जहाँ छोड़ा था वहाँ से आगे" : "CONTINUE LISTENING"}
           </span>
           <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
-            Chapter {lastRead.id}/1000 · Shloka {lastRead.shlokaId}
+            {lang === "hi"
+              ? `नाम ${lastRead.id}/1000 · श्लोक ${lastRead.shlokaId}`
+              : `Chapter ${lastRead.id}/1000 · Shloka ${lastRead.shlokaId}`}
           </span>
         </div>
 
         <h2
           className="font-sacred"
-          style={{ fontSize: "1.52rem", fontWeight: 700, margin: "0 0 5px", color: "var(--ink)" }}
+          style={{ fontSize: "1.52rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}
         >
           {lastRead.id}. {lastRead.sanskrit}
         </h2>
-        <p style={{ fontSize: "0.84rem", color: "var(--gold)", fontWeight: 600, margin: "0 0 10px" }}>
+        <p style={{ fontSize: "0.82rem", color: "var(--gold)", fontWeight: 600, margin: "0 0 10px" }}>
           {lastRead.iast}
         </p>
         <p
           className={lang === "hi" ? "font-dev" : ""}
-          style={{ fontSize: "0.93rem", lineHeight: 1.72, color: "var(--ink-2)", margin: "0 0 16px" }}
+          style={{ fontSize: "0.93rem", lineHeight: 1.72, color: "var(--ink-2)", margin: "0 0 18px" }}
         >
           {lang === "hi" ? lastRead.hindiMeaning : lastRead.englishMeaning}
         </p>
@@ -167,20 +224,26 @@ export function HomeView() {
             }}
           >
             {isContinuePlaying ? <Pause size={15} /> : <Headphones size={15} />}
-            {isContinuePlaying ? "Pause Audio" : "Listen Now"}
+            {isContinuePlaying
+              ? lang === "hi"
+                ? "ऑडियो रोकें"
+                : "Pause Audio"
+              : lang === "hi"
+              ? "अभी सुनें"
+              : "Listen Now"}
           </button>
           <button
             type="button"
             className="btn-secondary"
             onClick={() => openNameDetail(lastRead.id)}
           >
-            Open Chapter Player
+            {lang === "hi" ? "पूरा पाठ व वीडियो खोलें" : "Open Chapter Player"}
           </button>
         </div>
       </section>
 
       {/* Spotify-style Daily Mix (10 / 25) */}
-      <section className="card-tinted" aria-label="Daily Sadhana Mix">
+      <section className="card-tinted" aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
         <div
           style={{
             display: "flex",
@@ -188,13 +251,15 @@ export function HomeView() {
             justifyContent: "space-between",
             gap: 10,
             flexWrap: "wrap",
-            marginBottom: 12,
+            marginBottom: 10,
           }}
         >
           <div>
             <div className="font-mono-label" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.7rem", color: "var(--gold)", fontWeight: 700, marginBottom: 4 }}>
               <Sparkles size={13} />
-              DAILY MIX · NAMES {dailyMixStart}–{dailyMixEnd}
+              {lang === "hi"
+                ? `दैनिक अभ्यास · नाम ${dailyMixStart}–${dailyMixEnd}`
+                : `DAILY MIX · NAMES ${dailyMixStart}–${dailyMixEnd}`}
             </div>
             <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
               {lang === "hi" ? `आज के ${dailyBatchSize} पावन नाम` : `Today’s ${dailyBatchSize} Sacred Names`}
@@ -210,7 +275,7 @@ export function HomeView() {
                 onClick={() => setDailyBatchSize(sz)}
                 style={{ padding: "5px 12px", fontSize: "0.76rem" }}
               >
-                {sz} Names
+                {lang === "hi" ? `${sz} नाम` : `${sz} Names`}
               </button>
             ))}
           </div>
@@ -218,11 +283,11 @@ export function HomeView() {
 
         <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--ink-2)", margin: "0 0 14px", lineHeight: 1.6 }}>
           {lang === "hi"
-            ? "एक टैप में आज का बैच सुनें—सारे नाम अपने-आप Up Next Queue में जुड़ जाएँगे।"
+            ? "एक टैप में आज के नाम लगातार सुनें—अगला नाम अपने-आप चलता रहेगा।"
             : "Start a calm daily session—queues today’s batch automatically in Up Next."}
         </p>
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
           <button
             type="button"
             id="btn-play-daily-mix"
@@ -230,16 +295,16 @@ export function HomeView() {
             onClick={() => playPlaylist(dailyMixIds)}
           >
             <Play size={14} fill="currentColor" />
-            Play Daily Mix ({dailyMixIds.length})
+            {lang === "hi" ? `आज के ${dailyMixIds.length} नाम सुनें` : `Play Daily Mix (${dailyMixIds.length})`}
           </button>
-          <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
-            {completedIds.length}/1000 practiced
+          <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "var(--mute)" }}>
+            {lang === "hi" ? `${completedIds.length}/1000 पूर्ण` : `${completedIds.length}/1000 practiced`}
           </span>
         </div>
       </section>
 
       {/* Morning Routine & Evening Prayers Quick Cards */}
-      <section aria-label="Morning and Evening Routines">
+      <section aria-label={lang === "hi" ? "प्रातः और संध्या साधना" : "Morning and Evening Routines"}>
         <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 12px", color: "var(--ink)" }}>
           {lang === "hi" ? "प्रातः और संध्या साधना" : "Morning & Evening Routines"}
         </h2>
@@ -254,7 +319,7 @@ export function HomeView() {
             <div>
               <div className="font-mono-label" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.7rem", color: "var(--gold)", fontWeight: 700, marginBottom: 6 }}>
                 <Sun size={13} />
-                MORNING ROUTINE
+                {lang === "hi" ? "प्रातः साधना" : "MORNING ROUTINE"}
               </div>
               <div className="font-sacred" style={{ fontSize: "1.14rem", fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>
                 {lang === "hi" ? "प्रातः केशादि-पाद ध्यान" : "Morning Keshadi-Pada Dhyana"}
@@ -274,7 +339,7 @@ export function HomeView() {
                 onClick={() => playDhyanaAudio("keshadi")}
               >
                 <Headphones size={14} />
-                Listen
+                {lang === "hi" ? "सुनें" : "Listen"}
               </button>
               <button
                 type="button"
@@ -282,7 +347,7 @@ export function HomeView() {
                 style={{ padding: "8px 14px", fontSize: "0.8rem" }}
                 onClick={() => setActiveTab("dhyana")}
               >
-                Read Steps
+                {lang === "hi" ? "चरण पढ़ें" : "Read Steps"}
               </button>
             </div>
           </div>
@@ -291,7 +356,7 @@ export function HomeView() {
             <div>
               <div className="font-mono-label" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.7rem", color: "var(--crimson-deep)", fontWeight: 700, marginBottom: 6 }}>
                 <Moon size={13} />
-                EVENING PRAYERS
+                {lang === "hi" ? "संध्या प्रार्थना" : "EVENING PRAYERS"}
               </div>
               <div className="font-sacred" style={{ fontSize: "1.14rem", fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>
                 {lang === "hi" ? "संध्या प्रार्थना और 24 संवाद" : "Evening Prayers & 24 Dialogues"}
@@ -309,7 +374,7 @@ export function HomeView() {
               style={{ alignSelf: "flex-start", padding: "8px 14px", fontSize: "0.8rem" }}
               onClick={() => setActiveTab("dhyana")}
             >
-              Open Prayers
+              {lang === "hi" ? "प्रार्थनाएँ खोलें" : "Open Prayers"}
               <ArrowRight size={14} />
             </button>
           </div>
@@ -318,7 +383,7 @@ export function HomeView() {
 
       {/* Recently Played Horizontal Strip (Spotify-style) */}
       {recentItems.length > 0 && (
-        <section aria-label="Recently Played">
+        <section aria-label={lang === "hi" ? "हाल ही में सुना गया" : "Recently Played"}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
             <h2 className="font-sacred" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "1.22rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
               <Clock size={16} color="var(--gold)" />
@@ -330,7 +395,7 @@ export function HomeView() {
               style={{ fontSize: "0.78rem", padding: "4px 8px" }}
               onClick={() => setActiveTab("names")}
             >
-              All 1,000 →
+              {lang === "hi" ? "सभी 1,000 नाम →" : "All 1,000 →"}
             </button>
           </div>
           <div className="no-scrollbar" style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 4 }}>
@@ -350,7 +415,7 @@ export function HomeView() {
                 }}
               >
                 <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--crimson-deep)", fontWeight: 700, marginBottom: 4 }}>
-                  #{n.id} · Shloka {n.shlokaId}
+                  #{n.id} · {lang === "hi" ? `श्लोक ${n.shlokaId}` : `Shloka ${n.shlokaId}`}
                 </div>
                 <div
                   className="font-sacred"
@@ -385,7 +450,7 @@ export function HomeView() {
 
       {/* Original Dhyana Videos (dynamic list from verified R2/bundled videos) */}
       {videoNames.length > 0 && (
-        <section aria-label="Original Dhyana Videos">
+        <section aria-label={lang === "hi" ? "असली ध्यान वीडियो" : "Original Dhyana Videos"}>
           <div
             style={{
               display: "flex",
@@ -403,7 +468,7 @@ export function HomeView() {
                 : `Original Dhyana Videos (${videoNames.length} Ready)`}
             </h2>
             <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--gold)" }}>
-              Audio / Video
+              {lang === "hi" ? "ऑडियो / वीडियो" : "Audio / Video"}
             </span>
           </div>
           <div className="editorial-list">
@@ -413,7 +478,7 @@ export function HomeView() {
                 type="button"
                 id={`btn-home-video-${n.id}`}
                 className="editorial-row"
-                onClick={() => openNameDetail(n.id)}
+                onClick={() => openNameDetail(n.id, "video")}
                 style={{ alignItems: "center" }}
               >
                 <div className="name-index">{n.id}</div>
@@ -437,13 +502,16 @@ export function HomeView() {
                   }}
                 >
                   <Video size={14} />
-                  Open
+                  {lang === "hi" ? "देखें" : "Watch"}
                 </span>
               </button>
             ))}
           </div>
         </section>
       )}
+
+      {/* Quiet, Undistracted Optional Cloud Sync Card at Bottom of Home (Never Forced!) */}
+      <OptionalSyncCard compact />
     </div>
   );
 }

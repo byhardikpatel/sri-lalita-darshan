@@ -4,12 +4,9 @@ import { FormEvent, useState } from "react";
 import {
   ArrowRight,
   Bookmark,
-  Cloud,
-  CloudOff,
   Flame,
   Heart,
   ListMusic,
-  LogOut,
   Play,
   Plus,
   StickyNote,
@@ -19,6 +16,7 @@ import {
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { GUIDED_PATHWAYS, NAMES_DATA, getNameById } from "@/lib/data";
 import { isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
+import { OptionalSyncCard } from "./OptionalSyncCard";
 
 export function ProgressView() {
   const {
@@ -35,11 +33,6 @@ export function ProgressView() {
     fontScale,
     setFontScale,
     setAboutOpen,
-    firebaseReady,
-    cloudUser,
-    cloudSyncStatus,
-    signInForSync,
-    signOutForSync,
   } = useSanctuary();
 
   const [newPlaylistName, setNewPlaylistName] = useState("");
@@ -70,27 +63,29 @@ export function ProgressView() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div>
         <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
-          {lang === "hi" ? "आप यहाँ हैं · आपकी यात्रा" : "YOU ARE HERE · PROGRESS & SETTINGS"}
+          {lang === "hi" ? "आपकी साधना यात्रा व सेटिंग्स" : "PROGRESS & SETTINGS"}
         </div>
-        <h1 className="font-sacred" style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
-          Progress
+        <h1 className="font-sacred" style={{ fontSize: "1.95rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
+          {lang === "hi" ? "आपकी प्रोग्रेस" : "Your Progress"}
         </h1>
-        <p style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
-          100% open &amp; private on your device · Optional cloud sync only if you choose
+        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0 }}>
+          {lang === "hi"
+            ? "100% खुला व निजी — सारा डेटा आपके फ़ोन में सुरक्षित है, चाहें तो Google से सिंक करें।"
+            : "100% open & private on your device · Optional cloud sync only if you choose."}
         </p>
       </div>
 
       {/* Progress Ring + Gentle Streak Card */}
       <section
         className="card"
-        style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}
-        aria-label="1000-name journey progress"
+        style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}
+        aria-label={lang === "hi" ? "1000 नामों की यात्रा" : "1000-name journey progress"}
       >
-        <div style={{ position: "relative", width: 138, height: 138, flexShrink: 0 }}>
-          <svg width="138" height="138" viewBox="0 0 138 138">
+        <div style={{ position: "relative", width: 132, height: 132, flexShrink: 0 }}>
+          <svg width="132" height="132" viewBox="0 0 138 138">
             <circle cx="69" cy="69" r={radius} fill="none" stroke="var(--surface-soft)" strokeWidth="10" />
             <circle
               cx="69"
@@ -117,17 +112,19 @@ export function ProgressView() {
               textAlign: "center",
             }}
           >
-            <div className="font-mono-label" style={{ fontSize: "1.35rem", fontWeight: 500, color: "var(--ink)" }}>
+            <div className="font-mono-label" style={{ fontSize: "1.35rem", fontWeight: 700, color: "var(--ink)" }}>
               {completedCount}
             </div>
-            <div style={{ fontSize: "0.7rem", color: "var(--mute)" }}>of 1,000</div>
+            <div style={{ fontSize: "0.7rem", color: "var(--mute)" }}>
+              {lang === "hi" ? "1,000 में से" : "of 1,000"}
+            </div>
           </div>
         </div>
 
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
-            <h2 style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
-              Your Sadhana Journey
+            <h2 className="font-sacred" style={{ fontSize: "1.14rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+              {lang === "hi" ? "आपकी साधना यात्रा" : "Your Sadhana Journey"}
             </h2>
             {streakDays > 0 && (
               <span
@@ -137,7 +134,7 @@ export function ProgressView() {
                   alignItems: "center",
                   gap: 4,
                   fontSize: "0.72rem",
-                  padding: "3px 9px",
+                  padding: "3px 10px",
                   borderRadius: 999,
                   background: "var(--gold-soft)",
                   color: "var(--gold)",
@@ -145,7 +142,7 @@ export function ProgressView() {
                 }}
               >
                 <Flame size={12} />
-                {streakDays}d gentle rhythm
+                {lang === "hi" ? `${streakDays} दिन का शांत क्रम` : `${streakDays}d gentle rhythm`}
               </span>
             )}
           </div>
@@ -155,54 +152,22 @@ export function ProgressView() {
               : "No rush or pressure—simply lingering with a few names each morning is enough."}
           </p>
           <div className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
-            {bookmarks.length} bookmarks · {notedEntries.length} notes · 1,000 / 1,000 verified meanings
+            {lang === "hi"
+              ? `${bookmarks.length} बुकमार्क · ${notedEntries.length} नोट्स · 1,000 / 1,000 शुद्ध अर्थ`
+              : `${bookmarks.length} bookmarks · ${notedEntries.length} notes · 1,000 / 1,000 verified meanings`}
           </div>
         </div>
       </section>
 
-      {/* Optional Cross-Device Cloud Sync (Firestore — NEVER required!) */}
-      <section className="card-flat" aria-label="Optional Cross-Device Sync">
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ flex: 1, minWidth: 210 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "0.9rem", fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>
-              {cloudUser ? <Cloud size={16} color="var(--gold)" /> : <CloudOff size={16} color="var(--mute)" />}
-              Optional Cross-Device Sync
-            </div>
-            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
-              {cloudUser
-                ? `Synced as ${cloudUser.email || cloudUser.displayName || "Google Account"} (${cloudSyncStatus}). Bookmarks, progress, notes & playlists stay backed up.`
-                : lang === "hi"
-                ? "लॉगिन बिल्कुल अनिवार्य नहीं है। केवल यदि आप अपने बुकमार्क, प्रोग्रेस, नोट्स और प्लेलिस्ट दूसरे फ़ोन पर सिंक करना चाहें तो Google से जुड़ सकते हैं।"
-                : "Sign-in is never required. Connect Google only if you want your bookmarks, progress, notes & playlists synced across devices."}
-            </p>
-          </div>
-
-          {firebaseReady ? (
-            cloudUser ? (
-              <button type="button" id="btn-sync-signout" className="btn-secondary" onClick={signOutForSync} style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
-                <LogOut size={14} />
-                Sign Out
-              </button>
-            ) : (
-              <button type="button" id="btn-sync-signin" className="btn-secondary" onClick={signInForSync} style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
-                <Cloud size={14} />
-                Optional Google Sync
-              </button>
-            )
-          ) : (
-            <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--mute)" }}>
-              Local-only mode
-            </span>
-          )}
-        </div>
-      </section>
+      {/* Serene Optional Cross-Device Cloud Sync (Firestore — NEVER required!) */}
+      <OptionalSyncCard />
 
       {/* Reading Font Size */}
-      <section className="card-flat" aria-label="Reading Comfort">
+      <section className="card-flat" aria-label={lang === "hi" ? "अक्षरों का आकार" : "Reading Comfort"}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "0.88rem", fontWeight: 600 }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: "0.9rem", fontWeight: 700, color: "var(--ink)" }}>
             <Type size={16} color="var(--crimson-deep)" />
-            Scriptural Text Size
+            {lang === "hi" ? "श्लोक व पाठ का आकार" : "Scriptural Text Size"}
           </span>
           <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "var(--mute)" }}>
             {Math.round(fontScale * 100)}%
@@ -221,10 +186,12 @@ export function ProgressView() {
       </section>
 
       {/* Custom Playlists */}
-      <section className="card" aria-label="Custom Playlists">
+      <section className="card" aria-label={lang === "hi" ? "अपनी प्लेलिस्ट" : "Custom Playlists"}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
           <ListMusic size={16} color="var(--crimson-deep)" />
-          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Custom Playlists</h2>
+          <h2 className="font-sacred" style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0 }}>
+            {lang === "hi" ? "अपनी प्लेलिस्ट बनाएँ" : "Custom Playlists"}
+          </h2>
         </div>
 
         <form onSubmit={handleCreatePlaylist} style={{ display: "flex", gap: 8, marginBottom: 12 }}>
@@ -234,10 +201,10 @@ export function ProgressView() {
             type="text"
             value={newPlaylistName}
             onChange={(e) => setNewPlaylistName(e.target.value)}
-            placeholder="New playlist from bookmarks..."
+            placeholder={lang === "hi" ? "नई प्लेलिस्ट का नाम लिखें..." : "New playlist from bookmarks..."}
             style={{
               flex: 1,
-              padding: "9px 12px",
+              padding: "10px 12px",
               borderRadius: 12,
               border: "1px solid var(--hair-strong)",
               background: "var(--surface-solid)",
@@ -247,13 +214,15 @@ export function ProgressView() {
           />
           <button type="submit" className="btn-secondary" style={{ padding: "8px 14px", fontSize: "0.8rem" }}>
             <Plus size={14} />
-            Create
+            {lang === "hi" ? "बनाएँ" : "Create"}
           </button>
         </form>
 
         {customPlaylists.length === 0 ? (
-          <p style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
-            Save your bookmarked names as a reusable morning or evening playlist.
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
+            {lang === "hi"
+              ? "अपने पसंदीदा बुकमार्क नामों से सुबह या शाम की अपनी प्लेलिस्ट सेव करें।"
+              : "Save your bookmarked names as a reusable morning or evening playlist."}
           </p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -266,7 +235,7 @@ export function ProgressView() {
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 700, fontSize: "0.94rem", color: "var(--ink)" }}>{pl.name}</div>
                   <div className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--mute)" }}>
-                    {pl.nameIds.length} chapters
+                    {lang === "hi" ? `${pl.nameIds.length} नाम` : `${pl.nameIds.length} chapters`}
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 6 }}>
@@ -277,7 +246,7 @@ export function ProgressView() {
                     onClick={() => playPlaylist(pl.nameIds)}
                   >
                     <Play size={12} fill="currentColor" />
-                    Play
+                    {lang === "hi" ? "सुनें" : "Play"}
                   </button>
                   <button
                     type="button"
@@ -296,15 +265,19 @@ export function ProgressView() {
       </section>
 
       {/* Bookmarks */}
-      <section className="card" aria-label="Bookmarks">
+      <section className="card" aria-label={lang === "hi" ? "बुकमार्क किए गए नाम" : "Bookmarks"}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
           <Bookmark size={16} color="var(--gold)" fill="var(--gold)" />
-          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Bookmarks</h2>
+          <h2 className="font-sacred" style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0 }}>
+            {lang === "hi" ? "बुकमार्क किए गए नाम" : "Bookmarks"}
+          </h2>
         </div>
 
         {bookmarkedItems.length === 0 ? (
-          <p style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0 }}>
-            Tap the bookmark icon on any name to keep it close for daily reflection.
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0 }}>
+            {lang === "hi"
+              ? "किसी भी नाम पर बुकमार्क आइकन दबाकर उसे रोज़ के मनन के लिए यहाँ सेव करें।"
+              : "Tap the bookmark icon on any name to keep it close for daily reflection."}
           </p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -334,10 +307,12 @@ export function ProgressView() {
 
       {/* Personal Chapter Notes */}
       {notedEntries.length > 0 && (
-        <section className="card" aria-label="Personal Notes">
+        <section className="card" aria-label={lang === "hi" ? "व्यक्तिगत नोट्स" : "Personal Notes"}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <StickyNote size={16} color="var(--gold)" />
-            <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Personal Notes ({notedEntries.length})</h2>
+            <h2 className="font-sacred" style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0 }}>
+              {lang === "hi" ? `व्यक्तिगत नोट्स (${notedEntries.length})` : `Personal Notes (${notedEntries.length})`}
+            </h2>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {notedEntries.map(({ item, text }) => (
@@ -359,9 +334,9 @@ export function ProgressView() {
       )}
 
       {/* Guided Pathways */}
-      <section style={{ display: "flex", flexDirection: "column", gap: 10 }} aria-label="Guided Pathways">
-        <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: "0 0 2px", color: "var(--ink)" }}>
-          Guided Pathways
+      <section style={{ display: "flex", flexDirection: "column", gap: 10 }} aria-label={lang === "hi" ? "चुने हुए ध्यान मार्ग" : "Guided Pathways"}>
+        <h2 className="font-sacred" style={{ fontSize: "1.08rem", fontWeight: 700, margin: "0 0 2px", color: "var(--ink)" }}>
+          {lang === "hi" ? "चुने हुए ध्यान मार्ग" : "Guided Pathways"}
         </h2>
         {GUIDED_PATHWAYS.map((p) => (
           <button
@@ -395,11 +370,13 @@ export function ProgressView() {
       </section>
 
       {/* Data / Audio Integration Status & Dedication */}
-      <section className="card-tinted" aria-label="Dedication and About">
+      <section className="card-tinted" aria-label={lang === "hi" ? "समर्पण एवं परिचय" : "Dedication and About"}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10, color: "var(--crimson-deep)", flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <Heart size={16} />
-            <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Dedication &amp; About</h2>
+            <h2 className="font-sacred" style={{ fontSize: "1.08rem", fontWeight: 700, margin: 0 }}>
+              {lang === "hi" ? "समर्पण एवं परिचय" : "Dedication & About"}
+            </h2>
           </div>
           <button
             type="button"

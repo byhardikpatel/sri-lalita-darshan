@@ -102,7 +102,7 @@ export function NamesView() {
           className="font-sacred"
           style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}
         >
-          1000 Names
+          {lang === "hi" ? "श्रीललिता सहस्रनाम (1,000 नाम)" : "1000 Names"}
         </h1>
         <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
           {lang === "hi"
@@ -210,7 +210,7 @@ export function NamesView() {
         </div>
 
         <button type="submit" id="btn-search-submit" className="btn-primary" style={{ padding: "12px 18px", flexShrink: 0 }}>
-          Search
+          {lang === "hi" ? "खोजें" : "Search"}
         </button>
       </form>
 
@@ -349,7 +349,7 @@ export function NamesView() {
           className={mode === "name" ? "active" : ""}
           onClick={() => setMode("name")}
         >
-          By Name ({filteredNames.length})
+          {lang === "hi" ? `नाम के अनुसार (${filteredNames.length})` : `By Name (${filteredNames.length})`}
         </button>
         <button
           type="button"
@@ -359,7 +359,7 @@ export function NamesView() {
           className={mode === "shloka" ? "active" : ""}
           onClick={() => setMode("shloka")}
         >
-          By Shloka (1–183)
+          {lang === "hi" ? "श्लोक के अनुसार (1–183)" : "By Shloka (1–183)"}
         </button>
       </div>
 
@@ -368,9 +368,13 @@ export function NamesView() {
         <div className="editorial-list">
           {filteredNames.length === 0 ? (
             <div style={{ textAlign: "center", padding: "36px 20px" }}>
-              <p style={{ color: "var(--ink)", fontWeight: 700, margin: "0 0 6px" }}>No matching name found</p>
+              <p style={{ color: "var(--ink)", fontWeight: 700, margin: "0 0 6px" }}>
+                {lang === "hi" ? "कोई मिलता-जुलता नाम नहीं मिला" : "No matching name found"}
+              </p>
               <p style={{ color: "var(--mute)", fontSize: "0.86rem", margin: 0 }}>
-                Try searching an exact number (1–1000), Devanagari, or English name (e.g., 1, 62, Kamakshi, Lalita).
+                {lang === "hi"
+                  ? "सटीक नंबर (1–1000), हिंदी या अंग्रेज़ी नाम लिखकर खोजें (जैसे: 1, 62, कामाक्षी, Lalita)।"
+                  : "Try searching an exact number (1–1000), Devanagari, or English name (e.g., 1, 62, Kamakshi, Lalita)."}
               </p>
             </div>
           ) : (
@@ -423,7 +427,7 @@ export function NamesView() {
                             }}
                           >
                             <Video size={10} />
-                            Watch &amp; Listen
+                            {lang === "hi" ? "देखें व सुनें" : "Watch & Listen"}
                           </span>
                         ) : expMode !== "text" && hasAud ? (
                           <span
@@ -437,7 +441,7 @@ export function NamesView() {
                               fontWeight: 700,
                             }}
                           >
-                            Audio
+                            {lang === "hi" ? "ऑडियो" : "Audio"}
                           </span>
                         ) : null}
                       </div>
@@ -512,7 +516,9 @@ export function NamesView() {
                   style={{ alignSelf: "center", marginTop: 18 }}
                   onClick={() => setVisibleCount((c) => c + 100)}
                 >
-                  Load more names ({shownNames.length} of {filteredNames.length})
+                  {lang === "hi"
+                    ? `और नाम देखें (${shownNames.length} / ${filteredNames.length})`
+                    : `Load more names (${shownNames.length} of ${filteredNames.length})`}
                 </button>
               )}
             </>
@@ -567,7 +573,9 @@ export function NamesView() {
               style={{ alignSelf: "center", marginTop: 18 }}
               onClick={() => setVisibleCount((c) => c + 100)}
             >
-              Load more shlokas ({shownShlokas.length} of {filteredShlokas.length})
+              {lang === "hi"
+                ? `और श्लोक देखें (${shownShlokas.length} / ${filteredShlokas.length})`
+                : `Load more shlokas (${shownShlokas.length} of ${filteredShlokas.length})`}
             </button>
           )}
         </div>

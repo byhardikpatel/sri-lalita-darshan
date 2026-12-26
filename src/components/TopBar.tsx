@@ -4,11 +4,11 @@ import { Heart, Moon, Sun } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import type { TabId } from "@/lib/types";
 
-const MENU_ITEMS: { id: TabId; label: string }[] = [
-  { id: "home", label: "Home" },
-  { id: "names", label: "1000 Names" },
-  { id: "dhyana", label: "Dhyana" },
-  { id: "progress", label: "Progress" },
+const MENU_ITEMS: { id: TabId; labelHi: string; labelEn: string }[] = [
+  { id: "home", labelHi: "होम", labelEn: "Home" },
+  { id: "names", labelHi: "1000 नाम", labelEn: "1000 Names" },
+  { id: "dhyana", labelHi: "ध्यान", labelEn: "Dhyana" },
+  { id: "progress", labelHi: "प्रोग्रेस", labelEn: "Progress" },
 ];
 
 export function TopBar() {
@@ -21,7 +21,7 @@ export function TopBar() {
           type="button"
           className="brand-mark"
           onClick={() => setActiveTab("home")}
-          aria-label="Go to Home"
+          aria-label={lang === "hi" ? "होम पर जाएँ" : "Go to Home"}
           id="btn-brand-home"
         >
           <svg
@@ -39,8 +39,8 @@ export function TopBar() {
             <circle cx="18" cy="18" r="2.2" fill="var(--gold)" />
           </svg>
           <div>
-            <div className="brand-title">Sri Lalita Darshan</div>
-            <div className="brand-sub">Devotional Sanctuary</div>
+            <div className="brand-title">{lang === "hi" ? "श्रीललिता दर्शन" : "Sri Lalita Darshan"}</div>
+            <div className="brand-sub">{lang === "hi" ? "निस्वार्थ भक्ति साधना" : "Devotional Sanctuary"}</div>
           </div>
         </button>
 
@@ -55,7 +55,7 @@ export function TopBar() {
               onClick={() => setActiveTab(item.id)}
               aria-current={activeTab === item.id ? "page" : undefined}
             >
-              {item.label}
+              {lang === "hi" ? item.labelHi : item.labelEn}
             </button>
           ))}
         </nav>
@@ -87,8 +87,8 @@ export function TopBar() {
             id="btn-about-open"
             className="icon-btn"
             onClick={() => setAboutOpen(true)}
-            aria-label="About and Dedication"
-            title={lang === "hi" ? "समर्पण एवं परिचय (About)" : "Dedication & About"}
+            aria-label={lang === "hi" ? "गुरु-वन्दना एवं परिचय" : "About and Dedication"}
+            title={lang === "hi" ? "गुरु-वन्दना एवं परिचय" : "Dedication & About"}
           >
             <Heart size={15} strokeWidth={1.9} />
           </button>
@@ -99,7 +99,7 @@ export function TopBar() {
             className="icon-btn"
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Switch to Dark Sanctuary mode" : "Switch to Morning Light mode"}
-            title={theme === "light" ? "Dark Sanctuary (Brahma Muhurta)" : "Morning Ivory"}
+            title={theme === "light" ? (lang === "hi" ? "डार्क मोड" : "Dark Sanctuary") : lang === "hi" ? "लाइट मोड" : "Morning Ivory"}
           >
             {theme === "light" ? <Moon size={16} strokeWidth={1.85} /> : <Sun size={16} strokeWidth={1.85} />}
           </button>
