@@ -240,18 +240,65 @@ html[data-theme="dark"] .chapter-century-pill.active {
 
 .ambient-photo {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
   object-fit: cover;
-  opacity: 0.14;
-  filter: blur(26px) saturate(1.08);
-  transition: opacity 0.65s ease;
+  object-position: center 24%;
+  opacity: 0;
+  filter: blur(16px) saturate(1.14);
+  transform: translate3d(0, var(--bg-parallax, 0px), 0) scale(1.03);
+  transition: opacity 0.95s ease;
+  will-change: opacity, transform;
 }
 
-html[data-theme="dark"] .ambient-photo {
-  opacity: 0.22;
-  filter: blur(28px) saturate(1.1);
+.app-shell[data-scroll-stage="0"] .ambient-stage-0 {
+  opacity: 0.16;
+}
+.app-shell[data-scroll-stage="1"] .ambient-stage-1 {
+  opacity: 0.19;
+}
+.app-shell[data-scroll-stage="2"] .ambient-stage-2 {
+  opacity: 0.21;
+}
+
+html[data-theme="dark"] .app-shell[data-scroll-stage="0"] .ambient-stage-0 {
+  opacity: 0.24;
+}
+html[data-theme="dark"] .app-shell[data-scroll-stage="1"] .ambient-stage-1 {
+  opacity: 0.26;
+}
+html[data-theme="dark"] .app-shell[data-scroll-stage="2"] .ambient-stage-2 {
+  opacity: 0.28;
+}
+
+/* Scroll-Reactive Ambient Color Aura (Sindura Dawn -> Temple Lamp Gold -> Lotus Rose) */
+.scroll-aura-layer {
+  position: absolute;
+  inset: 0;
+  transition: background 0.9s ease;
+  background: radial-gradient(circle at 82% 10%, rgba(180, 123, 27, 0.16), transparent 54%),
+    radial-gradient(circle at 12% 35%, rgba(155, 28, 36, 0.10), transparent 56%);
+}
+
+.app-shell[data-scroll-stage="1"] .scroll-aura-layer {
+  background: radial-gradient(circle at 18% 20%, rgba(217, 107, 39, 0.20), transparent 56%),
+    radial-gradient(circle at 86% 68%, rgba(200, 146, 46, 0.18), transparent 55%);
+}
+
+.app-shell[data-scroll-stage="2"] .scroll-aura-layer {
+  background: radial-gradient(circle at 50% 18%, rgba(155, 28, 36, 0.18), transparent 58%),
+    radial-gradient(circle at 82% 82%, rgba(180, 123, 27, 0.20), transparent 56%);
+}
+
+html[data-theme="dark"] .app-shell[data-scroll-stage="1"] .scroll-aura-layer {
+  background: radial-gradient(circle at 20% 24%, rgba(232, 146, 76, 0.22), transparent 58%),
+    radial-gradient(circle at 84% 72%, rgba(223, 188, 74, 0.18), transparent 56%);
+}
+
+html[data-theme="dark"] .app-shell[data-scroll-stage="2"] .scroll-aura-layer {
+  background: radial-gradient(circle at 50% 20%, rgba(217, 89, 98, 0.22), transparent 58%),
+    radial-gradient(circle at 80% 80%, rgba(223, 188, 74, 0.18), transparent 56%);
 }
 
 .ambient-mandala {
@@ -260,12 +307,13 @@ html[data-theme="dark"] .ambient-photo {
   right: -110px;
   width: 440px;
   height: 440px;
-  opacity: 0.08;
-  animation: slowSpin 90s linear infinite;
+  opacity: 0.10;
+  transform: rotate(var(--mandala-rot, 0deg));
+  transition: transform 0.2s linear;
 }
 
 html[data-theme="dark"] .ambient-mandala {
-  opacity: 0.12;
+  opacity: 0.14;
 }
 
 /* Top Bar + Clean Desktop Navigation Menu */

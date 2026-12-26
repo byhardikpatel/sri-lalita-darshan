@@ -13,26 +13,30 @@ import { NamesView } from "./NamesView";
 import { DhyanaView } from "./DhyanaView";
 import { ProgressView } from "./ProgressView";
 
-const SECTION_PHOTO: Record<string, string> = {
-  home: "/images/hero-sanctuary.jpg",
-  names: "/images/hero-sanctuary.jpg",
-  dhyana: "/images/keshadi-dhyana.jpg",
-  progress: "/images/lahari-dark.jpg",
-};
-
 function SanctuaryShell() {
   const { activeTab, jumpNotice } = useSanctuary();
 
   return (
-    <div className="app-shell" data-section={activeTab}>
-      {/* Living Ambient Section Backdrop */}
+    <div className="app-shell" data-section={activeTab} data-scroll-stage="0">
+      {/* Living Scroll-Reactive Sacred Background (3 Cross-Fading Darshans + Aura Shift) */}
       <div className="ambient-backdrop" aria-hidden="true">
         <img
-          key={activeTab}
-          src={SECTION_PHOTO[activeTab] ?? "/images/hero-sanctuary.jpg"}
+          src="/images/maa-lalita-darshan.jpg"
           alt=""
-          className="ambient-photo"
+          className="ambient-photo ambient-stage-0"
         />
+        <img
+          src="/images/maa-lalita-lotus.jpg"
+          alt=""
+          className="ambient-photo ambient-stage-1"
+        />
+        <img
+          src="/images/sri-chakra-dawn.jpg"
+          alt=""
+          className="ambient-photo ambient-stage-2"
+        />
+        <div className="scroll-aura-layer" />
+
         <svg
           className="ambient-mandala"
           viewBox="0 0 200 200"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   ArrowRight,
   Clock,
@@ -52,12 +53,41 @@ export function HomeView() {
 
   const videoNames = NAMES_DATA.filter((n) => isVideoAvailableForName(n));
 
+  const DARSHAN_GALLERY = [
+    {
+      id: 0,
+      src: "/images/maa-lalita-darshan.jpg",
+      bg: "/images/sri-chakra-dawn.jpg",
+      labelHi: "दर्शन 1",
+      labelEn: "Darshan 1",
+      alt: "Traditional painting of Maa Lalita Tripurasundari seated on throne with Sri Chakra",
+    },
+    {
+      id: 1,
+      src: "/images/maa-lalita-lotus.jpg",
+      bg: "/images/maa-lalita-lotus.jpg",
+      labelHi: "दर्शन 2",
+      labelEn: "Darshan 2",
+      alt: "Tanjore traditional painting of Maa Lalita Mahatripurasundari seated on crimson lotus",
+    },
+    {
+      id: 2,
+      src: "/images/sri-yantra-logo.jpg",
+      bg: "/images/sri-chakra-dawn.jpg",
+      labelHi: "श्रीचक्र",
+      labelEn: "Sri Chakra",
+      alt: "Royal Golden Sri Yantra sacred emblem",
+    },
+  ];
+  const [darshanIdx, setDarshanIdx] = useState(0);
+  const activeDarshan = DARSHAN_GALLERY[darshanIdx] ?? DARSHAN_GALLERY[0];
+
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-      {/* Spacious Sanctuary Hero with Traditional Maa Lalita Darshan Painting */}
+      {/* Spacious Sanctuary Hero with Interactive 3-Darshan Gallery */}
       <section className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
         <img
-          src="/images/hero-sanctuary.jpg"
+          src={activeDarshan.bg}
           alt=""
           aria-hidden="true"
         />
@@ -131,11 +161,42 @@ export function HomeView() {
             </div>
           </div>
 
-          <div className="hero-darshan-frame">
-            <img
-              src="/images/maa-lalita-darshan.jpg"
-              alt={lang === "hi" ? "श्रीललिता महात्रिपुरसुन्दरी पारम्परिक दर्शन चित्र" : "Traditional painting of Maa Lalita Tripurasundari seated on throne with Sri Chakra"}
-            />
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flexShrink: 0, alignSelf: "center" }}>
+            <div className="hero-darshan-frame">
+              <img
+                key={activeDarshan.src}
+                src={activeDarshan.src}
+                alt={activeDarshan.alt}
+                style={{ animation: "fadeIn 0.35s ease" }}
+              />
+            </div>
+            <div style={{ display: "flex", gap: 5 }} role="tablist" aria-label="Switch Maa Lalita Darshan artwork">
+              {DARSHAN_GALLERY.map((item) => {
+                const selected = item.id === darshanIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setDarshanIdx(item.id)}
+                    style={{
+                      border: selected ? "1px solid var(--gold)" : "1px solid var(--hair-strong)",
+                      background: selected ? "var(--crimson)" : "var(--surface-solid)",
+                      color: selected ? "#FFFFFF" : "var(--ink-2)",
+                      borderRadius: 999,
+                      padding: "3px 9px",
+                      fontSize: "0.68rem",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      transition: "all 0.18s ease",
+                    }}
+                  >
+                    {lang === "hi" ? item.labelHi : item.labelEn}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

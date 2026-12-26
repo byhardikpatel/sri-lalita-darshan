@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 
 /**
- * Lightweight 60fps scroll polish:
- * 1. Updates a subtle 2.5px crimson-to-gold reading progress bar at the top of the viewport.
- * 2. Gently reveals `.reveal-on-scroll` cards as they enter the viewport (IntersectionObserver).
+ * 60fps Living Sanctuary Scroll Engine:
+ * 1. Updates top crimson-to-gold reading progress hairline.
+ * 2. Smoothly shifts background sacred artwork stage (0 -> 1 -> 2) & aura tint on scroll.
+ * 3. Rotates the ambient Sri Yantra mandala gently with scroll depth.
+ * 4. Reveals `.reveal-on-scroll` cards with silky fade-and-glide.
  */
 export function ScrollEnhancer() {
   const { activeTab } = useSanctuary();
@@ -15,20 +17,32 @@ export function ScrollEnhancer() {
   useEffect(() => {
     let rafId = 0;
 
-    const updateProgress = () => {
+    const updateOnScroll = () => {
       rafId = 0;
-      if (!barRef.current) return;
       const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const pct = max > 40 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-      barRef.current.style.transform = `scaleX(${pct / 100})`;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = doc.scrollHeight - window.innerHeight > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      const shell = document.querySelector<HTMLElement>(".app-shell");
+      if (shell) {
+        const stage = ratio < 0.30 ? "0" : ratio < 0.66 ? "1" : "2";
+        if (shell.dataset.scrollStage !== stage) {
+          shell.dataset.scrollStage = stage;
+        }
+        shell.style.setProperty("--mandala-rot", `${(ratio * 110).toFixed(1)}deg`);
+        shell.style.setProperty("--bg-parallax", `${(-ratio * 26).toFixed(1)}px`);
+      }
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+      if (!rafId) rafId = window.requestAnimationFrame(updateOnScroll);
     };
 
-    updateProgress();
+    updateOnScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
@@ -41,7 +55,7 @@ export function ScrollEnhancer() {
           }
         }
       },
-      { rootMargin: "0px 0px -30px 0px", threshold: 0.06 }
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.05 }
     );
 
     const observeAll = () => {
@@ -50,7 +64,6 @@ export function ScrollEnhancer() {
     };
 
     observeAll();
-    // Watch for view/sub-section changes inside main content
     const mutation = new MutationObserver(() => {
       observeAll();
       onScroll();

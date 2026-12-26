@@ -24,20 +24,21 @@ export function TopBar() {
           aria-label={lang === "hi" ? "होम पर जाएँ" : "Go to Home"}
           id="btn-brand-home"
         >
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 36 36"
-            fill="none"
-            aria-hidden="true"
-            style={{ flexShrink: 0 }}
-          >
-            <circle cx="18" cy="18" r="15.5" stroke="var(--gold)" strokeWidth="1.4" />
-            <circle cx="18" cy="18" r="11.5" stroke="var(--crimson)" strokeWidth="1" opacity="0.75" />
-            <polygon points="18,7 27,23 9,23" stroke="var(--gold)" strokeWidth="1.2" fill="none" />
-            <polygon points="18,29 9,13 27,13" stroke="var(--crimson)" strokeWidth="1.2" fill="none" />
-            <circle cx="18" cy="18" r="2.2" fill="var(--gold)" />
-          </svg>
+          <img
+            src="/images/sri-yantra-logo.jpg"
+            alt="Sri Yantra Logo"
+            width={36}
+            height={36}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "1.5px solid var(--gold)",
+              boxShadow: "0 3px 10px -3px rgba(155, 28, 36, 0.35)",
+              flexShrink: 0,
+            }}
+          />
           <div>
             <div className="brand-title">{lang === "hi" ? "श्रीललिता दर्शन" : "Sri Lalita Darshan"}</div>
             <div className="brand-sub">{lang === "hi" ? "निस्वार्थ भक्ति साधना" : "Devotional Sanctuary"}</div>
