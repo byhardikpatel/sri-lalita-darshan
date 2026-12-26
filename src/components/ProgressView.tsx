@@ -64,23 +64,30 @@ export function ProgressView() {
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div>
-        <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
-          {lang === "hi" ? "आपकी साधना यात्रा व सेटिंग्स" : "PROGRESS & SETTINGS"}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
+            {lang === "hi" ? "आपकी साधना यात्रा व सेटिंग्स" : "PROGRESS & SETTINGS"}
+          </div>
+          <h1 className="font-sacred" style={{ fontSize: "1.95rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
+            {lang === "hi" ? "आपकी प्रोग्रेस" : "Your Progress"}
+          </h1>
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0 }}>
+            {lang === "hi"
+              ? "100% खुला व निजी — सारा डेटा आपके फ़ोन में सुरक्षित है, चाहें तो Google से सिंक करें।"
+              : "100% open & private on your device · Optional cloud sync only if you choose."}
+          </p>
         </div>
-        <h1 className="font-sacred" style={{ fontSize: "1.95rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
-          {lang === "hi" ? "आपकी प्रोग्रेस" : "Your Progress"}
-        </h1>
-        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0 }}>
-          {lang === "hi"
-            ? "100% खुला व निजी — सारा डेटा आपके फ़ोन में सुरक्षित है, चाहें तो Google से सिंक करें।"
-            : "100% open & private on your device · Optional cloud sync only if you choose."}
-        </p>
+        <img
+          src="/images/sri-chakra-authentic.jpg"
+          alt="Authentic Sri Chakra"
+          className="tab-darshan-thumb"
+        />
       </div>
 
       {/* Progress Ring + Gentle Streak Card */}
       <section
-        className="card"
+        className="card reveal-on-scroll"
         style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}
         aria-label={lang === "hi" ? "1000 नामों की यात्रा" : "1000-name journey progress"}
       >

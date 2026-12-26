@@ -93,27 +93,34 @@ export function NamesView() {
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      {/* Section Header */}
-      <div>
-        <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
-          {lang === "hi" ? "आप यहाँ हैं · नाम मार्ग" : "YOU ARE HERE · 1000 NAMES PATH"}
+      {/* Section Header with Revered Maa Lalita Darshan Medallion */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
+            {lang === "hi" ? "आप यहाँ हैं · नाम मार्ग" : "YOU ARE HERE · 1000 NAMES PATH"}
+          </div>
+          <h1
+            className="font-sacred"
+            style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}
+          >
+            {lang === "hi" ? "श्रीललिता सहस्रनाम (1,000 नाम)" : "1000 Names"}
+          </h1>
+          <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
+            {lang === "hi"
+              ? "आचार्य भास्करराय कृत ‘सौभाग्यभास्कर’ से प्रेरित सरल हिंदी अर्थ — नंबर से खोजें या स्लाइडर से चुनें।"
+              : `Inspired by Saubhagya Bhaskara — search any of the ${NAMES_META.curatedCount} names or drag the scroller.`}
+          </p>
         </div>
-        <h1
-          className="font-sacred"
-          style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}
-        >
-          {lang === "hi" ? "श्रीललिता सहस्रनाम (1,000 नाम)" : "1000 Names"}
-        </h1>
-        <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
-          {lang === "hi"
-            ? "आचार्य भास्करराय कृत ‘सौभाग्यभास्कर’ से प्रेरित सरल हिंदी अर्थ — नंबर से खोजें या स्लाइडर से चुनें।"
-            : `Inspired by Saubhagya Bhaskara — search any of the ${NAMES_META.curatedCount} names or drag the scroller.`}
-        </p>
+        <img
+          src="/images/maa-lalita-darshan.jpg"
+          alt="Maa Lalita Tripurasundari"
+          className="tab-darshan-thumb"
+        />
       </div>
 
       {/* Resume Where You Left Off Card (right inside 1000 Names!) */}
       <div
-        className="card-flat"
+        className="card-flat reveal-on-scroll"
         style={{
           display: "flex",
           alignItems: "center",
@@ -215,7 +222,7 @@ export function NamesView() {
       </form>
 
       {/* Highlighted Quick Scroll to Name Card with Unmistakable Open CTA Button */}
-      <div className="quick-scroll-card">
+      <div className="quick-scroll-card reveal-on-scroll">
         <div
           style={{
             display: "flex",
@@ -268,7 +275,7 @@ export function NamesView() {
       </div>
 
       {/* 3 Crystal-Clear Mode Boxes: Text Only | With Audio | With Video (Watch & Listen) */}
-      <div className="mode-box-grid" role="radiogroup" aria-label="Choose reading, audio, or video mode">
+      <div className="mode-box-grid reveal-on-scroll" role="radiogroup" aria-label="Choose reading, audio, or video mode">
         <button
           type="button"
           id="btn-exp-text"
@@ -389,7 +396,7 @@ export function NamesView() {
                 return (
                   <div
                     key={n.id}
-                    className={`editorial-row ${active ? "is-active" : ""}`}
+                    className={`editorial-row reveal-on-scroll ${active ? "is-active" : ""}`}
                     role="button"
                     tabIndex={0}
                     id={`name-row-${n.id}`}
@@ -527,7 +534,7 @@ export function NamesView() {
       ) : (
         <div className="editorial-list" style={{ gap: 16 }}>
           {shownShlokas.map((s) => (
-            <div key={s.id} className="shloka-panel" id={`shloka-card-${s.id}`}>
+            <div key={s.id} className="shloka-panel reveal-on-scroll" id={`shloka-card-${s.id}`}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", marginBottom: 10 }}>
                 <span className="label-pill-shloka" style={{ marginBottom: 0 }}>
                   SHLOKA {s.id}

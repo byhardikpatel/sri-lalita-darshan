@@ -156,12 +156,18 @@ export function DhyanaView() {
           flexWrap: "wrap",
         }}
       >
-        <div>
-          {section === "hub" && (
-            <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
-              {lang === "hi" ? "ध्यान व स्तोत्र" : "DHYANA & STOTRAS"}
-            </div>
-          )}
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flex: 1, minWidth: 220 }}>
+          <img
+            src="/images/maa-lalita-lotus.jpg"
+            alt="Maa Lalita Mahatripurasundari"
+            className="tab-darshan-thumb"
+          />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            {section === "hub" && (
+              <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
+                {lang === "hi" ? "ध्यान व स्तोत्र" : "DHYANA & STOTRAS"}
+              </div>
+            )}
 
           <h1
             className="font-sacred"
@@ -208,6 +214,7 @@ export function DhyanaView() {
               ? "सभी 25 असली स्तोत्र ऑडियो—किसी भी पाठ पर टैप करके सुनें।"
               : "All 25 original stotra audio tracks—tap any track to listen."}
           </p>
+          </div>
         </div>
 
         {section === "hub" && (

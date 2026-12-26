@@ -25,25 +25,41 @@ export function TopBar() {
           aria-label={lang === "hi" ? "होम पर जाएँ" : "Go to Home"}
           id="btn-brand-home"
         >
+          {/* Authentic Borderless Ancient Sri Chakra Emblem */}
           <img
-            src="/images/sri-yantra-logo.jpg"
-            alt="Sri Yantra Logo"
-            width={36}
-            height={36}
+            src="/images/sri-chakra-logo.png"
+            alt="Authentic Sri Chakra"
+            width={40}
+            height={40}
             style={{
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              objectFit: "cover",
-              border: "1.5px solid var(--gold)",
-              boxShadow: "0 3px 10px -3px rgba(155, 28, 36, 0.35)",
+              width: 40,
+              height: 40,
+              objectFit: "contain",
               flexShrink: 0,
+              filter: "drop-shadow(0 2px 6px rgba(155, 28, 36, 0.28))",
             }}
           />
           <div>
             <div className="brand-title">{lang === "hi" ? "श्रीललिता दर्शन" : "Sri Lalita Darshan"}</div>
             <div className="brand-sub">{lang === "hi" ? "निस्वार्थ भक्ति साधना" : "Devotional Sanctuary"}</div>
           </div>
+          {/* Revered Traditional Maa Lalita Portrait Medallion beside Brand Title */}
+          <img
+            src="/images/maa-lalita-darshan.jpg"
+            alt="Maa Lalita Tripurasundari"
+            width={34}
+            height={34}
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: "50%",
+              objectFit: "cover",
+              objectPosition: "center 18%",
+              border: "1.5px solid var(--gold)",
+              boxShadow: "0 3px 10px -3px rgba(155, 28, 36, 0.35)",
+              flexShrink: 0,
+            }}
+          />
         </button>
 
         {/* Clear Desktop Menu Pill Bar */}

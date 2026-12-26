@@ -72,11 +72,11 @@ export function HomeView() {
     },
     {
       id: 2,
-      src: "/images/sri-yantra-logo.jpg",
+      src: "/images/sri-chakra-authentic.jpg",
       bg: "/images/sri-chakra-dawn.jpg",
       labelHi: "श्रीचक्र",
       labelEn: "Sri Chakra",
-      alt: "Royal Golden Sri Yantra sacred emblem",
+      alt: "Authentic ancient traditional Sri Chakra painting",
     },
   ];
   const [darshanIdx, setDarshanIdx] = useState(0);

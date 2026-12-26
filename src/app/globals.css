@@ -238,93 +238,109 @@ html[data-theme="dark"] .chapter-century-pill.active {
   background-image: var(--ambient-gradient);
 }
 
-.ambient-photo {
-  position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+/* Clean, Eye-Friendly Dual Rotating Sacred Sri Chakras (Zero Blurry Photos!) */
+.ambient-srichakra-left {
+  position: fixed;
+  bottom: -95px;
+  left: -95px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
   object-fit: cover;
-  object-position: center 24%;
-  opacity: 0;
-  filter: blur(16px) saturate(1.14);
-  transform: translate3d(0, var(--bg-parallax, 0px), 0) scale(1.03);
-  transition: opacity 0.95s ease;
-  will-change: opacity, transform;
+  opacity: 0.10;
+  pointer-events: none;
+  animation: slowSpin 95s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 74%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 74%);
+  will-change: transform;
 }
 
-.app-shell[data-scroll-stage="0"] .ambient-stage-0 {
-  opacity: 0.16;
-}
-.app-shell[data-scroll-stage="1"] .ambient-stage-1 {
-  opacity: 0.19;
-}
-.app-shell[data-scroll-stage="2"] .ambient-stage-2 {
-  opacity: 0.21;
+html[data-theme="dark"] .ambient-srichakra-left {
+  opacity: 0.14;
 }
 
-html[data-theme="dark"] .app-shell[data-scroll-stage="0"] .ambient-stage-0 {
-  opacity: 0.24;
-}
-html[data-theme="dark"] .app-shell[data-scroll-stage="1"] .ambient-stage-1 {
-  opacity: 0.26;
-}
-html[data-theme="dark"] .app-shell[data-scroll-stage="2"] .ambient-stage-2 {
-  opacity: 0.28;
-}
-
-/* Scroll-Reactive Ambient Color Aura (Sindura Dawn -> Temple Lamp Gold -> Lotus Rose) */
+/* Gentle Scroll-Reactive Ambient Color Aura (Calm, Zero Eye Strain) */
 .scroll-aura-layer {
   position: absolute;
   inset: 0;
   transition: background 0.9s ease;
-  background: radial-gradient(circle at 82% 10%, rgba(180, 123, 27, 0.16), transparent 54%),
-    radial-gradient(circle at 12% 35%, rgba(155, 28, 36, 0.10), transparent 56%);
+  background: radial-gradient(circle at 82% 10%, rgba(180, 123, 27, 0.11), transparent 54%),
+    radial-gradient(circle at 12% 35%, rgba(155, 28, 36, 0.06), transparent 56%);
 }
 
 .app-shell[data-scroll-stage="1"] .scroll-aura-layer {
-  background: radial-gradient(circle at 18% 20%, rgba(217, 107, 39, 0.20), transparent 56%),
-    radial-gradient(circle at 86% 68%, rgba(200, 146, 46, 0.18), transparent 55%);
+  background: radial-gradient(circle at 18% 20%, rgba(217, 107, 39, 0.13), transparent 56%),
+    radial-gradient(circle at 86% 68%, rgba(200, 146, 46, 0.12), transparent 55%);
 }
 
 .app-shell[data-scroll-stage="2"] .scroll-aura-layer {
-  background: radial-gradient(circle at 50% 18%, rgba(155, 28, 36, 0.18), transparent 58%),
-    radial-gradient(circle at 82% 82%, rgba(180, 123, 27, 0.20), transparent 56%);
+  background: radial-gradient(circle at 50% 18%, rgba(155, 28, 36, 0.11), transparent 58%),
+    radial-gradient(circle at 82% 82%, rgba(180, 123, 27, 0.13), transparent 56%);
 }
 
 html[data-theme="dark"] .app-shell[data-scroll-stage="1"] .scroll-aura-layer {
-  background: radial-gradient(circle at 20% 24%, rgba(232, 146, 76, 0.22), transparent 58%),
-    radial-gradient(circle at 84% 72%, rgba(223, 188, 74, 0.18), transparent 56%);
+  background: radial-gradient(circle at 20% 24%, rgba(232, 146, 76, 0.15), transparent 58%),
+    radial-gradient(circle at 84% 72%, rgba(223, 188, 74, 0.12), transparent 56%);
 }
 
 html[data-theme="dark"] .app-shell[data-scroll-stage="2"] .scroll-aura-layer {
-  background: radial-gradient(circle at 50% 20%, rgba(217, 89, 98, 0.22), transparent 58%),
-    radial-gradient(circle at 80% 80%, rgba(223, 188, 74, 0.18), transparent 56%);
+  background: radial-gradient(circle at 50% 20%, rgba(217, 89, 98, 0.15), transparent 58%),
+    radial-gradient(circle at 80% 80%, rgba(223, 188, 74, 0.13), transparent 56%);
 }
 
 .ambient-mandala {
   position: absolute;
   top: -110px;
   right: -110px;
-  width: 440px;
-  height: 440px;
-  opacity: 0.10;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.11;
+  pointer-events: none;
   transform: rotate(var(--mandala-rot, 0deg));
   transition: transform 0.2s linear;
+  will-change: transform;
 }
 
 html[data-theme="dark"] .ambient-mandala {
   opacity: 0.14;
 }
 
-/* Top Bar + Clean Desktop Navigation Menu */
+/* Top Bar + Royal Gold-Sindura Accent Hairline */
 .top-bar {
   position: sticky;
   top: 0;
   z-index: 40;
   background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-bottom: 1px solid var(--hair);
+  box-shadow: 0 6px 24px -18px rgba(155, 28, 36, 0.28);
+}
+
+.top-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 28%, var(--crimson) 50%, var(--gold) 72%, transparent 100%);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Compact Sacred Darshan Medallion for Tab Headers */
+.tab-darshan-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 20px -10px rgba(155, 28, 36, 0.42);
+  flex-shrink: 0;
 }
 
 .top-bar-inner {
@@ -568,13 +584,19 @@ html[data-theme="dark"] .icon-btn.is-playing-saffron {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 8px;
+  padding: 18px 12px;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--hair);
+  border-left: 3px solid transparent;
+  border-radius: 14px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    border-left-color 0.22s ease,
+    box-shadow 0.24s ease;
 }
 
 .editorial-row:first-child {
@@ -582,14 +604,42 @@ html[data-theme="dark"] .icon-btn.is-playing-saffron {
 }
 
 .editorial-row:hover {
-  background: var(--surface-soft);
-  border-radius: 14px;
+  transform: translateX(5px);
+  background: linear-gradient(90deg, rgba(155, 28, 36, 0.08) 0%, rgba(180, 123, 27, 0.09) 100%);
+  border-left-color: var(--gold);
+  box-shadow: 0 10px 24px -18px rgba(155, 28, 36, 0.32);
+}
+
+html[data-theme="dark"] .editorial-row:hover {
+  background: linear-gradient(90deg, rgba(223, 188, 74, 0.14) 0%, rgba(217, 89, 98, 0.10) 100%);
+  border-left-color: var(--gold-bright);
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.65);
+}
+
+.editorial-row:hover .name-index {
+  background: var(--crimson);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+html[data-theme="dark"] .editorial-row:hover .name-index {
+  background: var(--gold);
+  color: #16110C;
+}
+
+.editorial-row:active {
+  transform: translateX(2px) scale(0.99);
 }
 
 .editorial-row.is-active {
   background: var(--gold-soft);
+  border-left-color: var(--crimson);
   border-radius: 14px;
   padding-inline: 14px;
+}
+
+html[data-theme="dark"] .editorial-row.is-active {
+  border-left-color: var(--gold);
 }
 
 /* Hero Banner */
