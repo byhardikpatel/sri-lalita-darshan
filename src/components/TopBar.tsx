@@ -9,10 +9,11 @@ const MENU_ITEMS: { id: TabId; labelHi: string; labelEn: string }[] = [
   { id: "names", labelHi: "1000 नाम", labelEn: "1000 Names" },
   { id: "dhyana", labelHi: "ध्यान", labelEn: "Dhyana" },
   { id: "progress", labelHi: "प्रोग्रेस", labelEn: "Progress" },
+  { id: "about", labelHi: "समर्पण", labelEn: "About" },
 ];
 
 export function TopBar() {
-  const { lang, setLang, theme, toggleTheme, activeTab, setActiveTab, setAboutOpen } = useSanctuary();
+  const { lang, setLang, theme, toggleTheme, activeTab, setActiveTab } = useSanctuary();
 
   return (
     <header className="top-bar">
@@ -86,10 +87,10 @@ export function TopBar() {
           <button
             type="button"
             id="btn-about-open"
-            className="icon-btn"
-            onClick={() => setAboutOpen(true)}
-            aria-label={lang === "hi" ? "गुरु-वन्दना एवं परिचय" : "About and Dedication"}
-            title={lang === "hi" ? "गुरु-वन्दना एवं परिचय" : "Dedication & About"}
+            className={`icon-btn ${activeTab === "about" ? "is-playing-saffron" : ""}`}
+            onClick={() => setActiveTab("about")}
+            aria-label={lang === "hi" ? "समर्पण एवं सेवा-परिचय" : "Dedication and About"}
+            title={lang === "hi" ? "समर्पण एवं सेवा-परिचय" : "Dedication & About"}
           >
             <Heart size={15} strokeWidth={1.9} />
           </button>

@@ -32,7 +32,7 @@ export function ProgressView() {
     openNameDetail,
     fontScale,
     setFontScale,
-    setAboutOpen,
+    setActiveTab,
   } = useSanctuary();
 
   const [newPlaylistName, setNewPlaylistName] = useState("");
@@ -382,7 +382,7 @@ export function ProgressView() {
             type="button"
             className="btn-secondary"
             style={{ padding: "6px 12px", fontSize: "0.76rem" }}
-            onClick={() => setAboutOpen(true)}
+            onClick={() => setActiveTab("about")}
           >
             {lang === "hi" ? "गुरु-वन्दना एवं परिचय →" : "Full Dedication & Maker →"}
           </button>

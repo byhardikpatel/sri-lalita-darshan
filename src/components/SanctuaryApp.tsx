@@ -12,6 +12,7 @@ import { HomeView } from "./HomeView";
 import { NamesView } from "./NamesView";
 import { DhyanaView } from "./DhyanaView";
 import { ProgressView } from "./ProgressView";
+import { AboutView } from "./AboutView";
 
 function SanctuaryShell() {
   const { activeTab, jumpNotice } = useSanctuary();
@@ -62,6 +63,7 @@ function SanctuaryShell() {
         {activeTab === "names" && <NamesView />}
         {activeTab === "dhyana" && <DhyanaView />}
         {activeTab === "progress" && <ProgressView />}
+        {activeTab === "about" && <AboutView />}
       </main>
 
       {jumpNotice && (

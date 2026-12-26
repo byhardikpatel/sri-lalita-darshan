@@ -1,6 +1,6 @@
 export type Language = "hi" | "en";
 export type ThemeMode = "light" | "dark";
-export type TabId = "home" | "names" | "dhyana" | "progress";
+export type TabId = "home" | "names" | "dhyana" | "progress" | "about";
 export type NameTheme = "param" | "form" | "peace" | "chakra";
 export type SleepTimerOption = "off" | "5" | "15" | "30" | "chapter";
 
