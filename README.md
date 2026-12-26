@@ -6,8 +6,8 @@
 
 **A serene, 100% free, ad-free, zero-paywall devotional Progressive Web App (PWA) for *Sri Lalita Sahasranama*, *Keshadi-Pada Dhyana*, *Sri Lalitananda Lahari*, and sacred Adi Shankaracharya Stotras.**
 
-[![Live App](https://img.shields.io/badge/Live%20App-sri--lalita--darshan.pages.dev-9B1C24?style=for-the-badge)](https://sri-lalita-darshan.pages.dev/)
-[![Cost](https://img.shields.io/badge/Hosting%20%26%20CDN-%E2%82%B90%20%2F%20%240%20Egress-B47B1B?style=for-the-badge)](https://sri-lalita-darshan.pages.dev/)
+[![Live App](https://img.shields.io/badge/Live%20App-srilalitadarshan.pages.dev-9B1C24?style=for-the-badge)](https://srilalitadarshan.pages.dev/)
+[![Cost](https://img.shields.io/badge/Hosting%20%26%20CDN-%E2%82%B90%20%2F%20%240%20Egress-B47B1B?style=for-the-badge)](https://srilalitadarshan.pages.dev/)
 [![Open Seva](https://img.shields.io/badge/Offering-100%25%20Open%20Seva-2E7D32?style=for-the-badge)](./DEDICATION.md)
 
 *Prepared & offered in selfless seva — **By Hardik Patel***
@@ -18,7 +18,7 @@
 
 ## Live Public App
 
-- **Website / Installable PWA:** https://sri-lalita-darshan.pages.dev/
+- **Website / Installable PWA:** https://srilalitadarshan.pages.dev/
 - **Zero Ads · Zero Popups · Zero Paywalls · Zero Mandatory Login**
 - **Target Open-Seva Handover:** April 18, 2027 (see [`DEDICATION.md`](./DEDICATION.md))
 
