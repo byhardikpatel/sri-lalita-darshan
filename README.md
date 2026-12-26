@@ -48,7 +48,6 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-For full architecture, Drive catalog, and handover documentation, see:
+For full architecture and documentation, see:
 - [`DEDICATION.md`](./DEDICATION.md)
 - [`docs/AI_HANDOVER_AND_CLOUDFLARE.md`](./docs/AI_HANDOVER_AND_CLOUDFLARE.md)
-- [`handover/DRIVE_CATALOG.md`](./handover/DRIVE_CATALOG.md)
