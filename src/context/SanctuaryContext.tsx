@@ -144,6 +144,21 @@ interface SanctuaryContextValue {
 
 const SanctuaryContext = createContext<SanctuaryContextValue | null>(null);
 
+const VALID_TABS: TabId[] = ["home", "names", "dhyana", "progress", "about"];
+
+function readTabFromUrlOrSession(): TabId {
+  if (typeof window === "undefined") return "home";
+  const hash = window.location.hash.replace(/^#/, "").toLowerCase() as TabId;
+  if (VALID_TABS.includes(hash)) return hash;
+  try {
+    const saved = window.sessionStorage.getItem("sld_active_tab") as TabId | null;
+    if (saved && VALID_TABS.includes(saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return "home";
+}
+
 export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [persisted, setPersisted] = useState<PersistedState>(DEFAULT_STATE);
@@ -151,10 +166,37 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const setActiveTab = useCallback((tab: TabId) => {
     setActiveTabState(tab);
     if (typeof window !== "undefined") {
+      try {
+        window.sessionStorage.setItem("sld_active_tab", tab);
+      } catch {
+        // ignore
+      }
+      const nextUrl = tab === "home" ? window.location.pathname + window.location.search : `#${tab}`;
+      if (window.location.hash.replace(/^#/, "") !== (tab === "home" ? "" : tab)) {
+        window.history.pushState(null, "", nextUrl);
+      }
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     }
   }, []);
   const activeTab = activeTabState;
+
+  // Restore active tab on reload & keep browser Back/Forward in sync
+  useEffect(() => {
+    const initial = readTabFromUrlOrSession();
+    if (initial !== "home") {
+      setActiveTabState(initial);
+    }
+    const onHashOrPop = () => {
+      const hash = window.location.hash.replace(/^#/, "").toLowerCase() as TabId;
+      setActiveTabState(VALID_TABS.includes(hash) ? hash : "home");
+    };
+    window.addEventListener("hashchange", onHashOrPop);
+    window.addEventListener("popstate", onHashOrPop);
+    return () => {
+      window.removeEventListener("hashchange", onHashOrPop);
+      window.removeEventListener("popstate", onHashOrPop);
+    };
+  }, []);
   const [selectedNameId, setSelectedNameId] = useState<number | null>(null);
   const [preferredMediaMode, setPreferredMediaMode] = useState<"audio" | "video">("audio");
 
