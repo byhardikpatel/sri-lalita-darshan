@@ -14,8 +14,7 @@ import {
   Type,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
-import { GUIDED_PATHWAYS, NAMES_DATA, getNameById } from "@/lib/data";
-import { isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
+import { GUIDED_PATHWAYS, getNameById } from "@/lib/data";
 import { OptionalSyncCard } from "./OptionalSyncCard";
 
 export function ProgressView() {
@@ -51,8 +50,6 @@ export function ProgressView() {
   const notedEntries = Object.entries(notes)
     .map(([idStr, text]) => ({ item: getNameById(Number(idStr)), text }))
     .filter((x): x is { item: NonNullable<typeof x.item>; text: string } => Boolean(x.item && x.text.trim()));
-
-  const videoCount = NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length;
 
   const handleCreatePlaylist = (e: FormEvent) => {
     e.preventDefault();
@@ -395,7 +392,7 @@ export function ProgressView() {
           </button>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <img
             src="/images/hardik-patel.jpg"
             alt="Hardik Patel"
@@ -413,20 +410,10 @@ export function ProgressView() {
           />
           <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", lineHeight: 1.62, color: "var(--ink-2)", margin: 0 }}>
             {lang === "hi"
-              ? "आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से प्रेरित — मूल अर्थ वही रखते हुए सरल, रोज़मर्रा की बोलचाल की हिंदी में भावपूर्वक लिखा गया।"
-              : "Inspired by Acharya Bhaskararaya’s Saubhagya Bhaskara—preserving the authentic meaning in simple, everyday Hindi."}{" "}
+              ? "सभी 1,000 नामों का प्रामाणिक अर्थ आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से लिया गया है—मूल अर्थ बिना बदले सरल बोलचाल की हिंदी में लिखा गया।"
+              : "The authentic meaning of all 1,000 names is drawn from Acharya Bhaskararaya’s Saubhagya Bhaskara—written in simple, everyday Hindi."}{" "}
             <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
           </p>
-        </div>
-
-        <div
-          className="font-mono-label"
-          style={{ fontSize: "0.72rem", lineHeight: 1.6, color: "var(--mute)", paddingTop: 10, borderTop: "1px solid var(--hair)" }}
-        >
-          MEDIA CDN: {isCdnConfigured() ? "Cloudflare R2 ($0 egress) · 1,000 Hindi MP3s + Pratah Dhyana" : "Local sample bundle"}
-          {videoCount > 0 ? ` · ${videoCount} Dhyana Videos` : ""}
-          <br />
-          DATA SET: 1,000 / 1,000 verified bilingual meanings · 183 shlokas · 24 Lahari dialogues · 6 prayers
         </div>
       </section>
     </div>
