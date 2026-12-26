@@ -7,7 +7,6 @@
 **A serene, 100% free, ad-free, zero-paywall devotional Progressive Web App (PWA) for *Sri Lalita Sahasranama*, *Keshadi-Pada Dhyana*, *Sri Lalitananda Lahari*, and sacred Adi Shankaracharya Stotras.**
 
 [![Live App](https://img.shields.io/badge/Live%20App-srilalitadarshan.pages.dev-9B1C24?style=for-the-badge)](https://srilalitadarshan.pages.dev/)
-[![Cost](https://img.shields.io/badge/Hosting%20%26%20CDN-%E2%82%B90%20%2F%20%240%20Egress-B47B1B?style=for-the-badge)](https://srilalitadarshan.pages.dev/)
 [![Open Seva](https://img.shields.io/badge/Offering-100%25%20Open%20Seva-2E7D32?style=for-the-badge)](./DEDICATION.md)
 
 *Prepared & offered in selfless seva — **By Hardik Patel***
@@ -28,7 +27,7 @@
 
 - **1,000 / 1,000 Sacred Sanskrit Names** verified against *Sri Lalita Sahasranama* (`183` pure-Unicode Devanagari shlokas).
 - **1,000 / 1,000 Simple Devotional Hindi & English Meanings** respectfully inspired by **Acharya Bhaskararaya Makhin’s *Saubhagya Bhaskara* (1728 CE)**, written in gentle everyday Hindi (`By Hardik Patel`) along with *पाठ के समय ध्यान* contemplation cues.
-- **1,026 Real Audio MP3s + 680 Dhyana MP4 Videos on Cloudflare R2 (`$0` Egress):**
+- **1,026 Real Audio MP3s + 680 Dhyana MP4 Videos on Cloudflare R2:**
   - `1,000 / 1,000` Orus Hindi MP3s (`/audio/hi/0001.mp3..1000.mp3`)
   - `680 / 680` Illustrated Dhyana MP4 Videos (`/video/hi/0001.mp4..0680.mp4`, exact `hasVideo: true` mapping)
   - `1` Original Pratah Keshadi-Pada Dhyana MP3 (`/audio/dhyana/keshadi_hi.mp3`)
