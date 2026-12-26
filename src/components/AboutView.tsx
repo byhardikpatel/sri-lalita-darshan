@@ -1,10 +1,47 @@
 "use client";
 
-import { BookOpen, Flame, Heart, ShieldCheck, Sparkles } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { BookOpen, CheckCircle2, Flame, Heart, Mail, MessageSquareHeart, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
+import { type FeedbackCategory, submitSevaFeedback } from "@/lib/firebase";
+
+const FEEDBACK_CATEGORIES: FeedbackCategory[] = [
+  "Correction / Mistake",
+  "Suggestion",
+  "Note",
+];
 
 export function AboutView() {
   const { lang } = useSanctuary();
+  const [fbName, setFbName] = useState("");
+  const [fbCategory, setFbCategory] = useState<FeedbackCategory>("Correction / Mistake");
+  const [fbMessage, setFbMessage] = useState("");
+  const [fbState, setFbState] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
+
+  const mailtoHref = `mailto:learntobegreedy@gmail.com?subject=${encodeURIComponent(
+    `[Sri Lalita Darshan] ${fbCategory}`
+  )}&body=${encodeURIComponent(
+    `${fbMessage.trim() || "(Write your message here)"}\n\n— ${fbName.trim() || "A Seeker"}`
+  )}`;
+
+  const handleFeedbackSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = fbMessage.trim();
+    if (trimmed.length < 3 || fbState === "sending") return;
+    setFbState("sending");
+    const ok = await submitSevaFeedback({
+      name: fbName,
+      category: fbCategory,
+      message: trimmed,
+    });
+    if (ok) {
+      setFbState("sent");
+      setFbMessage("");
+      setFbName("");
+    } else {
+      setFbState("fallback");
+    }
+  };
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -323,6 +360,180 @@ export function AboutView() {
         <div className="font-sacred" style={{ textAlign: "center", color: "var(--crimson-deep)", fontSize: "1rem", fontWeight: 700, marginTop: 18 }}>
           ॥ ॐ श्रीमात्रे नमः • श्रीललिता महात्रिपुरसुन्दर्यै नमः ॥
         </div>
+      </section>
+
+      {/* SECTION 4: QUIET FEEDBACK / CORRECTION CARD (ABOUT PAGE ONLY) */}
+      <section className="card-flat reveal-on-scroll" aria-label="Share Feedback or Spot a Mistake">
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, color: "var(--crimson-deep)" }}>
+          <MessageSquareHeart size={17} />
+          <h2 className="font-sacred" style={{ fontSize: "1.16rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+            Share Feedback or Spot a Mistake?
+          </h2>
+        </div>
+        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.84rem", color: "var(--mute)", margin: "0 0 14px", lineHeight: 1.6 }}>
+          {lang === "hi"
+            ? "यदि कहीं किसी नाम के उच्चारण, अर्थ या ऑडियो में कोई त्रुटि दिखे, या आपका कोई विनम्र सुझाव हो, तो कृपया नीचे साझा करें।"
+            : "If you notice a pronunciation, spelling, or meaning correction—or have a gentle suggestion—please share it below."}
+        </p>
+
+        {fbState === "sent" ? (
+          <div
+            className="fade-swap-200"
+            style={{
+              padding: "14px 16px",
+              borderRadius: 14,
+              background: "var(--gold-soft)",
+              border: "1px solid var(--gold)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 9, color: "var(--ink)" }}>
+              <CheckCircle2 size={18} color="var(--gold)" />
+              <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", fontWeight: 600 }}>
+                {lang === "hi"
+                  ? "हृदय से धन्यवाद! आपका संदेश सुरक्षित प्राप्त हो गया है।"
+                  : "Thank you warmly! Your message has been received."}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ padding: "6px 12px", fontSize: "0.76rem" }}
+              onClick={() => setFbState("idle")}
+            >
+              Send another
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleFeedbackSubmit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
+              <input
+                id="input-feedback-name"
+                type="text"
+                maxLength={80}
+                value={fbName}
+                onChange={(e) => setFbName(e.target.value)}
+                placeholder={lang === "hi" ? "आपका नाम (वैकल्पिक)" : "Your name (optional)"}
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  border: "1px solid var(--hair-strong)",
+                  background: "var(--surface-solid)",
+                  color: "var(--ink)",
+                  fontSize: "0.86rem",
+                  outline: "none",
+                }}
+              />
+
+              <select
+                id="select-feedback-category"
+                value={fbCategory}
+                onChange={(e) => setFbCategory(e.target.value as FeedbackCategory)}
+                aria-label="Feedback category"
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  border: "1px solid var(--hair-strong)",
+                  background: "var(--surface-solid)",
+                  color: "var(--ink)",
+                  fontSize: "0.86rem",
+                  outline: "none",
+                }}
+              >
+                {FEEDBACK_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <textarea
+                id="textarea-feedback-message"
+                rows={3}
+                required
+                minLength={3}
+                maxLength={1000}
+                value={fbMessage}
+                onChange={(e) => {
+                  setFbMessage(e.target.value);
+                  if (fbState === "fallback") setFbState("idle");
+                }}
+                placeholder={
+                  lang === "hi"
+                    ? "अपना संदेश या सुधार लिखें (जैसे: नाम #42 के अर्थ में...)"
+                    : "Write your correction, suggestion, or note (max 1,000 characters)..."
+                }
+                style={{
+                  width: "100%",
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  border: "1px solid var(--hair-strong)",
+                  background: "var(--surface-solid)",
+                  color: "var(--ink)",
+                  fontSize: "0.88rem",
+                  lineHeight: 1.58,
+                  resize: "vertical",
+                  outline: "none",
+                }}
+              />
+              <div className="font-mono-label" style={{ textAlign: "right", fontSize: "0.68rem", color: "var(--mute)", marginTop: 3 }}>
+                {fbMessage.length}/1000
+              </div>
+            </div>
+
+            {fbState === "fallback" && (
+              <div
+                style={{
+                  fontSize: "0.8rem",
+                  color: "var(--crimson-deep)",
+                  background: "var(--crimson-soft)",
+                  padding: "8px 12px",
+                  borderRadius: 10,
+                }}
+              >
+                {lang === "hi"
+                  ? "अभी ऑनलाइन सेव नहीं हो पाया—आप नीचे 'Or email directly' पर क्लिक करके सीधे ईमेल भेज सकते हैं।"
+                  : "Could not save right now (offline or unavailable)—please use 'Or email directly' below."}
+              </div>
+            )}
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginTop: 2 }}>
+              <button
+                type="submit"
+                id="btn-send-feedback"
+                className="btn-primary"
+                disabled={fbState === "sending" || fbMessage.trim().length < 3}
+                style={{ padding: "10px 18px", fontSize: "0.84rem", opacity: fbState === "sending" ? 0.7 : 1 }}
+              >
+                <Send size={14} />
+                {fbState === "sending" ? "Sending..." : "Send Feedback"}
+              </button>
+
+              <a
+                href={mailtoHref}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                  color: "var(--mute)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: 3,
+                }}
+              >
+                <Mail size={13} />
+                Or email directly
+              </a>
+            </div>
+          </form>
+        )}
       </section>
     </div>
   );

@@ -57,16 +57,33 @@ export function MiniPlayer() {
             <div
               className="font-sacred"
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
                 fontSize: "0.94rem",
                 color: "var(--ink)",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
                 lineHeight: 1.25,
                 fontWeight: 700,
               }}
             >
-              {currentTrack.title}
+              <span
+                className={`eq-bars ${isPlaying ? "" : "is-paused"}`}
+                aria-hidden="true"
+                style={{ color: isPlaying ? "var(--gold)" : "var(--mute)", height: 11, flexShrink: 0 }}
+              >
+                <span />
+                <span />
+                <span />
+              </span>
+              <span
+                style={{
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {currentTrack.title}
+              </span>
             </div>
             <div
               style={{

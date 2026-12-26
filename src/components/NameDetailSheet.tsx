@@ -187,16 +187,9 @@ export function NameDetailSheet() {
       role="dialog"
       aria-modal="true"
       aria-label={`Audible player for Name ${item.id}`}
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 65,
-        backgroundColor: "var(--canvas)",
-        opacity: 1,
-        display: "flex",
-        flexDirection: "column",
-      }}
+      className="name-sheet-shell"
     >
+      <div className="name-sheet-body">
       {/* Audible Top Chrome */}
       <div
         style={{
@@ -355,11 +348,13 @@ export function NameDetailSheet() {
               </div>
             ) : (
               <div
+                key={`art-${item.id}`}
+                className={`fade-swap-200 ${isThisPlaying ? "audio-playing-halo" : ""}`}
                 style={{
                   position: "relative",
                   borderRadius: 24,
                   overflow: "hidden",
-                  border: "1px solid var(--hair-strong)",
+                  border: isThisPlaying ? "1.5px solid var(--gold)" : "1px solid var(--hair-strong)",
                   boxShadow: "var(--shadow-float)",
                   marginBottom: 14,
                   height: 204,
@@ -367,6 +362,7 @@ export function NameDetailSheet() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  transition: "border-color 0.25s ease",
                 }}
               >
                 <img
@@ -545,7 +541,7 @@ export function NameDetailSheet() {
                   <button
                     type="button"
                     id="btn-play-meaning"
-                    className={isThisPlaying ? "btn-pause-saffron" : "btn-primary"}
+                    className={`${isThisPlaying ? "btn-pause-saffron audio-playing-halo" : "btn-primary"}`}
                     onClick={() => {
                       videoRef.current?.pause();
                       setMediaMode("audio");
@@ -755,7 +751,7 @@ export function NameDetailSheet() {
             )}
 
             {/* Meaning Panel (Noto Sans Devanagari — clean contrast separation) */}
-            <div className="meaning-panel" style={{ marginBottom: 14 }}>
+            <div key={`meaning-${item.id}`} className="meaning-panel fade-swap-200" style={{ marginBottom: 14 }}>
               <div className="label-pill-meaning">
                 {lang === "hi" ? "अर्थ · MEANING" : "MEANING"}
               </div>
@@ -1046,6 +1042,7 @@ export function NameDetailSheet() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

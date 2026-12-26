@@ -12,6 +12,8 @@ import {
 } from "firebase/auth";
 import {
   Firestore,
+  addDoc,
+  collection,
   doc,
   getDoc,
   getFirestore,
@@ -119,5 +121,29 @@ export async function loadPublicContentMeta(): Promise<PublicAppMeta | null> {
     return snap.data() as PublicAppMeta;
   } catch {
     return null;
+  }
+}
+
+export type FeedbackCategory = "Correction / Mistake" | "Suggestion" | "Note";
+
+export async function submitSevaFeedback(payload: {
+  name: string;
+  category: FeedbackCategory;
+  message: string;
+}): Promise<boolean> {
+  const fb = getClientFirebase();
+  if (!fb) return false;
+  const cleanMessage = payload.message.trim().slice(0, 1000);
+  if (cleanMessage.length < 3) return false;
+  try {
+    await addDoc(collection(fb.db, "feedback"), {
+      name: payload.name.trim().slice(0, 80),
+      category: payload.category,
+      message: cleanMessage,
+      createdAt: Date.now(),
+    });
+    return true;
+  } catch {
+    return false;
   }
 }

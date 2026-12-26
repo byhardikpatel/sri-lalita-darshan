@@ -515,37 +515,38 @@ export function DhyanaView() {
               </div>
             </div>
 
-            {tanpuraOn && (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "8px 12px",
-                  borderRadius: 12,
-                  background: "var(--gold-soft)",
-                  marginBottom: isKeshadiActive ? 10 : 0,
-                }}
-              >
-                <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--ink)", whiteSpace: "nowrap" }}>
-                  🪕 {lang === "hi" ? "तानपुरा आवाज़" : "Tanpura Vol"}
-                </span>
-                <input
-                  type="range"
-                  className="sanctuary-range"
-                  min={0.02}
-                  max={0.22}
-                  step={0.01}
-                  value={tanpuraVolume}
-                  onChange={(e) => setTanpuraVolume(Number(e.target.value))}
-                  aria-label="Tanpura volume"
-                  style={{ flex: 1 }}
-                />
-                <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--ink-2)", minWidth: 34, textAlign: "right" }}>
-                  {Math.round((tanpuraVolume / 0.22) * 100)}%
-                </span>
+            <div className={`tanpura-drawer ${tanpuraOn ? "is-open" : ""}`} style={{ marginBottom: tanpuraOn && isKeshadiActive ? 10 : 0 }}>
+              <div className="tanpura-drawer-inner">
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    padding: "8px 12px",
+                    borderRadius: 12,
+                    background: "var(--gold-soft)",
+                  }}
+                >
+                  <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--ink)", whiteSpace: "nowrap" }}>
+                    🪕 {lang === "hi" ? "तानपुरा आवाज़" : "Tanpura Vol"}
+                  </span>
+                  <input
+                    type="range"
+                    className="sanctuary-range"
+                    min={0.02}
+                    max={0.22}
+                    step={0.01}
+                    value={tanpuraVolume}
+                    onChange={(e) => setTanpuraVolume(Number(e.target.value))}
+                    aria-label="Tanpura volume"
+                    style={{ flex: 1 }}
+                  />
+                  <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--ink-2)", minWidth: 34, textAlign: "right" }}>
+                    {Math.round((tanpuraVolume / 0.22) * 100)}%
+                  </span>
+                </div>
               </div>
-            )}
+            </div>
 
             {isKeshadiActive && (
               <div>
