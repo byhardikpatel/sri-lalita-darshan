@@ -573,7 +573,7 @@ export function FocusPlayerSheet() {
             }}
           >
             {tanpuraOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
-            Tanpura {tanpuraOn ? "ON" : "OFF"}
+            🪕 Tanpura {tanpuraOn ? "ON" : "OFF"}
           </button>
           <input
             type="range"
@@ -586,6 +586,9 @@ export function FocusPlayerSheet() {
             className="sanctuary-range"
             style={{ flex: 1 }}
           />
+          <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "#DFBC4A", minWidth: 34, textAlign: "right" }}>
+            {Math.round((tanpuraVolume / 0.22) * 100)}%
+          </span>
         </div>
       </div>
     </div>

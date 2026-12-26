@@ -1,20 +1,35 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { Bookmark, Check, ListPlus, Pause, Play, Search, Video, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Bookmark,
+  Check,
+  Headphones,
+  ListPlus,
+  Pause,
+  Play,
+  Search,
+  Video,
+  X,
+} from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { NAMES_DATA, NAMES_META, SHLOKAS_DATA, getNameById, searchNames } from "@/lib/data";
 import { hasBundledAudioHi, isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
 
 type ViewMode = "name" | "shloka";
+type ExperienceMode = "text" | "audio" | "video";
 
 export function NamesView() {
   const {
     lang,
+    lastReadId,
     bookmarks,
     completedIds,
     openNameDetail,
     playNameMeaning,
+    playFromHere,
     addToQueue,
     togglePlayPause,
     isPlaying,
@@ -22,35 +37,28 @@ export function NamesView() {
   } = useSanctuary();
 
   const [mode, setMode] = useState<ViewMode>("name");
+  const [expMode, setExpMode] = useState<ExperienceMode>("audio");
   const [query, setQuery] = useState("");
-  const [activeChip, setActiveChip] = useState("all");
   const [visibleCount, setVisibleCount] = useState(50);
-  const [sliderVal, setSliderVal] = useState(1);
+  const [sliderVal, setSliderVal] = useState(lastReadId || 1);
+
+  const lastRead = getNameById(lastReadId) ?? NAMES_DATA[0];
+  const isLastReadPlaying = currentTrack?.nameId === lastRead.id && isPlaying;
+  const sliderName = getNameById(sliderVal);
 
   const videoCount = useMemo(() => NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length, []);
 
-  const quickChips = useMemo(
-    () => [
-      { id: "all", label: "All (1–1000)", query: "" },
-      ...(videoCount > 0 ? [{ id: "videos", label: `Videos (${videoCount})`, query: "__videos__" }] : []),
-      { id: "kamakshi", label: "Kamakshi (62)", query: "62" },
-      { id: "brahma", label: "Name 100", query: "100" },
-      { id: "tripura", label: "Name 500", query: "500" },
-      { id: "lalita", label: "Lalita (1000)", query: "1000" },
-    ],
-    [videoCount]
-  );
-
   const filteredNames = useMemo(() => {
-    if (query === "__videos__") {
-      return NAMES_DATA.filter((n) => isVideoAvailableForName(n));
+    const base = searchNames(query);
+    if (expMode === "video") {
+      return base.filter((n) => isVideoAvailableForName(n));
     }
-    return searchNames(query);
-  }, [query]);
+    return base;
+  }, [query, expMode]);
 
   const filteredShlokas = useMemo(() => {
     const q = query.trim();
-    if (!q || q === "__videos__") return SHLOKAS_DATA;
+    if (!q) return SHLOKAS_DATA;
     if (/^\d+$/.test(q)) {
       const n = Number(q);
       return SHLOKAS_DATA.filter((s) => s.id === n || s.nameIds.includes(n));
@@ -74,17 +82,17 @@ export function NamesView() {
     if (/^\d+$/.test(trimmed)) {
       const n = Number(trimmed);
       if (n >= 1 && n <= NAMES_DATA.length) {
-        openNameDetail(n);
+        openNameDetail(n, expMode === "video" ? "video" : "audio");
         return;
       }
     }
     if (mode === "name" && filteredNames.length === 1) {
-      openNameDetail(filteredNames[0].id);
+      openNameDetail(filteredNames[0].id, expMode === "video" ? "video" : "audio");
     }
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Section Header */}
       <div>
         <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
@@ -103,18 +111,64 @@ export function NamesView() {
         </p>
       </div>
 
+      {/* Resume Where You Left Off Card (right inside 1000 Names!) */}
+      <div
+        className="card-flat"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+          padding: "14px 16px",
+          borderLeft: "4px solid var(--crimson)",
+        }}
+      >
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--crimson-deep)", fontWeight: 700, marginBottom: 2 }}>
+            {lang === "hi" ? "जहाँ छोड़ा था वहाँ से आगे सुनें · RESUME" : "RESUME WHERE YOU LEFT OFF"}
+          </div>
+          <div className="font-sacred" style={{ fontSize: "1.12rem", fontWeight: 700, color: "var(--ink)" }}>
+            #{lastRead.id}. {lastRead.sanskrit}{" "}
+            <span style={{ fontSize: "0.8rem", fontWeight: 500, color: "var(--mute)" }}>({lastRead.iast})</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            id="btn-names-resume-audio"
+            className={isLastReadPlaying ? "btn-pause-saffron" : "btn-primary"}
+            style={{ padding: "8px 15px", fontSize: "0.8rem" }}
+            onClick={() => {
+              if (isLastReadPlaying) togglePlayPause();
+              else playFromHere(lastRead.id);
+            }}
+          >
+            {isLastReadPlaying ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
+            {isLastReadPlaying ? "Pause" : lang === "hi" ? `#${lastRead.id} से सुनें` : `Resume #${lastRead.id}`}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ padding: "8px 14px", fontSize: "0.8rem" }}
+            onClick={() => openNameDetail(lastRead.id, expMode === "video" ? "video" : "audio")}
+          >
+            {lang === "hi" ? "खोलें" : "Open"}
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+
       {/* Real Search Form with Explicit Search Button */}
       <form onSubmit={handleSearchSubmit} style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <div style={{ position: "relative", flex: 1, display: "flex", alignItems: "center" }}>
           <Search size={17} color="var(--mute)" style={{ position: "absolute", left: 14, pointerEvents: "none" }} />
           <input
             id="input-search-names"
+            name="searchNames"
             type="search"
-            value={query.startsWith("__") ? "" : query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setActiveChip("");
-            }}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
             placeholder="1, 62, कामाक्षी, Kamakshi..."
             aria-label="Search names by exact number, Devanagari, or English"
             style={{
@@ -130,13 +184,10 @@ export function NamesView() {
               boxShadow: "0 4px 18px -10px rgba(0,0,0,0.08)",
             }}
           />
-          {query && !query.startsWith("__") && (
+          {query && (
             <button
               type="button"
-              onClick={() => {
-                setQuery("");
-                setActiveChip("all");
-              }}
+              onClick={() => setQuery("")}
               aria-label="Clear search"
               style={{
                 position: "absolute",
@@ -163,29 +214,35 @@ export function NamesView() {
         </button>
       </form>
 
-      {/* Smooth 1–1000 Name Scroller Bar */}
-      <div className="card-tinted" style={{ padding: "14px 16px" }}>
+      {/* Highlighted Quick Scroll to Name Card with Unmistakable Open CTA Button */}
+      <div className="quick-scroll-card">
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            gap: 10,
-            marginBottom: 8,
+            gap: 12,
+            marginBottom: 12,
             flexWrap: "wrap",
           }}
         >
-          <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--ink)" }}>
-            Quick Scroll to Name #{sliderVal}
-          </span>
+          <div>
+            <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
+              QUICK SCROLL · स्लाइडर से नाम चुनें
+            </div>
+            <div className="font-sacred" style={{ fontSize: "1.14rem", fontWeight: 700, color: "var(--ink)" }}>
+              #{sliderVal} · {sliderName?.sanskrit}
+            </div>
+          </div>
           <button
             type="button"
             id="btn-jump-slider-name"
-            className="btn-ghost"
-            style={{ padding: "4px 10px", fontSize: "0.8rem" }}
-            onClick={() => openNameDetail(sliderVal)}
+            className="btn-primary"
+            style={{ padding: "9px 16px", fontSize: "0.82rem", boxShadow: "0 6px 16px -6px rgba(155, 28, 36, 0.35)" }}
+            onClick={() => openNameDetail(sliderVal, expMode === "video" ? "video" : "audio")}
           >
-            Open #{sliderVal} ({getNameById(sliderVal)?.sanskrit})
+            {lang === "hi" ? `नाम #${sliderVal} खोलें` : `Open Name #${sliderVal}`}
+            <ArrowRight size={14} />
           </button>
         </div>
         <input
@@ -203,6 +260,83 @@ export function NamesView() {
           }}
           aria-label="Scroll across names 1 to 1000"
         />
+        <div className="font-mono-label" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "var(--mute)", marginTop: 6 }}>
+          <span>#1 श्रीमाता</span>
+          <span>#500</span>
+          <span>#1000 ललिताम्बिका</span>
+        </div>
+      </div>
+
+      {/* 3 Crystal-Clear Mode Boxes: Text Only | With Audio | With Video (Watch & Listen) */}
+      <div className="mode-box-grid" role="radiogroup" aria-label="Choose reading, audio, or video mode">
+        <button
+          type="button"
+          id="btn-exp-text"
+          role="radio"
+          aria-checked={expMode === "text"}
+          className={`mode-box ${expMode === "text" ? "active" : ""}`}
+          onClick={() => {
+            setExpMode("text");
+            setMode("name");
+            setVisibleCount(50);
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--crimson-deep)", fontWeight: 700, fontSize: "0.88rem" }}>
+            <BookOpen size={16} />
+            {lang === "hi" ? "केवल नाम व अर्थ" : "Name Text Only"}
+          </div>
+          <div className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.76rem", color: "var(--mute)", lineHeight: 1.45 }}>
+            {lang === "hi"
+              ? "1,000 शुद्ध संस्कृत नाम और अर्थ शांति से पढ़ें"
+              : "Read all 1,000 names & verified meanings peacefully"}
+          </div>
+        </button>
+
+        <button
+          type="button"
+          id="btn-exp-audio"
+          role="radio"
+          aria-checked={expMode === "audio"}
+          className={`mode-box ${expMode === "audio" ? "active" : ""}`}
+          onClick={() => {
+            setExpMode("audio");
+            setMode("name");
+            setVisibleCount(50);
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--crimson-deep)", fontWeight: 700, fontSize: "0.88rem" }}>
+            <Headphones size={16} />
+            {lang === "hi" ? "ऑडियो के साथ (1,000)" : "With Audio (1,000)"}
+          </div>
+          <div className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.76rem", color: "var(--mute)", lineHeight: 1.45 }}>
+            {lang === "hi"
+              ? "सभी 1,000 नामों का असली हिंदी ऑडियो और अर्थ सुनें"
+              : "Listen to original Hindi audio + read text together"}
+          </div>
+        </button>
+
+        <button
+          type="button"
+          id="btn-exp-video"
+          role="radio"
+          aria-checked={expMode === "video"}
+          className={`mode-box ${expMode === "video" ? "active" : ""}`}
+          onClick={() => {
+            setExpMode("video");
+            setMode("name");
+            setVisibleCount(50);
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--gold)", fontWeight: 700, fontSize: "0.88rem" }}>
+            <Video size={16} />
+            {lang === "hi" ? `वीडियो के साथ (${videoCount})` : `With Video (${videoCount})`}
+          </div>
+          <div className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.76rem", color: "var(--mute)", lineHeight: 1.45 }}>
+            {lang === "hi"
+              ? "वीडियो देखकर और सुनकर माँ ललिता के नामों का ध्यान करें"
+              : "Watch & listen to Maa Lalita’s names via Dhyana videos"}
+          </div>
+        </button>
       </div>
 
       {/* Mode Toggle: By Name | By Shloka */}
@@ -215,7 +349,7 @@ export function NamesView() {
           className={mode === "name" ? "active" : ""}
           onClick={() => setMode("name")}
         >
-          By Name (1–1000)
+          By Name ({filteredNames.length})
         </button>
         <button
           type="button"
@@ -227,25 +361,6 @@ export function NamesView() {
         >
           By Shloka (1–183)
         </button>
-      </div>
-
-      {/* Quick Jump Chips */}
-      <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
-        {quickChips.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className={`chip ${activeChip === c.id ? "active" : ""}`}
-            onClick={() => {
-              setQuery(c.query);
-              setActiveChip(c.id);
-              setMode("name");
-              setVisibleCount(50);
-            }}
-          >
-            {c.label}
-          </button>
-        ))}
       </div>
 
       {/* Clean Open Editorial List */}
@@ -274,11 +389,11 @@ export function NamesView() {
                     role="button"
                     tabIndex={0}
                     id={`name-row-${n.id}`}
-                    onClick={() => openNameDetail(n.id)}
+                    onClick={() => openNameDetail(n.id, expMode === "video" && hasVid ? "video" : "audio")}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        openNameDetail(n.id);
+                        openNameDetail(n.id, expMode === "video" && hasVid ? "video" : "audio");
                       }
                     }}
                   >
@@ -292,7 +407,7 @@ export function NamesView() {
                         >
                           {n.sanskrit}
                         </span>
-                        {hasVid ? (
+                        {expMode !== "text" && hasVid ? (
                           <span
                             className="font-mono-label"
                             style={{
@@ -308,9 +423,9 @@ export function NamesView() {
                             }}
                           >
                             <Video size={10} />
-                            Video
+                            Watch &amp; Listen
                           </span>
-                        ) : hasAud ? (
+                        ) : expMode !== "text" && hasAud ? (
                           <span
                             className="font-mono-label"
                             style={{
@@ -337,38 +452,55 @@ export function NamesView() {
                       </div>
                     </div>
 
-                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
-                      <button
-                        type="button"
-                        className={`icon-btn ${rowPlaying ? "is-playing-saffron" : ""}`}
-                        style={{ width: 38, height: 38 }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (rowPlaying) togglePlayPause();
-                          else playNameMeaning(n.id);
-                        }}
-                        aria-label={rowPlaying ? `Pause audio for name ${n.id}` : `Play Name + Meaning for name ${n.id}`}
-                      >
-                        {rowPlaying ? <Pause size={16} /> : <Play size={15} fill="currentColor" style={{ marginLeft: 1 }} />}
-                      </button>
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        style={{ width: 30, height: 30, border: "none", background: "transparent" }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addToQueue(n.id);
-                        }}
-                        aria-label={`Add name ${n.id} to Up Next Queue`}
-                        title="Add to Up Next"
-                      >
-                        <ListPlus size={14} />
-                      </button>
-                      <div style={{ display: "flex", gap: 4 }}>
-                        {bookmarked && <Bookmark size={12} fill="var(--gold)" color="var(--gold)" />}
-                        {done && <Check size={12} color="var(--crimson-deep)" />}
+                    {expMode !== "text" && (
+                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                        {expMode === "video" && hasVid ? (
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            style={{ width: 38, height: 38, borderColor: "var(--gold)", color: "var(--gold)" }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openNameDetail(n.id, "video");
+                            }}
+                            aria-label={`Watch & listen to video for name ${n.id}`}
+                          >
+                            <Video size={16} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className={`icon-btn ${rowPlaying ? "is-playing-saffron" : ""}`}
+                            style={{ width: 38, height: 38 }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (rowPlaying) togglePlayPause();
+                              else playNameMeaning(n.id);
+                            }}
+                            aria-label={rowPlaying ? `Pause audio for name ${n.id}` : `Play audio for name ${n.id}`}
+                          >
+                            {rowPlaying ? <Pause size={16} /> : <Play size={15} fill="currentColor" style={{ marginLeft: 1 }} />}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          style={{ width: 30, height: 30, border: "none", background: "transparent" }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            addToQueue(n.id);
+                          }}
+                          aria-label={`Add name ${n.id} to Up Next Queue`}
+                          title="Add to Up Next"
+                        >
+                          <ListPlus size={14} />
+                        </button>
+                        <div style={{ display: "flex", gap: 4 }}>
+                          {bookmarked && <Bookmark size={12} fill="var(--gold)" color="var(--gold)" />}
+                          {done && <Check size={12} color="var(--crimson-deep)" />}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 );
               })}
@@ -410,7 +542,12 @@ export function NamesView() {
                     const nm = getNameById(nid);
                     if (!nm) return null;
                     return (
-                      <button key={nid} type="button" className="shloka-token-btn font-dev" onClick={() => openNameDetail(nid)}>
+                      <button
+                        key={nid}
+                        type="button"
+                        className="shloka-token-btn font-dev"
+                        onClick={() => openNameDetail(nid, expMode === "video" ? "video" : "audio")}
+                      >
                         <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 700 }}>
                           {nid}
                         </span>

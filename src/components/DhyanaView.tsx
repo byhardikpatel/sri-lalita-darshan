@@ -10,8 +10,6 @@ import {
   Play,
   RotateCcw,
   RotateCw,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { DHYANA_DATA } from "@/lib/data";
@@ -271,11 +269,44 @@ export function DhyanaView() {
                   style={{ padding: "6px 12px", fontSize: "0.76rem" }}
                   onClick={toggleTanpura}
                 >
-                  {tanpuraOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
-                  Tanpura
+                  <span aria-hidden="true" style={{ fontSize: "0.95rem" }}>🪕</span>
+                  {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
                 </button>
               </div>
             </div>
+
+            {/* Inline Tanpura Volume Slider right inside the Sticky Bar whenever Tanpura is ON */}
+            {tanpuraOn && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "8px 12px",
+                  borderRadius: 12,
+                  background: "var(--gold-soft)",
+                  marginBottom: isKeshadiActive ? 10 : 0,
+                }}
+              >
+                <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--ink)", whiteSpace: "nowrap" }}>
+                  🪕 {lang === "hi" ? "तानपुरा आवाज़" : "Tanpura Vol"}
+                </span>
+                <input
+                  type="range"
+                  className="sanctuary-range"
+                  min={0.02}
+                  max={0.22}
+                  step={0.01}
+                  value={tanpuraVolume}
+                  onChange={(e) => setTanpuraVolume(Number(e.target.value))}
+                  aria-label="Tanpura volume"
+                  style={{ flex: 1 }}
+                />
+                <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "var(--ink-2)", minWidth: 34, textAlign: "right" }}>
+                  {Math.round((tanpuraVolume / 0.22) * 100)}%
+                </span>
+              </div>
+            )}
 
             {isKeshadiActive && (
               <div>
@@ -720,11 +751,13 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* Calm Volume Strip (only when Tanpura is ON) */}
-      {tanpuraOn && (
+      {/* Calm Volume Strip (when Tanpura is ON in non-keshadi tabs too) */}
+      {tanpuraOn && section !== "keshadi" && (
         <div className="card-tinted" style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 18px" }}>
-          <Volume2 size={16} color="var(--gold)" />
-          <span style={{ fontSize: "0.82rem", fontWeight: 600, whiteSpace: "nowrap" }}>Tanpura Volume</span>
+          <span aria-hidden="true" style={{ fontSize: "1.1rem" }}>🪕</span>
+          <span style={{ fontSize: "0.82rem", fontWeight: 700, whiteSpace: "nowrap" }}>
+            {lang === "hi" ? "तानपुरा आवाज़" : "Tanpura Volume"}
+          </span>
           <input
             type="range"
             className="sanctuary-range"
@@ -735,6 +768,9 @@ export function DhyanaView() {
             onChange={(e) => setTanpuraVolume(Number(e.target.value))}
             aria-label="Tanpura drone volume"
           />
+          <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "var(--mute)", minWidth: 36, textAlign: "right" }}>
+            {Math.round((tanpuraVolume / 0.22) * 100)}%
+          </span>
         </div>
       )}
     </div>

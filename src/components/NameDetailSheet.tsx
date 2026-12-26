@@ -61,6 +61,7 @@ function renderHighlightedShloka(text: string, target: string) {
 export function NameDetailSheet() {
   const {
     selectedNameId,
+    preferredMediaMode,
     closeNameDetail,
     openNameDetail,
     lang,
@@ -99,18 +100,20 @@ export function NameDetailSheet() {
   const activeChapterRef = useRef<HTMLButtonElement | null>(null);
   const prevTabRef = useRef<"player" | "chapters">("player");
 
-  // When switching to a name without video, gently fall back to audio cover — NEVER jump scroll to top!
+  // Honor requested mediaMode (audio vs video) when opening a name, falling back safely to audio if no video exists
   useEffect(() => {
     if (selectedNameId !== null) {
       const targetItem = getNameById(selectedNameId);
-      if (targetItem && !isVideoAvailableForName(targetItem)) {
+      if (targetItem && isVideoAvailableForName(targetItem) && preferredMediaMode === "video") {
+        setMediaMode("video");
+      } else {
         setMediaMode("audio");
       }
       if (viewTab === "player") {
         setCenturyIdx(Math.floor((selectedNameId - 1) / 100));
       }
     }
-  }, [selectedNameId, viewTab]);
+  }, [selectedNameId, preferredMediaMode, viewTab]);
 
   // Inside Audible Chapters list, center the active row instantaneously ONLY when entering the Chapters tab
   useEffect(() => {

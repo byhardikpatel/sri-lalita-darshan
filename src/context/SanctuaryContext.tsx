@@ -92,7 +92,8 @@ interface SanctuaryContextValue {
   addNameToPlaylist: (playlistId: string, nameId: number) => void;
   playPlaylist: (nameIds: number[]) => void;
   selectedNameId: number | null;
-  openNameDetail: (id: number) => void;
+  preferredMediaMode: "audio" | "video";
+  openNameDetail: (id: number, mode?: "audio" | "video") => void;
   closeNameDetail: () => void;
   // Audio player
   currentTrack: AudioTrack | null;
@@ -153,6 +154,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const activeTab = activeTabState;
   const [selectedNameId, setSelectedNameId] = useState<number | null>(null);
+  const [preferredMediaMode, setPreferredMediaMode] = useState<"audio" | "video">("audio");
 
   // Audio state
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
@@ -580,7 +582,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   );
 
   const openNameDetail = useCallback(
-    (id: number) => {
+    (id: number, mode: "audio" | "video" = "audio") => {
+      setPreferredMediaMode(mode);
       setSelectedNameId(id);
       markVisited(id);
     },
@@ -911,6 +914,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     addNameToPlaylist,
     playPlaylist,
     selectedNameId,
+    preferredMediaMode,
     openNameDetail,
     closeNameDetail,
     currentTrack,
