@@ -594,10 +594,10 @@ export function NamesView() {
           <div className="font-mono-label" style={{ fontSize: "0.64rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
             {lang === "hi" ? "भाव-निवेदन · SAUBHAGYA BHASKARA" : "LINEAGE NOTE · SAUBHAGYA BHASKARA"}
           </div>
-          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.58, margin: 0 }}>
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.84rem", lineHeight: 1.62, margin: 0 }}>
             {lang === "hi"
-              ? "आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से प्रेरित — मूल अर्थ वही रखते हुए सरल, रोज़मर्रा की बोलचाल की हिंदी में भावपूर्वक लिखा गया।"
-              : "Inspired by Acharya Bhaskararaya’s Saubhagya Bhaskara—preserving the true meaning in simple, everyday devotional Hindi."}{" "}
+              ? "सभी 1,000 नामों का प्रामाणिक अर्थ आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से लिया गया है—मूल अर्थ बिना बदले, मैंने इसे सरल बोलचाल की हिंदी में लिखा है।"
+              : "The authentic meaning of all 1,000 names is drawn from Acharya Bhaskararaya’s Saubhagya Bhaskara—preserving the true meaning in simple, everyday Hindi."}{" "}
             <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
           </p>
         </div>

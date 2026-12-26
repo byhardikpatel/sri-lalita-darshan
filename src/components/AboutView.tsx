@@ -119,22 +119,22 @@ export function AboutView() {
           {lang === "hi" ? "गुरु-कृपा ही इस सेवा का आधार है" : "Guru’s Grace Is the Seed of This Offering"}
         </h2>
 
-        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.94rem", lineHeight: 1.82, color: "var(--ink-2)", margin: "0 0 12px" }}>
+        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.94rem", lineHeight: 1.84, color: "var(--ink-2)", margin: "0 0 12px" }}>
           {lang === "hi"
-            ? "परम पूज्य गुरुदेव ओम स्वामी जी के अमूल्य मार्गदर्शन, करुणा और श्रीविद्या-साधना की प्रेरणा के बिना इस शांत भक्ति-स्थल की कल्पना भी संभव नहीं थी। यह छोटा-सा प्रयास केवल एक शिष्य की ओर से गुरुदेव के श्रीचरणों में कृतज्ञता और प्रेम की विनम्र भेंट है।"
+            ? "परम पूज्य गुरुदेव ओम स्वामी जी के मार्गदर्शन, करुणा और श्रीविद्या-साधना की प्रेरणा के बिना इस शांत भक्ति-स्थल की कल्पना भी संभव नहीं थी। यह छोटा-सा प्रयास केवल एक शिष्य की ओर से गुरुदेव के श्रीचरणों में कृतज्ञता और प्रेम की विनम्र भेंट है।"
             : "Without the boundless compassion, wisdom, and Sri Vidya inspiration of Revered Guru Om Swami Ji, this quiet sanctuary could never have taken shape. This humble offering is simply a disciple’s token of gratitude placed at his lotus feet."}
         </p>
 
         <div
           className={lang === "hi" ? "font-dev" : ""}
           style={{
-            fontSize: "0.78rem",
+            fontSize: "0.8rem",
             color: "var(--mute)",
             padding: "10px 12px",
             borderRadius: 12,
             background: "var(--surface-solid)",
             border: "1px solid var(--hair)",
-            lineHeight: 1.55,
+            lineHeight: 1.58,
           }}
         >
           {lang === "hi"
@@ -143,41 +143,83 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* SECTION 2: SCRIPTURAL LINEAGE & WHY SIMPLE HINDI WAS CHOSEN */}
-      <section className="card reveal-on-scroll" aria-label={lang === "hi" ? "शास्त्र-प्रेरणा एवं सरल भाषा का उद्देश्य" : "Scriptural Lineage and Purpose"}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, color: "var(--crimson-deep)" }}>
+      {/* SECTION 2: SCRIPTURAL LINEAGE & SIMPLE HINDI AUTHORSHIP (BOTH CLEARLY EXPLAINED) */}
+      <section className="card reveal-on-scroll" aria-label={lang === "hi" ? "अर्थ, स्तोत्र एवं भाव-लेखन का स्रोत" : "Scriptural Lineage and Purpose"}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14, color: "var(--crimson-deep)" }}>
           <BookOpen size={17} />
           <h2 className="font-sacred" style={{ fontSize: "1.24rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
-            {lang === "hi" ? "अर्थ, स्तोत्र एवं भाव-लेखन का स्रोत" : "Scriptural Inspiration & Purpose"}
+            {lang === "hi" ? "अर्थ, स्तोत्र एवं भाव-लेखन का स्रोत" : "Scriptural Source & Devotional Writing"}
           </h2>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div className="meaning-panel" style={{ padding: "14px 16px" }}>
-            <div className="label-pill-meaning" style={{ marginBottom: 6 }}>
-              {lang === "hi" ? "1. श्रीललिता सहस्रनाम (1,000 नाम) — सौभाग्यभास्कर से प्रेरित" : "1. SRI LALITA SAHASRANAMA — INSPIRED BY SAUBHAGYA BHASKARA"}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {/* Box 1: Sri Lalita Sahasranama (1,000 Names) */}
+          <div className="meaning-panel" style={{ padding: "16px 16px" }}>
+            <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
+              {lang === "hi" ? "1. श्रीललिता सहस्रनाम (1,000 नाम) — सौभाग्यभास्कर से प्रेरित" : "1. SRI LALITA SAHASRANAMA — BASED ON SAUBHAGYA BHASKARA"}
             </div>
-            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.9rem", lineHeight: 1.78, color: "var(--ink-2)", margin: 0 }}>
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.92rem", lineHeight: 1.82, color: "var(--ink-2)", margin: "0 0 12px" }}>
               {lang === "hi"
-                ? "सभी 1,000 पावन नामों के अर्थ परम विद्वान आचार्य भास्करराय मखी (1728 ई.) के प्रामाणिक भाष्य ‘सौभाग्यभास्कर’ से प्रेरित हैं। किसी भी नाम के मूल शास्त्रीय अर्थ को बदला नहीं गया है—बस कठिन संस्कृतनिष्ठ शब्दों की जगह सरल, रोज़मर्रा की बोलचाल की हिंदी में लिखा गया है, ताकि हर साधक बिना किसी उलझन के माँ के नाम का सच्चा भाव हृदय में उतार सके।"
-                : "The meanings of all 1,000 sacred names are respectfully inspired by Acharya Bhaskararaya Makhin’s authoritative commentary ‘Saubhagya Bhaskara’ (1728 CE). The authentic scriptural meaning is preserved faithfully, expressed in gentle, everyday Hindi so every devotee can connect directly with the heart of each name."}
+                ? "सभी 1,000 पावन नामों का प्रामाणिक अर्थ परम विद्वान आचार्य भास्करराय मखी (1728 ई.) के प्रसिद्ध भाष्य ‘सौभाग्यभास्कर’ से लिया गया है। किसी भी नाम का मूल और सही अर्थ बिल्कुल नहीं बदला गया है—बस कठिन संस्कृतनिष्ठ शब्दों की जगह मैंने इसे सरल, रोज़मर्रा की बोलचाल की हिंदी में लिखा है, ताकि हर साधक बिना किसी उलझन के हर नाम का सही भाव आसानी से समझ सके।"
+                : "The authentic meaning of all 1,000 sacred names is drawn from Acharya Bhaskararaya Makhin’s renowned commentary ‘Saubhagya Bhaskara’ (1728 CE). The true scriptural meaning has not been altered—it has simply been written in gentle, everyday Hindi so anyone can absorb the meaning effortlessly."}
             </p>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--ink)" }}>
+                {lang === "hi" ? "सरल हिंदी भाव-लेखन — By Hardik Patel" : "Simple Hindi Writing — By Hardik Patel"}
+              </span>
+              <img
+                src="/images/hardik-patel.jpg"
+                alt="Hardik Patel"
+                width={38}
+                height={38}
+                loading="lazy"
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "1.5px solid var(--gold)",
+                  flexShrink: 0,
+                }}
+              />
+            </div>
           </div>
 
-          <div className="meaning-panel" style={{ padding: "14px 16px" }}>
-            <div className="label-pill-meaning" style={{ marginBottom: 6 }}>
-              {lang === "hi" ? "2. श्रीललितानन्दलहरी (24 संवाद) — शिवानन्दलहरी से प्रेरित मौलिक भाव" : "2. SRI LALITANANDA LAHARI — ORIGINAL DEVOTIONAL DIALOGUES"}
+          {/* Box 2: Sri Lalitananda Lahari (24 Dialogues) */}
+          <div className="meaning-panel" style={{ padding: "16px 16px" }}>
+            <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
+              {lang === "hi" ? "2. श्रीललितानन्दलहरी (24 संवाद) — शिवानन्दलहरी से प्रेरित" : "2. SRI LALITANANDA LAHARI — INSPIRED BY SHIVANANDA LAHARI"}
             </div>
-            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.9rem", lineHeight: 1.78, color: "var(--ink-2)", margin: 0 }}>
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.92rem", lineHeight: 1.82, color: "var(--ink-2)", margin: "0 0 12px" }}>
               {lang === "hi"
-                ? "‘श्रीललितानन्दलहरी’ किसी प्राचीन ग्रन्थ का श्लोक-अनुवाद नहीं है, बल्कि जगद्गुरु आदि शंकराचार्य विरचित पावन ‘शिवानन्दलहरी’ की अनन्य भक्ति-भावना से प्रेरणा लेकर, माँ ललिता महात्रिपुरसुन्दरी के प्रति सरल हिंदी में लिखा गया एक मौलिक हृदय-संवाद है—जिसका पूरा ऑडियो भी यहाँ उपलब्ध है।"
-                : "‘Sri Lalitananda Lahari’ is not a traditional scripture, but an original 24-part heart-to-heart devotional offering to Maa Lalita written in simple Hindi, lovingly inspired by the bhakti spirit of Adi Shankaracharya’s ‘Shivananda Lahari’—complete with full audio."}
+                ? "जगद्गुरु आदि शंकराचार्य विरचित पावन ‘शिवानन्दलहरी’ को पढ़ने के बाद, उसी अनन्य भक्ति-भावना से प्रेरित होकर मैंने माँ ललिता महात्रिपुरसुन्दरी के लिए यह ‘श्रीललितानन्दलहरी’ (24 हृदय-संवाद) सरल, बोलचाल की हिंदी में लिखा है। इसमें संस्कृत श्लोक नहीं हैं—यह केवल सरल हिंदी का भावपूर्ण संवाद है, जिसे आप रोज़ सुबह शांति और प्रेम के साथ पढ़ और सुन सकते हैं।"
+                : "After reading Adi Shankaracharya’s sacred ‘Shivananda Lahari’ and feeling deeply moved by its devotion, I wrote these 24 heart-to-heart dialogues (‘Sri Lalitananda Lahari’) for Maa Lalita Mahatripurasundari in simple, everyday Hindi—with no Sanskrit verses—so you can peacefully read and listen every morning."}
             </p>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--ink)" }}>
+                {lang === "hi" ? "रचना एवं भाव-लेखन — By Hardik Patel" : "Written in Simple Hindi — By Hardik Patel"}
+              </span>
+              <img
+                src="/images/hardik-patel.jpg"
+                alt="Hardik Patel"
+                width={38}
+                height={38}
+                loading="lazy"
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "1.5px solid var(--gold)",
+                  flexShrink: 0,
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: ABOUT THE SEVAK / WRITER — BY HARDIK PATEL (SEPARATE HUMBLE SECTION) */}
+      {/* SECTION 3: ABOUT THE SEVAK / WRITER — FULL UNCROPPED PHOTO + HEARTFELT NOTE */}
       <section className="card reveal-on-scroll" aria-label={lang === "hi" ? "सेवक एवं लेखक परिचय" : "About the Sevak"}>
         <div
           className="font-mono-label"
@@ -189,52 +231,70 @@ export function AboutView() {
             color: "var(--gold)",
             fontWeight: 700,
             letterSpacing: "0.06em",
-            marginBottom: 14,
+            marginBottom: 16,
           }}
         >
           <Heart size={13} />
-          {lang === "hi" ? "विनम्र सेवा एवं भाव-लेखन · SEVAK & WRITER" : "HUMBLE SEVA & DEVOTIONAL WRITING"}
+          {lang === "hi" ? "विनम्र सेवा एवं परिचय · SEVAK & WRITER" : "HUMBLE SEVA & INTRODUCTION"}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", marginBottom: 16 }}>
-          <img
-            src="/images/hardik-patel.jpg"
-            alt="Hardik Patel"
-            width={88}
-            height={88}
+        {/* Full Uncropped High-Res Portrait so Face & Presence Are Crystal Clear */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 22,
+            flexWrap: "wrap",
+            marginBottom: 18,
+          }}
+        >
+          <div
             style={{
-              width: 88,
-              height: 88,
-              borderRadius: "50%",
-              objectFit: "cover",
+              width: "100%",
+              maxWidth: 230,
+              borderRadius: 20,
+              overflow: "hidden",
               border: "2.5px solid var(--gold)",
-              boxShadow: "0 10px 24px -10px rgba(0,0,0,0.35)",
+              background: "#161210",
+              boxShadow: "0 14px 32px -14px rgba(0, 0, 0, 0.40)",
               flexShrink: 0,
+              margin: "0 auto",
             }}
-          />
-          <div style={{ flex: 1, minWidth: 210 }}>
-            <h2 className="font-sacred" style={{ fontSize: "1.34rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
+          >
+            <img
+              src="/images/hardik-patel-full.jpg"
+              alt="Hardik Patel"
+              style={{
+                width: "100%",
+                height: "auto",
+                display: "block",
+              }}
+            />
+          </div>
+
+          <div style={{ flex: 1, minWidth: 240 }}>
+            <h2 className="font-sacred" style={{ fontSize: "1.42rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}>
               Hardik Patel
             </h2>
-            <div style={{ fontSize: "0.82rem", color: "var(--gold)", fontWeight: 700 }}>
+            <div style={{ fontSize: "0.84rem", color: "var(--gold)", fontWeight: 700, marginBottom: 14 }}>
               {lang === "hi"
                 ? "माँ ललिता का एक साधारण सेवक · सरल हिंदी भाव-लेखन एवं प्रस्तुति"
                 : "A humble child of Maa Lalita · Devotional Hindi writing & creation"}
             </div>
+
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.94rem", lineHeight: 1.84, color: "var(--ink-2)", margin: "0 0 12px" }}>
+              {lang === "hi"
+                ? "मैं कोई विद्वान, शास्त्री या आचार्य नहीं हूँ—केवल माँ ललिता का एक साधारण-सा बालक हूँ। जब मैं स्वयं श्रीललिता सहस्रनाम और ध्यान का अभ्यास कर रहा था, तो मैंने महसूस किया कि कठिन भाषा और बिखरी हुई जानकारी की वजह से बहुत-से लोग माँ के नामों के असली भाव से जुड़ नहीं पाते। बस इसी एक इच्छा से कि हर कोई एकदम सरल और अपनेपन भरी हिंदी में माँ के 1,000 नाम, ऑडियो, वीडियो और ध्यान बिना किसी भटकाव के सुन और पढ़ सके—यह ‘श्रीललिता दर्शन’ तैयार किया गया है।"
+                : "I am neither a scholar nor an acharya—simply an ordinary child of Maa Lalita. While practicing Sri Lalita Sahasranama and daily meditation, I noticed how often people struggle to connect with the living essence behind heavy translations or scattered resources. With one simple wish—that anyone may read, listen, and meditate on Maa’s 1,000 names, Dhyana, and stotras in warm, everyday Hindi without a single distraction—‘Sri Lalita Darshan’ was lovingly created."}
+            </p>
+
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.91rem", lineHeight: 1.8, color: "var(--ink-2)", margin: 0 }}>
+              {lang === "hi"
+                ? "यदि इसमें कहीं भी कोई भाव आपके हृदय को छू जाए, तो वह केवल माँ ललिता और गुरुदेव की कृपा है; और यदि कहीं कोई कमी रह गई हो, तो कृपया उसे एक बालक की भूल मानकर क्षमा कीजिएगा।"
+                : "Whatever warmth or clarity touches your heart here belongs solely to the grace of Maa Lalita and Guru; whatever shortcomings remain are entirely mine—please forgive them as a child’s humble attempt."}
+            </p>
           </div>
         </div>
-
-        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.94rem", lineHeight: 1.84, color: "var(--ink-2)", margin: "0 0 12px" }}>
-          {lang === "hi"
-            ? "मैं कोई बड़ा विद्वान, शास्त्री या आचार्य नहीं हूँ—बस माँ ललिता का एक साधारण-सा बालक हूँ। जब मैं स्वयं श्रीललिता सहस्रनाम और ध्यान का अभ्यास कर रहा था, तो महसूस हुआ कि बहुत-से साधक कठिन भाषा या बिखरे हुए संसाधनों की वजह से माँ के नामों के भाव से जुड़ नहीं पाते। बस इसी एक इच्छा से कि हर कोई एकदम सरल, अपनेपन भरी हिंदी में माँ के 1,000 नाम, ऑडियो, वीडियो और ध्यान को बिना किसी भटकाव के सुन-पढ़ सके—यह ‘श्रीललिता दर्शन’ तैयार किया गया है।"
-            : "I am neither a scholar nor an acharya—simply an ordinary child of Maa Lalita. While practicing Sri Lalita Sahasranama and daily meditation, I felt how often devotees struggle to connect with the living meaning behind heavy translations or distracting apps. With one simple wish—that anyone may read, listen, and meditate on Maa’s 1,000 names, Dhyana, and stotras in warm, effortless Hindi without a single distraction—‘Sri Lalita Darshan’ was lovingly created."}
-        </p>
-
-        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.9rem", lineHeight: 1.78, color: "var(--ink-2)", margin: "0 0 16px" }}>
-          {lang === "hi"
-            ? "यदि इसमें कहीं भी कोई भाव अच्छा लगे तो वह केवल माँ ललिता और गुरुदेव की कृपा है; और यदि कहीं कोई त्रुटि रह गई हो तो वह मेरी ही अल्पबुद्धि है—कृपया एक बालक की भूल मानकर क्षमा कीजिएगा।"
-            : "Whatever warmth or clarity touches your heart here belongs solely to the grace of Maa Lalita and Guru; whatever shortcomings remain are entirely mine."}
-        </p>
 
         {/* Open Seva Vow Pills */}
         <div

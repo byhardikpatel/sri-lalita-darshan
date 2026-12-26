@@ -780,25 +780,46 @@ export function DhyanaView() {
               )}
             </div>
 
-            {/* Clear Honest Authorship & Inspiration Note (Shivananda Lahari Reference) */}
+            {/* Clear Honest Authorship & Inspiration Note (Shivananda Lahari Reference + Hardik Cropped Portrait) */}
             <div
               style={{
-                padding: "12px 14px",
-                borderRadius: 14,
+                padding: "13px 15px",
+                borderRadius: 16,
                 background: "rgba(223,188,74,0.09)",
-                border: "1px solid rgba(223,188,74,0.28)",
+                border: "1px solid rgba(223,188,74,0.30)",
                 marginBottom: 16,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 14,
               }}
             >
-              <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "#DFBC4A", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
-                {lang === "hi" ? "भाव-निवेदन एवं प्रेरणा-स्रोत" : "NOTE ON AUTHORSHIP & INSPIRATION"}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "#DFBC4A", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
+                  {lang === "hi" ? "भाव-निवेदन एवं प्रेरणा-स्रोत" : "NOTE ON AUTHORSHIP & INSPIRATION"}
+                </div>
+                <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.66, color: "#ECE4DA", margin: 0 }}>
+                  {lang === "hi"
+                    ? "जगद्गुरु आदि शंकराचार्य की ‘शिवानन्दलहरी’ पढ़ने के बाद उसी भक्ति-भावना से प्रेरित होकर मैंने माँ ललिता के लिए ये 24 हृदय-संवाद सरल बोलचाल की हिंदी में लिखे हैं (इसमें संस्कृत श्लोक नहीं हैं)—जिन्हें आप रोज़ सुबह प्रेम से पढ़ और सुन सकते हैं।"
+                    : "After reading Adi Shankaracharya’s ‘Shivananda Lahari’, inspired by its devotion, I wrote these 24 heart-to-heart dialogues for Maa Lalita in simple everyday Hindi (no Sanskrit verses)—meant to be read and listened to every morning."}{" "}
+                  <strong style={{ color: "#F5D77A", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
+                </p>
               </div>
-              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.62, color: "#E6DDD2", margin: 0 }}>
-                {lang === "hi"
-                  ? "यह ‘श्रीललितानन्दलहरी’ किसी प्राचीन शास्त्र का श्लोक-अनुवाद नहीं है, बल्कि जगद्गुरु आदि शंकराचार्य विरचित पावन ‘शिवानन्दलहरी’ की भक्ति-भावना से प्रेरणा लेकर, माँ ललिता महात्रिपुरसुन्दरी के प्रति सरल हिंदी भाषा में लिखा गया एक मौलिक हृदय-संवाद है।"
-                  : "‘Sri Lalitananda Lahari’ is not an ancient scriptural text, but an original devotional heart-to-heart offering to Maa Lalita Mahatripurasundari written in simple Hindi, lovingly inspired by the bhakti spirit of Adi Shankaracharya’s ‘Shivananda Lahari’."}{" "}
-                <strong style={{ color: "#F5D77A", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
-              </p>
+              <img
+                src="/images/hardik-patel.jpg"
+                alt="Hardik Patel"
+                width={46}
+                height={46}
+                loading="lazy"
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  border: "1.5px solid #DFBC4A",
+                  flexShrink: 0,
+                }}
+              />
             </div>
 
             {/* Clean Dialogue Jump Label + Scrollable Number Strip */}
