@@ -106,6 +106,7 @@ interface SanctuaryContextValue {
   playNameMeaning: (id: number) => void;
   playFromHere: (startId: number) => void;
   playDhyanaAudio: (kind: string) => void;
+  playCustomTrack: (track: AudioTrack) => void;
   togglePlayPause: () => void;
   playNext: () => void;
   playPrev: () => void;
@@ -923,6 +924,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     playNameMeaning,
     playFromHere,
     playDhyanaAudio,
+    playCustomTrack: startTrack,
     togglePlayPause,
     playNext,
     playPrev,

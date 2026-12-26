@@ -64,6 +64,22 @@ export interface PrayerItem {
   category?: "morning" | "evening" | "stotra";
 }
 
+export interface AudioCollectionTrack {
+  id: string;
+  titleHi: string;
+  titleEn: string;
+  src: string;
+}
+
+export interface AudioCollection {
+  id: string;
+  titleHi: string;
+  titleEn: string;
+  subtitleHi: string;
+  subtitleEn: string;
+  tracks: AudioCollectionTrack[];
+}
+
 export interface DhyanaData {
   keshadiPada: {
     titleHi: string;
@@ -94,6 +110,7 @@ export interface DhyanaData {
     dialogues: LahariDialogue[];
   };
   prayers: PrayerItem[];
+  audioLibrary?: AudioCollection[];
 }
 
 export interface AudioTrack {
