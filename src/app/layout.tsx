@@ -58,6 +58,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "C_xKZx1au_WWoD_B36Nu7OYp69npcjdbl5dmTPyIycU",
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
