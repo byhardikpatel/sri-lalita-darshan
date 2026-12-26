@@ -18,7 +18,7 @@ export function AboutView() {
   const [fbMessage, setFbMessage] = useState("");
   const [fbState, setFbState] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
 
-  const mailtoHref = `mailto:learntobegreedy@gmail.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:healthbyhardik@gmail.com?subject=${encodeURIComponent(
     `[Sri Lalita Darshan] ${fbCategory}`
   )}&body=${encodeURIComponent(
     `${fbMessage.trim() || "(Write your message here)"}\n\n— ${fbName.trim() || "A Seeker"}`
