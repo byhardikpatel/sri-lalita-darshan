@@ -238,7 +238,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-keshadi"
-            className="card"
+            className="card hub-card-glow reveal-on-scroll"
             onClick={() => openSection("keshadi")}
             style={{
               textAlign: "left",
@@ -276,13 +276,15 @@ export function DhyanaView() {
               </span>
             </div>
             <div style={{ padding: "0 20px 20px" }}>
-              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
-                1. {lang === "hi" ? keshadi.titleHi : keshadi.titleEn}
+              <h2 className="font-sacred" style={{ fontSize: "1.22rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)", lineHeight: 1.35 }}>
+                {lang === "hi"
+                  ? "1. सिर से चरणों तक रूप-ध्यान (केशादि-पाद ध्यान)"
+                  : "1. Crown-to-Feet Form Meditation (Keshadi-Pada)"}
               </h2>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
                 {lang === "hi"
-                  ? "सिर से चरणों तक 7 शांत चरण एक लगातार प्रवाह में + असली प्रातः ध्यान ऑडियो।"
-                  : "All 7 crown-to-feet meditation steps in one continuous flow + original morning audio."}
+                  ? "माँ ललिता के सौम्य रूप का 7 शांत चरणों में ध्यान + असली प्रातः ध्यान ऑडियो।"
+                  : "7 calm crown-to-feet meditation steps + original morning Hindi audio."}
               </p>
               <span className="btn-ghost" style={{ padding: 0, fontSize: "0.82rem" }}>
                 {lang === "hi" ? "ध्यान खोलें" : "Open Dhyana"} <ArrowRight size={14} />
@@ -294,7 +296,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-lahari"
-            className="card"
+            className="card hub-card-glow reveal-on-scroll"
             onClick={() => openSection("lahari")}
             style={{
               textAlign: "left",
@@ -329,20 +331,22 @@ export function DhyanaView() {
                   fontWeight: 700,
                 }}
               >
-                {lang === "hi" ? "🎧 24 संवाद + असली ऑडियो" : "🎧 24 Dialogues + Audio"}
+                {lang === "hi" ? "🎧 24 संवाद + पूरा ऑडियो" : "🎧 24 Dialogues + Full Audio"}
               </span>
             </div>
             <div style={{ padding: "0 20px 20px" }}>
-              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
-                2. {lang === "hi" ? lahari.titleHi : lahari.titleEn}
+              <h2 className="font-sacred" style={{ fontSize: "1.22rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)", lineHeight: 1.35 }}>
+                {lang === "hi"
+                  ? "2. माँ से सीधा हृदय-संवाद (श्रीललितानन्दलहरी)"
+                  : "2. Heart-to-Heart Dialogues (Sri Lalitananda Lahari)"}
               </h2>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
                 {lang === "hi"
-                  ? "माँ ललिता से 24 आत्मीय संवाद—एक साथ शांत पाठ में पढ़ें।"
-                  : "All 24 intimate heart-to-heart dialogues in one serene reading view."}
+                  ? "सरल हिंदी में माँ से 24 आत्मीय संवाद + पूरा ऑडियो (शिवानन्दलहरी से प्रेरित)।"
+                  : "24 intimate heart dialogues in simple Hindi + full audio (inspired by Shivananda Lahari)."}
               </p>
               <span className="btn-ghost" style={{ padding: 0, fontSize: "0.82rem" }}>
-                {lang === "hi" ? "संवाद पढ़ें" : "Read 24 Dialogues"} <ArrowRight size={14} />
+                {lang === "hi" ? "संवाद पढ़ें व सुनें" : "Read & Listen"} <ArrowRight size={14} />
               </span>
             </div>
           </button>
@@ -351,7 +355,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-prayers"
-            className="card"
+            className="card hub-card-glow reveal-on-scroll"
             onClick={() => openSection("prayers")}
             style={{
               textAlign: "left",
@@ -371,8 +375,10 @@ export function DhyanaView() {
                   {lang === "hi" ? "संस्कृत · अर्थ · दोनों" : "Sanskrit · Meaning"}
                 </span>
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
-                3. {lang === "hi" ? `प्रार्थनाएँ और स्तोत्र (${DHYANA_DATA.prayers.length})` : `Prayers & Stotras (${DHYANA_DATA.prayers.length})`}
+              <h2 className="font-sacred" style={{ fontSize: "1.22rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)", lineHeight: 1.35 }}>
+                {lang === "hi"
+                  ? `3. दैनिक प्रार्थनाएँ और स्तोत्र (${DHYANA_DATA.prayers.length} पाठ)`
+                  : `3. Daily Prayers & Hymns (${DHYANA_DATA.prayers.length} Stotras)`}
               </h2>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
                 {lang === "hi"
@@ -389,7 +395,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-audio"
-            className="card"
+            className="card hub-card-glow reveal-on-scroll"
             onClick={() => openSection("audio")}
             style={{
               textAlign: "left",
@@ -409,8 +415,10 @@ export function DhyanaView() {
                   {lang === "hi" ? `🎧 ${totalAudioTracks} असली MP3s` : `🎧 ${totalAudioTracks} MP3 Tracks`}
                 </span>
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
-                4. {lang === "hi" ? `स्तोत्र ऑडियो लाइब्रेरी (${totalAudioTracks})` : `Stotra Audio Library (${totalAudioTracks})`}
+              <h2 className="font-sacred" style={{ fontSize: "1.22rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)", lineHeight: 1.35 }}>
+                {lang === "hi"
+                  ? `4. सुनने के लिए 25 स्तोत्र (ऑडियो लाइब्रेरी)`
+                  : `4. Listen to 25 Chants (Audio Library)`}
               </h2>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
                 {lang === "hi"
@@ -575,7 +583,7 @@ export function DhyanaView() {
                 <article
                   key={step.id}
                   id={`dhyana-step-${step.id}`}
-                  className={`flowing-verse-block ${isReading ? "is-reading" : ""}`}
+                  className={`flowing-verse-block reveal-on-scroll ${isReading ? "is-reading" : ""}`}
                   onClick={() => setFocusedStepId(step.id)}
                   style={{ cursor: "pointer" }}
                 >
@@ -660,16 +668,8 @@ export function DhyanaView() {
           </div>
 
           <div style={{ padding: "16px 18px 24px" }}>
-            {/* Audible-Style Audio Bar for Sri Lalitananda Lahari */}
-            <div
-              style={{
-                padding: "14px 14px",
-                borderRadius: 18,
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(223,188,74,0.32)",
-                marginBottom: 14,
-              }}
-            >
+            {/* Sticky Audible-Style Full Audio Bar for Sri Lalitananda Lahari */}
+            <div className="sticky-lahari-player">
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: isLahariActive ? 10 : 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <button
@@ -688,9 +688,9 @@ export function DhyanaView() {
                         {lang === "hi" ? "रोकें" : "Pause"} <EqWave />
                       </>
                     ) : lang === "hi" ? (
-                      "सम्पूर्ण लहरी सुनें (ऑडियो)"
+                      "पूरा ऑडियो सुनें (सभी 24 संवाद)"
                     ) : (
-                      "Listen Complete Lahari"
+                      "Play Full Audio (All 24)"
                     )}
                   </button>
 
@@ -845,6 +845,7 @@ export function DhyanaView() {
                 <article
                   key={d.id}
                   id={`lahari-dialogue-${d.id}`}
+                  className="reveal-on-scroll"
                   onClick={() => setActiveLahariId(d.id)}
                   style={{
                     padding: "16px 18px",
@@ -964,7 +965,7 @@ export function DhyanaView() {
             const showMeaning = !isSanskritPrayer || textMode === "meaning" || textMode === "both";
 
             return (
-              <div key={p.id} className="card">
+              <div key={p.id} className="card reveal-on-scroll">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
                   <div style={{ flex: 1, minWidth: 200 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5, flexWrap: "wrap" }}>

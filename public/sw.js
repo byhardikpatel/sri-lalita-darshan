@@ -1,4 +1,4 @@
-const CACHE_NAME = "sri-lalita-darshan-v15";
+const CACHE_NAME = "sri-lalita-darshan-v16";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",

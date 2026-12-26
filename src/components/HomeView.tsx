@@ -186,7 +186,7 @@ export function HomeView() {
       </section>
 
       {/* Continue Listening Card (Audible-style) */}
-      <section className="card" aria-label={lang === "hi" ? "आगे सुनें" : "Continue Listening"}>
+      <section className="card reveal-on-scroll" aria-label={lang === "hi" ? "आगे सुनें" : "Continue Listening"}>
         <div
           style={{
             display: "flex",
@@ -253,7 +253,7 @@ export function HomeView() {
       </section>
 
       {/* Spotify-style Daily Mix (10 / 25) */}
-      <section className="card-tinted" aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
+      <section className="card-tinted reveal-on-scroll" aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
         <div
           style={{
             display: "flex",
@@ -314,7 +314,7 @@ export function HomeView() {
       </section>
 
       {/* Morning Routine & Evening Prayers Quick Cards */}
-      <section aria-label={lang === "hi" ? "प्रातः और संध्या साधना" : "Morning and Evening Routines"}>
+      <section className="reveal-on-scroll" aria-label={lang === "hi" ? "प्रातः और संध्या साधना" : "Morning and Evening Routines"}>
         <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 12px", color: "var(--ink)" }}>
           {lang === "hi" ? "प्रातः और संध्या साधना" : "Morning & Evening Routines"}
         </h2>

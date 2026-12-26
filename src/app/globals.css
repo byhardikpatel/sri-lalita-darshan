@@ -1576,4 +1576,78 @@ html[data-theme="dark"] .credit-footer-card {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Top Reading Progress Bar (Crimson -> Saffron -> Gold) */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--crimson), #D96B27, var(--gold-bright));
+  box-shadow: 0 0 10px rgba(217, 107, 39, 0.45);
+  will-change: transform;
+}
+
+/* Silky 60fps Scroll-Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px) scale(0.988);
+  transition:
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered interactive hover/lift for Dhyana Hub cards */
+.hub-card-glow {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+.hub-card-glow:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 44px -18px rgba(155, 28, 36, 0.28), 0 0 0 1px rgba(212, 165, 76, 0.32);
+}
+
+.hub-card-glow:active {
+  transform: scale(0.98);
+}
+
+/* Sticky Dark Audio Player inside Sri Lalitananda Lahari */
+.sticky-lahari-player {
+  position: sticky;
+  top: 66px;
+  z-index: 25;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: rgba(24, 18, 15, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(223, 188, 74, 0.40);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.72);
+  margin-bottom: 14px;
 }
