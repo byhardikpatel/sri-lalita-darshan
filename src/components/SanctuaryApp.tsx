@@ -6,6 +6,7 @@ import { BottomNav } from "./BottomNav";
 import { MiniPlayer } from "./MiniPlayer";
 import { FocusPlayerSheet } from "./FocusPlayerSheet";
 import { NameDetailSheet } from "./NameDetailSheet";
+import { AboutSheet } from "./AboutSheet";
 import { HomeView } from "./HomeView";
 import { NamesView } from "./NamesView";
 import { DhyanaView } from "./DhyanaView";
@@ -84,6 +85,7 @@ function SanctuaryShell() {
       <BottomNav />
       <NameDetailSheet />
       <FocusPlayerSheet />
+      <AboutSheet />
     </div>
   );
 }

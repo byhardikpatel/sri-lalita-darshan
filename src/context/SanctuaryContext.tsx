@@ -123,9 +123,11 @@ interface SanctuaryContextValue {
   sleepTimer: SleepTimerOption;
   sleepRemainingSec: number | null;
   setSleepTimer: (opt: SleepTimerOption) => void;
-  // Focus + Tanpura
+  // Focus + Tanpura + About
   focusOpen: boolean;
   setFocusOpen: (open: boolean) => void;
+  aboutOpen: boolean;
+  setAboutOpen: (open: boolean) => void;
   tanpuraOn: boolean;
   toggleTanpura: () => void;
   tanpuraVolume: number;
@@ -163,6 +165,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(12);
   const [focusOpen, setFocusOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [tanpuraOn, setTanpuraOn] = useState(false);
   const [tanpuraVolume, setTanpuraVolumeState] = useState(0.08);
   const [jumpNotice, setJumpNotice] = useState<string | null>(null);
@@ -945,6 +948,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     setSleepTimer,
     focusOpen,
     setFocusOpen,
+    aboutOpen,
+    setAboutOpen,
     tanpuraOn,
     toggleTanpura,
     tanpuraVolume,

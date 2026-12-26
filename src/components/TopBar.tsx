@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Heart, Moon, Sun } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import type { TabId } from "@/lib/types";
 
@@ -12,7 +12,7 @@ const MENU_ITEMS: { id: TabId; label: string }[] = [
 ];
 
 export function TopBar() {
-  const { lang, setLang, theme, toggleTheme, activeTab, setActiveTab } = useSanctuary();
+  const { lang, setLang, theme, toggleTheme, activeTab, setActiveTab, setAboutOpen } = useSanctuary();
 
   return (
     <header className="top-bar">
@@ -81,6 +81,17 @@ export function TopBar() {
               EN
             </button>
           </div>
+
+          <button
+            type="button"
+            id="btn-about-open"
+            className="icon-btn"
+            onClick={() => setAboutOpen(true)}
+            aria-label="About and Dedication"
+            title={lang === "hi" ? "समर्पण एवं परिचय (About)" : "Dedication & About"}
+          >
+            <Heart size={15} strokeWidth={1.9} />
+          </button>
 
           <button
             type="button"

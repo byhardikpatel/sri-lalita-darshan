@@ -34,6 +34,7 @@ export function ProgressView() {
     openNameDetail,
     fontScale,
     setFontScale,
+    setAboutOpen,
     firebaseReady,
     cloudUser,
     cloudSyncStatus,
@@ -395,9 +396,19 @@ export function ProgressView() {
 
       {/* Data / Audio Integration Status & Dedication */}
       <section className="card-tinted" aria-label="Dedication and About">
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, color: "var(--crimson-deep)" }}>
-          <Heart size={16} />
-          <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Dedication &amp; About</h2>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10, color: "var(--crimson-deep)", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Heart size={16} />
+            <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Dedication &amp; About</h2>
+          </div>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ padding: "6px 12px", fontSize: "0.76rem" }}
+            onClick={() => setAboutOpen(true)}
+          >
+            {lang === "hi" ? "गुरु-वन्दना एवं परिचय →" : "Full Dedication & Maker →"}
+          </button>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
