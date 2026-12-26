@@ -72,34 +72,50 @@ export function AboutSheet() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1.35fr 1fr",
-              gap: 10,
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: 8,
               marginBottom: 14,
             }}
           >
             <div
               style={{
-                borderRadius: 16,
+                borderRadius: 14,
                 overflow: "hidden",
                 border: "1.5px solid var(--gold)",
                 background: "#120F0E",
-                aspectRatio: "4 / 5",
+                aspectRatio: "3 / 4",
               }}
             >
               <img
-                src="/images/om-swami.jpg"
-                alt="Om Swami Ji"
+                src="/images/om-swami-darshan-3.jpg"
+                alt="Om Swami Ji in saffron robes"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
               />
             </div>
 
             <div
               style={{
-                borderRadius: 16,
+                borderRadius: 14,
                 overflow: "hidden",
                 border: "1.5px solid var(--gold)",
                 background: "#120F0E",
-                aspectRatio: "4 / 5",
+                aspectRatio: "3 / 4",
+              }}
+            >
+              <img
+                src="/images/om-swami.jpg"
+                alt="Om Swami Ji Darshan"
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+              />
+            </div>
+
+            <div
+              style={{
+                borderRadius: 14,
+                overflow: "hidden",
+                border: "1.5px solid var(--gold)",
+                background: "#120F0E",
+                aspectRatio: "3 / 4",
                 position: "relative",
               }}
             >
@@ -112,19 +128,19 @@ export function AboutSheet() {
                 className="font-dev"
                 style={{
                   position: "absolute",
-                  left: 8,
-                  right: 8,
-                  bottom: 8,
+                  left: 6,
+                  right: 6,
+                  bottom: 6,
                   textAlign: "center",
-                  fontSize: "0.7rem",
+                  fontSize: "0.64rem",
                   fontWeight: 700,
                   color: "#F7DF9C",
-                  background: "rgba(18, 13, 10, 0.72)",
-                  padding: "3px 6px",
+                  background: "rgba(18, 13, 10, 0.76)",
+                  padding: "3px 5px",
                   borderRadius: 999,
                 }}
               >
-                {lang === "hi" ? "श्री गुरु चरण पादुका" : "Sri Guru Charan"}
+                {lang === "hi" ? "श्री गुरु चरण" : "Guru Charan"}
               </span>
             </div>
           </div>
