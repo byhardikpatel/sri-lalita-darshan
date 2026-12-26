@@ -94,6 +94,7 @@ export function NameDetailSheet() {
   const [showSleepPicker, setShowSleepPicker] = useState(false);
   const [showNoteBox, setShowNoteBox] = useState(false);
   const [mediaMode, setMediaMode] = useState<"audio" | "video">("audio");
+  const [videoDuration, setVideoDuration] = useState<number>(0);
   const [centuryIdx, setCenturyIdx] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chaptersScrollRef = useRef<HTMLDivElement | null>(null);
@@ -102,6 +103,7 @@ export function NameDetailSheet() {
 
   // Honor requested mediaMode (audio vs video) when opening a name, falling back safely to audio if no video exists
   useEffect(() => {
+    setVideoDuration(0);
     if (selectedNameId !== null) {
       const targetItem = getNameById(selectedNameId);
       if (targetItem && isVideoAvailableForName(targetItem) && preferredMediaMode === "video") {
@@ -173,7 +175,7 @@ export function NameDetailSheet() {
 
   const sleepLabel =
     sleepTimer === "off"
-      ? "Sleep"
+      ? "Sleep Timer"
       : sleepTimer === "chapter"
       ? "End Ch."
       : sleepRemainingSec !== null
@@ -189,10 +191,10 @@ export function NameDetailSheet() {
         position: "fixed",
         inset: 0,
         zIndex: 65,
-        background: "var(--canvas)",
+        backgroundColor: "var(--canvas)",
+        opacity: 1,
         display: "flex",
         flexDirection: "column",
-        animation: "fadeIn 0.2s ease",
       }}
     >
       {/* Audible Top Chrome */}
@@ -341,6 +343,12 @@ export function NameDetailSheet() {
                   controls
                   playsInline
                   preload="metadata"
+                  onLoadedMetadata={(e) => {
+                    const d = e.currentTarget.duration;
+                    if (Number.isFinite(d) && d > 0) {
+                      setVideoDuration(d);
+                    }
+                  }}
                   onPlay={pauseMainAudio}
                   style={{ width: "100%", display: "block", maxHeight: 360, background: "#0F0C0C" }}
                 />
@@ -464,6 +472,7 @@ export function NameDetailSheet() {
                 </h1>
                 <div style={{ fontSize: "0.88rem", color: "var(--mute)", fontWeight: 600, marginBottom: 12 }}>
                   {item.iast}
+                  {videoDuration > 0 ? ` · ${formatSeconds(videoDuration)}` : ""}
                 </div>
                 <button
                   type="button"
@@ -641,7 +650,7 @@ export function NameDetailSheet() {
                     style={{ fontSize: "0.76rem", justifyContent: "center", padding: "8px 6px" }}
                   >
                     <ListPlus size={14} />
-                    + Queue
+                    Up Next
                   </button>
 
                   <button
@@ -657,7 +666,7 @@ export function NameDetailSheet() {
                     }}
                   >
                     <StickyNote size={13} />
-                    {existingNote ? "Note ✓" : "Note"}
+                    {existingNote ? "Notes ✓" : "Notes"}
                   </button>
                 </div>
 

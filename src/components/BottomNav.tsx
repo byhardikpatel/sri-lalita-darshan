@@ -4,21 +4,21 @@ import { BookOpen, Compass, Heart, Home, Sparkles } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import type { TabId } from "@/lib/types";
 
-const NAV_ITEMS: { id: TabId; labelHi: string; labelEn: string; icon: typeof Home }[] = [
-  { id: "home", labelHi: "होम", labelEn: "Home", icon: Home },
-  { id: "names", labelHi: "1000 नाम", labelEn: "1000 Names", icon: BookOpen },
-  { id: "dhyana", labelHi: "ध्यान", labelEn: "Dhyana", icon: Sparkles },
-  { id: "progress", labelHi: "प्रोग्रेस", labelEn: "Progress", icon: Compass },
-  { id: "about", labelHi: "समर्पण", labelEn: "About", icon: Heart },
+const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
+  { id: "home", label: "Home", icon: Home },
+  { id: "names", label: "1000 Names", icon: BookOpen },
+  { id: "dhyana", label: "Dhyana", icon: Sparkles },
+  { id: "progress", label: "Progress", icon: Compass },
+  { id: "about", label: "About", icon: Heart },
 ];
 
 export function BottomNav() {
-  const { lang, activeTab, setActiveTab } = useSanctuary();
+  const { activeTab, setActiveTab } = useSanctuary();
 
   return (
     <nav className="bottom-nav" aria-label="Primary navigation">
       <div className="bottom-nav-inner">
-        {NAV_ITEMS.map(({ id, labelHi, labelEn, icon: Icon }) => {
+        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
             <button
@@ -30,7 +30,7 @@ export function BottomNav() {
               aria-current={active ? "page" : undefined}
             >
               <Icon size={19} strokeWidth={active ? 2.15 : 1.65} />
-              <span>{lang === "hi" ? labelHi : labelEn}</span>
+              <span>{label}</span>
             </button>
           );
         })}

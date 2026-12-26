@@ -152,7 +152,7 @@ export function NamesView() {
             }}
           >
             {isLastReadPlaying ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
-            {isLastReadPlaying ? "Pause" : lang === "hi" ? `#${lastRead.id} से सुनें` : `Resume #${lastRead.id}`}
+            {isLastReadPlaying ? "Pause" : `Play #${lastRead.id}`}
           </button>
           <button
             type="button"
@@ -160,7 +160,7 @@ export function NamesView() {
             style={{ padding: "8px 14px", fontSize: "0.8rem" }}
             onClick={() => openNameDetail(lastRead.id, expMode === "video" ? "video" : "audio")}
           >
-            {lang === "hi" ? "खोलें" : "Open"}
+            Open
             <ArrowRight size={13} />
           </button>
         </div>
@@ -217,7 +217,7 @@ export function NamesView() {
         </div>
 
         <button type="submit" id="btn-search-submit" className="btn-primary" style={{ padding: "12px 18px", flexShrink: 0 }}>
-          {lang === "hi" ? "खोजें" : "Search"}
+          Search
         </button>
       </form>
 
@@ -356,7 +356,7 @@ export function NamesView() {
           className={mode === "name" ? "active" : ""}
           onClick={() => setMode("name")}
         >
-          {lang === "hi" ? `नाम के अनुसार (${filteredNames.length})` : `By Name (${filteredNames.length})`}
+          By Name ({filteredNames.length})
         </button>
         <button
           type="button"
@@ -366,7 +366,7 @@ export function NamesView() {
           className={mode === "shloka" ? "active" : ""}
           onClick={() => setMode("shloka")}
         >
-          {lang === "hi" ? "श्लोक के अनुसार (1–183)" : "By Shloka (1–183)"}
+          By Shloka (1–183)
         </button>
       </div>
 
@@ -434,7 +434,7 @@ export function NamesView() {
                             }}
                           >
                             <Video size={10} />
-                            {lang === "hi" ? "देखें व सुनें" : "Watch & Listen"}
+                            Watch Video
                           </span>
                         ) : expMode !== "text" && hasAud ? (
                           <span
@@ -448,7 +448,7 @@ export function NamesView() {
                               fontWeight: 700,
                             }}
                           >
-                            {lang === "hi" ? "ऑडियो" : "Audio"}
+                            Only Audio
                           </span>
                         ) : null}
                       </div>

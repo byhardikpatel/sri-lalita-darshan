@@ -141,7 +141,7 @@ export function DhyanaView() {
             onClick={() => setFocusOpen(true)}
           >
             <Moon size={14} />
-            {lang === "hi" ? "एकाग्र मोड" : "Focus Mode"}
+            Focus Mode
           </button>
         </div>
       ) : null}
@@ -226,7 +226,7 @@ export function DhyanaView() {
             onClick={() => setFocusOpen(true)}
           >
             <Moon size={14} />
-            {lang === "hi" ? "एकाग्र मोड" : "Focus Mode"}
+            Focus Mode
           </button>
         )}
       </div>
@@ -479,12 +479,10 @@ export function DhyanaView() {
                   {isKeshadiPlaying ? <Pause size={15} /> : <Play size={14} fill="currentColor" />}
                   {isKeshadiPlaying ? (
                     <>
-                      {lang === "hi" ? "रोकें" : "Pause"} <EqWave />
+                      Pause <EqWave />
                     </>
-                  ) : lang === "hi" ? (
-                    "ध्यान सुनें"
                   ) : (
-                    "Listen Dhyana"
+                    "Play Dhyana"
                   )}
                 </button>
 
@@ -512,7 +510,7 @@ export function DhyanaView() {
                   onClick={toggleTanpura}
                 >
                   <span aria-hidden="true" style={{ fontSize: "0.95rem" }}>🪕</span>
-                  {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
+                  Tanpura {tanpuraOn ? "ON" : "OFF"}
                 </button>
               </div>
             </div>
@@ -692,12 +690,10 @@ export function DhyanaView() {
                     {isLahariPlaying ? <Pause size={15} /> : <Play size={14} fill="currentColor" />}
                     {isLahariPlaying ? (
                       <>
-                        {lang === "hi" ? "रोकें" : "Pause"} <EqWave />
+                        Pause <EqWave />
                       </>
-                    ) : lang === "hi" ? (
-                      "पूरा ऑडियो सुनें (सभी 24 संवाद)"
                     ) : (
-                      "Play Full Audio (All 24)"
+                      "Play Full Audio (24)"
                     )}
                   </button>
 
@@ -755,7 +751,7 @@ export function DhyanaView() {
                     }}
                     onClick={toggleTanpura}
                   >
-                    🪕 {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
+                    🪕 Tanpura {tanpuraOn ? "ON" : "OFF"}
                   </button>
                 </div>
               </div>
@@ -1024,7 +1020,7 @@ export function DhyanaView() {
                       aria-label={pActive ? `Pause ${p.titleEn}` : `Listen ${p.titleEn}`}
                     >
                       {pActive ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
-                      {pActive ? (lang === "hi" ? "रोकें" : "Pause") : lang === "hi" ? "सुनें" : "Listen"}
+                      {pActive ? "Pause" : "Play"}
                     </button>
                   )}
                 </div>

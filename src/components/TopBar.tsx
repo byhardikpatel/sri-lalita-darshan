@@ -4,12 +4,12 @@ import { Heart, Moon, Sun } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import type { TabId } from "@/lib/types";
 
-const MENU_ITEMS: { id: TabId; labelHi: string; labelEn: string }[] = [
-  { id: "home", labelHi: "होम", labelEn: "Home" },
-  { id: "names", labelHi: "1000 नाम", labelEn: "1000 Names" },
-  { id: "dhyana", labelHi: "ध्यान", labelEn: "Dhyana" },
-  { id: "progress", labelHi: "प्रोग्रेस", labelEn: "Progress" },
-  { id: "about", labelHi: "समर्पण", labelEn: "About" },
+const MENU_ITEMS: { id: TabId; label: string }[] = [
+  { id: "home", label: "Home" },
+  { id: "names", label: "1000 Names" },
+  { id: "dhyana", label: "Dhyana" },
+  { id: "progress", label: "Progress" },
+  { id: "about", label: "About" },
 ];
 
 export function TopBar() {
@@ -73,7 +73,7 @@ export function TopBar() {
               onClick={() => setActiveTab(item.id)}
               aria-current={activeTab === item.id ? "page" : undefined}
             >
-              {lang === "hi" ? item.labelHi : item.labelEn}
+              {item.label}
             </button>
           ))}
         </nav>

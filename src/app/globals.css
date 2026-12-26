@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --font-noto-dev: "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
-  --font-tiro: "Tiro Devanagari Hindi", "Noto Sans Devanagari", Georgia, serif;
-  --font-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
+  --font-noto-dev: var(--font-noto-sans-devanagari), "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  --font-tiro: "Tiro Devanagari Hindi", var(--font-noto-serif-devanagari), var(--font-noto-sans-devanagari), "Noto Serif Devanagari", "Noto Sans Devanagari", Georgia, serif;
+  --font-jakarta: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-noto-sans-devanagari), "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-jetbrains: var(--font-jetbrains-mono), "JetBrains Mono", var(--font-noto-sans-devanagari), "Noto Sans Devanagari", ui-monospace, monospace;
 
   /* Base Morning Ivory tokens */
   --canvas: #FAF7F2;
@@ -142,15 +142,22 @@ body {
   overflow-x: hidden;
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-jakarta);
+}
+
 /* Crisp, Warm, Slightly Bolder Sacred Typography */
 .font-sacred {
-  font-family: var(--font-noto-dev), var(--font-tiro), Georgia, serif;
+  font-family: var(--font-noto-serif-devanagari), var(--font-noto-dev), var(--font-tiro), Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
 
 .font-dev {
-  font-family: var(--font-noto-dev), var(--font-tiro), sans-serif;
+  font-family: var(--font-noto-dev);
   font-weight: 500;
 }
 
@@ -161,7 +168,7 @@ body {
 }
 
 .font-shloka-serif {
-  font-family: var(--font-tiro), var(--font-noto-dev), Georgia, serif;
+  font-family: var(--font-tiro);
   font-weight: 400;
   letter-spacing: 0.005em;
 }
@@ -1512,7 +1519,13 @@ button:focus:not(:focus-visible) {
 }
 
 .view-enter {
-  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: transparent;
+  animation: fadeSlideUpOpaque 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeSlideUpOpaque {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
 }
 
 /* Live 3-Bar Audio Equalizer Indicator */

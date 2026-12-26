@@ -147,7 +147,7 @@ export function HomeView() {
                 onClick={() => openNameDetail(lastRead.id)}
               >
                 <Play size={15} fill="currentColor" />
-                {lang === "hi" ? `नाम #${lastRead.id} से शुरू करें` : `Continue Listening (#${lastRead.id})`}
+                Play #{lastRead.id}
               </button>
               <button
                 type="button"
@@ -156,7 +156,7 @@ export function HomeView() {
                 onClick={() => setActiveTab("dhyana")}
               >
                 <Sparkles size={15} color="var(--gold)" />
-                {lang === "hi" ? "ध्यान व स्तोत्र" : "Open Dhyana"}
+                Dhyana
               </button>
             </div>
           </div>
@@ -295,20 +295,14 @@ export function HomeView() {
             }}
           >
             {isContinuePlaying ? <Pause size={15} /> : <Headphones size={15} />}
-            {isContinuePlaying
-              ? lang === "hi"
-                ? "ऑडियो रोकें"
-                : "Pause Audio"
-              : lang === "hi"
-              ? "अभी सुनें"
-              : "Listen Now"}
+            {isContinuePlaying ? "Pause" : "Play"}
           </button>
           <button
             type="button"
             className="btn-secondary"
             onClick={() => openNameDetail(lastRead.id)}
           >
-            {lang === "hi" ? "पूरा पाठ व वीडियो खोलें" : "Open Chapter Player"}
+            Chapters &amp; Player
           </button>
         </div>
       </section>
@@ -366,7 +360,7 @@ export function HomeView() {
             onClick={() => playPlaylist(dailyMixIds)}
           >
             <Play size={14} fill="currentColor" />
-            {lang === "hi" ? `आज के ${dailyMixIds.length} नाम सुनें` : `Play Daily Mix (${dailyMixIds.length})`}
+            Play Daily Mode ({dailyMixIds.length})
           </button>
           <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "var(--mute)" }}>
             {lang === "hi" ? `${completedIds.length}/1000 पूर्ण` : `${completedIds.length}/1000 practiced`}
@@ -410,7 +404,7 @@ export function HomeView() {
                 onClick={() => playDhyanaAudio("keshadi")}
               >
                 <Headphones size={14} />
-                {lang === "hi" ? "सुनें" : "Listen"}
+                Play
               </button>
               <button
                 type="button"
@@ -418,7 +412,7 @@ export function HomeView() {
                 style={{ padding: "8px 14px", fontSize: "0.8rem" }}
                 onClick={() => setActiveTab("dhyana")}
               >
-                {lang === "hi" ? "चरण पढ़ें" : "Read Steps"}
+                Open Dhyana
               </button>
             </div>
           </div>
