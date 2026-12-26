@@ -7,7 +7,7 @@
     "duration": "12:15",
     "image": "/images/keshadi-dhyana.jpg",
     "audioHi": "/audio/dhyana/keshadi_hi.mp3",
-    "audioEn": "/audio/dhyana/keshadi_en.mp3",
+    "audioEn": "/audio/dhyana/keshadi_hi.mp3",
     "openingVerse": {
       "sanskrit": "हे मेरी अपनी माँ ललिता महात्रिपुरसुन्दरी! सहस्रार कमल और पञ्चब्रह्म मञ्च पर श्री कामेश्वर की गोद में विराजमान, कुरुविन्द-मुकुट और शीतल अर्धचंद्र से सुशोभित, अपने तीनों करुणामय नेत्रों से मुझे स्नेह से निहारती हे सर्वारुणा माँ! आपके श्रीचरणों के नख-प्रकाश से मेरे भीतर का सारा अंधेरा मिट जाए। अब आपकी इसी जीवंत, मुस्कुराती छवि को अपने हृदयकमल में बसाकर मैं बड़े प्रेम से आपके हज़ार पावन नामों का पाठ शुरू करता हूँ।",
       "iast": "Dhyāyet parāmambikām — Sindūrāruṇa vigrahāṁ trinayanāṁ māṇikyamauli sphurat tārānāyaka śekharāṁ smitamukhīm.",
@@ -87,8 +87,8 @@
     "subtitleEn": "24 intimate heart-to-heart dialogues guiding the wandering mind home into the Mother’s embrace.",
     "duration": "19:48",
     "image": "/images/lahari-dark.jpg",
-    "audioHi": "/audio/dhyana/lahari_hi.mp3",
-    "audioEn": "/audio/dhyana/lahari_en.mp3",
+    "audioHi": "",
+    "audioEn": "",
     "dialogues": [
       {
         "id": 1,
@@ -267,9 +267,10 @@
       "titleEn": "Prayer for a Restless Mind (Surrender & Forgiveness)",
       "sanskrit": "हे जगदम्बे माँ! जैसे खेलते समय हाथ से ज़रा-सी चूक से छूटी हुई गेंद सीढ़ियों पर नीचे लुढ़कती चली जाती है, वैसे ही मेरा मन भी बार-बार आपके ध्यान से हटकर बाहर भटक जाता है। हे माँ! जब भी यह मन फिसलने लगे, तो आप ही अपना कोमल हाथ बढ़ाकर इसे बीच में थाम लीजिए—पुत्र कुपुत्र हो सकता है, पर माँ कभी कुमाता नहीं होती।",
       "english": "O Divine Mother! Just as a ball slipped from a child’s hand tumbles step by step down the stairs, my mind drifts away from your stillness into endless distractions. Whenever it begins to slip, reach out with your gentle hand and hold it close—a child may falter, yet a Mother never ceases to love.",
-      "audioHi": "/audio/dhyana/chanchal_man_hi.mp3",
-      "audioEn": "/audio/dhyana/chanchal_man_en.mp3",
-      "category": "evening"
+      "audioHi": "",
+      "audioEn": "",
+      "category": "evening",
+      "audioLang": ""
     },
     {
       "id": "soundarya-27",
@@ -278,9 +279,11 @@
       "sanskrit": "जपो जल्पः शिल्पं सकलमपि मुद्राविरचना\nगतिः प्रादक्षिण्यक्रमणमशनाद्याहुतिविधिः ।\nप्रणामः संवेशः सुखमखिलमात्मार्पणदृशा\nसपर्यापर्यायस्तव भवतु यन्मे विलसितम् ॥ २७ ॥",
       "iast": "Japo jalpaḥ śilpaṁ sakalamapi mudrāviracanā\ngatiḥ prādakṣiṇyakramaṇamaśanādyāhutividhiḥ |\npraṇāmaḥ saṁveśaḥ sukhamakhilamātmārpaṇadṛśā\nsaparyāparyāyastava bhavatu yanme vilasitam || 27 ||",
       "english": "Let my every word be japa, every act of my hands a sacred mudra, every step a circumambulation around you, every meal an offering, my sleep a prostration, and all my joy a humble offering of my very self—may my entire life become your worship.",
-      "audioHi": "/audio/dhyana/soundarya_27_hi.mp3",
-      "audioEn": "/audio/dhyana/soundarya_27_en.mp3",
-      "category": "morning"
+      "audioHi": "",
+      "audioEn": "",
+      "category": "morning",
+      "audioLang": "",
+      "hindiMeaning": "हे माँ! मेरे मुख से निकला हर शब्द आपका जप बन जाए, हाथों से किया हर कार्य आपकी पूजा की मुद्रा हो, मेरा हर कदम आपकी प्रदक्षिणा हो, मेरा भोजन आपको अर्पित आहुति हो, मेरा शयन आपको प्रणाम हो और मेरे जीवन का समस्त सुख आपको आत्मसमर्पण बन जाए।"
     },
     {
       "id": "lalita-pancharatnam",
@@ -292,7 +295,8 @@
       "english": "1. At dawn I remember the enchanting lotus face of Sri Lalita—with lips crimson like the bimba fruit, a nose graced by a lustrous pearl, wide eyes reaching to her ears, jeweled earrings, a gentle smile, and a forehead radiant with musk tilak.\n2. At dawn I worship the wish-fulfilling creeper of Sri Lalita’s arms—adorned with ruby rings upon tender sprout-like fingers, gleaming with gem-set golden bangles and armlets, holding the sugarcane bow, flower arrows, and goad.\n3. At dawn I bow to the lotus feet of Sri Lalita—ever eager to grant the wishes of devotees, the sturdy vessel across the ocean of worldly existence, revered by Brahma and the gods, and marked with the auspicious lotus, goad, banner, and discus.\n4. At dawn I praise the supremely auspicious Lalita Bhavani—whose glory is known through Vedanta, who is pure and overflowing with compassion, the source of creation, preservation, and dissolution of the universe, Sovereign of Wisdom beyond speech and mind.\n5. At dawn, O Lalita, I gently utter your sacred names with my voice—Kameshwari, Kamala, Maheshwari, Sri Shambhavi, Mother of the Worlds, Para, Vagdevi, and Tripureshwari.\n6. Whoever recites these five graceful, auspicious verses of Mother Lalita at dawn—pleased swiftly, Lalita bestows upon them true wisdom, prosperity, pure inner joy, and enduring grace.",
       "audioHi": "/audio/stotras/lalita_panchakam.mp3",
       "audioEn": "/audio/stotras/lalita_panchakam.mp3",
-      "category": "morning"
+      "category": "morning",
+      "audioLang": "sa"
     },
     {
       "id": "maa-bhagwati-prarthana",
@@ -304,7 +308,8 @@
       "english": "Om Aim Hrim Klim Chamundayai Vicche.\n\nO Mother, today I have come before you once again. Just as a small child wakes in the morning and looks first for its mother, my heart looks first for you.\n\nSalutations again and again to the Goddess who abides in all beings as Power, and who abides in all beings as the loving Mother.\n\nO Mother, I am an ordinary human being. I do not have the strength to memorize vast mantras, nor do I know the scriptures or every rule of ritual. Yet one thing I know for certain: you are my Mother, and I am your child. Just as a little child runs to its mother without preparation or formality, simply longing for her lap, so have I come to you.\n\nGive me strength, Mother. When I fall, lift me up; when I lose my way, show me the path; when I grow tired, let me rest in your lap. Give me enough that I may help others, enough wisdom to tell right from wrong, enough courage never to bow before injustice, and enough love that my heart melts at another’s sorrow.\n\nProtect my family, Mother, and keep peace and harmony in my home. May your remembrance stay alive in my heart, and may my faith at your feet never waver. Victory to Maa Bhagwati—Parvati, Durga, Mahakali, Mahalakshmi, and Saraswati.",
       "audioHi": "",
       "audioEn": "",
-      "category": "morning"
+      "category": "morning",
+      "audioLang": ""
     },
     {
       "id": "soundarya-lahari-43-103",
@@ -316,7 +321,8 @@
       "english": "51. O Mother, your single gaze holds a world of moods—tender with love toward Shiva, smiling warmly upon your companions, surpassing the beauty of lotuses—yet when it turns toward me, your child, it is filled solely with boundless compassion.\n57. With that far-reaching glance, cool and lovely as a half-opened blue lotus, bathe even this humble, distant child in your mercy, O Shive. By this my life becomes blessed, while nothing of your ocean of grace is diminished—for the moon pours its cool light equally upon a forest and a palace.\n84. O Mother, kindly place upon my head too those very feet which the crowns of the Vedas bear as their diadem—whose washing water is the sacred Ganga flowing from Shiva’s locks, and whose crimson glow reflects the ruby on Vishnu’s crown as he bows.\n90. May my very life—with its five senses and mind as six legs—become a humble bee forever immersed in your lotus foot, lovely as a cluster of celestial Mandara blooms, which ceaselessly pours grace upon the humble and scatters the sweet nectar of beauty.\n103. O Mother of all speech, praising you with your own words is like waving a tiny lamp before the sun, offering drops of moonstone dew to the moon, or offering the ocean’s own water back to the sea—everything I offer is already yours.",
       "audioHi": "",
       "audioEn": "",
-      "category": "stotra"
+      "category": "stotra",
+      "audioLang": ""
     },
     {
       "id": "devi-bhakti-stotra",
@@ -328,7 +334,8 @@
       "english": "1. O Mother, I know neither mantra nor yantra, neither praise nor invocation, neither meditation nor sacred gestures, nor even how to weep properly—yet one thing alone I know: following close behind you removes every sorrow.\n2. Through ignorance of ritual, lack of means, laziness, or inability, whatever lapses occurred in serving your feet, please forgive them, O auspicious Mother who uplifts all—for a child may falter, yet a Mother is never unloving.\n4. O Mother of the Universe, I have neither served your feet well nor offered abundant wealth, yet you still shower unmatched affection upon me—truly, a child may falter, yet a Mother is never unloving.\n8. O Moon-Faced Mother, I ask neither for liberation nor worldly riches, neither great scholarship nor fleeting pleasure. I ask only this: may my entire life pass gently chanting ‘Mridani, Rudrani, Shiva Shiva, Bhavani.’\n10. O Durga, Ocean of Mercy, I remember you most when sunk in trouble—please do not take this as deceit, for hungry and thirsty children naturally cry out for their mother.\n11. O Mother of the World, what wonder is it if your complete compassion rests upon me? Even when surrounded by a chain of mistakes, a mother never abandons her child.\n12. There is no one as flawed as I, and no one who erases flaws like you. Knowing this, O Mahadevi, do whatever you deem right for me.",
       "audioHi": "/audio/stotras/devyaparadha_kshamapana.mp3",
       "audioEn": "/audio/stotras/devyaparadha_kshamapana.mp3",
-      "category": "evening"
+      "category": "evening",
+      "audioLang": "sa"
     }
   ],
   "audioLibrary": [
@@ -375,7 +382,8 @@
           "titleEn": "6. Shri Devi Pratah Smaranam",
           "src": "/audio/stotras/devi_pratah_smaranam.mp3"
         }
-      ]
+      ],
+      "audioLang": "sa"
     },
     {
       "id": "lalita-stotra-sangrah",
@@ -414,7 +422,8 @@
           "titleEn": "Maa Lalita Devi Stotra Sangrah — Part 5",
           "src": "/audio/stotras/lalita_stotra_sangrah_p5.mp3"
         }
-      ]
+      ],
+      "audioLang": "hi"
     },
     {
       "id": "tripurasundari-manasa-puja",
@@ -447,7 +456,8 @@
           "titleEn": "Manasa Puja — Shlokas 31 onwards",
           "src": "/audio/stotras/tripurasundari_manasa_puja_p4.mp3"
         }
-      ]
+      ],
+      "audioLang": "hi"
     },
     {
       "id": "shivananda-lahari",
@@ -516,7 +526,8 @@
           "titleEn": "Shivananda Lahari — Shlokas 91 to 100",
           "src": "/audio/stotras/shivananda_lahari_91_100.mp3"
         }
-      ]
+      ],
+      "audioLang": "hi"
     }
   ]
 }
