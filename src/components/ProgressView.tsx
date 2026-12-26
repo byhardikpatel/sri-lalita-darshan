@@ -400,11 +400,29 @@ export function ProgressView() {
           <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: 0 }}>Dedication &amp; About</h2>
         </div>
 
-        <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.88rem", lineHeight: 1.68, color: "var(--ink-2)", margin: "0 0 12px" }}>
-          {lang === "hi"
-            ? "यह ऐप बिना किसी शुल्क, विज्ञापन या शर्त के माँ श्रीललिता त्रिपुरसुन्दरी के चरणों और साधकों के सेवा-समर्पण हेतु बनाया गया है। सभी 1,000 नामों का भावार्थ महान श्रीविद्या आचार्य भास्करराय मखिन् के प्रसिद्ध भाष्य ‘सौभाग्यभास्कर’ (1728 ई.) से प्रेरित है — मूल अर्थ को अक्षुण्ण रखते हुए इन्हें सरल व भावपूर्ण हिंदी में लिखा गया है ताकि हर साधक सहजता से जुड़ सके।"
-            : "Sri Lalita Darshan is offered humbly as a selfless, ad-free devotional sanctuary for seekers everywhere. All 1,000 name meanings are respectfully inspired by Acharya Bhaskararaya Makhin’s timeless commentary, Saubhagya Bhaskara (1728 CE)—preserving the authentic meaning while expressing it in gentle, accessible devotional language."}
-        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 12 }}>
+          <img
+            src="/images/hardik-patel.jpg"
+            alt="Hardik Patel"
+            width={52}
+            height={52}
+            loading="lazy"
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "2px solid var(--gold)",
+              flexShrink: 0,
+            }}
+          />
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", lineHeight: 1.62, color: "var(--ink-2)", margin: 0 }}>
+            {lang === "hi"
+              ? "आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से प्रेरित — मूल अर्थ वही रखते हुए सरल, रोज़मर्रा की बोलचाल की हिंदी में भावपूर्वक लिखा गया।"
+              : "Inspired by Acharya Bhaskararaya’s Saubhagya Bhaskara—preserving the authentic meaning in simple, everyday Hindi."}{" "}
+            <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
+          </p>
+        </div>
 
         <div
           className="font-mono-label"

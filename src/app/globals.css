@@ -87,26 +87,30 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] .app-shell[data-section="home"] {
-  --canvas: #121010;
-  --ambient-gradient: radial-gradient(circle at 82% 8%, rgba(212, 175, 55, 0.15), transparent 52%),
-    radial-gradient(circle at 12% 40%, rgba(155, 28, 36, 0.12), transparent 56%);
+  --canvas: #100D0D;
+  --surface-tint: rgba(38, 28, 26, 0.94);
+  --ambient-gradient: radial-gradient(circle at 82% 8%, rgba(223, 188, 74, 0.14), transparent 52%),
+    radial-gradient(circle at 12% 40%, rgba(185, 58, 66, 0.13), transparent 56%);
 }
 
 html[data-theme="dark"] .app-shell[data-section="names"] {
-  --canvas: #171011;
-  --ambient-gradient: radial-gradient(circle at 85% 12%, rgba(180, 42, 52, 0.20), transparent 52%),
-    radial-gradient(circle at 10% 70%, rgba(212, 175, 55, 0.10), transparent 55%);
+  --canvas: #130E0F;
+  --surface-tint: rgba(42, 27, 29, 0.94);
+  --ambient-gradient: radial-gradient(circle at 85% 12%, rgba(190, 52, 62, 0.18), transparent 52%),
+    radial-gradient(circle at 10% 70%, rgba(223, 188, 74, 0.11), transparent 55%);
 }
 
 html[data-theme="dark"] .app-shell[data-section="dhyana"] {
-  --canvas: #17130C;
-  --ambient-gradient: radial-gradient(circle at 50% 4%, rgba(224, 150, 56, 0.22), transparent 55%),
-    radial-gradient(circle at 18% 82%, rgba(212, 175, 55, 0.12), transparent 56%);
+  --canvas: #14110B;
+  --surface-tint: rgba(44, 34, 22, 0.94);
+  --ambient-gradient: radial-gradient(circle at 50% 4%, rgba(224, 150, 56, 0.20), transparent 55%),
+    radial-gradient(circle at 18% 82%, rgba(223, 188, 74, 0.12), transparent 56%);
 }
 
 html[data-theme="dark"] .app-shell[data-section="progress"] {
-  --canvas: #111214;
-  --ambient-gradient: radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.12), transparent 54%),
+  --canvas: #101113;
+  --surface-tint: rgba(32, 30, 34, 0.94);
+  --ambient-gradient: radial-gradient(circle at 80% 10%, rgba(223, 188, 74, 0.12), transparent 54%),
     radial-gradient(circle at 18% 72%, rgba(130, 120, 108, 0.12), transparent 56%);
 }
 
@@ -217,12 +221,11 @@ html[data-theme="dark"] .chapter-century-pill.active {
   font-weight: 500;
 }
 
-/* Living Ambient Shell */
+/* Living Ambient Shell — crisp, zero-flicker theme switching */
 .app-shell {
   min-height: 100dvh;
   background-color: var(--canvas);
   position: relative;
-  transition: background-color 0.55s ease, color 0.3s ease;
   isolation: isolate;
 }
 
@@ -233,7 +236,6 @@ html[data-theme="dark"] .chapter-century-pill.active {
   pointer-events: none;
   overflow: hidden;
   background-image: var(--ambient-gradient);
-  transition: opacity 0.6s ease, background-image 0.6s ease;
 }
 
 .ambient-photo {
@@ -1375,13 +1377,40 @@ html[data-theme="dark"] .mode-box.active {
   background: var(--gold-soft);
 }
 
-/* Highlighted Quick Scroll Card */
+/* Highlighted Quick Scroll Card (crisp in both Morning Ivory & Dark Sanctuary) */
 .quick-scroll-card {
   background: linear-gradient(135deg, var(--surface-tint) 0%, var(--surface-solid) 100%);
   border: 1.5px solid var(--gold);
   border-radius: 20px;
   padding: 16px 18px;
   box-shadow: 0 10px 26px -14px rgba(180, 123, 27, 0.26);
+}
+
+html[data-theme="dark"] .quick-scroll-card {
+  background: linear-gradient(135deg, #261B1A 0%, #1B1515 100%);
+  border-color: rgba(223, 188, 74, 0.62);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Concise Lineage & Author Credit Footer Card */
+.credit-footer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--hair-strong);
+  border-left: 3px solid var(--gold);
+  background: var(--surface-solid);
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .credit-footer-card {
+  background: #1D1616;
+  border-color: rgba(223, 188, 74, 0.28);
+  border-left-color: var(--gold);
+  color: #E2D8CC;
 }
 
 @media (prefers-reduced-motion: reduce) {

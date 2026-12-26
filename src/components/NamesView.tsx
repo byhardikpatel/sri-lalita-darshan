@@ -104,33 +104,11 @@ export function NamesView() {
         >
           1000 Names
         </h1>
-        <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: "0 0 12px" }}>
+        <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
           {lang === "hi"
-            ? "नंबर लिखकर Search दबाएँ या नीचे स्लाइडर से सीधे किसी भी नाम (1–1000) पर जाएँ।"
-            : `Search an exact number or drag the scroller to jump smoothly across all ${NAMES_META.curatedCount} names.`}
+            ? "आचार्य भास्करराय कृत ‘सौभाग्यभास्कर’ से प्रेरित सरल हिंदी अर्थ — नंबर से खोजें या स्लाइडर से चुनें।"
+            : `Inspired by Saubhagya Bhaskara — search any of the ${NAMES_META.curatedCount} names or drag the scroller.`}
         </p>
-
-        {/* Dignified Lineage Attribution — Acharya Bhaskararaya Makhin (Saubhagya Bhaskara) */}
-        <div
-          style={{
-            borderLeft: "3px solid var(--gold)",
-            background: "var(--surface-tint)",
-            borderRadius: "0 14px 14px 0",
-            padding: "11px 14px",
-            fontSize: "0.82rem",
-            lineHeight: 1.65,
-            color: "var(--ink-2)",
-          }}
-        >
-          <span className="font-mono-label" style={{ display: "block", fontSize: "0.66rem", color: "var(--crimson-deep)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
-            {lang === "hi" ? "अर्थ-स्रोत एवं भाव-निवेदन" : "SCRIPTURAL LINEAGE & SIMPLE LANGUAGE NOTE"}
-          </span>
-          <span className={lang === "hi" ? "font-dev" : ""}>
-            {lang === "hi"
-              ? "इन 1,000 पावन नामों का अर्थ महान श्रीविद्या आचार्य भास्करराय मखिन् के प्रसिद्ध भाष्य ‘सौभाग्यभास्कर’ (1728 ई.) से प्रेरित है। मूल शास्त्रार्थ को बिल्कुल न बदलते हुए, इन्हें अपने भाव और सरल, सहज हिंदी में लिखा गया है — ताकि हर साधक बिना किसी कठिन शब्दावली के सीधे हृदय से माँ ललिता के साथ जुड़ सके।"
-              : "The meanings of these 1,000 sacred names are respectfully inspired by Acharya Bhaskararaya Makhin’s timeless commentary, Saubhagya Bhaskara (1728 CE). Keeping the traditional meaning completely intact, each explanation is written in gentle, everyday devotional language so every seeker can connect with Maa Lalita directly from the heart."}
-          </span>
-        </div>
       </div>
 
       {/* Resume Where You Left Off Card (right inside 1000 Names!) */}
@@ -594,6 +572,37 @@ export function NamesView() {
           )}
         </div>
       )}
+
+      {/* Concise Lineage & Author Credit Footer (clean, non-distracting placement at bottom) */}
+      <footer className="credit-footer-card" aria-label="Scriptural source and author note">
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="font-mono-label" style={{ fontSize: "0.64rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
+            {lang === "hi" ? "भाव-निवेदन · SAUBHAGYA BHASKARA" : "LINEAGE NOTE · SAUBHAGYA BHASKARA"}
+          </div>
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.58, margin: 0 }}>
+            {lang === "hi"
+              ? "आचार्य भास्करराय के ‘सौभाग्यभास्कर’ से प्रेरित — मूल अर्थ वही रखते हुए सरल, रोज़मर्रा की बोलचाल की हिंदी में भावपूर्वक लिखा गया।"
+              : "Inspired by Acharya Bhaskararaya’s Saubhagya Bhaskara—preserving the true meaning in simple, everyday devotional Hindi."}{" "}
+            <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
+          </p>
+        </div>
+        <img
+          src="/images/hardik-patel.jpg"
+          alt="Hardik Patel"
+          width={52}
+          height={52}
+          loading="lazy"
+          style={{
+            width: 52,
+            height: 52,
+            borderRadius: "50%",
+            objectFit: "cover",
+            border: "2px solid var(--gold)",
+            flexShrink: 0,
+            boxShadow: "0 4px 12px rgba(0,0,0,0.18)",
+          }}
+        />
+      </footer>
     </div>
   );
 }
