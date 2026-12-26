@@ -12,7 +12,6 @@ import {
   Play,
   RotateCcw,
   RotateCw,
-  Sparkles,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { DHYANA_DATA } from "@/lib/data";
@@ -58,6 +57,7 @@ export function DhyanaView() {
 
   const [section, setSection] = useState<DhyanaSection>("hub");
   const [focusedStepId, setFocusedStepId] = useState<number>(1);
+  const [activeLahariId, setActiveLahariId] = useState<number>(1);
   const [prayerFilter, setPrayerFilter] = useState<PrayerFilter>("all");
   const [textMode, setTextMode] = useState<TextDisplayMode>("both");
 
@@ -102,9 +102,49 @@ export function DhyanaView() {
     }
   };
 
+  const categoryLabel = (cat?: string) => {
+    if (cat === "morning") return lang === "hi" ? "प्रातः प्रार्थना" : "Morning";
+    if (cat === "evening") return lang === "hi" ? "संध्या प्रार्थना" : "Evening";
+    return lang === "hi" ? "पावन स्तोत्र" : "Stotra";
+  };
+
   return (
-    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-      {/* Top Header */}
+    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      {/* Clean, Minimal Top Action Row (zero duplicate buttons) */}
+      {section !== "hub" ? (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+          }}
+        >
+          <button
+            type="button"
+            id="btn-dhyana-back-hub"
+            className="btn-secondary"
+            style={{ padding: "8px 14px", fontSize: "0.82rem" }}
+            onClick={() => openSection("hub")}
+          >
+            <ArrowLeft size={15} />
+            {lang === "hi" ? "सभी 4 ध्यान" : "All 4 Sections"}
+          </button>
+
+          <button
+            type="button"
+            id="btn-open-focus-mode"
+            className="btn-secondary"
+            style={{ padding: "8px 14px", fontSize: "0.82rem" }}
+            onClick={() => setFocusOpen(true)}
+          >
+            <Moon size={14} />
+            {lang === "hi" ? "एकाग्र मोड" : "Focus Mode"}
+          </button>
+        </div>
+      ) : null}
+
+      {/* Clean Section Title */}
       <div
         style={{
           display: "flex",
@@ -115,26 +155,15 @@ export function DhyanaView() {
         }}
       >
         <div>
-          {section !== "hub" ? (
-            <button
-              type="button"
-              id="btn-dhyana-back-hub"
-              className="btn-secondary"
-              style={{ padding: "7px 14px", fontSize: "0.8rem", marginBottom: 10 }}
-              onClick={() => openSection("hub")}
-            >
-              <ArrowLeft size={14} />
-              {lang === "hi" ? "सभी ध्यान बॉक्स" : "All 4 Dhyana Sections"}
-            </button>
-          ) : (
+          {section === "hub" && (
             <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
-              {lang === "hi" ? "आप यहाँ हैं · ध्यान व स्तोत्र" : "YOU ARE HERE · DHYANA & STOTRAS"}
+              {lang === "hi" ? "ध्यान व स्तोत्र" : "DHYANA & STOTRAS"}
             </div>
           )}
 
           <h1
             className="font-sacred"
-            style={{ fontSize: "2rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)" }}
+            style={{ fontSize: "1.88rem", fontWeight: 700, margin: "0 0 4px", color: "var(--ink)", lineHeight: 1.25 }}
           >
             {section === "hub"
               ? lang === "hi"
@@ -153,32 +182,47 @@ export function DhyanaView() {
                 ? "प्रार्थनाएँ और स्तोत्र"
                 : "Prayers & Stotras"
               : lang === "hi"
-              ? "पावन स्तोत्र ऑडियो लाइब्रेरी"
-              : "Sacred Stotra Audio Library"}
+              ? "स्तोत्र ऑडियो लाइब्रेरी"
+              : "Stotra Audio Library"}
           </h1>
-          <p style={{ fontSize: "0.88rem", color: "var(--mute)", margin: 0 }}>
+          <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
             {section === "hub"
               ? lang === "hi"
-                ? "नीचे दिए 4 ध्यान बॉक्स में से किसी को भी चुनें—एक टैप में शांत पाठ और असली ऑडियो खुल जाएगा।"
-                : "Choose any of the 4 sacred sections below to enter a calm, flowing experience."
+                ? "नीचे 4 सरल विभाग हैं—किसी एक पर टैप करके शांति से पढ़ें या सुनें।"
+                : "Choose any of the 4 calm sections below to read or listen."
+              : section === "keshadi"
+              ? lang === "hi"
+                ? "सिर से चरणों तक 7 शांत चरण—एक साथ पढ़ें और असली हिंदी ऑडियो सुनें।"
+                : "7 crown-to-feet meditation steps with original Hindi audio."
+              : section === "lahari"
+              ? lang === "hi"
+                ? "माँ ललिता से 24 आत्मीय संवाद—आराम से नीचे स्क्रॉल करके पढ़ें।"
+                : "24 intimate heart-to-heart dialogues—scroll and read peacefully."
+              : section === "prayers"
+              ? lang === "hi"
+                ? "अपनी पसंद से संस्कृत, सरल अर्थ या दोनों एक साथ पढ़ें।"
+                : "Read Sanskrit, clear meaning, or both together."
               : lang === "hi"
-              ? "बिना पेज पलटे शांत PDF की तरह आराम से पढ़ें और जहाँ असली ऑडियो उपलब्ध है वहाँ सुनें।"
-              : "Read continuously like a serene book, with genuine audio wherever available."}
+              ? "सभी 25 असली स्तोत्र ऑडियो—किसी भी पाठ पर टैप करके सुनें।"
+              : "All 25 original stotra audio tracks—tap any track to listen."}
           </p>
         </div>
 
-        <button
-          type="button"
-          id="btn-open-focus-mode"
-          className="btn-secondary"
-          onClick={() => setFocusOpen(true)}
-        >
-          <Moon size={15} />
-          Focus Mode
-        </button>
+        {section === "hub" && (
+          <button
+            type="button"
+            id="btn-open-focus-mode"
+            className="btn-secondary"
+            style={{ padding: "8px 14px", fontSize: "0.82rem" }}
+            onClick={() => setFocusOpen(true)}
+          >
+            <Moon size={14} />
+            {lang === "hi" ? "एकाग्र मोड" : "Focus Mode"}
+          </button>
+        )}
       </div>
 
-      {/* HUB VIEW: 4 CLEAR VISUAL DHYANA BOXES FIRST */}
+      {/* HUB VIEW: 4 CLEAR VISUAL DHYANA BOXES */}
       {section === "hub" && (
         <section
           aria-label="Choose Dhyana Section"
@@ -226,16 +270,16 @@ export function DhyanaView() {
                   fontWeight: 700,
                 }}
               >
-                🎧 असली हिंदी ऑडियो + पाठ
+                {lang === "hi" ? "🎧 हिंदी ऑडियो + पाठ" : "🎧 Hindi Audio + Guide"}
               </span>
             </div>
             <div style={{ padding: "0 20px 20px" }}>
-              <h2 className="font-sacred" style={{ fontSize: "1.3rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
                 1. {lang === "hi" ? keshadi.titleHi : keshadi.titleEn}
               </h2>
-              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
                 {lang === "hi"
-                  ? "सिर से चरणों तक 7 शांत चरण एक लगातार PDF प्रवाह में + आपका असली प्रातः ध्यान ऑडियो।"
+                  ? "सिर से चरणों तक 7 शांत चरण एक लगातार प्रवाह में + असली प्रातः ध्यान ऑडियो।"
                   : "All 7 crown-to-feet meditation steps in one continuous flow + original morning audio."}
               </p>
               <span className="btn-ghost" style={{ padding: 0, fontSize: "0.82rem" }}>
@@ -283,17 +327,17 @@ export function DhyanaView() {
                   fontWeight: 700,
                 }}
               >
-                📖 24 हृदय-संवाद (पढ़ने के लिए)
+                {lang === "hi" ? "📖 24 हृदय-संवाद" : "📖 24 Heart Dialogues"}
               </span>
             </div>
             <div style={{ padding: "0 20px 20px" }}>
-              <h2 className="font-sacred" style={{ fontSize: "1.3rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
                 2. {lang === "hi" ? lahari.titleHi : lahari.titleEn}
               </h2>
-              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: "0 0 12px", lineHeight: 1.55 }}>
                 {lang === "hi"
-                  ? "माँ ललिता से 24 आत्मीय हृदय-संवाद—एक साथ शांत डार्क मैन्युस्क्रिप्ट में पढ़ें।"
-                  : "All 24 intimate heart-to-heart dialogues in one serene dark sanctuary manuscript."}
+                  ? "माँ ललिता से 24 आत्मीय संवाद—एक साथ शांत पाठ में पढ़ें।"
+                  : "All 24 intimate heart-to-heart dialogues in one serene reading view."}
               </p>
               <span className="btn-ghost" style={{ padding: 0, fontSize: "0.82rem" }}>
                 {lang === "hi" ? "संवाद पढ़ें" : "Read 24 Dialogues"} <ArrowRight size={14} />
@@ -322,16 +366,16 @@ export function DhyanaView() {
                   <BookOpen size={18} />
                 </div>
                 <span className="label-pill-shloka" style={{ marginBottom: 0 }}>
-                  संस्कृत · अर्थ · दोनों
+                  {lang === "hi" ? "संस्कृत · अर्थ · दोनों" : "Sanskrit · Meaning"}
                 </span>
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.3rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
                 3. {lang === "hi" ? `प्रार्थनाएँ और स्तोत्र (${DHYANA_DATA.prayers.length})` : `Prayers & Stotras (${DHYANA_DATA.prayers.length})`}
               </h2>
-              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
                 {lang === "hi"
-                  ? "ललिता पञ्चरत्नम्, सौन्दर्यलहरी, चञ्चल मन, देव्यपराध क्षमापन — केवल संस्कृत, केवल अर्थ या दोनों एक साथ पढ़ें।"
-                  : "Lalita Pancharatnam, Soundarya Lahari, Forgiveness Prayer & more — view Sanskrit only, Meaning only, or both."}
+                  ? "ललिता पञ्चरत्नम्, सौन्दर्यलहरी, चञ्चल मन, क्षमा-प्रार्थना — सरल हिंदी अर्थ के साथ।"
+                  : "Lalita Pancharatnam, Soundarya Lahari, Forgiveness Prayer & more with clear meanings."}
               </p>
             </div>
             <span className="btn-ghost" style={{ padding: 0, fontSize: "0.82rem" }}>
@@ -360,13 +404,13 @@ export function DhyanaView() {
                   <Headphones size={18} />
                 </div>
                 <span className="label-pill-meaning" style={{ marginBottom: 0 }}>
-                  🎧 {totalAudioTracks} असली MP3s
+                  {lang === "hi" ? `🎧 ${totalAudioTracks} असली MP3s` : `🎧 ${totalAudioTracks} MP3 Tracks`}
                 </span>
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.3rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
                 4. {lang === "hi" ? `स्तोत्र ऑडियो लाइब्रेरी (${totalAudioTracks})` : `Stotra Audio Library (${totalAudioTracks})`}
               </h2>
-              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.85rem", color: "var(--mute)", margin: 0, lineHeight: 1.55 }}>
                 {lang === "hi"
                   ? "6 संस्कृत स्तोत्र पाठ, माँ ललिता स्तोत्र संग्रह (5), त्रिपुरसुन्दरी मानस पूजा (4) और शिवानन्दलहरी (10)।"
                   : "6 Sanskrit Stotras, Lalita Stotra Sangrah (5), Tripurasundari Manasa Puja (4) & Shivananda Lahari (10)."}
@@ -379,21 +423,23 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* VIEW 1: KESHADI-PADA — CONTINUOUS FLOWING PDF/AUDIBLE MANUSCRIPT */}
+      {/* VIEW 1: KESHADI-PADA — CONTINUOUS FLOWING MANUSCRIPT */}
       {section === "keshadi" && (
-        <section style={{ display: "flex", flexDirection: "column", gap: 18 }} aria-label="Keshadi-Pada Flowing Reader">
-          <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", border: "1px solid var(--hair-strong)", boxShadow: "var(--shadow-soft)" }}>
+        <section style={{ display: "flex", flexDirection: "column", gap: 16 }} aria-label="Keshadi-Pada Flowing Reader">
+          <div style={{ position: "relative", borderRadius: 22, overflow: "hidden", border: "1px solid var(--hair-strong)", boxShadow: "var(--shadow-soft)" }}>
             <img
               src={keshadi.image}
               alt="Minimalist brass oil lamp beside red hibiscus petals"
-              style={{ width: "100%", height: 170, objectFit: "cover", display: "block" }}
+              style={{ width: "100%", height: 155, objectFit: "cover", display: "block" }}
             />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(24,18,12,0.10) 0%, rgba(24,18,12,0.78) 100%)" }} />
-            <div style={{ position: "absolute", left: 22, right: 22, bottom: 16 }}>
-              <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "#F7D28B", letterSpacing: "0.08em", marginBottom: 4 }}>
-                CONTINUOUS FLOW · {keshadi.steps.length} SECTIONS · ORIGINAL HINDI AUDIO
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(24,18,12,0.10) 0%, rgba(24,18,12,0.80) 100%)" }} />
+            <div style={{ position: "absolute", left: 20, right: 20, bottom: 14 }}>
+              <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "#F7D28B", letterSpacing: "0.06em", marginBottom: 4 }}>
+                {lang === "hi"
+                  ? `${keshadi.steps.length} चरण · लगातार पाठ व असली हिंदी ऑडियो`
+                  : `${keshadi.steps.length} STEPS · CONTINUOUS FLOW & HINDI AUDIO`}
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.48rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.42rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
                 {lang === "hi" ? keshadi.titleHi : keshadi.titleEn}
               </h2>
             </div>
@@ -401,13 +447,13 @@ export function DhyanaView() {
 
           {/* Sticky Audible-Style Audio Bar + Tanpura 🪕 Volume */}
           <div className="sticky-dhyana-player">
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: isKeshadiActive || tanpuraOn ? 10 : 0 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: isKeshadiActive || tanpuraOn ? 10 : 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <button
                   type="button"
                   id="btn-play-keshadi"
                   className={isKeshadiPlaying ? "btn-pause-saffron" : "btn-primary"}
-                  style={{ padding: "9px 18px", fontSize: "0.84rem" }}
+                  style={{ padding: "9px 16px", fontSize: "0.84rem" }}
                   onClick={() => {
                     if (isKeshadiPlaying) togglePlayPause();
                     else playDhyanaAudio("keshadi");
@@ -416,12 +462,12 @@ export function DhyanaView() {
                   {isKeshadiPlaying ? <Pause size={15} /> : <Play size={14} fill="currentColor" />}
                   {isKeshadiPlaying ? (
                     <>
-                      Pause <EqWave />
+                      {lang === "hi" ? "रोकें" : "Pause"} <EqWave />
                     </>
                   ) : lang === "hi" ? (
-                    "प्रातः ध्यान सुनें (हिंदी ऑडियो)"
+                    "ध्यान सुनें"
                   ) : (
-                    "Listen Dhyana (Hindi Audio)"
+                    "Listen Dhyana"
                   )}
                 </button>
 
@@ -509,12 +555,14 @@ export function DhyanaView() {
           {/* Opening Heart Invocation */}
           <div className="shloka-panel">
             <div className="label-pill-shloka">{lang === "hi" ? "प्रारम्भिक हृदय-आह्वान" : "OPENING INVOCATION"}</div>
-            <p className="font-shloka-serif verse-ink" style={{ fontSize: "calc(1.16rem * var(--font-scale))", lineHeight: 2.0, margin: "0 0 10px" }}>
-              {keshadi.openingVerse.sanskrit}
+            <p className="font-shloka-serif verse-ink" style={{ fontSize: "calc(1.14rem * var(--font-scale))", lineHeight: 1.98, margin: "0 0 10px" }}>
+              {lang === "hi" ? keshadi.openingVerse.sanskrit : keshadi.openingVerse.meaningEn}
             </p>
-            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.86rem", color: "var(--mute)", margin: 0, lineHeight: 1.65 }}>
-              {lang === "hi" ? keshadi.openingVerse.meaningHi : keshadi.openingVerse.meaningEn}
-            </p>
+            {lang === "hi" && (
+              <p className="font-dev" style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0, lineHeight: 1.6 }}>
+                {keshadi.openingVerse.meaningHi}
+              </p>
+            )}
           </div>
 
           {/* All 7 Steps Flowing Continuously */}
@@ -567,11 +615,11 @@ export function DhyanaView() {
                     </button>
                   </div>
 
-                  <h3 className="font-sacred" style={{ fontSize: "1.28rem", fontWeight: 700, color: "var(--ink)", margin: "0 0 8px", lineHeight: 1.4 }}>
+                  <h3 className="font-sacred" style={{ fontSize: "1.24rem", fontWeight: 700, color: "var(--ink)", margin: "0 0 8px", lineHeight: 1.4 }}>
                     {lang === "hi" ? step.labelHi : step.labelEn}
                   </h3>
 
-                  <p className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`} style={{ fontSize: "calc(1.06rem * var(--font-scale))", lineHeight: 1.9, color: "var(--ink-2)", margin: 0 }}>
+                  <p className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`} style={{ fontSize: "calc(1.04rem * var(--font-scale))", lineHeight: 1.88, color: "var(--ink-2)", margin: 0 }}>
                     {lang === "hi" ? step.reflectionHi : step.reflectionEn}
                   </p>
                 </article>
@@ -581,11 +629,11 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* VIEW 2: SRI LALITANANDA LAHARI — ALL 24 DIALOGUES FLOWING (READING ONLY — NO FAKE AUDIO BUTTON) */}
+      {/* VIEW 2: SRI LALITANANDA LAHARI — ALL 24 DIALOGUES FLOWING (100% BILINGUAL & CLEAN) */}
       {section === "lahari" && (
         <section
           style={{
-            borderRadius: 26,
+            borderRadius: 24,
             overflow: "hidden",
             border: "1px solid var(--hair-strong)",
             background: "#161210",
@@ -595,95 +643,117 @@ export function DhyanaView() {
           aria-label="Sri Lalitananda Lahari Flowing Dialogues"
         >
           <div style={{ position: "relative" }}>
-            <img src={lahari.image} alt="Golden Sri Yantra glowing softly on obsidian stone" style={{ width: "100%", height: 170, objectFit: "cover", display: "block" }} />
+            <img src={lahari.image} alt="Golden Sri Yantra glowing softly on obsidian stone" style={{ width: "100%", height: 155, objectFit: "cover", display: "block" }} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(22,18,16,0.18), rgba(22,18,16,0.96))" }} />
-            <div style={{ position: "absolute", left: 22, right: 22, bottom: 16 }}>
-              <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "#DFBC4A", letterSpacing: "0.08em", marginBottom: 4 }}>
-                ALL {lahari.dialogues.length} HEART-TO-HEART DIALOGUES · READING SANCTUARY
+            <div style={{ position: "absolute", left: 20, right: 20, bottom: 14 }}>
+              <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "#DFBC4A", letterSpacing: "0.06em", marginBottom: 4 }}>
+                {lang === "hi"
+                  ? `सभी ${lahari.dialogues.length} हृदय-संवाद · शांत पाठ`
+                  : `ALL ${lahari.dialogues.length} HEART-TO-HEART DIALOGUES`}
               </div>
-              <h2 className="font-sacred" style={{ fontSize: "1.52rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
+              <h2 className="font-sacred" style={{ fontSize: "1.48rem", fontWeight: 700, margin: 0, color: "#FFFFFF" }}>
                 {lang === "hi" ? lahari.titleHi : lahari.titleEn}
               </h2>
             </div>
           </div>
 
-          <div style={{ padding: "18px 20px 26px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
+          <div style={{ padding: "16px 18px 24px" }}>
+            {/* Single Clean Control Row: Tanpura + Clear Dialogue Jump Label */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
+                flexWrap: "wrap",
+                marginBottom: 12,
+              }}
+            >
+              <span style={{ fontSize: "0.78rem", color: "#C8BEB3", fontWeight: 600 }}>
+                {lang === "hi" ? "सीधे संवाद पर जाएँ (1–24):" : "Jump to dialogue (1–24):"}
+              </span>
               <button
                 type="button"
                 className={`btn-secondary ${tanpuraOn ? "active-gold" : ""}`}
-                style={{ padding: "8px 14px", fontSize: "0.8rem", background: "rgba(255,255,255,0.08)", color: "#F5D77A", borderColor: "rgba(223,188,74,0.38)" }}
+                style={{
+                  padding: "6px 13px",
+                  fontSize: "0.78rem",
+                  background: tanpuraOn ? "rgba(223,188,74,0.20)" : "rgba(255,255,255,0.08)",
+                  color: "#F5D77A",
+                  borderColor: "rgba(223,188,74,0.42)",
+                }}
                 onClick={toggleTanpura}
               >
                 🪕 {lang === "hi" ? "तानपुरा" : "Tanpura"} {tanpuraOn ? "ON" : "OFF"}
               </button>
-              <button
-                type="button"
-                onClick={() => setFocusOpen(true)}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 7,
-                  background: "transparent",
-                  color: "#F2EAE1",
-                  border: "1px solid rgba(255,255,255,0.26)",
-                  borderRadius: 999,
-                  padding: "8px 16px",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                <Sparkles size={14} />
-                Open Focus Mode
-              </button>
             </div>
 
-            <div className="no-scrollbar" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 14, borderBottom: "1px solid rgba(255,255,255,0.12)", marginBottom: 18 }}>
-              {lahari.dialogues.map((d) => (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => scrollToElement(`lahari-dialogue-${d.id}`)}
-                  className="font-mono-label"
-                  style={{
-                    borderRadius: 999,
-                    border: "1px solid rgba(223,188,74,0.32)",
-                    background: "rgba(255,255,255,0.05)",
-                    color: "#F5D77A",
-                    fontSize: "0.72rem",
-                    padding: "5px 11px",
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                    fontWeight: 600,
-                  }}
-                >
-                  #{d.id}
-                </button>
-              ))}
+            {/* Clean Scrollable Number Strip */}
+            <div
+              className="no-scrollbar"
+              style={{
+                display: "flex",
+                gap: 6,
+                overflowX: "auto",
+                paddingBottom: 14,
+                borderBottom: "1px solid rgba(255,255,255,0.12)",
+                marginBottom: 18,
+              }}
+            >
+              {lahari.dialogues.map((d) => {
+                const isSelected = activeLahariId === d.id;
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveLahariId(d.id);
+                      scrollToElement(`lahari-dialogue-${d.id}`);
+                    }}
+                    className="font-mono-label"
+                    style={{
+                      borderRadius: 999,
+                      border: isSelected ? "1px solid #DFBC4A" : "1px solid rgba(223,188,74,0.28)",
+                      background: isSelected ? "#DFBC4A" : "rgba(255,255,255,0.06)",
+                      color: isSelected ? "#161210" : "#F5D77A",
+                      fontSize: "0.74rem",
+                      minWidth: 34,
+                      padding: "6px 10px",
+                      cursor: "pointer",
+                      whiteSpace: "nowrap",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {d.id}
+                  </button>
+                );
+              })}
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {lahari.dialogues.map((d) => (
                 <article
                   key={d.id}
                   id={`lahari-dialogue-${d.id}`}
+                  onClick={() => setActiveLahariId(d.id)}
                   style={{
                     padding: "16px 18px",
                     borderRadius: 16,
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.09)",
+                    background: activeLahariId === d.id ? "rgba(223,188,74,0.08)" : "rgba(255,255,255,0.04)",
+                    border: activeLahariId === d.id ? "1px solid rgba(223,188,74,0.34)" : "1px solid rgba(255,255,255,0.09)",
                     borderLeft: "3px solid #DFBC4A",
                     scrollMarginTop: 110,
                   }}
                 >
                   <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "#B8ADA1", marginBottom: 4 }}>
-                    DIALOGUE {d.id} OF {lahari.dialogues.length}
+                    {lang === "hi"
+                      ? `संवाद ${d.id} / ${lahari.dialogues.length}`
+                      : `DIALOGUE ${d.id} OF ${lahari.dialogues.length}`}
                   </div>
-                  <div style={{ fontSize: "0.94rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 8 }}>
+                  <div style={{ fontSize: "0.96rem", fontWeight: 700, color: "#DFBC4A", marginBottom: 8 }}>
                     {lang === "hi" ? d.titleHi : d.titleEn}
                   </div>
-                  <p className="font-sacred" style={{ fontSize: "1.12rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 500 }}>
+                  <p className="font-sacred" style={{ fontSize: "1.1rem", lineHeight: 1.88, color: "#F6EFE7", margin: 0, fontWeight: 500 }}>
                     “{lang === "hi" ? d.textHi : d.textEn}”
                   </p>
                 </article>
@@ -693,83 +763,107 @@ export function DhyanaView() {
         </section>
       )}
 
-      {/* VIEW 3: PRAYERS & STOTRAS — 3-WAY READING MODE (SANSKRIT ONLY | MEANING ONLY | BOTH) + REAL AUDIO ONLY */}
+      {/* VIEW 3: PRAYERS & STOTRAS — CLEAN UNIFIED CONTROLS + 100% BILINGUAL + NO ENGLISH LEAK IN HINDI */}
       {section === "prayers" && (
         <section style={{ display: "flex", flexDirection: "column", gap: 16 }} aria-label="Devotional Prayers and Stotras">
-          {/* 3-Way Reading Mode Selector */}
-          <div className="card-flat" style={{ padding: "12px 14px" }}>
-            <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700, marginBottom: 8 }}>
-              {lang === "hi" ? "पढ़ने का तरीका चुनें · DISPLAY MODE" : "CHOOSE READING MODE"}
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
+          {/* Single Clean Unified Control Panel */}
+          <div className="card-flat" style={{ padding: "14px 14px", display: "flex", flexDirection: "column", gap: 12 }}>
+            {/* Row 1: Category Filter (100% Bilingual) */}
+            <div className="no-scrollbar" style={{ display: "flex", gap: 6, overflowX: "auto" }}>
               {(
                 [
-                  { id: "sanskrit", labelHi: "केवल संस्कृत", labelEn: "Sanskrit Only" },
-                  { id: "meaning", labelHi: "केवल अर्थ", labelEn: "Meaning Only" },
-                  { id: "both", labelHi: "संस्कृत + अर्थ", labelEn: "Both Together" },
+                  { id: "all", hi: `सभी (${DHYANA_DATA.prayers.length})`, en: `All (${DHYANA_DATA.prayers.length})` },
+                  { id: "morning", hi: "प्रातः", en: "Morning" },
+                  { id: "evening", hi: "संध्या", en: "Evening" },
+                  { id: "stotra", hi: "स्तोत्र", en: "Stotras" },
                 ] as const
-              ).map((opt) => (
+              ).map((f) => (
                 <button
-                  key={opt.id}
+                  key={f.id}
                   type="button"
-                  id={`btn-prayer-display-${opt.id}`}
-                  className={textMode === opt.id ? "btn-primary" : "btn-secondary"}
-                  style={{ padding: "8px 8px", fontSize: "0.78rem", borderRadius: 12 }}
-                  onClick={() => setTextMode(opt.id)}
+                  className={`chip ${prayerFilter === f.id ? "active" : ""}`}
+                  style={{ fontSize: "0.8rem", padding: "6px 13px" }}
+                  onClick={() => setPrayerFilter(f.id)}
                 >
-                  {lang === "hi" ? opt.labelHi : opt.labelEn}
+                  {lang === "hi" ? f.hi : f.en}
                 </button>
               ))}
             </div>
-          </div>
 
-          {/* Category Filter Chips */}
-          <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
-            {(
-              [
-                { id: "all", label: `All (${DHYANA_DATA.prayers.length})` },
-                { id: "morning", label: "Morning" },
-                { id: "evening", label: "Evening" },
-                { id: "stotra", label: "Stotras" },
-              ] as const
-            ).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className={`chip ${prayerFilter === f.id ? "active" : ""}`}
-                onClick={() => setPrayerFilter(f.id)}
+            {/* Row 2: Clean Segmented Pill for Sanskrit / Meaning / Both */}
+            <div>
+              <div style={{ fontSize: "0.72rem", color: "var(--mute)", fontWeight: 700, marginBottom: 6 }}>
+                {lang === "hi" ? "संस्कृत श्लोक कैसे पढ़ें:" : "How to read Sanskrit stotras:"}
+              </div>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gap: 4,
+                  padding: 4,
+                  borderRadius: 14,
+                  background: "var(--surface-soft)",
+                  border: "1px solid var(--hair)",
+                }}
               >
-                {f.label}
-              </button>
-            ))}
+                {(
+                  [
+                    { id: "sanskrit", labelHi: "केवल संस्कृत", labelEn: "Sanskrit" },
+                    { id: "meaning", labelHi: "केवल अर्थ", labelEn: "Meaning" },
+                    { id: "both", labelHi: "दोनों साथ", labelEn: "Both" },
+                  ] as const
+                ).map((opt) => {
+                  const active = textMode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      id={`btn-prayer-display-${opt.id}`}
+                      onClick={() => setTextMode(opt.id)}
+                      style={{
+                        border: "none",
+                        borderRadius: 10,
+                        padding: "9px 6px",
+                        fontSize: "0.8rem",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        background: active ? "var(--crimson)" : "transparent",
+                        color: active ? "#FFFFFF" : "var(--ink-2)",
+                        boxShadow: active ? "0 4px 12px rgba(155, 27, 48, 0.22)" : "none",
+                        transition: "background 0.16s ease, color 0.16s ease",
+                      }}
+                    >
+                      {lang === "hi" ? opt.labelHi : opt.labelEn}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
+          {/* Prayer Cards */}
           {visiblePrayers.map((p) => {
             const hasRealAudio = Boolean(p.audioHi && p.audioHi.trim());
+            const isSanskritPrayer = Boolean(p.iast && p.iast.trim());
             const pActive = currentTrack?.id === `prayer-${p.id}-${lang}` && isPlaying;
-            const showSanskrit = textMode === "sanskrit" || textMode === "both";
-            const showMeaning = textMode === "meaning" || textMode === "both";
+            const showSanskrit = isSanskritPrayer && (textMode === "sanskrit" || textMode === "both");
+            const showMeaning = !isSanskritPrayer || textMode === "meaning" || textMode === "both";
+
             return (
               <div key={p.id} className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-                      {p.category && (
-                        <span className="font-mono-label" style={{ fontSize: "0.66rem", color: "var(--gold)", textTransform: "uppercase", fontWeight: 700 }}>
-                          {p.category}
-                        </span>
-                      )}
-                      {hasRealAudio ? (
-                        <span className="font-mono-label" style={{ fontSize: "0.62rem", padding: "2px 7px", borderRadius: 999, background: "var(--crimson-soft)", color: "var(--crimson-deep)", fontWeight: 700 }}>
-                          🎧 संस्कृत ऑडियो उपलब्ध
-                        </span>
-                      ) : (
-                        <span className="font-mono-label" style={{ fontSize: "0.62rem", padding: "2px 7px", borderRadius: 999, background: "var(--surface-soft)", color: "var(--mute)", fontWeight: 600 }}>
-                          📖 पाठ केवल
+                  <div style={{ flex: 1, minWidth: 200 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5, flexWrap: "wrap" }}>
+                      <span className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700 }}>
+                        {categoryLabel(p.category)}
+                      </span>
+                      {hasRealAudio && (
+                        <span className="font-mono-label" style={{ fontSize: "0.64rem", padding: "2px 8px", borderRadius: 999, background: "var(--crimson-soft)", color: "var(--crimson-deep)", fontWeight: 700 }}>
+                          {lang === "hi" ? "🎧 ऑडियो उपलब्ध" : "🎧 Audio"}
                         </span>
                       )}
                     </div>
-                    <h3 className="font-sacred" style={{ fontSize: "1.26rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+                    <h3 className="font-sacred" style={{ fontSize: "1.24rem", fontWeight: 700, margin: 0, color: "var(--ink)", lineHeight: 1.35 }}>
                       {lang === "hi" ? p.titleHi : p.titleEn}
                     </h3>
                   </div>
@@ -779,7 +873,7 @@ export function DhyanaView() {
                     <button
                       type="button"
                       className={pActive ? "btn-pause-saffron" : "btn-primary"}
-                      style={{ padding: "8px 14px", fontSize: "0.78rem" }}
+                      style={{ padding: "8px 14px", fontSize: "0.8rem" }}
                       onClick={() => {
                         if (pActive) togglePlayPause();
                         else playDhyanaAudio(p.id);
@@ -787,11 +881,12 @@ export function DhyanaView() {
                       aria-label={pActive ? `Pause ${p.titleEn}` : `Listen ${p.titleEn}`}
                     >
                       {pActive ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
-                      {pActive ? "Pause" : lang === "hi" ? "संस्कृत सुनें" : "Listen Sanskrit"}
+                      {pActive ? (lang === "hi" ? "रोकें" : "Pause") : lang === "hi" ? "सुनें" : "Listen"}
                     </button>
                   )}
                 </div>
 
+                {/* Sanskrit Verses (only for Sanskrit stotras) */}
                 {showSanskrit && (
                   <div style={{ marginBottom: showMeaning ? 14 : 0 }}>
                     <p
@@ -814,13 +909,25 @@ export function DhyanaView() {
                   </div>
                 )}
 
+                {/* Meaning / Heart Prayer Text — Strictly Hindi in हिं mode, Strictly English in EN mode */}
                 {showMeaning && (
-                  <div className="meaning-panel" style={{ padding: "14px 16px", marginBottom: 0 }}>
-                    <div className="label-pill-meaning" style={{ marginBottom: 6 }}>
-                      {lang === "hi" ? "हिंदी अर्थ / भावार्थ" : "ENGLISH MEANING"}
-                    </div>
-                    <p className={lang === "hi" ? "font-dev" : ""} style={{ whiteSpace: "pre-line", fontSize: "0.95rem", lineHeight: 1.8, color: "var(--ink-2)", margin: 0 }}>
-                      {lang === "hi" ? p.hindiMeaning || p.english : p.english}
+                  <div className={isSanskritPrayer ? "meaning-panel" : ""} style={isSanskritPrayer ? { padding: "14px 16px", marginBottom: 0 } : undefined}>
+                    {isSanskritPrayer && (
+                      <div className="label-pill-meaning" style={{ marginBottom: 6 }}>
+                        {lang === "hi" ? "सरल हिंदी अर्थ" : "ENGLISH MEANING"}
+                      </div>
+                    )}
+                    <p
+                      className={lang === "hi" ? "font-dev" : ""}
+                      style={{
+                        whiteSpace: "pre-line",
+                        fontSize: isSanskritPrayer ? "0.95rem" : "calc(1.06rem * var(--font-scale))",
+                        lineHeight: 1.85,
+                        color: isSanskritPrayer ? "var(--ink-2)" : "var(--ink)",
+                        margin: 0,
+                      }}
+                    >
+                      {lang === "hi" ? p.hindiMeaning || p.sanskrit : p.english}
                     </p>
                   </div>
                 )}
@@ -841,11 +948,17 @@ export function DhyanaView() {
                 </div>
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 3 }}>
-                    <h2 className="font-sacred" style={{ fontSize: "1.24rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
+                    <h2 className="font-sacred" style={{ fontSize: "1.22rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}>
                       {lang === "hi" ? col.titleHi : col.titleEn}
                     </h2>
                     <span className="font-mono-label" style={{ fontSize: "0.64rem", padding: "2px 8px", borderRadius: 999, background: "var(--gold-soft)", color: "var(--gold)", fontWeight: 700 }}>
-                      {col.id === "sanskrit-stotras" ? "संस्कृत ऑडियो" : "हिंदी अर्थ ऑडियो"}
+                      {col.id === "sanskrit-stotras"
+                        ? lang === "hi"
+                          ? "संस्कृत ऑडियो"
+                          : "Sanskrit Audio"
+                        : lang === "hi"
+                        ? "हिंदी अर्थ ऑडियो"
+                        : "Hindi Audio"}
                     </span>
                   </div>
                   <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.84rem", color: "var(--mute)", margin: 0 }}>
@@ -886,7 +999,13 @@ export function DhyanaView() {
                           {lang === "hi" ? tr.titleHi : tr.titleEn}
                         </div>
                         <div className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--mute)" }}>
-                          {col.id === "sanskrit-stotras" ? "Sanskrit Recitation · R2 Audio" : "Hindi Explanation · R2 Audio"}
+                          {col.id === "sanskrit-stotras"
+                            ? lang === "hi"
+                              ? "संस्कृत पाठ"
+                              : "Sanskrit Recitation"
+                            : lang === "hi"
+                            ? "हिंदी भावार्थ"
+                            : "Hindi Explanation"}
                         </div>
                       </div>
                       <span className={`icon-btn ${isRowPlaying ? "is-playing-saffron" : ""}`} style={{ width: 34, height: 34, flexShrink: 0 }}>
