@@ -362,15 +362,16 @@ export function NameDetailSheet() {
                 }}
               >
                 <img
-                  src="/images/hero-sanctuary.jpg"
-                  alt=""
+                  src="/images/maa-lalita-darshan.jpg"
+                  alt="Maa Lalita Tripurasundari"
                   style={{
                     position: "absolute",
                     inset: 0,
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    opacity: 0.44,
+                    objectPosition: "center 22%",
+                    opacity: 0.42,
                   }}
                 />
                 <div className="audible-cover-scrim" />

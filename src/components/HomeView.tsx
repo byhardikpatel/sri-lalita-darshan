@@ -54,78 +54,88 @@ export function HomeView() {
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-      {/* Spacious Sanctuary Hero */}
+      {/* Spacious Sanctuary Hero with Traditional Maa Lalita Darshan Painting */}
       <section className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
         <img
           src="/images/hero-sanctuary.jpg"
-          alt="Crimson lotus flower beside a brushed gold Sri Yantra medallion on cream travertine stone"
+          alt=""
+          aria-hidden="true"
         />
         <div className="hero-scrim" />
         <div className="hero-body">
-          <div
-            className="font-mono-label"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: "0.7rem",
-              letterSpacing: "0.08em",
-              color: "var(--crimson-deep)",
-              background: "var(--crimson-soft)",
-              padding: "4px 11px",
-              borderRadius: 999,
-              fontWeight: 700,
-              marginBottom: 12,
-            }}
-          >
-            {lang === "hi"
-              ? "श्रीविद्या साधना · 100% निःशुल्क व विज्ञापन-मुक्त"
-              : "SRI VIDYA SANCTUARY · 100% FREE & AD-FREE"}
+          <div className="hero-copy">
+            <div
+              className="font-mono-label"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: "0.7rem",
+                letterSpacing: "0.08em",
+                color: "var(--crimson-deep)",
+                background: "var(--crimson-soft)",
+                padding: "4px 11px",
+                borderRadius: 999,
+                fontWeight: 700,
+                marginBottom: 12,
+              }}
+            >
+              {lang === "hi"
+                ? "श्रीललिता महात्रिपुरसुन्दरी · 100% निःशुल्क"
+                : "SRI LALITA MAHATRIPURASUNDARI · 100% FREE"}
+            </div>
+            <h1
+              className="font-sacred"
+              style={{
+                fontSize: "clamp(1.85rem, 4.8vw, 2.55rem)",
+                fontWeight: 700,
+                lineHeight: 1.24,
+                margin: "0 0 10px",
+                color: "var(--ink)",
+              }}
+            >
+              {lang === "hi" ? "ॐ श्रीमात्रे नमः" : "Quiet Grace, One Name at a Time"}
+            </h1>
+            <p
+              className={lang === "hi" ? "font-dev" : ""}
+              style={{
+                fontSize: "0.94rem",
+                lineHeight: 1.66,
+                color: "var(--ink-2)",
+                margin: "0 0 20px",
+              }}
+            >
+              {lang === "hi"
+                ? "माँ ललिता सहस्रनाम के सभी 1,000 पावन नाम, सरल हिंदी अर्थ, असली ऑडियो-वीडियो, केशादि-पाद ध्यान और 24 लहरी संवाद—एक शांत स्थान पर।"
+                : "All 1,000 verified names of Sri Lalita Sahasranama with clear meanings, original audio & Dhyana videos, Keshadi-Pada Dhyana, and 24 Lahari dialogues."}
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <button
+                type="button"
+                id="btn-hero-continue"
+                className="btn-primary"
+                onClick={() => openNameDetail(lastRead.id)}
+              >
+                <Play size={15} fill="currentColor" />
+                {lang === "hi" ? `नाम #${lastRead.id} से शुरू करें` : `Continue Listening (#${lastRead.id})`}
+              </button>
+              <button
+                type="button"
+                id="btn-hero-dhyana"
+                className="btn-secondary"
+                onClick={() => setActiveTab("dhyana")}
+              >
+                <Sparkles size={15} color="var(--gold)" />
+                {lang === "hi" ? "ध्यान व स्तोत्र" : "Open Dhyana"}
+              </button>
+            </div>
           </div>
-          <h1
-            className="font-sacred"
-            style={{
-              fontSize: "clamp(1.85rem, 4.8vw, 2.55rem)",
-              fontWeight: 700,
-              lineHeight: 1.24,
-              margin: "0 0 10px",
-              color: "var(--ink)",
-            }}
-          >
-            {lang === "hi" ? "ॐ श्रीमात्रे नमः" : "Quiet Grace, One Name at a Time"}
-          </h1>
-          <p
-            className={lang === "hi" ? "font-dev" : ""}
-            style={{
-              fontSize: "0.94rem",
-              lineHeight: 1.66,
-              color: "var(--ink-2)",
-              margin: "0 0 20px",
-            }}
-          >
-            {lang === "hi"
-              ? "माँ ललिता सहस्रनाम के सभी 1,000 पावन नाम, सरल हिंदी अर्थ, असली ऑडियो-वीडियो, केशादि-पाद ध्यान और 24 लहरी संवाद—एक शांत स्थान पर।"
-              : "All 1,000 verified names of Sri Lalita Sahasranama with clear meanings, original audio & Dhyana videos, Keshadi-Pada Dhyana, and 24 Lahari dialogues."}
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <button
-              type="button"
-              id="btn-hero-continue"
-              className="btn-primary"
-              onClick={() => openNameDetail(lastRead.id)}
-            >
-              <Play size={15} fill="currentColor" />
-              {lang === "hi" ? `नाम #${lastRead.id} से शुरू करें` : `Continue Listening (#${lastRead.id})`}
-            </button>
-            <button
-              type="button"
-              id="btn-hero-dhyana"
-              className="btn-secondary"
-              onClick={() => setActiveTab("dhyana")}
-            >
-              <Sparkles size={15} color="var(--gold)" />
-              {lang === "hi" ? "ध्यान व स्तोत्र" : "Open Dhyana"}
-            </button>
+
+          <div className="hero-darshan-frame">
+            <img
+              src="/images/maa-lalita-darshan.jpg"
+              alt={lang === "hi" ? "श्रीललिता महात्रिपुरसुन्दरी पारम्परिक दर्शन चित्र" : "Traditional painting of Maa Lalita Tripurasundari seated on throne with Sri Chakra"}
+            />
           </div>
         </div>
       </section>
