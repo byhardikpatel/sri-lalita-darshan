@@ -28,6 +28,7 @@ import {
   resolveVideoUrl,
 } from "@/lib/audio";
 import type { SleepTimerOption } from "@/lib/types";
+import { DownloadButton } from "./DownloadButton";
 
 const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
 const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
@@ -98,7 +99,7 @@ export function NameDetailSheet() {
   const [centuryIdx, setCenturyIdx] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chaptersScrollRef = useRef<HTMLDivElement | null>(null);
-  const activeChapterRef = useRef<HTMLButtonElement | null>(null);
+  const activeChapterRef = useRef<HTMLDivElement | null>(null);
   const prevTabRef = useRef<"player" | "chapters">("player");
 
   // Honor requested mediaMode (audio vs video) when opening a name, falling back safely to audio if no video exists
@@ -458,6 +459,28 @@ export function NameDetailSheet() {
                   <Video size={16} />
                   Watch Video
                 </button>
+              )}
+
+              {realAudioAvailable && (
+                <DownloadButton
+                  id="btn-detail-download-audio"
+                  url={item.audio.hi}
+                  filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}.mp3`}
+                  label="Download Audio"
+                  ariaLabel={`Download Audio for Name ${item.id}`}
+                  variant="pill"
+                />
+              )}
+
+              {videoAvailable && videoSrc && (
+                <DownloadButton
+                  id="btn-detail-download-video"
+                  url={videoSrc}
+                  filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}_Video.mp4`}
+                  label="Download Video"
+                  ariaLabel={`Download Video for Name ${item.id}`}
+                  variant="pill"
+                />
               )}
             </div>
 
@@ -921,16 +944,24 @@ export function NameDetailSheet() {
                 const hasVid = isVideoAvailableForName(n);
                 const hasAud = isCdnConfigured() || hasBundledAudioHi(n.id);
                 return (
-                  <button
+                  <div
                     key={n.id}
                     ref={isSelected ? activeChapterRef : undefined}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     id={`chapter-row-${n.id}`}
                     className={`editorial-row ${isSelected ? "is-active" : ""}`}
                     style={{ alignItems: "center", padding: "14px 12px" }}
                     onClick={() => {
                       videoRef.current?.pause();
                       openNameDetail(n.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        videoRef.current?.pause();
+                        openNameDetail(n.id);
+                      }
                     }}
                   >
                     <div
@@ -953,23 +984,33 @@ export function NameDetailSheet() {
                         {hasVid ? " · Video" : hasAud ? " · Audio" : ""}
                       </div>
                     </div>
-                    <span
-                      className={`icon-btn ${isPlayingRow ? "is-playing-saffron" : ""}`}
-                      style={{ width: 34, height: 34, flexShrink: 0 }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        videoRef.current?.pause();
-                        openNameDetail(n.id);
-                        if (isPlayingRow) {
-                          togglePlayPause();
-                        } else {
-                          playNameMeaning(n.id);
-                        }
-                      }}
-                    >
-                      {isPlayingRow ? <Pause size={14} /> : <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />}
-                    </span>
-                  </button>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                      {hasAud && (
+                        <DownloadButton
+                          url={n.audio.hi}
+                          filename={`Sri_Lalita_Name_${String(n.id).padStart(4, "0")}.mp3`}
+                          ariaLabel={`Download MP3 for Name ${n.id}`}
+                          variant="icon"
+                        />
+                      )}
+                      <span
+                        className={`icon-btn ${isPlayingRow ? "is-playing-saffron" : ""}`}
+                        style={{ width: 34, height: 34, flexShrink: 0 }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          videoRef.current?.pause();
+                          openNameDetail(n.id);
+                          if (isPlayingRow) {
+                            togglePlayPause();
+                          } else {
+                            playNameMeaning(n.id);
+                          }
+                        }}
+                      >
+                        {isPlayingRow ? <Pause size={14} /> : <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />}
+                      </span>
+                    </div>
+                  </div>
                 );
               })}
             </div>

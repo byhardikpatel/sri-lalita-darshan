@@ -16,6 +16,7 @@ import {
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { DHYANA_DATA } from "@/lib/data";
 import { formatSeconds } from "@/lib/audio";
+import { DownloadButton } from "./DownloadButton";
 
 type DhyanaSection = "hub" | "keshadi" | "lahari" | "prayers" | "audio";
 type PrayerFilter = "all" | "morning" | "evening" | "stotra";
@@ -486,6 +487,25 @@ export function DhyanaView() {
                   )}
                 </button>
 
+                <DownloadButton
+                  id="btn-download-keshadi-audio"
+                  url={keshadi.audioHi}
+                  filename="Keshadi_Pada_Dhyana.mp3"
+                  ariaLabel="Download Keshadi-Pada Dhyana Audio"
+                  variant="icon"
+                />
+
+                {keshadi.pdfUrl && (
+                  <DownloadButton
+                    id="btn-download-keshadi-pdf"
+                    url={keshadi.pdfUrl}
+                    filename="Sri_Lalita_Keshadi_Pada_Dhyana_Final_Print_Ready.pdf"
+                    label="Download PDF"
+                    ariaLabel="Download Keshadi-Pada Dhyana Printable PDF"
+                    variant="pill"
+                  />
+                )}
+
                 {isKeshadiActive && (
                   <>
                     <button type="button" className="icon-btn" style={{ width: 34, height: 34 }} onClick={() => skipBy(-10)} aria-label="Rewind 10s">
@@ -568,6 +588,47 @@ export function DhyanaView() {
             )}
           </div>
 
+          {/* Honest Authorship & Source Note Card (Matching Sri Lalitananda Lahari) */}
+          <div
+            style={{
+              padding: "13px 15px",
+              borderRadius: 16,
+              background: "var(--gold-soft)",
+              border: "1px solid rgba(223,188,74,0.45)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 14,
+            }}
+          >
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
+                {lang === "hi" ? "भाव-निवेदन एवं स्रोत" : "NOTE ON AUTHORSHIP & SOURCES"}
+              </div>
+              <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.66, color: "var(--ink-2)", margin: 0 }}>
+                {lang === "hi"
+                  ? "यह केशादि-पाद ध्यान किसी एक ग्रंथ या पुस्तक की शाब्दिक प्रति नहीं है—मैंने इसे सुबह के शांत ध्यान के लिए सरल, आत्मीय हिंदी में स्वयं संकलित किया है। इसका एक-एक भाव पूर्णतः श्री ललिता सहस्रनाम के 1,000 पावन नामों, आचार्य भास्करराय के ‘सौभाग्य भास्कर’ भाष्य और सौन्दर्य लहरी पर आधारित है।"
+                  : "This Keshadi-Pada Dhyana is not a literal text from any single book—I compiled it myself in simple, heartfelt everyday Hindi for quiet morning contemplation. Every detail is faithfully grounded in the 1,000 sacred names of Sri Lalita Sahasranama, Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’ commentary, and Saundarya Lahari."}{" "}
+                <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
+              </p>
+            </div>
+            <img
+              src="/images/hardik-patel.jpg"
+              alt="Hardik Patel"
+              width={46}
+              height={46}
+              loading="lazy"
+              style={{
+                width: 46,
+                height: 46,
+                borderRadius: "50%",
+                objectFit: "cover",
+                border: "1.5px solid #DFBC4A",
+                flexShrink: 0,
+              }}
+            />
+          </div>
+
           {/* Opening Heart Invocation */}
           <div className="shloka-panel">
             <div className="label-pill-shloka">{lang === "hi" ? "प्रारम्भिक हृदय-आह्वान" : "OPENING INVOCATION"}</div>
@@ -635,7 +696,7 @@ export function DhyanaView() {
                     {lang === "hi" ? step.labelHi : step.labelEn}
                   </h3>
 
-                  <p className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`} style={{ fontSize: "calc(1.04rem * var(--font-scale))", lineHeight: 1.88, color: "var(--ink-2)", margin: 0 }}>
+                  <p className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`} style={{ whiteSpace: "pre-line", fontSize: "calc(1.04rem * var(--font-scale))", lineHeight: 1.88, color: "var(--ink-2)", margin: 0 }}>
                     {lang === "hi" ? step.reflectionHi : step.reflectionEn}
                   </p>
                 </article>
@@ -697,6 +758,29 @@ export function DhyanaView() {
                       "Play Full Audio (24)"
                     )}
                   </button>
+
+                  {lahari.audioHi && (
+                    <DownloadButton
+                      id="btn-download-lahari-audio"
+                      url={lahari.audioHi}
+                      filename="Sri_Lalitananda_Lahari.mp3"
+                      ariaLabel="Download Sri Lalitananda Lahari Audio"
+                      variant="icon"
+                      tone="dark"
+                    />
+                  )}
+
+                  {lahari.pdfUrl && (
+                    <DownloadButton
+                      id="btn-download-lahari-pdf"
+                      url={lahari.pdfUrl}
+                      filename="Sri_Lalitananda_Lahari_Print_Ready.pdf"
+                      label="Download PDF"
+                      ariaLabel="Download Sri Lalitananda Lahari Printable PDF"
+                      variant="pill"
+                      tone="dark"
+                    />
+                  )}
 
                   {isLahariActive && (
                     <>
@@ -1008,21 +1092,29 @@ export function DhyanaView() {
                     </h3>
                   </div>
 
-                  {/* ONLY show Play button when a genuine uploaded R2 MP3 exists */}
+                  {/* ONLY show Play + Download buttons when a genuine uploaded R2 MP3 exists */}
                   {hasRealAudio && (
-                    <button
-                      type="button"
-                      className={pActive ? "btn-pause-saffron" : "btn-primary"}
-                      style={{ padding: "8px 14px", fontSize: "0.8rem" }}
-                      onClick={() => {
-                        if (pActive) togglePlayPause();
-                        else playDhyanaAudio(p.id);
-                      }}
-                      aria-label={pActive ? `Pause ${p.titleEn}` : `Listen ${p.titleEn}`}
-                    >
-                      {pActive ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
-                      {pActive ? "Pause" : "Play"}
-                    </button>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                      <DownloadButton
+                        url={p.audioHi}
+                        filename={`${p.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`}
+                        ariaLabel={`Download ${p.titleEn} audio`}
+                        variant="icon"
+                      />
+                      <button
+                        type="button"
+                        className={pActive ? "btn-pause-saffron" : "btn-primary"}
+                        style={{ padding: "8px 14px", fontSize: "0.8rem" }}
+                        onClick={() => {
+                          if (pActive) togglePlayPause();
+                          else playDhyanaAudio(p.id);
+                        }}
+                        aria-label={pActive ? `Pause ${p.titleEn}` : `Listen ${p.titleEn}`}
+                      >
+                        {pActive ? <Pause size={14} /> : <Play size={13} fill="currentColor" />}
+                        {pActive ? "Pause" : "Play"}
+                      </button>
+                    </div>
                   )}
                 </div>
 
@@ -1112,9 +1204,10 @@ export function DhyanaView() {
                   const isThis = currentTrack?.id === tr.id;
                   const isRowPlaying = isThis && isPlaying;
                   return (
-                    <button
+                    <div
                       key={tr.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       className={`editorial-row ${isThis ? "is-active" : ""}`}
                       style={{ alignItems: "center", padding: "12px 10px" }}
                       onClick={() => {
@@ -1128,6 +1221,20 @@ export function DhyanaView() {
                             subtitle: lang === "hi" ? col.titleHi : col.titleEn,
                             src: tr.src,
                           });
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          if (isRowPlaying) togglePlayPause();
+                          else
+                            playCustomTrack({
+                              id: tr.id,
+                              kind: "prayer",
+                              title: lang === "hi" ? tr.titleHi : tr.titleEn,
+                              subtitle: lang === "hi" ? col.titleHi : col.titleEn,
+                              src: tr.src,
+                            });
                         }
                       }}
                     >
@@ -1148,10 +1255,18 @@ export function DhyanaView() {
                             : "Hindi Explanation"}
                         </div>
                       </div>
-                      <span className={`icon-btn ${isRowPlaying ? "is-playing-saffron" : ""}`} style={{ width: 34, height: 34, flexShrink: 0 }}>
-                        {isRowPlaying ? <Pause size={14} /> : <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />}
-                      </span>
-                    </button>
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                        <DownloadButton
+                          url={tr.src}
+                          filename={`${tr.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`}
+                          ariaLabel={`Download ${tr.titleEn}`}
+                          variant="icon"
+                        />
+                        <span className={`icon-btn ${isRowPlaying ? "is-playing-saffron" : ""}`} style={{ width: 34, height: 34, flexShrink: 0 }}>
+                          {isRowPlaying ? <Pause size={14} /> : <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />}
+                        </span>
+                      </div>
+                    </div>
                   );
                 })}
               </div>

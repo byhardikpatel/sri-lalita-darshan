@@ -90,6 +90,7 @@ export interface DhyanaData {
     image: string;
     audioHi: string;
     audioEn: string;
+    pdfUrl?: string;
     openingVerse: {
       sanskrit: string;
       iast: string;
@@ -107,6 +108,7 @@ export interface DhyanaData {
     image: string;
     audioHi: string;
     audioEn: string;
+    pdfUrl?: string;
     dialogues: LahariDialogue[];
   };
   prayers: PrayerItem[];

@@ -20,6 +20,7 @@ import { useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
 import { NAMES_DATA, getNameById } from "@/lib/data";
 import type { SleepTimerOption } from "@/lib/types";
+import { DownloadButton } from "./DownloadButton";
 
 const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
 const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
@@ -491,6 +492,21 @@ export function FocusPlayerSheet() {
               >
                 <SkipForward size={22} />
               </button>
+
+              {currentTrack.src && (
+                <DownloadButton
+                  id="btn-focus-download"
+                  url={currentTrack.src}
+                  filename={
+                    currentTrack.nameId
+                      ? `Sri_Lalita_Name_${String(currentTrack.nameId).padStart(4, "0")}.mp3`
+                      : `${currentTrack.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`
+                  }
+                  ariaLabel={`Download ${currentTrack.title}`}
+                  variant="icon"
+                  tone="dark"
+                />
+              )}
             </div>
 
             {/* Speed & Sleep Timer pills */}

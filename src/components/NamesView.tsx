@@ -17,6 +17,7 @@ import {
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { NAMES_DATA, NAMES_META, SHLOKAS_DATA, getNameById, searchNames } from "@/lib/data";
 import { hasBundledAudioHi, isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
+import { DownloadButton } from "./DownloadButton";
 
 type ViewMode = "name" | "shloka";
 type ExperienceMode = "text" | "audio" | "video";
@@ -465,34 +466,44 @@ export function NamesView() {
 
                     {expMode !== "text" && (
                       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
-                        {expMode === "video" && hasVid ? (
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            style={{ width: 38, height: 38, borderColor: "var(--gold)", color: "var(--gold)" }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              openNameDetail(n.id, "video");
-                            }}
-                            aria-label={`Watch & listen to video for name ${n.id}`}
-                          >
-                            <Video size={16} />
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            className={`icon-btn ${rowPlaying ? "is-playing-saffron" : ""}`}
-                            style={{ width: 38, height: 38 }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (rowPlaying) togglePlayPause();
-                              else playNameMeaning(n.id);
-                            }}
-                            aria-label={rowPlaying ? `Pause audio for name ${n.id}` : `Play audio for name ${n.id}`}
-                          >
-                            {rowPlaying ? <Pause size={16} /> : <Play size={15} fill="currentColor" style={{ marginLeft: 1 }} />}
-                          </button>
-                        )}
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                          {hasAud && (
+                            <DownloadButton
+                              url={n.audio.hi}
+                              filename={`Sri_Lalita_Name_${String(n.id).padStart(4, "0")}.mp3`}
+                              ariaLabel={`Download MP3 for Name ${n.id}`}
+                              variant="icon"
+                            />
+                          )}
+                          {expMode === "video" && hasVid ? (
+                            <button
+                              type="button"
+                              className="icon-btn"
+                              style={{ width: 38, height: 38, borderColor: "var(--gold)", color: "var(--gold)" }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openNameDetail(n.id, "video");
+                              }}
+                              aria-label={`Watch & listen to video for name ${n.id}`}
+                            >
+                              <Video size={16} />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className={`icon-btn ${rowPlaying ? "is-playing-saffron" : ""}`}
+                              style={{ width: 38, height: 38 }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (rowPlaying) togglePlayPause();
+                                else playNameMeaning(n.id);
+                              }}
+                              aria-label={rowPlaying ? `Pause audio for name ${n.id}` : `Play audio for name ${n.id}`}
+                            >
+                              {rowPlaying ? <Pause size={16} /> : <Play size={15} fill="currentColor" style={{ marginLeft: 1 }} />}
+                            </button>
+                          )}
+                        </div>
                         <button
                           type="button"
                           className="icon-btn"
