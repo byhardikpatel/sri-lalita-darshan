@@ -137,8 +137,8 @@ export function NamesView() {
           style={{ fontSize: "0.8rem", lineHeight: 1.55, color: "var(--ink-2)", margin: 0, flex: 1 }}
         >
           {lang === "hi"
-            ? "सभी 1,000 पावन नामों के अर्थ आचार्य भास्करराय के ‘सौभाग्यभास्कर’ भाष्य पर आधारित हैं—जिन्हें सरल, दैनिक हिंदी में प्रस्तुत किया गया है।"
-            : "All 1,000 sacred name meanings are faithfully rooted in Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’ commentary, presented in gentle everyday Hindi."}{" "}
+            ? "आचार्य भास्करराय के ‘सौभाग्यभास्कर’ भाष्य पर आधारित सभी 1,000 नामों का प्रामाणिक अर्थ मैंने सरल, बोलचाल की हिंदी में लिखा है।"
+            : "Rooted in Acharya Bhaskararaya’s Saubhagya Bhaskara, I wrote the authentic meaning of all 1,000 names in simple, everyday Hindi."}{" "}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("sld-open-creator"))}
@@ -167,21 +167,22 @@ export function NamesView() {
             padding: 0,
             cursor: "pointer",
             flexShrink: 0,
-            borderRadius: "50%",
+            borderRadius: 12,
           }}
         >
           <img
             src="/images/hardik-patel.jpg"
             alt="Hardik Patel"
-            width={38}
-            height={38}
+            width={52}
+            height={52}
             loading="lazy"
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: "50%",
+              width: 52,
+              height: 52,
+              borderRadius: 12,
               objectFit: "cover",
-              border: "1.5px solid #DFBC4A",
+              objectPosition: "center top",
+              border: "1.5px solid var(--gold)",
               display: "block",
             }}
           />

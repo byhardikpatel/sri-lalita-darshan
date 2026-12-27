@@ -1124,8 +1124,8 @@ export function DhyanaView() {
               </div>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.81rem", lineHeight: 1.6, color: "var(--ink-2)", margin: 0 }}>
                 {lang === "hi"
-                  ? "श्री ललिता सहस्रनाम के 1,000 नामों, आचार्य भास्करराय के ‘सौभाग्य भास्कर’ और सौन्दर्य लहरी पर आधारित यह केशादि-पाद ध्यान सरल हिंदी में संकलित है।"
-                  : "This Keshadi-Pada Dhyana is compiled in simple Hindi, faithfully rooted in the 1,000 names of Sri Lalita Sahasranama, Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’, and Saundarya Lahari."}{" "}
+                  ? "यह कोई अलग शास्त्र नहीं—श्रीललिता सहस्रनाम के केशादि-पाद वर्णन से लेकर मैंने इसे सरल, बोलचाल की हिंदी में लिखा है, ताकि पाठ से पहले माँ का शांत ध्यान हो सके।"
+                  : "Not a separate scripture—I wrote this in simple, everyday Hindi from the Sri Lalita Sahasranama’s Keshadi-Pada verses to help visualize Mother before recitation."}{" "}
                 <button
                   type="button"
                   onClick={openCreatorAbout}
@@ -1150,20 +1150,21 @@ export function DhyanaView() {
               type="button"
               onClick={openCreatorAbout}
               aria-label="About Hardik Patel"
-              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", flexShrink: 0, borderRadius: "50%" }}
+              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", flexShrink: 0, borderRadius: 12 }}
             >
               <img
                 src="/images/hardik-patel.jpg"
                 alt="Hardik Patel"
-                width={44}
-                height={44}
+                width={52}
+                height={52}
                 loading="lazy"
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
+                  width: 52,
+                  height: 52,
+                  borderRadius: 12,
                   objectFit: "cover",
-                  border: "1.5px solid #DFBC4A",
+                  objectPosition: "center top",
+                  border: "1.5px solid var(--gold)",
                   display: "block",
                 }}
               />
@@ -1458,8 +1459,8 @@ export function DhyanaView() {
                 </div>
                 <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.81rem", lineHeight: 1.62, color: "#ECE4DA", margin: 0 }}>
                   {lang === "hi"
-                    ? "जगद्गुरु आदि शंकराचार्य की ‘शिवानन्दलहरी’ से प्रेरित होकर ये 24 हृदय-संवाद सरल हिंदी में लिखे गए हैं।"
-                    : "Inspired by Adi Shankaracharya’s ‘Shivananda Lahari’, these 24 heart-to-heart dialogues are written in simple everyday Hindi."}{" "}
+                    ? "जगद्गुरु आदि शंकराचार्य की ‘शिवानन्दलहरी’ से प्रेरित होकर मैंने माँ ललिता के लिए ये 24 हृदय-संवाद सरल, बोलचाल की हिंदी में लिखे हैं।"
+                    : "Inspired by Jagadguru Adi Shankaracharya’s Shivananda Lahari, I wrote these 24 heartfelt dialogues with Maa Lalita in simple, everyday Hindi."}{" "}
                   <button
                     type="button"
                     onClick={openCreatorAbout}
@@ -1484,20 +1485,21 @@ export function DhyanaView() {
                 type="button"
                 onClick={openCreatorAbout}
                 aria-label="About Hardik Patel"
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", flexShrink: 0, borderRadius: "50%" }}
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", flexShrink: 0, borderRadius: 12 }}
               >
                 <img
                   src="/images/hardik-patel.jpg"
                   alt="Hardik Patel"
-                  width={44}
-                  height={44}
+                  width={52}
+                  height={52}
                   loading="lazy"
                   style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: "50%",
+                    width: 52,
+                    height: 52,
+                    borderRadius: 12,
                     objectFit: "cover",
-                    border: "1.5px solid #DFBC4A",
+                    objectPosition: "center top",
+                    border: "1.5px solid var(--gold)",
                     display: "block",
                   }}
                 />

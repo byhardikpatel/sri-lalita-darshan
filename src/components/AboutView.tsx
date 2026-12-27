@@ -235,14 +235,15 @@ export function AboutView() {
               <img
                 src="/images/hardik-patel.jpg"
                 alt="Hardik Patel"
-                width={38}
-                height={38}
+                width={52}
+                height={52}
                 loading="lazy"
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: "50%",
+                  width: 52,
+                  height: 52,
+                  borderRadius: 12,
                   objectFit: "cover",
+                  objectPosition: "center top",
                   border: "1.5px solid var(--gold)",
                   flexShrink: 0,
                 }}
@@ -267,14 +268,50 @@ export function AboutView() {
               <img
                 src="/images/hardik-patel.jpg"
                 alt="Hardik Patel"
-                width={38}
-                height={38}
+                width={52}
+                height={52}
                 loading="lazy"
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: "50%",
+                  width: 52,
+                  height: 52,
+                  borderRadius: 12,
                   objectFit: "cover",
+                  objectPosition: "center top",
+                  border: "1.5px solid var(--gold)",
+                  flexShrink: 0,
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Box 3: Keshadi-Pada Dhyana (7 Steps) */}
+          <div className="meaning-panel" style={{ padding: "16px 16px" }}>
+            <div className="label-pill-meaning" style={{ marginBottom: 8 }}>
+              {lang === "hi"
+                ? "3. केशादि-पाद ध्यान (7 चरण) — श्रीललिता सहस्रनाम से प्रेरित"
+                : "3. KESHADI-PADA DHYANA (7 STEPS) — DRAWN FROM SRI LALITA SAHASRANAMA"}
+            </div>
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.92rem", lineHeight: 1.82, color: "var(--ink-2)", margin: "0 0 12px" }}>
+              {lang === "hi"
+                ? "यह कोई अलग प्राचीन शास्त्र नहीं है—बल्कि श्रीललिता सहस्रनाम के केशादि-पाद वर्णन (माँ के सिर से चरणों तक का दिव्य रूप), आचार्य भास्करराय के ‘सौभाग्यभास्कर’ और सौन्दर्यलहरी के भावों को लेकर मैंने इसे सरल, बोलचाल की हिंदी में लिखा है, ताकि आप हर दिन सहस्रनाम पाठ शुरू करने से पहले शांत मन से माँ के जीवंत रूप का ध्यान कर सकें।"
+                : "This is not a separate ancient scripture—rather, drawing directly from the head-to-foot (Keshadi-Pada) description of Maa Lalita in the Sri Lalita Sahasranama, Acharya Bhaskararaya’s Saubhagya Bhaskara, and Saundarya Lahari, I wrote this guided meditation in simple, everyday Hindi so you can gently rest in Mother’s living presence before beginning your daily recitation."}
+            </p>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--ink)" }}>
+                {lang === "hi" ? "सरल हिंदी भाव-लेखन — By Hardik Patel" : "Simple Hindi Writing — By Hardik Patel"}
+              </span>
+              <img
+                src="/images/hardik-patel.jpg"
+                alt="Hardik Patel"
+                width={52}
+                height={52}
+                loading="lazy"
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 12,
+                  objectFit: "cover",
+                  objectPosition: "center top",
                   border: "1.5px solid var(--gold)",
                   flexShrink: 0,
                 }}
