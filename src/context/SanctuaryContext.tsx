@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -99,8 +100,6 @@ interface SanctuaryContextValue {
   currentTrack: AudioTrack | null;
   isPlaying: boolean;
   isPreviewMode: boolean;
-  currentTime: number;
-  duration: number;
   playbackRate: number;
   setPlaybackRate: (rate: number) => void;
   playNameSanskrit: (id: number) => void;
@@ -142,7 +141,16 @@ interface SanctuaryContextValue {
   jumpNotice: string | null;
 }
 
+interface AudioProgressValue {
+  currentTime: number;
+  duration: number;
+}
+
 const SanctuaryContext = createContext<SanctuaryContextValue | null>(null);
+const AudioProgressContext = createContext<AudioProgressValue>({
+  currentTime: 0,
+  duration: 12,
+});
 
 const VALID_TABS: TabId[] = ["home", "names", "dhyana", "progress", "about"];
 
@@ -395,11 +403,21 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     return unsub;
   }, [firebaseReady]);
 
+  const noticeTimerRef = useRef<number | null>(null);
+  const lastTimeUpdateRef = useRef<number>(0);
+  const lastMediaPosSyncRef = useRef<number>(0);
+  const durationRef = useRef<number>(12);
+
+  useEffect(() => {
+    durationRef.current = duration;
+  }, [duration]);
+
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (previewTimerRef.current) window.clearInterval(previewTimerRef.current);
       if (cloudSyncDebounceRef.current) window.clearTimeout(cloudSyncDebounceRef.current);
+      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -419,7 +437,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const showNotice = useCallback((msg: string) => {
     setJumpNotice(msg);
-    window.setTimeout(() => {
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => {
       setJumpNotice((prev) => (prev === msg ? null : prev));
     }, 3000);
   }, []);
@@ -941,26 +960,46 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const seekTo = useCallback(
     (sec: number) => {
-      const clamped = Math.max(0, Math.min(duration, sec));
+      const liveDur =
+        !isPreviewMode && audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0
+          ? audioRef.current.duration
+          : durationRef.current;
+      const clamped = Math.max(0, Math.min(liveDur, sec));
+      lastTimeUpdateRef.current = clamped;
       setCurrentTime(clamped);
       if (!isPreviewMode && audioRef.current) {
         audioRef.current.currentTime = clamped;
+        try {
+          if ("mediaSession" in navigator && "setPositionState" in navigator.mediaSession && liveDur > 0) {
+            navigator.mediaSession.setPositionState({
+              duration: liveDur,
+              playbackRate: audioRef.current.playbackRate || 1,
+              position: clamped,
+            });
+            lastMediaPosSyncRef.current = Date.now();
+          }
+        } catch {}
       }
     },
-    [duration, isPreviewMode]
+    [isPreviewMode]
   );
 
   const skipBy = useCallback(
     (deltaSec: number) => {
+      const liveDur =
+        !isPreviewMode && audioRef.current && Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0
+          ? audioRef.current.duration
+          : durationRef.current;
       setCurrentTime((prev) => {
-        const next = Math.max(0, Math.min(duration, prev + deltaSec));
+        const next = Math.max(0, Math.min(liveDur, prev + deltaSec));
+        lastTimeUpdateRef.current = next;
         if (!isPreviewMode && audioRef.current) {
           audioRef.current.currentTime = next;
         }
         return next;
       });
     },
-    [duration, isPreviewMode]
+    [isPreviewMode]
   );
 
   useEffect(() => {
@@ -982,7 +1021,27 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     setIsPlaying(false);
     setCurrentTrack(null);
     setFocusOpen(false);
-  }, [stopPreviewTimer]);
+  }, [stopPreviewTimer, setFocusOpen]);
+
+  const setLang = useCallback((lang: Language) => {
+    setPersisted((prev) => ({ ...prev, lang, updatedAt: Date.now() }));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setPersisted((prev) => ({
+      ...prev,
+      theme: prev.theme === "light" ? "dark" : "light",
+      updatedAt: Date.now(),
+    }));
+  }, []);
+
+  const setFontScale = useCallback((v: number) => {
+    setPersisted((prev) => ({ ...prev, fontScale: v, updatedAt: Date.now() }));
+  }, []);
+
+  const setDailyBatchSize = useCallback((dailyBatchSize: 10 | 25) => {
+    setPersisted((prev) => ({ ...prev, dailyBatchSize, updatedAt: Date.now() }));
+  }, []);
 
   const toggleTanpura = useCallback(() => {
     setTanpuraOn((prev) => {
@@ -1021,94 +1080,165 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     showNotice("Signed out — local progress remains safe on device");
   }, [showNotice]);
 
-  const value: SanctuaryContextValue = {
-    hydrated,
-    activeTab,
-    setActiveTab,
-    lang: persisted.lang,
-    setLang: (lang) => setPersisted((prev) => ({ ...prev, lang, updatedAt: Date.now() })),
-    theme: persisted.theme,
-    toggleTheme: () =>
-      setPersisted((prev) => ({
-        ...prev,
-        theme: prev.theme === "light" ? "dark" : "light",
-        updatedAt: Date.now(),
-      })),
-    fontScale: persisted.fontScale,
-    setFontScale: (v) => setPersisted((prev) => ({ ...prev, fontScale: v, updatedAt: Date.now() })),
-    lastReadId: persisted.lastReadId,
-    dailyBatchSize: persisted.dailyBatchSize,
-    setDailyBatchSize: (dailyBatchSize) =>
-      setPersisted((prev) => ({ ...prev, dailyBatchSize, updatedAt: Date.now() })),
-    completedIds: persisted.completedIds,
-    toggleCompleted,
-    markVisited,
-    bookmarks: persisted.bookmarks,
-    toggleBookmark,
-    recentlyPlayed: persisted.recentlyPlayed,
-    notes: persisted.notes,
-    setNote,
-    streakDays: persisted.streakDays,
-    customPlaylists: persisted.customPlaylists,
-    createPlaylist,
-    deletePlaylist,
-    addNameToPlaylist,
-    playPlaylist,
-    selectedNameId,
-    preferredMediaMode,
-    openNameDetail,
-    closeNameDetail,
-    currentTrack,
-    isPlaying,
-    isPreviewMode,
-    currentTime,
-    duration,
-    playbackRate: persisted.playbackRate,
-    setPlaybackRate,
-    playNameSanskrit,
-    playNameMeaning,
-    playFromHere,
-    playDhyanaAudio,
-    playCustomTrack: startTrack,
-    togglePlayPause,
-    playNext,
-    playPrev,
-    seekTo,
-    skipBy,
-    pauseMainAudio,
-    closePlayer,
-    queue,
-    addToQueue,
-    removeFromQueue,
-    clearQueue,
-    sleepTimer,
-    sleepRemainingSec,
-    setSleepTimer,
-    focusOpen,
-    setFocusOpen,
-    aboutOpen,
-    setAboutOpen,
-    tanpuraOn,
-    toggleTanpura,
-    tanpuraVolume,
-    setTanpuraVolume,
-    firebaseReady,
-    cloudUser,
-    cloudSyncStatus,
-    signInForSync,
-    signOutForSync,
-    jumpNotice,
-  };
+  const progressValue = useMemo<AudioProgressValue>(
+    () => ({ currentTime, duration }),
+    [currentTime, duration]
+  );
+
+  const value = useMemo<SanctuaryContextValue>(
+    () => ({
+      hydrated,
+      activeTab,
+      setActiveTab,
+      lang: persisted.lang,
+      setLang,
+      theme: persisted.theme,
+      toggleTheme,
+      fontScale: persisted.fontScale,
+      setFontScale,
+      lastReadId: persisted.lastReadId,
+      dailyBatchSize: persisted.dailyBatchSize,
+      setDailyBatchSize,
+      completedIds: persisted.completedIds,
+      toggleCompleted,
+      markVisited,
+      bookmarks: persisted.bookmarks,
+      toggleBookmark,
+      recentlyPlayed: persisted.recentlyPlayed,
+      notes: persisted.notes,
+      setNote,
+      streakDays: persisted.streakDays,
+      customPlaylists: persisted.customPlaylists,
+      createPlaylist,
+      deletePlaylist,
+      addNameToPlaylist,
+      playPlaylist,
+      selectedNameId,
+      preferredMediaMode,
+      openNameDetail,
+      closeNameDetail,
+      currentTrack,
+      isPlaying,
+      isPreviewMode,
+      playbackRate: persisted.playbackRate,
+      setPlaybackRate,
+      playNameSanskrit,
+      playNameMeaning,
+      playFromHere,
+      playDhyanaAudio,
+      playCustomTrack: startTrack,
+      togglePlayPause,
+      playNext,
+      playPrev,
+      seekTo,
+      skipBy,
+      pauseMainAudio,
+      closePlayer,
+      queue,
+      addToQueue,
+      removeFromQueue,
+      clearQueue,
+      sleepTimer,
+      sleepRemainingSec,
+      setSleepTimer,
+      focusOpen,
+      setFocusOpen,
+      aboutOpen,
+      setAboutOpen,
+      tanpuraOn,
+      toggleTanpura,
+      tanpuraVolume,
+      setTanpuraVolume,
+      firebaseReady,
+      cloudUser,
+      cloudSyncStatus,
+      signInForSync,
+      signOutForSync,
+      jumpNotice,
+    }),
+    [
+      hydrated,
+      activeTab,
+      setActiveTab,
+      persisted.lang,
+      setLang,
+      persisted.theme,
+      toggleTheme,
+      persisted.fontScale,
+      setFontScale,
+      persisted.lastReadId,
+      persisted.dailyBatchSize,
+      setDailyBatchSize,
+      persisted.completedIds,
+      toggleCompleted,
+      markVisited,
+      persisted.bookmarks,
+      toggleBookmark,
+      persisted.recentlyPlayed,
+      persisted.notes,
+      setNote,
+      persisted.streakDays,
+      persisted.customPlaylists,
+      createPlaylist,
+      deletePlaylist,
+      addNameToPlaylist,
+      playPlaylist,
+      selectedNameId,
+      preferredMediaMode,
+      openNameDetail,
+      closeNameDetail,
+      currentTrack,
+      isPlaying,
+      isPreviewMode,
+      persisted.playbackRate,
+      setPlaybackRate,
+      playNameSanskrit,
+      playNameMeaning,
+      playFromHere,
+      playDhyanaAudio,
+      startTrack,
+      togglePlayPause,
+      playNext,
+      playPrev,
+      seekTo,
+      skipBy,
+      pauseMainAudio,
+      closePlayer,
+      queue,
+      addToQueue,
+      removeFromQueue,
+      clearQueue,
+      sleepTimer,
+      sleepRemainingSec,
+      setSleepTimer,
+      focusOpen,
+      setFocusOpen,
+      aboutOpen,
+      tanpuraOn,
+      toggleTanpura,
+      tanpuraVolume,
+      setTanpuraVolume,
+      firebaseReady,
+      cloudUser,
+      cloudSyncStatus,
+      signInForSync,
+      signOutForSync,
+      jumpNotice,
+    ]
+  );
 
   return (
     <SanctuaryContext.Provider value={value}>
-      {children}
+      <AudioProgressContext.Provider value={progressValue}>
+        {children}
+      </AudioProgressContext.Provider>
       <audio
         ref={audioRef}
-        preload="none"
+        preload="auto"
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) {
+            durationRef.current = d;
             setDuration(d);
             try {
               if ("mediaSession" in navigator && "setPositionState" in navigator.mediaSession) {
@@ -1117,28 +1247,36 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
                   playbackRate: e.currentTarget.playbackRate || 1,
                   position: 0,
                 });
+                lastMediaPosSyncRef.current = Date.now();
               }
             } catch {}
           }
         }}
         onTimeUpdate={(e) => {
           const t = e.currentTarget.currentTime;
-          setCurrentTime(t);
-          try {
-            const d = e.currentTarget.duration;
-            if (
-              "mediaSession" in navigator &&
-              "setPositionState" in navigator.mediaSession &&
-              Number.isFinite(d) &&
-              d > 0
-            ) {
-              navigator.mediaSession.setPositionState({
-                duration: d,
-                playbackRate: e.currentTarget.playbackRate || 1,
-                position: Math.min(t, d),
-              });
-            }
-          } catch {}
+          if (Math.abs(t - lastTimeUpdateRef.current) >= 0.2 || t === 0) {
+            lastTimeUpdateRef.current = t;
+            setCurrentTime(t);
+          }
+          const now = Date.now();
+          if (now - lastMediaPosSyncRef.current >= 1500) {
+            lastMediaPosSyncRef.current = now;
+            try {
+              const d = e.currentTarget.duration;
+              if (
+                "mediaSession" in navigator &&
+                "setPositionState" in navigator.mediaSession &&
+                Number.isFinite(d) &&
+                d > 0
+              ) {
+                navigator.mediaSession.setPositionState({
+                  duration: d,
+                  playbackRate: e.currentTarget.playbackRate || 1,
+                  position: Math.min(t, d),
+                });
+              }
+            } catch {}
+          }
         }}
         onEnded={() => {
           if (sleepTimerRef.current === "chapter") {
@@ -1168,4 +1306,8 @@ export function useSanctuary() {
   const ctx = useContext(SanctuaryContext);
   if (!ctx) throw new Error("useSanctuary must be used inside SanctuaryProvider");
   return ctx;
+}
+
+export function useAudioProgress() {
+  return useContext(AudioProgressContext);
 }

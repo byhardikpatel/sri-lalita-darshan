@@ -1,15 +1,13 @@
 "use client";
 
 import { ListMusic, Moon, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
-import { useSanctuary } from "@/context/SanctuaryContext";
+import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
 
 export function MiniPlayer() {
   const {
     currentTrack,
     isPlaying,
-    currentTime,
-    duration,
     isPreviewMode,
     queue,
     sleepTimer,
@@ -20,6 +18,7 @@ export function MiniPlayer() {
     closePlayer,
     setFocusOpen,
   } = useSanctuary();
+  const { currentTime, duration } = useAudioProgress();
 
   if (!currentTrack) return null;
 

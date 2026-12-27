@@ -1,4 +1,4 @@
-const CACHE_NAME = "sri-lalita-darshan-v32";
+const CACHE_NAME = "sri-lalita-darshan-v33";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
@@ -27,11 +27,30 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  // Let external CDN audio streams and range-requested MP3/MP4 media bypass shell cache
+
+  // Bypass Service Worker completely for Cloudflare R2, media/PDFs, and HTTP 206 Range requests
+  if (url.hostname.includes("r2.dev") || /\.(mp3|mp4|pdf)$/i.test(url.pathname)) return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/audio/") || url.pathname.startsWith("/video/")) return;
   if (request.headers.get("range")) return;
 
+  // HTML navigations: Network-First with Cache Fallback (prevents stale HTML after deploys)
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+    );
+    return;
+  }
+
+  // Static same-origin shell assets: Stale-While-Revalidate
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

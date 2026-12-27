@@ -16,7 +16,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
-import { useSanctuary } from "@/context/SanctuaryContext";
+import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
 import { NAMES_DATA, getNameById } from "@/lib/data";
 import type { SleepTimerOption } from "@/lib/types";
@@ -38,8 +38,6 @@ export function FocusPlayerSheet() {
     currentTrack,
     isPlaying,
     isPreviewMode,
-    currentTime,
-    duration,
     playbackRate,
     setPlaybackRate,
     togglePlayPause,
@@ -60,6 +58,7 @@ export function FocusPlayerSheet() {
     setTanpuraVolume,
     lang,
   } = useSanctuary();
+  const { currentTime, duration } = useAudioProgress();
 
   const [panelTab, setPanelTab] = useState<"focus" | "queue">("focus");
   const [openMenu, setOpenMenu] = useState<"none" | "speed" | "sleep">("none");

@@ -20,7 +20,7 @@ import {
   StickyNote,
   Video,
 } from "lucide-react";
-import { useSanctuary } from "@/context/SanctuaryContext";
+import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { NAMES_DATA, getNameById, getShlokaById } from "@/lib/data";
 import {
   formatSeconds,
@@ -76,8 +76,6 @@ export function NameDetailSheet() {
     setNote,
     currentTrack,
     isPlaying,
-    currentTime,
-    duration,
     playbackRate,
     setPlaybackRate,
     togglePlayPause,
@@ -91,6 +89,7 @@ export function NameDetailSheet() {
     skipBy,
     pauseMainAudio,
   } = useSanctuary();
+  const { currentTime, duration } = useAudioProgress();
 
   const [viewTab, setViewTab] = useState<"player" | "chapters">("player");
   const [showShloka, setShowShloka] = useState(true);

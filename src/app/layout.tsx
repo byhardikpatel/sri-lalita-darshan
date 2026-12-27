@@ -198,6 +198,8 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${notoSansDevanagari.variable} ${notoSerifDevanagari.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://pub-403d8df3311e466fa018c4d9af7c7203.r2.dev" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pub-403d8df3311e466fa018c4d9af7c7203.r2.dev" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

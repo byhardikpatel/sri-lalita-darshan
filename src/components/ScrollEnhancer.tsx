@@ -16,6 +16,8 @@ export function ScrollEnhancer() {
 
   useEffect(() => {
     let rafId = 0;
+    let mutateRafId = 0;
+    const shell = document.querySelector<HTMLElement>(".app-shell");
 
     const updateOnScroll = () => {
       rafId = 0;
@@ -27,7 +29,6 @@ export function ScrollEnhancer() {
         barRef.current.style.transform = `scaleX(${ratio})`;
       }
 
-      const shell = document.querySelector<HTMLElement>(".app-shell");
       if (shell) {
         const stage = ratio < 0.30 ? "0" : ratio < 0.66 ? "1" : "2";
         if (shell.dataset.scrollStage !== stage) {
@@ -59,14 +60,17 @@ export function ScrollEnhancer() {
     );
 
     const observeAll = () => {
+      mutateRafId = 0;
       const nodes = document.querySelectorAll<HTMLElement>(".reveal-on-scroll:not(.is-visible)");
       nodes.forEach((el) => observer.observe(el));
+      onScroll();
     };
 
     observeAll();
     const mutation = new MutationObserver(() => {
-      observeAll();
-      onScroll();
+      if (!mutateRafId) {
+        mutateRafId = window.requestAnimationFrame(observeAll);
+      }
     });
     const main = document.querySelector("main");
     if (main) {
@@ -75,6 +79,7 @@ export function ScrollEnhancer() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (mutateRafId) window.cancelAnimationFrame(mutateRafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       observer.disconnect();

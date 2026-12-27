@@ -15,7 +15,7 @@ import {
   RotateCcw,
   RotateCw,
 } from "lucide-react";
-import { useSanctuary } from "@/context/SanctuaryContext";
+import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { DHYANA_DATA } from "@/lib/data";
 import { formatSeconds } from "@/lib/audio";
 import { PrayerItem } from "@/lib/types";
@@ -55,8 +55,6 @@ export function DhyanaView() {
     lang,
     currentTrack,
     isPlaying,
-    currentTime,
-    duration,
     playbackRate,
     setPlaybackRate,
     togglePlayPause,
@@ -71,6 +69,7 @@ export function DhyanaView() {
     tanpuraVolume,
     setTanpuraVolume,
   } = useSanctuary();
+  const { currentTime, duration } = useAudioProgress();
 
   const [section, setSection] = useState<DhyanaSection>("hub");
   const [focusedStepId, setFocusedStepId] = useState<number>(1);
