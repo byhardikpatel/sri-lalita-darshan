@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: "%s | Sri Lalita Darshan",
   },
   description:
-    "श्रीललिता दर्शन (Sri Lalita Darshan) — 100% निःशुल्क व विज्ञापन-मुक्त भक्ति ऐप: श्रीललिता सहस्रनाम के सभी 1,000 शुद्ध संस्कृत नाम, सौभाग्यभास्कर से प्रेरित सरल हिंदी व अंग्रेज़ी अर्थ, 1,000 असली हिंदी ऑडियो, 680 ध्यान वीडियो, केशादि-पाद ध्यान, 24 श्रीललितानन्दलहरी संवाद और पावन स्तोत्र।",
+    "श्रीललिता दर्शन (Sri Lalita Darshan) — 100% निःशुल्क व विज्ञापन-मुक्त भक्ति ऐप: श्रीललिता सहस्रनाम के सभी 1,000 शुद्ध संस्कृत नाम, सौभाग्यभास्कर से प्रेरित सरल हिंदी व अंग्रेज़ी अर्थ, 1,000 हिंदी ऑडियो, 680 ध्यान वीडियो, केशादि-पाद ध्यान, 24 श्रीललितानन्दलहरी संवाद और 15 पावन स्तोत्र ऑडियो।",
   keywords: [
     "Sri Lalita Darshan",
     "श्रीललिता दर्शन",
@@ -62,7 +62,6 @@ export const metadata: Metadata = {
     "Lalita Pancharatnam Hindi",
     "Soundarya Lahari Hindi meaning",
     "Tripurasundari Manasa Puja",
-    "Shivananda Lahari Hindi audio",
     "Maa Lalita devotional app",
     "Hardik Patel Sri Lalita Darshan",
   ],
@@ -77,7 +76,7 @@ export const metadata: Metadata = {
     siteName: "Sri Lalita Darshan (श्रीललिता दर्शन)",
     title: "श्रीललिता दर्शन | Sri Lalita Darshan — 1000 Names Audio, Dhyana & Stotras",
     description:
-      "Serene, ad-free, zero-login devotional sanctuary for all 1,000 names of Sri Lalita Sahasranama with original Hindi audio, Dhyana videos, Keshadi-Pada Dhyana, and sacred stotras.",
+      "Serene, ad-free, zero-login devotional sanctuary for all 1,000 names of Sri Lalita Sahasranama with Hindi audio, Dhyana videos, Keshadi-Pada Dhyana, and sacred stotras.",
     locale: "hi_IN",
     alternateLocale: ["en_IN"],
     images: [
@@ -93,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "श्रीललिता दर्शन | Sri Lalita Darshan",
     description:
-      "Free, ad-free devotional sanctuary for Sri Lalita Sahasranama (1,000 verified meanings + original audio), Keshadi-Pada Dhyana & sacred stotras.",
+      "Free, ad-free devotional sanctuary for Sri Lalita Sahasranama (1,000 verified meanings + Hindi audio), Keshadi-Pada Dhyana & sacred stotras.",
     images: ["/images/hero-sanctuary.jpg"],
   },
   robots: {
@@ -131,7 +130,7 @@ const JSON_LD = {
       url: SITE_URL,
       inLanguage: ["hi", "sa", "en"],
       description:
-        "100% free, ad-free devotional sanctuary for Sri Lalita Sahasranama (1,000 verified Sanskrit names, simple Hindi & English meanings, 1,000 original Hindi audio tracks, 680 Dhyana videos), Keshadi-Pada Dhyana, Sri Lalitananda Lahari, and sacred stotras.",
+        "100% free, ad-free devotional sanctuary for Sri Lalita Sahasranama (1,000 verified Sanskrit names, simple Hindi & English meanings, 1,000 Hindi audio tracks, 680 Dhyana videos), Keshadi-Pada Dhyana, Sri Lalitananda Lahari, and sacred stotras.",
     },
     {
       "@type": "WebApplication",
@@ -152,7 +151,7 @@ const JSON_LD = {
         priceCurrency: "INR",
       },
       description:
-        "Free, ad-free Progressive Web App for Sri Lalita Sahasranama (1,000 verified names & meanings with original audio and Dhyana videos), Keshadi-Pada Dhyana, 24 Sri Lalitananda Lahari dialogues, and 25 sacred stotra audio tracks.",
+        "Free, ad-free Progressive Web App for Sri Lalita Sahasranama (1,000 verified names & meanings with Hindi audio and Dhyana videos), Keshadi-Pada Dhyana, 24 Sri Lalitananda Lahari dialogues, and 15 sacred stotra audio tracks.",
     },
     {
       "@type": "FAQPage",
@@ -163,7 +162,7 @@ const JSON_LD = {
           name: "What is available on Sri Lalita Darshan (श्रीललिता दर्शन)?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sri Lalita Darshan provides all 1,000 Sanskrit names and 183 shlokas of Sri Lalita Sahasranama with verified simple Hindi and English meanings, 1,000 original Hindi audio explanations, 680 Dhyana videos, Keshadi-Pada Dhyana with audio, all 24 Sri Lalitananda Lahari dialogues, and 25 sacred stotra audio tracks—completely free and ad-free.",
+            text: "Sri Lalita Darshan provides all 1,000 Sanskrit names and 183 shlokas of Sri Lalita Sahasranama with verified simple Hindi and English meanings, 1,000 Hindi audio explanations, 680 Dhyana videos, Keshadi-Pada Dhyana with audio, all 24 Sri Lalitananda Lahari dialogues, and 15 sacred stotra audio tracks—completely free and ad-free.",
           },
         },
         {

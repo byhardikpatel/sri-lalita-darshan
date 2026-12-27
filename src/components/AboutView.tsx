@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { BookOpen, CheckCircle2, Flame, Heart, Mail, MessageSquareHeart, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { type FeedbackCategory, submitSevaFeedback } from "@/lib/firebase";
@@ -17,6 +17,34 @@ export function AboutView() {
   const [fbCategory, setFbCategory] = useState<FeedbackCategory>("Correction / Mistake");
   const [fbMessage, setFbMessage] = useState("");
   const [fbState, setFbState] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
+  const [creatorSpotlight, setCreatorSpotlight] = useState(false);
+
+  useEffect(() => {
+    const triggerSpotlight = () => {
+      try {
+        window.sessionStorage.removeItem("sld_scroll_creator");
+      } catch {
+        // ignore
+      }
+      const el = document.getElementById("about-creator-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      setCreatorSpotlight(true);
+      window.setTimeout(() => setCreatorSpotlight(false), 1250);
+    };
+
+    try {
+      if (window.sessionStorage.getItem("sld_scroll_creator") === "1") {
+        window.setTimeout(triggerSpotlight, 120);
+      }
+    } catch {
+      // ignore
+    }
+
+    window.addEventListener("sld-spotlight-creator", triggerSpotlight);
+    return () => window.removeEventListener("sld-spotlight-creator", triggerSpotlight);
+  }, []);
 
   const mailtoHref = `mailto:healthbyhardik@gmail.com?subject=${encodeURIComponent(
     `[Sri Lalita Darshan] ${fbCategory}`
@@ -257,7 +285,12 @@ export function AboutView() {
       </section>
 
       {/* SECTION 3: ABOUT THE SEVAK / WRITER — FULL UNCROPPED PHOTO + HEARTFELT NOTE */}
-      <section className="card reveal-on-scroll" aria-label={lang === "hi" ? "सेवक एवं लेखक परिचय" : "About the Sevak"}>
+      <section
+        id="about-creator-section"
+        className="card"
+        style={{ scrollMarginTop: 90 }}
+        aria-label={lang === "hi" ? "सेवक एवं लेखक परिचय" : "About the Sevak"}
+      >
         <div
           className="font-mono-label"
           style={{
@@ -286,6 +319,7 @@ export function AboutView() {
           }}
         >
           <div
+            className={creatorSpotlight ? "creator-portrait-spotlight" : ""}
             style={{
               width: "100%",
               maxWidth: 230,

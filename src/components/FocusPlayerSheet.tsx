@@ -386,32 +386,115 @@ export function FocusPlayerSheet() {
           gap: 14,
         }}
       >
-        {currentTrack && (
+        {currentTrack && (() => {
+          const safeDur = Math.max(1, duration);
+          const pct = Math.min(100, Math.max(0, (currentTime / safeDur) * 100));
+          const tanpuraPct = Math.min(100, Math.max(0, ((tanpuraVolume - 0.02) / 0.20) * 100));
+          return (
           <>
+            {/* Luminous Serpentine / Cobra-Wave Audio Seek Bar (44px touch hit area) */}
             <div>
-              <input
-                type="range"
-                className="sanctuary-range"
-                min={0}
-                max={Math.max(1, duration)}
-                step={0.5}
-                value={Math.min(currentTime, duration)}
-                onChange={(e) => seekTo(Number(e.target.value))}
-                aria-label="Seek audio position"
-                style={{ accentColor: "#D4AF37" }}
-              />
+              <div style={{ position: "relative", height: 44, display: "flex", alignItems: "center" }}>
+                {/* Visible unplayed warm translucent gold rail */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    right: 0,
+                    height: 4,
+                    borderRadius: 999,
+                    background: "rgba(245, 211, 122, 0.28)",
+                  }}
+                />
+                {/* Played luminous SVG serpentine wave (clipped cleanly to progress %) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    width: `${pct}%`,
+                    height: 22,
+                    overflow: "hidden",
+                    pointerEvents: "none",
+                  }}
+                >
+                  <svg
+                    width="540"
+                    height="22"
+                    viewBox="0 0 540 22"
+                    preserveAspectRatio="none"
+                    style={{
+                      display: "block",
+                      filter: "drop-shadow(0 0 6px rgba(245, 158, 11, 0.7))",
+                    }}
+                  >
+                    <defs>
+                      <linearGradient id="serpentineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#FDE047" />
+                        <stop offset="55%" stopColor="#F59E0B" />
+                        <stop offset="100%" stopColor="#E11D48" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      className={`serpentine-wave-path ${isPlaying ? "" : "is-paused"}`}
+                      d="M 0 11 Q 8 5, 16 11 T 32 11 T 48 11 T 64 11 T 80 11 T 96 11 T 112 11 T 128 11 T 144 11 T 160 11 T 176 11 T 192 11 T 208 11 T 224 11 T 240 11 T 256 11 T 272 11 T 288 11 T 304 11 T 320 11 T 336 11 T 352 11 T 368 11 T 384 11 T 400 11 T 416 11 T 432 11 T 448 11 T 464 11 T 480 11 T 496 11 T 512 11 T 528 11 T 544 11 T 560 11 T 576 11"
+                      fill="none"
+                      stroke="url(#serpentineGrad)"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+                {/* Luminous golden-crimson cobra-crest orb thumb */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: `calc(${pct}% - 8px)`,
+                    width: 16,
+                    height: 16,
+                    borderRadius: "50%",
+                    background: "radial-gradient(circle at 38% 35%, #FDE047 0%, #F59E0B 52%, #E11D48 100%)",
+                    border: "2px solid #FDE047",
+                    boxShadow: "0 0 12px rgba(253, 224, 71, 0.85), 0 0 20px rgba(225, 29, 72, 0.45)",
+                    pointerEvents: "none",
+                  }}
+                />
+                {/* 44px-tall invisible interactive range input for buttery touch/mouse scrubbing */}
+                <input
+                  type="range"
+                  min={0}
+                  max={safeDur}
+                  step={0.5}
+                  value={Math.min(currentTime, safeDur)}
+                  onChange={(e) => seekTo(Number(e.target.value))}
+                  aria-label="Seek audio position"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: 44,
+                    opacity: 0,
+                    cursor: "pointer",
+                    margin: 0,
+                  }}
+                />
+              </div>
               <div
                 className="font-mono-label"
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  fontSize: "0.72rem",
-                  color: "#9A9086",
-                  marginTop: 5,
+                  fontSize: "0.74rem",
+                  color: "#E8DCC8",
+                  marginTop: -2,
                 }}
               >
                 <span>{formatSeconds(currentTime)}</span>
-                <span>{isPreviewMode ? "Preview Audio" : "Original Audio"}</span>
+                <span style={{ color: "#F5D37A" }}>
+                  {isPreviewMode ? "Preview Audio" : currentTrack.subtitle || "Audio Recitation"}
+                </span>
                 <span>{formatSeconds(duration)}</span>
               </div>
             </div>
@@ -432,7 +515,7 @@ export function FocusPlayerSheet() {
                 style={{
                   background: "none",
                   border: "none",
-                  color: currentTrack.nameId ? "#EDE5DC" : "#554D47",
+                  color: currentTrack.nameId ? "#FAF4E8" : "#6B575B",
                   cursor: currentTrack.nameId ? "pointer" : "default",
                 }}
               >
@@ -443,7 +526,7 @@ export function FocusPlayerSheet() {
                 type="button"
                 onClick={() => skipBy(-10)}
                 aria-label="Rewind 10s"
-                style={{ background: "none", border: "none", color: "#EDE5DC", cursor: "pointer" }}
+                style={{ background: "none", border: "none", color: "#FAF4E8", cursor: "pointer" }}
               >
                 <RotateCcw size={20} />
               </button>
@@ -453,17 +536,19 @@ export function FocusPlayerSheet() {
                 onClick={togglePlayPause}
                 aria-label={isPlaying ? "Pause" : "Play"}
                 style={{
-                  width: 62,
-                  height: 62,
+                  width: 64,
+                  height: 64,
                   borderRadius: "50%",
-                  border: "none",
-                  background: isPlaying ? "#E8924C" : "#D4AF37",
-                  color: "#14110E",
+                  border: "1.5px solid rgba(253, 224, 71, 0.55)",
+                  background: isPlaying
+                    ? "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)"
+                    : "linear-gradient(135deg, #F6D365 0%, #D97706 100%)",
+                  color: "#170B0E",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
                   cursor: "pointer",
-                  boxShadow: "0 12px 30px rgba(212,175,55,0.28)",
+                  boxShadow: "0 0 24px rgba(245, 158, 11, 0.45), 0 10px 26px rgba(0, 0, 0, 0.5)",
                 }}
               >
                 {isPlaying ? <Pause size={26} /> : <Play size={26} style={{ marginLeft: 2 }} />}
@@ -473,7 +558,7 @@ export function FocusPlayerSheet() {
                 type="button"
                 onClick={() => skipBy(10)}
                 aria-label="Forward 10s"
-                style={{ background: "none", border: "none", color: "#EDE5DC", cursor: "pointer" }}
+                style={{ background: "none", border: "none", color: "#FAF4E8", cursor: "pointer" }}
               >
                 <RotateCw size={20} />
               </button>
@@ -486,7 +571,7 @@ export function FocusPlayerSheet() {
                 style={{
                   background: "none",
                   border: "none",
-                  color: currentTrack.nameId || queue.length > 0 ? "#EDE5DC" : "#554D47",
+                  color: currentTrack.nameId || queue.length > 0 ? "#FAF4E8" : "#6B575B",
                   cursor: currentTrack.nameId || queue.length > 0 ? "pointer" : "default",
                 }}
               >
@@ -520,9 +605,9 @@ export function FocusPlayerSheet() {
                   className="font-mono-label"
                   style={{
                     borderRadius: 999,
-                    border: "1px solid rgba(212,175,55,0.28)",
-                    background: playbackRate === s ? "rgba(212,175,55,0.22)" : "transparent",
-                    color: playbackRate === s ? "#E4C55F" : "#9A9086",
+                    border: "1px solid rgba(245, 211, 122, 0.34)",
+                    background: playbackRate === s ? "rgba(245, 211, 122, 0.24)" : "transparent",
+                    color: playbackRate === s ? "#F5D37A" : "#C9BCB5",
                     fontSize: "0.72rem",
                     padding: "4px 10px",
                     cursor: "pointer",
@@ -534,7 +619,7 @@ export function FocusPlayerSheet() {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              <Moon size={13} color="#DFBC4A" />
+              <Moon size={13} color="#F5D37A" />
               {SLEEP_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -543,9 +628,9 @@ export function FocusPlayerSheet() {
                   className="font-mono-label"
                   style={{
                     borderRadius: 999,
-                    border: "1px solid rgba(232,146,76,0.3)",
-                    background: sleepTimer === opt.id ? "rgba(232,146,76,0.25)" : "transparent",
-                    color: sleepTimer === opt.id ? "#F5B882" : "#9A9086",
+                    border: "1px solid rgba(245, 158, 11, 0.36)",
+                    background: sleepTimer === opt.id ? "rgba(245, 158, 11, 0.28)" : "transparent",
+                    color: sleepTimer === opt.id ? "#FDE047" : "#C9BCB5",
                     fontSize: "0.7rem",
                     padding: "4px 9px",
                     cursor: "pointer",
@@ -558,9 +643,13 @@ export function FocusPlayerSheet() {
               ))}
             </div>
           </>
-        )}
+          );
+        })()}
 
-        {/* Tanpura drone bar */}
+        {/* High-Contrast Tanpura drone bar */}
+        {(() => {
+          const tPct = Math.min(100, Math.max(0, ((tanpuraVolume - 0.02) / 0.20) * 100));
+          return (
         <div
           style={{
             display: "flex",
@@ -568,8 +657,8 @@ export function FocusPlayerSheet() {
             gap: 12,
             padding: "10px 14px",
             borderRadius: 16,
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(212,175,55,0.22)",
+            background: "rgba(255,255,255,0.07)",
+            border: "1px solid rgba(245, 211, 122, 0.30)",
           }}
         >
           <button
@@ -582,7 +671,7 @@ export function FocusPlayerSheet() {
               gap: 8,
               background: "none",
               border: "none",
-              color: tanpuraOn ? "#E4C55F" : "#CFC5B9",
+              color: tanpuraOn ? "#F5D37A" : "#FAF4E8",
               fontSize: "0.82rem",
               fontWeight: 600,
               cursor: "pointer",
@@ -592,21 +681,27 @@ export function FocusPlayerSheet() {
             {tanpuraOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
             🪕 Tanpura {tanpuraOn ? "ON" : "OFF"}
           </button>
-          <input
-            type="range"
-            min={0.02}
-            max={0.22}
-            step={0.01}
-            value={tanpuraVolume}
-            onChange={(e) => setTanpuraVolume(Number(e.target.value))}
-            aria-label="Tanpura drone volume"
-            className="sanctuary-range"
-            style={{ flex: 1 }}
-          />
-          <span className="font-mono-label" style={{ fontSize: "0.72rem", color: "#DFBC4A", minWidth: 34, textAlign: "right" }}>
+          <div style={{ position: "relative", flex: 1, height: 28, display: "flex", alignItems: "center" }}>
+            <div style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 999, background: "rgba(245, 211, 122, 0.28)" }} />
+            <div style={{ position: "absolute", left: 0, width: `${tPct}%`, height: 4, borderRadius: 999, background: "linear-gradient(90deg, #FACC15, #F59E0B)" }} />
+            <div style={{ position: "absolute", left: `calc(${tPct}% - 7px)`, width: 14, height: 14, borderRadius: "50%", background: "#FDE047", boxShadow: "0 0 8px rgba(250, 204, 21, 0.7)", pointerEvents: "none" }} />
+            <input
+              type="range"
+              min={0.02}
+              max={0.22}
+              step={0.01}
+              value={tanpuraVolume}
+              onChange={(e) => setTanpuraVolume(Number(e.target.value))}
+              aria-label="Tanpura drone volume"
+              style={{ position: "absolute", inset: 0, width: "100%", height: 28, opacity: 0, cursor: "pointer", margin: 0 }}
+            />
+          </div>
+          <span className="font-mono-label" style={{ fontSize: "0.74rem", color: "#FDE047", fontWeight: 700, minWidth: 36, textAlign: "right" }}>
             {Math.round((tanpuraVolume / 0.22) * 100)}%
           </span>
         </div>
+          );
+        })()}
       </div>
     </div>
   );

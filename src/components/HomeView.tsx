@@ -136,8 +136,8 @@ export function HomeView() {
               }}
             >
               {lang === "hi"
-                ? "माँ ललिता सहस्रनाम के सभी 1,000 पावन नाम, सरल हिंदी अर्थ, असली ऑडियो-वीडियो, केशादि-पाद ध्यान और 24 लहरी संवाद—एक शांत स्थान पर।"
-                : "All 1,000 verified names of Sri Lalita Sahasranama with clear meanings, original audio & Dhyana videos, Keshadi-Pada Dhyana, and 24 Lahari dialogues."}
+                ? "माँ ललिता सहस्रनाम के सभी 1,000 पावन नाम, सरल हिंदी अर्थ, हिंदी ऑडियो-वीडियो, केशादि-पाद ध्यान और 24 लहरी संवाद—एक शांत स्थान पर।"
+                : "All 1,000 verified names of Sri Lalita Sahasranama with clear meanings, Hindi audio & Dhyana videos, Keshadi-Pada Dhyana, and 24 Lahari dialogues."}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               <button
@@ -238,7 +238,7 @@ export function HomeView() {
         >
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--crimson-deep)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
             <Sparkles size={15} />
-            4 + 25
+            4 + 15
           </span>
           <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.75rem", color: "var(--mute)", fontWeight: 600, lineHeight: 1.3 }}>
             {lang === "hi" ? "ध्यान व स्तोत्र" : "Dhyana & Stotras"}

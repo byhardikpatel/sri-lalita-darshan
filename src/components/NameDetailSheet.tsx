@@ -382,7 +382,7 @@ export function NameDetailSheet() {
                 <div className="audible-cover-scrim" />
                 <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 18px" }}>
                   <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
-                    {realAudioAvailable ? "ORIGINAL AUDIO" : "AUDIO PREVIEW"}
+                    {realAudioAvailable ? "AUDIO RECITATION" : "AUDIO PREVIEW"}
                   </div>
                   <h1
                     className="font-sacred verse-ink"

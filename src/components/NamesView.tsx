@@ -119,6 +119,75 @@ export function NamesView() {
         />
       </div>
 
+      {/* Compact Dignified Source & Authorship Note with Clickable Portrait */}
+      <div
+        style={{
+          padding: "11px 14px",
+          borderRadius: 14,
+          background: "var(--gold-soft)",
+          border: "1px solid rgba(223,188,74,0.42)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+        }}
+      >
+        <p
+          className={lang === "hi" ? "font-dev" : ""}
+          style={{ fontSize: "0.8rem", lineHeight: 1.55, color: "var(--ink-2)", margin: 0, flex: 1 }}
+        >
+          {lang === "hi"
+            ? "सभी 1,000 पावन नामों के अर्थ आचार्य भास्करराय के ‘सौभाग्यभास्कर’ भाष्य पर आधारित हैं—जिन्हें सरल, दैनिक हिंदी में प्रस्तुत किया गया है।"
+            : "All 1,000 sacred name meanings are faithfully rooted in Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’ commentary, presented in gentle everyday Hindi."}{" "}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("sld-open-creator"))}
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              color: "var(--crimson-deep)",
+              fontWeight: 700,
+              cursor: "pointer",
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
+              fontSize: "inherit",
+            }}
+          >
+            — By Hardik Patel
+          </button>
+        </p>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("sld-open-creator"))}
+          aria-label="About Hardik Patel"
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            cursor: "pointer",
+            flexShrink: 0,
+            borderRadius: "50%",
+          }}
+        >
+          <img
+            src="/images/hardik-patel.jpg"
+            alt="Hardik Patel"
+            width={38}
+            height={38}
+            loading="lazy"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "1.5px solid #DFBC4A",
+              display: "block",
+            }}
+          />
+        </button>
+      </div>
+
       {/* Resume Where You Left Off Card (right inside 1000 Names!) */}
       <div
         className="card-flat reveal-on-scroll"
@@ -318,8 +387,8 @@ export function NamesView() {
           </div>
           <div className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.76rem", color: "var(--mute)", lineHeight: 1.45 }}>
             {lang === "hi"
-              ? "सभी 1,000 नामों का असली हिंदी ऑडियो और अर्थ सुनें"
-              : "Listen to original Hindi audio + read text together"}
+              ? "सभी 1,000 नामों का हिंदी ऑडियो और अर्थ सुनें"
+              : "Listen to Hindi audio + read text together"}
           </div>
         </button>
 

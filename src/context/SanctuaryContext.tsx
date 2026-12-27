@@ -197,11 +197,27 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       const hash = rawHash as TabId;
       setActiveTabState(VALID_TABS.includes(hash) ? hash : "home");
     };
+    const onOpenCreator = () => {
+      try {
+        window.sessionStorage.setItem("sld_scroll_creator", "1");
+      } catch {
+        // ignore
+      }
+      setActiveTabState("about");
+      if (window.location.hash.replace(/^#/, "") !== "about") {
+        window.history.pushState(null, "", "#about");
+      }
+      window.setTimeout(() => {
+        window.dispatchEvent(new CustomEvent("sld-spotlight-creator"));
+      }, 90);
+    };
     window.addEventListener("hashchange", onHashOrPop);
     window.addEventListener("popstate", onHashOrPop);
+    window.addEventListener("sld-open-creator", onOpenCreator);
     return () => {
       window.removeEventListener("hashchange", onHashOrPop);
       window.removeEventListener("popstate", onHashOrPop);
+      window.removeEventListener("sld-open-creator", onOpenCreator);
     };
   }, []);
   const [selectedNameId, setSelectedNameId] = useState<number | null>(null);
@@ -657,7 +673,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         kind: "name-sa",
         nameId: id,
         title: `${item.id}. ${item.sanskrit}`,
-        subtitle: useRealOrus ? "Original Audio (Name + Meaning)" : "Sanskrit Pronunciation",
+        subtitle: useRealOrus ? "Hindi Audio (Name + Meaning)" : "Sanskrit Pronunciation",
         src: useRealOrus ? item.audio.hi : item.audio.sa,
         fallbackText: item.sanskrit,
         fallbackLang: "hi-IN",
@@ -682,8 +698,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         title: `${item.id}. ${item.sanskrit}`,
         subtitle: useRealOrus
           ? isHi
-            ? "Hindi · Name + Meaning"
-            : "Original Hindi Audio"
+            ? "हिंदी ऑडियो · नाम व अर्थ"
+            : "Hindi Audio · Name + Meaning"
           : isHi
           ? "Hindi Meaning"
           : "English Meaning",
@@ -708,7 +724,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         kind: "name-meaning",
         nameId: startId,
         title: `${item.id}. ${item.sanskrit}`,
-        subtitle: "Continuous · Original Audio",
+        subtitle: isHi ? "निरंतर पाठ · हिंदी ऑडियो" : "Continuous · Hindi Audio",
         src: useRealOrus ? item.audio.hi : isHi ? item.audio.hi : item.audio.en,
         fallbackText: `${item.sanskrit}. ${isHi ? item.hindiMeaning : item.englishMeaning}`,
         fallbackLang: isHi ? "hi-IN" : "en-IN",
@@ -755,8 +771,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         startTrack({
           id: `dhyana-keshadi-${langRef.current}`,
           kind: "dhyana",
-          title: DHYANA_DATA.keshadiPada.titleEn,
-          subtitle: "Original Pratah Dhyana Audio",
+          title: isHi ? DHYANA_DATA.keshadiPada.titleHi : DHYANA_DATA.keshadiPada.titleEn,
+          subtitle: isHi ? "प्रातः ध्यान पाठ · हिंदी" : "Morning Dhyana Audio",
           src: DHYANA_DATA.keshadiPada.audioHi,
           fallbackText: isHi
             ? DHYANA_DATA.keshadiPada.openingVerse.meaningHi

@@ -62,7 +62,8 @@ export function MiniPlayer() {
                 gap: 7,
                 fontSize: "0.94rem",
                 color: "var(--ink)",
-                lineHeight: 1.25,
+                lineHeight: 1.55,
+                paddingTop: 2,
                 fontWeight: 700,
               }}
             >
@@ -78,8 +79,12 @@ export function MiniPlayer() {
               <span
                 style={{
                   whiteSpace: "nowrap",
-                  overflow: "hidden",
+                  overflowX: "hidden",
+                  overflowY: "visible",
                   textOverflow: "ellipsis",
+                  display: "block",
+                  paddingTop: 2,
+                  lineHeight: 1.55,
                 }}
               >
                 {currentTrack.title}

@@ -62,6 +62,8 @@ export interface PrayerItem {
   audioHi: string;
   audioEn: string;
   category?: "morning" | "evening" | "stotra";
+  authorHi?: string;
+  authorEn?: string;
 }
 
 export interface AudioCollectionTrack {
