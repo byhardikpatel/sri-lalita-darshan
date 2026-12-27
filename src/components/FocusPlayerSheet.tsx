@@ -62,6 +62,7 @@ export function FocusPlayerSheet() {
   } = useSanctuary();
 
   const [panelTab, setPanelTab] = useState<"focus" | "queue">("focus");
+  const [openMenu, setOpenMenu] = useState<"none" | "speed" | "sleep">("none");
 
   if (!focusOpen) return null;
 
@@ -69,10 +70,45 @@ export function FocusPlayerSheet() {
   const autoUpNext = activeName
     ? Array.from({ length: 5 }, (_, i) => NAMES_DATA[(activeName.id + i) % NAMES_DATA.length])
     : [];
+  const sleepSummary =
+    sleepTimer === "off"
+      ? "Off"
+      : sleepTimer === "chapter"
+      ? "1 Ch"
+      : sleepRemainingSec !== null
+      ? formatSeconds(sleepRemainingSec)
+      : `${sleepTimer}m`;
 
   return (
     <div className="focus-overlay" role="dialog" aria-modal="true" aria-label="Now Playing & Focus Sanctuary">
-      <img src="/images/lahari-dark.jpg" alt="" className="focus-bg-img" />
+      {/* Famous Home Screen Maa Lalita Photo Backdrop — 100% Sharp, Zero Blur */}
+      <img
+        src="/images/maa-lalita-darshan.jpg"
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "center top",
+          filter: "none",
+          opacity: 0.94,
+          pointerEvents: "none",
+        }}
+      />
+      {/* Smooth Dark-Maroon/Obsidian Bottom Vignette Scrim (Keeps Maa's Face Clear at Top) */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to bottom, rgba(16, 7, 10, 0.18) 0%, rgba(18, 8, 11, 0.58) 48%, rgba(13, 6, 8, 0.94) 75%, #0D0608 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
       {/* Top row */}
       <div
@@ -152,7 +188,7 @@ export function FocusPlayerSheet() {
         </div>
       </div>
 
-      {/* Center Content: Focus View OR Spotify-style Up Next Queue */}
+      {/* Center Content: Unobstructed Darshan at Top + Soft White-Gold Glowing Title & Meaning at Bottom */}
       {panelTab === "focus" ? (
         <div
           style={{
@@ -162,34 +198,35 @@ export function FocusPlayerSheet() {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "flex-end",
             textAlign: "center",
             maxWidth: 520,
             width: "100%",
             margin: "0 auto",
-            gap: 20,
-            padding: "16px 0",
+            padding: "12px 0 10px",
             overflowY: "auto",
           }}
         >
-          <div className="focus-breath-ring">
-            <svg width="82" height="82" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="32" r="28" stroke="#D4AF37" strokeWidth="0.9" opacity="0.7" />
-              <polygon points="32,10 50,42 14,42" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.85" />
-              <polygon points="32,54 14,22 50,22" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.65" />
-              <circle cx="32" cy="32" r="2.8" fill="#D4AF37" />
-            </svg>
-          </div>
-
-          <div>
+          <div
+            style={{
+              width: "100%",
+              padding: "14px 16px",
+              borderRadius: 18,
+              background: "rgba(13, 6, 8, 0.44)",
+              backdropFilter: "blur(6px)",
+              WebkitBackdropFilter: "blur(6px)",
+              border: "1px solid rgba(245, 211, 122, 0.20)",
+            }}
+          >
             <h2
               className="font-sacred"
               style={{
-                fontSize: "clamp(1.6rem, 4.4vw, 2.25rem)",
-                fontWeight: 600,
-                color: "#F5ECE2",
-                margin: "0 0 6px",
-                lineHeight: 1.35,
+                fontSize: "clamp(1.6rem, 4.6vw, 2.25rem)",
+                fontWeight: 700,
+                color: "#FFFDF5",
+                margin: "0 0 4px",
+                lineHeight: 1.4,
+                textShadow: "0 0 14px rgba(253, 224, 71, 0.45), 0 1px 6px rgba(0, 0, 0, 0.85)",
               }}
             >
               {activeName ? activeName.sanskrit : currentTrack?.title ?? "Silent Contemplation"}
@@ -198,9 +235,11 @@ export function FocusPlayerSheet() {
               <p
                 style={{
                   fontSize: "0.86rem",
-                  color: "#D4AF37",
-                  margin: "0 0 12px",
+                  color: "#FDE68A",
+                  margin: "0 0 10px",
                   letterSpacing: "0.02em",
+                  fontWeight: 600,
+                  textShadow: "0 0 10px rgba(253, 224, 71, 0.35), 0 1px 4px rgba(0, 0, 0, 0.85)",
                 }}
               >
                 #{activeName.id} · {activeName.iast}
@@ -211,8 +250,9 @@ export function FocusPlayerSheet() {
               style={{
                 fontSize: "0.96rem",
                 lineHeight: 1.72,
-                color: "#CFC5B9",
+                color: "#FFFDF5",
                 margin: 0,
+                textShadow: "0 0 14px rgba(253, 224, 71, 0.45), 0 1px 6px rgba(0, 0, 0, 0.85)",
               }}
             >
               {activeName
@@ -595,52 +635,136 @@ export function FocusPlayerSheet() {
               )}
             </div>
 
-            {/* Speed & Sleep Timer pills */}
-            <div style={{ display: "flex", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              {SPEEDS.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setPlaybackRate(s)}
-                  className="font-mono-label"
+            {/* Decluttered 2-Pill Row: Speed & Sleep Timer with Compact Popover */}
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+              {openMenu === "speed" && (
+                <div
                   style={{
-                    borderRadius: 999,
-                    border: "1px solid rgba(245, 211, 122, 0.34)",
-                    background: playbackRate === s ? "rgba(245, 211, 122, 0.24)" : "transparent",
-                    color: playbackRate === s ? "#F5D37A" : "#C9BCB5",
-                    fontSize: "0.72rem",
-                    padding: "4px 10px",
-                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 6,
+                    flexWrap: "wrap",
+                    padding: "7px 10px",
+                    borderRadius: 14,
+                    background: "rgba(24, 10, 14, 0.94)",
+                    border: "1px solid rgba(245, 211, 122, 0.36)",
+                    boxShadow: "0 10px 26px rgba(0, 0, 0, 0.55)",
                   }}
                 >
-                  {s}x
-                </button>
-              ))}
-            </div>
+                  {SPEEDS.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => {
+                        setPlaybackRate(s);
+                        setOpenMenu("none");
+                      }}
+                      className="font-mono-label"
+                      style={{
+                        borderRadius: 999,
+                        border: "1px solid rgba(245, 211, 122, 0.36)",
+                        background: playbackRate === s ? "rgba(245, 211, 122, 0.28)" : "transparent",
+                        color: playbackRate === s ? "#FDE047" : "#DDD2C8",
+                        fontSize: "0.73rem",
+                        fontWeight: 700,
+                        padding: "4px 10px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {s}x
+                    </button>
+                  ))}
+                </div>
+              )}
 
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              <Moon size={13} color="#F5D37A" />
-              {SLEEP_OPTIONS.map((opt) => (
+              {openMenu === "sleep" && (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 6,
+                    flexWrap: "wrap",
+                    padding: "7px 10px",
+                    borderRadius: 14,
+                    background: "rgba(24, 10, 14, 0.94)",
+                    border: "1px solid rgba(245, 211, 122, 0.36)",
+                    boxShadow: "0 10px 26px rgba(0, 0, 0, 0.55)",
+                  }}
+                >
+                  {SLEEP_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setSleepTimer(opt.id);
+                        setOpenMenu("none");
+                      }}
+                      className="font-mono-label"
+                      style={{
+                        borderRadius: 999,
+                        border: "1px solid rgba(245, 158, 11, 0.38)",
+                        background: sleepTimer === opt.id ? "rgba(245, 158, 11, 0.28)" : "transparent",
+                        color: sleepTimer === opt.id ? "#FDE047" : "#DDD2C8",
+                        fontSize: "0.72rem",
+                        fontWeight: 700,
+                        padding: "4px 10px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
                 <button
-                  key={opt.id}
                   type="button"
-                  onClick={() => setSleepTimer(opt.id)}
+                  id="btn-focus-speed-pill"
+                  onClick={() => setOpenMenu((m) => (m === "speed" ? "none" : "speed"))}
                   className="font-mono-label"
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
                     borderRadius: 999,
-                    border: "1px solid rgba(245, 158, 11, 0.36)",
-                    background: sleepTimer === opt.id ? "rgba(245, 158, 11, 0.28)" : "transparent",
-                    color: sleepTimer === opt.id ? "#FDE047" : "#C9BCB5",
-                    fontSize: "0.7rem",
-                    padding: "4px 9px",
+                    border: "1px solid rgba(245, 211, 122, 0.40)",
+                    background: openMenu === "speed" || playbackRate !== 1 ? "rgba(245, 211, 122, 0.22)" : "rgba(255,255,255,0.06)",
+                    color: "#FAF4E8",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    padding: "6px 14px",
                     cursor: "pointer",
                   }}
                 >
-                  {opt.id !== "off" && opt.id !== "chapter" && sleepTimer === opt.id && sleepRemainingSec !== null
-                    ? formatSeconds(sleepRemainingSec)
-                    : opt.label}
+                  Speed: {playbackRate}x ▾
                 </button>
-              ))}
+
+                <button
+                  type="button"
+                  id="btn-focus-sleep-pill"
+                  onClick={() => setOpenMenu((m) => (m === "sleep" ? "none" : "sleep"))}
+                  className="font-mono-label"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    borderRadius: 999,
+                    border: "1px solid rgba(245, 211, 122, 0.40)",
+                    background: openMenu === "sleep" || sleepTimer !== "off" ? "rgba(245, 158, 11, 0.24)" : "rgba(255,255,255,0.06)",
+                    color: sleepTimer !== "off" ? "#FDE047" : "#FAF4E8",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    padding: "6px 14px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Moon size={13} color="#F5D37A" />
+                  Sleep: {sleepSummary} ▾
+                </button>
+              </div>
             </div>
           </>
           );
