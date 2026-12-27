@@ -293,8 +293,8 @@ export function AboutView() {
             </div>
             <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.92rem", lineHeight: 1.82, color: "var(--ink-2)", margin: "0 0 12px" }}>
               {lang === "hi"
-                ? "यह कोई अलग प्राचीन शास्त्र नहीं है—बल्कि श्रीललिता सहस्रनाम के केशादि-पाद वर्णन (माँ के सिर से चरणों तक का दिव्य रूप), आचार्य भास्करराय के ‘सौभाग्यभास्कर’ और सौन्दर्यलहरी के भावों को लेकर मैंने इसे सरल, बोलचाल की हिंदी में लिखा है, ताकि आप हर दिन सहस्रनाम पाठ शुरू करने से पहले शांत मन से माँ के जीवंत रूप का ध्यान कर सकें।"
-                : "This is not a separate ancient scripture—rather, drawing directly from the head-to-foot (Keshadi-Pada) description of Maa Lalita in the Sri Lalita Sahasranama, Acharya Bhaskararaya’s Saubhagya Bhaskara, and Saundarya Lahari, I wrote this guided meditation in simple, everyday Hindi so you can gently rest in Mother’s living presence before beginning your daily recitation."}
+                ? "श्रीललिता सहस्रनाम के केशादि-पाद वर्णन (माँ के सिर से चरणों तक का दिव्य रूप), आचार्य भास्करराय के ‘सौभाग्यभास्कर’ और सौन्दर्यलहरी के पावन भावों से प्रेरित होकर मैंने यह केशादि-पाद ध्यान सरल, बोलचाल की हिंदी में लिखा है—ताकि आप हर दिन सहस्रनाम पाठ शुरू करने से पहले शांत मन और प्रेम के साथ माँ के जीवंत रूप का ध्यान कर सकें।"
+                : "Inspired by the sacred head-to-foot (Keshadi-Pada) description of Maa Lalita in the Sri Lalita Sahasranama, Acharya Bhaskararaya’s Saubhagya Bhaskara, and Saundarya Lahari, I wrote this guided meditation in simple, everyday Hindi—so you can lovingly rest in Mother’s living presence before beginning your daily recitation."}
             </p>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
               <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--ink)" }}>

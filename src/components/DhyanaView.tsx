@@ -1124,8 +1124,8 @@ export function DhyanaView() {
               </div>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.81rem", lineHeight: 1.6, color: "var(--ink-2)", margin: 0 }}>
                 {lang === "hi"
-                  ? "यह कोई अलग शास्त्र नहीं—श्रीललिता सहस्रनाम के केशादि-पाद वर्णन से लेकर मैंने इसे सरल, बोलचाल की हिंदी में लिखा है, ताकि पाठ से पहले माँ का शांत ध्यान हो सके।"
-                  : "Not a separate scripture—I wrote this in simple, everyday Hindi from the Sri Lalita Sahasranama’s Keshadi-Pada verses to help visualize Mother before recitation."}{" "}
+                  ? "श्रीललिता सहस्रनाम के केशादि-पाद वर्णन से प्रेरित होकर मैंने यह ध्यान सरल, बोलचाल की हिंदी में लिखा है—ताकि पाठ शुरू करने से पहले माँ का शांत ध्यान हो सके।"
+                  : "Inspired by the Keshadi-Pada verses of Sri Lalita Sahasranama, I wrote this meditation in simple, everyday Hindi—to gently visualize Mother before daily recitation."}{" "}
                 <button
                   type="button"
                   onClick={openCreatorAbout}
