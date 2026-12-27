@@ -70,7 +70,14 @@ export function TopBar() {
               type="button"
               id={`desktop-nav-${item.id}`}
               className={`desktop-nav-btn ${activeTab === item.id ? "active" : ""}`}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => {
+                if (item.id === "dhyana" && activeTab === "dhyana") {
+                  window.dispatchEvent(new CustomEvent("sld-dhyana-reset"));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                  setActiveTab(item.id);
+                }
+              }}
               aria-current={activeTab === item.id ? "page" : undefined}
             >
               {item.label}

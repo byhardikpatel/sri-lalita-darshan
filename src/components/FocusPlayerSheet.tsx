@@ -502,9 +502,10 @@ export function FocusPlayerSheet() {
                       ? `Sri_Lalita_Name_${String(currentTrack.nameId).padStart(4, "0")}.mp3`
                       : `${currentTrack.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`
                   }
-                  ariaLabel={`Download ${currentTrack.title}`}
+                  ariaLabel="Download Audio"
                   variant="icon"
                   tone="dark"
+                  kind="audio"
                 />
               )}
             </div>

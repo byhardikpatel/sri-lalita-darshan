@@ -397,7 +397,7 @@ export function NamesView() {
                 return (
                   <div
                     key={n.id}
-                    className={`editorial-row reveal-on-scroll ${active ? "is-active" : ""}`}
+                    className={`editorial-row ${active ? "is-active" : ""}`}
                     role="button"
                     tabIndex={0}
                     id={`name-row-${n.id}`}
@@ -471,8 +471,9 @@ export function NamesView() {
                             <DownloadButton
                               url={n.audio.hi}
                               filename={`Sri_Lalita_Name_${String(n.id).padStart(4, "0")}.mp3`}
-                              ariaLabel={`Download MP3 for Name ${n.id}`}
+                              ariaLabel="Download Audio"
                               variant="icon"
+                              kind="audio"
                             />
                           )}
                           {expMode === "video" && hasVid ? (

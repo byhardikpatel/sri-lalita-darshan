@@ -148,7 +148,9 @@ const VALID_TABS: TabId[] = ["home", "names", "dhyana", "progress", "about"];
 
 function readTabFromUrlOrSession(): TabId {
   if (typeof window === "undefined") return "home";
-  const hash = window.location.hash.replace(/^#/, "").toLowerCase() as TabId;
+  const rawHash = window.location.hash.replace(/^#/, "").toLowerCase();
+  if (rawHash.startsWith("dhyana")) return "dhyana";
+  const hash = rawHash as TabId;
   if (VALID_TABS.includes(hash)) return hash;
   try {
     const saved = window.sessionStorage.getItem("sld_active_tab") as TabId | null;
@@ -187,7 +189,12 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       setActiveTabState(initial);
     }
     const onHashOrPop = () => {
-      const hash = window.location.hash.replace(/^#/, "").toLowerCase() as TabId;
+      const rawHash = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (rawHash.startsWith("dhyana")) {
+        setActiveTabState("dhyana");
+        return;
+      }
+      const hash = rawHash as TabId;
       setActiveTabState(VALID_TABS.includes(hash) ? hash : "home");
     };
     window.addEventListener("hashchange", onHashOrPop);

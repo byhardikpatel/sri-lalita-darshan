@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -101,9 +101,47 @@ export function DhyanaView() {
   const openSection = (target: DhyanaSection) => {
     setSection(target);
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      if (target !== "hub") {
+        window.history.pushState({ dhyanaView: target }, "", `#dhyana-${target}`);
+      } else if (window.location.hash.startsWith("#dhyana-")) {
+        window.history.pushState(null, "", "#dhyana");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  // Handle phone/browser Back button & tapping bottom/top Dhyana tab to return to Dhyana Hub
+  useEffect(() => {
+    const syncFromHash = () => {
+      const h = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (h === "dhyana-keshadi") setSection("keshadi");
+      else if (h === "dhyana-lahari") setSection("lahari");
+      else if (h === "dhyana-prayers") setSection("prayers");
+      else if (h === "dhyana-audio") setSection("audio");
+      else if (h === "dhyana") {
+        setSection("hub");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    const onResetToHub = () => {
+      setSection("hub");
+      if (window.location.hash.startsWith("#dhyana-")) {
+        window.history.pushState(null, "", "#dhyana");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    syncFromHash();
+    window.addEventListener("popstate", syncFromHash);
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("sld-dhyana-reset", onResetToHub);
+    return () => {
+      window.removeEventListener("popstate", syncFromHash);
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("sld-dhyana-reset", onResetToHub);
+    };
+  }, []);
 
   const categoryLabel = (cat?: string) => {
     if (cat === "morning") return lang === "hi" ? "प्रातः प्रार्थना" : "Morning";
@@ -113,7 +151,7 @@ export function DhyanaView() {
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {/* Clean, Minimal Top Action Row (zero duplicate buttons) */}
+      {/* Clean, Minimal Top Action Row (extra top clearance so never clipped behind sticky header) */}
       {section !== "hub" ? (
         <div
           style={{
@@ -121,6 +159,8 @@ export function DhyanaView() {
             alignItems: "center",
             justifyContent: "space-between",
             gap: 10,
+            paddingTop: 10,
+            marginTop: 2,
           }}
         >
           <button
@@ -128,10 +168,16 @@ export function DhyanaView() {
             id="btn-dhyana-back-hub"
             className="btn-secondary"
             style={{ padding: "8px 14px", fontSize: "0.82rem" }}
-            onClick={() => openSection("hub")}
+            onClick={() => {
+              if (typeof window !== "undefined" && window.location.hash.startsWith("#dhyana-")) {
+                window.history.back();
+              } else {
+                openSection("hub");
+              }
+            }}
           >
             <ArrowLeft size={15} />
-            {lang === "hi" ? "सभी 4 ध्यान" : "All 4 Sections"}
+            {lang === "hi" ? "सभी 4 ध्यान" : "All 4 Dhyanas"}
           </button>
 
           <button
@@ -246,7 +292,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-keshadi"
-            className="card hub-card-glow reveal-on-scroll"
+            className="card hub-card-glow"
             onClick={() => openSection("keshadi")}
             style={{
               textAlign: "left",
@@ -304,7 +350,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-lahari"
-            className="card hub-card-glow reveal-on-scroll"
+            className="card hub-card-glow"
             onClick={() => openSection("lahari")}
             style={{
               textAlign: "left",
@@ -363,7 +409,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-prayers"
-            className="card hub-card-glow reveal-on-scroll"
+            className="card hub-card-glow"
             onClick={() => openSection("prayers")}
             style={{
               textAlign: "left",
@@ -403,7 +449,7 @@ export function DhyanaView() {
           <button
             type="button"
             id="dhyana-box-audio"
-            className="card hub-card-glow reveal-on-scroll"
+            className="card hub-card-glow"
             onClick={() => openSection("audio")}
             style={{
               textAlign: "left",
@@ -491,8 +537,9 @@ export function DhyanaView() {
                   id="btn-download-keshadi-audio"
                   url={keshadi.audioHi}
                   filename="Keshadi_Pada_Dhyana.mp3"
-                  ariaLabel="Download Keshadi-Pada Dhyana Audio"
+                  ariaLabel="Download Audio"
                   variant="icon"
+                  kind="audio"
                 />
 
                 {keshadi.pdfUrl && (
@@ -500,9 +547,10 @@ export function DhyanaView() {
                     id="btn-download-keshadi-pdf"
                     url={keshadi.pdfUrl}
                     filename="Sri_Lalita_Keshadi_Pada_Dhyana_Final_Print_Ready.pdf"
-                    label="Download PDF"
+                    label="Printable PDF"
                     ariaLabel="Download Keshadi-Pada Dhyana Printable PDF"
                     variant="pill"
+                    kind="pdf"
                   />
                 )}
 
@@ -603,12 +651,12 @@ export function DhyanaView() {
           >
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="font-mono-label" style={{ fontSize: "0.66rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
-                {lang === "hi" ? "भाव-निवेदन एवं स्रोत" : "NOTE ON AUTHORSHIP & SOURCES"}
+                {lang === "hi" ? "दिल की बात" : "A HEARTFELT NOTE"}
               </div>
               <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.82rem", lineHeight: 1.66, color: "var(--ink-2)", margin: 0 }}>
                 {lang === "hi"
-                  ? "यह केशादि-पाद ध्यान किसी एक ग्रंथ या पुस्तक की शाब्दिक प्रति नहीं है—मैंने इसे सुबह के शांत ध्यान के लिए सरल, आत्मीय हिंदी में स्वयं संकलित किया है। इसका एक-एक भाव पूर्णतः श्री ललिता सहस्रनाम के 1,000 पावन नामों, आचार्य भास्करराय के ‘सौभाग्य भास्कर’ भाष्य और सौन्दर्य लहरी पर आधारित है।"
-                  : "This Keshadi-Pada Dhyana is not a literal text from any single book—I compiled it myself in simple, heartfelt everyday Hindi for quiet morning contemplation. Every detail is faithfully grounded in the 1,000 sacred names of Sri Lalita Sahasranama, Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’ commentary, and Saundarya Lahari."}{" "}
+                  ? "यह केशादि-पाद ध्यान किसी किताब या शास्त्र से कॉपी नहीं किया गया है—मैंने इसे रोज़ सुबह माँ के शांत ध्यान के लिए अपने दिल के सरल शब्दों में खुद लिखा है। इसका हर एक भाव श्री ललिता सहस्रनाम के 1,000 पावन नामों, आचार्य भास्करराय के ‘सौभाग्य भास्कर’ और सौन्दर्य लहरी से लिया गया है—ताकि कोई भी प्रेम से पढ़ और सुन सके।"
+                  : "This Keshadi-Pada Dhyana isn’t copied from any single book—I wrote it myself in simple, everyday heartfelt words for quiet morning contemplation of Maa. Every single detail is lovingly drawn from the 1,000 sacred names of Sri Lalita Sahasranama, Acharya Bhaskararaya’s ‘Saubhagya Bhaskara’, and Saundarya Lahari."}{" "}
                 <strong style={{ color: "var(--ink)", whiteSpace: "nowrap" }}>— By Hardik Patel</strong>
               </p>
             </div>
@@ -650,7 +698,7 @@ export function DhyanaView() {
                 <article
                   key={step.id}
                   id={`dhyana-step-${step.id}`}
-                  className={`flowing-verse-block reveal-on-scroll ${isReading ? "is-reading" : ""}`}
+                  className={`flowing-verse-block ${isReading ? "is-reading" : ""}`}
                   onClick={() => setFocusedStepId(step.id)}
                   style={{ cursor: "pointer" }}
                 >
@@ -764,9 +812,10 @@ export function DhyanaView() {
                       id="btn-download-lahari-audio"
                       url={lahari.audioHi}
                       filename="Sri_Lalitananda_Lahari.mp3"
-                      ariaLabel="Download Sri Lalitananda Lahari Audio"
+                      ariaLabel="Download Audio"
                       variant="icon"
                       tone="dark"
+                      kind="audio"
                     />
                   )}
 
@@ -775,10 +824,11 @@ export function DhyanaView() {
                       id="btn-download-lahari-pdf"
                       url={lahari.pdfUrl}
                       filename="Sri_Lalitananda_Lahari_Print_Ready.pdf"
-                      label="Download PDF"
+                      label="Printable PDF"
                       ariaLabel="Download Sri Lalitananda Lahari Printable PDF"
                       variant="pill"
                       tone="dark"
+                      kind="pdf"
                     />
                   )}
 
@@ -954,7 +1004,6 @@ export function DhyanaView() {
                 <article
                   key={d.id}
                   id={`lahari-dialogue-${d.id}`}
-                  className="reveal-on-scroll"
                   onClick={() => setActiveLahariId(d.id)}
                   style={{
                     padding: "16px 18px",
@@ -1074,7 +1123,7 @@ export function DhyanaView() {
             const showMeaning = !isSanskritPrayer || textMode === "meaning" || textMode === "both";
 
             return (
-              <div key={p.id} className="card reveal-on-scroll">
+              <div key={p.id} className="card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
                   <div style={{ flex: 1, minWidth: 200 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 5, flexWrap: "wrap" }}>
@@ -1098,8 +1147,9 @@ export function DhyanaView() {
                       <DownloadButton
                         url={p.audioHi}
                         filename={`${p.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`}
-                        ariaLabel={`Download ${p.titleEn} audio`}
+                        ariaLabel="Download Audio"
                         variant="icon"
+                        kind="audio"
                       />
                       <button
                         type="button"
@@ -1259,8 +1309,9 @@ export function DhyanaView() {
                         <DownloadButton
                           url={tr.src}
                           filename={`${tr.id.replace(/[^a-z0-9]+/gi, "_")}.mp3`}
-                          ariaLabel={`Download ${tr.titleEn}`}
+                          ariaLabel="Download Audio"
                           variant="icon"
+                          kind="audio"
                         />
                         <span className={`icon-btn ${isRowPlaying ? "is-playing-saffron" : ""}`} style={{ width: 34, height: 34, flexShrink: 0 }}>
                           {isRowPlaying ? <Pause size={14} /> : <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />}

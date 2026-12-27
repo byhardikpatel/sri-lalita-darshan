@@ -26,7 +26,14 @@ export function BottomNav() {
               id={`nav-tab-${id}`}
               type="button"
               className={`nav-item ${active ? "active" : ""}`}
-              onClick={() => setActiveTab(id)}
+              onClick={() => {
+                if (id === "dhyana" && activeTab === "dhyana") {
+                  window.dispatchEvent(new CustomEvent("sld-dhyana-reset"));
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                  setActiveTab(id);
+                }
+              }}
               aria-current={active ? "page" : undefined}
             >
               <Icon size={19} strokeWidth={active ? 2.15 : 1.65} />

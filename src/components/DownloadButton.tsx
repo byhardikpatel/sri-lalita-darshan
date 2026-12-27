@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Download, Loader2 } from "lucide-react";
+import { Check, Download, Headphones, Loader2 } from "lucide-react";
 import { downloadMediaFile } from "@/lib/download";
 
 interface DownloadButtonProps {
@@ -11,6 +11,7 @@ interface DownloadButtonProps {
   ariaLabel: string;
   variant?: "icon" | "pill";
   tone?: "light" | "dark";
+  kind?: "default" | "audio" | "pdf";
   id?: string;
 }
 
@@ -21,6 +22,7 @@ export function DownloadButton({
   ariaLabel,
   variant = "icon",
   tone = "light",
+  kind = "default",
   id,
 }: DownloadButtonProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
@@ -36,14 +38,23 @@ export function DownloadButton({
     window.setTimeout(() => setStatus("idle"), 1500);
   };
 
-  const iconEl =
-    status === "loading" ? (
-      <Loader2 size={variant === "icon" ? 15 : 14} style={{ animation: "slowSpin 0.9s linear infinite" }} />
-    ) : status === "done" ? (
-      <Check size={variant === "icon" ? 15 : 14} />
-    ) : (
-      <Download size={variant === "icon" ? 15 : 14} />
-    );
+  const renderIcon = () => {
+    if (status === "loading") {
+      return <Loader2 size={14} style={{ animation: "slowSpin 0.9s linear infinite" }} />;
+    }
+    if (status === "done") {
+      return <Check size={14} />;
+    }
+    if (kind === "audio") {
+      return (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }} aria-hidden="true">
+          <Headphones size={13} />
+          <Download size={12} />
+        </span>
+      );
+    }
+    return <Download size={variant === "icon" ? 15 : 14} />;
+  };
 
   if (variant === "pill") {
     return (
@@ -55,8 +66,8 @@ export function DownloadButton({
         title={ariaLabel}
         className="btn-secondary"
         style={{
-          padding: "8px 14px",
-          fontSize: "0.8rem",
+          padding: "8px 13px",
+          fontSize: "0.78rem",
           borderColor:
             tone === "dark" ? "rgba(223,188,74,0.42)" : "rgba(201,158,64,0.45)",
           background:
@@ -70,7 +81,7 @@ export function DownloadButton({
           whiteSpace: "nowrap",
         }}
       >
-        {iconEl}
+        {renderIcon()}
         {label}
       </button>
     );
@@ -85,13 +96,16 @@ export function DownloadButton({
       title={ariaLabel}
       className="icon-btn"
       style={{
-        width: 34,
+        width: kind === "audio" ? "auto" : 34,
+        minWidth: 34,
         height: 34,
+        padding: kind === "audio" ? "0 9px" : 0,
+        borderRadius: 999,
         flexShrink: 0,
         borderColor:
-          tone === "dark" ? "rgba(223,188,74,0.32)" : "rgba(201,158,64,0.35)",
+          tone === "dark" ? "rgba(223,188,74,0.34)" : "rgba(201,158,64,0.42)",
         background:
-          tone === "dark" ? "rgba(255,255,255,0.07)" : "var(--surface)",
+          tone === "dark" ? "rgba(255,255,255,0.08)" : "var(--surface)",
         color:
           status === "done"
             ? "var(--gold)"
@@ -100,7 +114,7 @@ export function DownloadButton({
             : "var(--ink-2)",
       }}
     >
-      {iconEl}
+      {renderIcon()}
     </button>
   );
 }
