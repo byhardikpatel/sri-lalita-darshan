@@ -35,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://srilalitadarshan.pages.dev";
+const SITE_URL = "https://srilalita.pages.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
