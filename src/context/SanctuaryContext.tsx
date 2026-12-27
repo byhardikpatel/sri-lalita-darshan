@@ -182,13 +182,84 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const activeTab = activeTabState;
 
-  // Restore active tab on reload & keep browser Back/Forward in sync
+  const [selectedNameId, setSelectedNameId] = useState<number | null>(null);
+  const [preferredMediaMode, setPreferredMediaMode] = useState<"audio" | "video">("audio");
+
+  // Audio state
+  const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPreviewMode, setIsPreviewMode] = useState(!isCdnConfigured());
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(12);
+  const [focusOpen, setFocusOpenState] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
+  // Refs for hardware Back button overlay dismissal (keeps audio playing uninterrupted!)
+  const focusOpenRef = useRef(false);
+  const selectedNameIdRef = useRef<number | null>(null);
+  const pushedFocusHistoryRef = useRef(false);
+  const pushedDetailHistoryRef = useRef(false);
+  const suppressNextPopRef = useRef(false);
+
+  const setFocusOpen = useCallback((open: boolean) => {
+    if (open) {
+      if (!focusOpenRef.current) {
+        focusOpenRef.current = true;
+        setFocusOpenState(true);
+        if (typeof window !== "undefined" && !pushedFocusHistoryRef.current) {
+          window.history.pushState({ sldOverlay: "focus" }, "", window.location.href);
+          pushedFocusHistoryRef.current = true;
+        }
+      }
+    } else {
+      if (focusOpenRef.current) {
+        focusOpenRef.current = false;
+        setFocusOpenState(false);
+        if (typeof window !== "undefined" && pushedFocusHistoryRef.current) {
+          pushedFocusHistoryRef.current = false;
+          suppressNextPopRef.current = true;
+          window.history.back();
+        }
+      } else {
+        setFocusOpenState(false);
+      }
+    }
+  }, []);
+
+  // Restore active tab on reload & keep browser Back/Forward in sync (overlays intercept Back first!)
   useEffect(() => {
     const initial = readTabFromUrlOrSession();
     if (initial !== "home") {
       setActiveTabState(initial);
     }
-    const onHashOrPop = () => {
+    const onPopState = () => {
+      if (suppressNextPopRef.current) {
+        suppressNextPopRef.current = false;
+        return;
+      }
+      // 1. Hardware Back while FocusPlayerSheet is open: minimize overlay ONLY (audio keeps playing!)
+      if (focusOpenRef.current) {
+        pushedFocusHistoryRef.current = false;
+        focusOpenRef.current = false;
+        setFocusOpenState(false);
+        return;
+      }
+      // 2. Hardware Back while NameDetailSheet is open: minimize sheet ONLY (audio keeps playing!)
+      if (selectedNameIdRef.current !== null) {
+        pushedDetailHistoryRef.current = false;
+        selectedNameIdRef.current = null;
+        setSelectedNameId(null);
+        return;
+      }
+      const rawHash = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (rawHash.startsWith("dhyana")) {
+        setActiveTabState("dhyana");
+        return;
+      }
+      const hash = rawHash as TabId;
+      setActiveTabState(VALID_TABS.includes(hash) ? hash : "home");
+    };
+    const onHashChange = () => {
       const rawHash = window.location.hash.replace(/^#/, "").toLowerCase();
       if (rawHash.startsWith("dhyana")) {
         setActiveTabState("dhyana");
@@ -211,26 +282,15 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
         window.dispatchEvent(new CustomEvent("sld-spotlight-creator"));
       }, 90);
     };
-    window.addEventListener("hashchange", onHashOrPop);
-    window.addEventListener("popstate", onHashOrPop);
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("popstate", onPopState);
     window.addEventListener("sld-open-creator", onOpenCreator);
     return () => {
-      window.removeEventListener("hashchange", onHashOrPop);
-      window.removeEventListener("popstate", onHashOrPop);
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onPopState);
       window.removeEventListener("sld-open-creator", onOpenCreator);
     };
   }, []);
-  const [selectedNameId, setSelectedNameId] = useState<number | null>(null);
-  const [preferredMediaMode, setPreferredMediaMode] = useState<"audio" | "video">("audio");
-
-  // Audio state
-  const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isPreviewMode, setIsPreviewMode] = useState(!isCdnConfigured());
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(12);
-  const [focusOpen, setFocusOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
   const [tanpuraOn, setTanpuraOn] = useState(false);
   const [tanpuraVolume, setTanpuraVolumeState] = useState(0.08);
   const [jumpNotice, setJumpNotice] = useState<string | null>(null);
@@ -652,6 +712,11 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   const openNameDetail = useCallback(
     (id: number, mode: "audio" | "video" = "audio") => {
       setPreferredMediaMode(mode);
+      if (selectedNameIdRef.current === null && typeof window !== "undefined" && !pushedDetailHistoryRef.current) {
+        window.history.pushState({ sldOverlay: "detail" }, "", window.location.href);
+        pushedDetailHistoryRef.current = true;
+      }
+      selectedNameIdRef.current = id;
       setSelectedNameId(id);
       markVisited(id);
     },
@@ -659,7 +724,17 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   );
 
   const closeNameDetail = useCallback(() => {
-    setSelectedNameId(null);
+    if (selectedNameIdRef.current !== null) {
+      selectedNameIdRef.current = null;
+      setSelectedNameId(null);
+      if (typeof window !== "undefined" && pushedDetailHistoryRef.current) {
+        pushedDetailHistoryRef.current = false;
+        suppressNextPopRef.current = true;
+        window.history.back();
+      }
+    } else {
+      setSelectedNameId(null);
+    }
   }, []);
 
   const playNameSanskrit = useCallback(

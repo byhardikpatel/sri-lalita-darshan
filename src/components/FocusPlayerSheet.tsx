@@ -109,8 +109,22 @@ export function FocusPlayerSheet() {
           pointerEvents: "none",
         }}
       />
+      {/* Subtle Top-Edge Dark Scrim ONLY over top 84px for High-Visibility Top Pills */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 84,
+          background:
+            "linear-gradient(to bottom, rgba(13, 6, 8, 0.72) 0%, rgba(13, 6, 8, 0.22) 60%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
-      {/* Top row */}
+      {/* Top row — High-Visibility Dark Frosted-Glass Pills */}
       <div
         style={{
           position: "relative",
@@ -132,13 +146,17 @@ export function FocusPlayerSheet() {
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
-            background: "rgba(255,255,255,0.08)",
-            border: "1px solid rgba(212,175,55,0.28)",
-            color: "#EDE5DC",
+            background: "rgba(18, 8, 11, 0.80)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            border: "1px solid rgba(245, 211, 122, 0.55)",
+            color: "#FFFDF5",
             borderRadius: 999,
             padding: "8px 14px",
             fontSize: "0.8rem",
+            fontWeight: 700,
             cursor: "pointer",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.45)",
           }}
         >
           <ChevronDown size={16} />
@@ -152,13 +170,19 @@ export function FocusPlayerSheet() {
             className="font-mono-label"
             style={{
               borderRadius: 999,
-              border: "1px solid rgba(212,175,55,0.3)",
-              background: panelTab === "focus" ? "rgba(212,175,55,0.24)" : "transparent",
-              color: panelTab === "focus" ? "#F5D77A" : "#BDB2A6",
-              padding: "6px 12px",
-              fontSize: "0.72rem",
+              border: panelTab === "focus" ? "1px solid #FDE047" : "1px solid rgba(245, 211, 122, 0.55)",
+              background:
+                panelTab === "focus"
+                  ? "linear-gradient(135deg, #EAB308 0%, #D97706 100%)"
+                  : "rgba(18, 8, 11, 0.80)",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+              color: panelTab === "focus" ? "#1A0B0E" : "#FFFDF5",
+              padding: "7px 14px",
+              fontSize: "0.74rem",
               cursor: "pointer",
-              fontWeight: 700,
+              fontWeight: 800,
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.45)",
             }}
           >
             Focus
@@ -173,13 +197,19 @@ export function FocusPlayerSheet() {
               alignItems: "center",
               gap: 5,
               borderRadius: 999,
-              border: "1px solid rgba(212,175,55,0.3)",
-              background: panelTab === "queue" ? "rgba(212,175,55,0.24)" : "transparent",
-              color: panelTab === "queue" ? "#F5D77A" : "#BDB2A6",
-              padding: "6px 12px",
-              fontSize: "0.72rem",
+              border: panelTab === "queue" ? "1px solid #FDE047" : "1px solid rgba(245, 211, 122, 0.55)",
+              background:
+                panelTab === "queue"
+                  ? "linear-gradient(135deg, #EAB308 0%, #D97706 100%)"
+                  : "rgba(18, 8, 11, 0.80)",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+              color: panelTab === "queue" ? "#1A0B0E" : "#FFFDF5",
+              padding: "7px 14px",
+              fontSize: "0.74rem",
               cursor: "pointer",
-              fontWeight: 700,
+              fontWeight: 800,
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.45)",
             }}
           >
             <ListMusic size={13} />
