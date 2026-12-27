@@ -14,6 +14,8 @@ import {
   Play,
   RotateCcw,
   RotateCw,
+  SkipBack,
+  SkipForward,
   Sparkles,
   StickyNote,
   Video,
@@ -306,46 +308,92 @@ export function NameDetailSheet() {
         </div>
       </div>
 
-      {/* TAB 1: AMAZON AUDIBLE-STYLE PLAYER + MEANING + DHYANA TIP + NOTE + SHLOKA */}
-      {viewTab === "player" && (
+      {/* TAB 1: ZERO-SCROLL SACRED PHOTO + FRONT-AND-CENTER MEANING/SHLOKA + SERPENTINE PLAYER */}
+      {viewTab === "player" && (() => {
+        const safeDur = Math.max(1, shownDuration);
+        const progressPct = isThisNameActive ? Math.min(100, Math.max(0, (shownTime / safeDur) * 100)) : 0;
+        const prevId = item.id > 1 ? item.id - 1 : NAMES_DATA.length;
+        const nextId = item.id < NAMES_DATA.length ? item.id + 1 : 1;
+
+        const goToSiblingName = (targetId: number) => {
+          videoRef.current?.pause();
+          const wasPlaying = isThisPlaying;
+          openNameDetail(targetId, mediaMode);
+          if (wasPlaying && mediaMode === "audio") {
+            playNameMeaning(targetId);
+          }
+        };
+
+        return (
         <div
           className="audible-scroll"
           style={{
             flex: 1,
             overflowY: "auto",
-            padding: "20px 18px 120px",
+            padding: "12px 16px 104px",
           }}
         >
           <div style={{ maxWidth: 620, margin: "0 auto" }}>
-            {/* Audible-style Artwork Card (default: Only Audio with picture) OR Video Player */}
+            {/* 1. SHARP, VIVID SACRED PHOTO BANNER (Zero Blur) OR VIDEO PLAYER */}
             {videoAvailable && mediaMode === "video" && videoSrc ? (
-              <div
-                style={{
-                  borderRadius: 22,
-                  overflow: "hidden",
-                  border: "1px solid var(--hair-strong)",
-                  background: "#0F0C0C",
-                  boxShadow: "var(--shadow-float)",
-                  marginBottom: 14,
-                }}
-              >
-                <video
-                  ref={videoRef}
-                  key={videoSrc}
-                  src={videoSrc}
-                  poster="/images/hero-sanctuary.jpg"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    const d = e.currentTarget.duration;
-                    if (Number.isFinite(d) && d > 0) {
-                      setVideoDuration(d);
-                    }
+              <div style={{ marginBottom: 12 }}>
+                <div
+                  style={{
+                    borderRadius: 18,
+                    overflow: "hidden",
+                    border: "1px solid rgba(212, 175, 55, 0.45)",
+                    background: "#0F0C0C",
+                    boxShadow: "var(--shadow-float)",
                   }}
-                  onPlay={pauseMainAudio}
-                  style={{ width: "100%", display: "block", maxHeight: 360, background: "#0F0C0C" }}
-                />
+                >
+                  <video
+                    ref={videoRef}
+                    key={videoSrc}
+                    src={videoSrc}
+                    poster="/images/hero-sanctuary.jpg"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onLoadedMetadata={(e) => {
+                      const d = e.currentTarget.duration;
+                      if (Number.isFinite(d) && d > 0) {
+                        setVideoDuration(d);
+                      }
+                    }}
+                    onPlay={pauseMainAudio}
+                    style={{ width: "100%", display: "block", maxHeight: 320, background: "#0F0C0C" }}
+                  />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    marginTop: 8,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div>
+                    <span className="font-sacred verse-ink" style={{ fontSize: "1.22rem", fontWeight: 700, marginRight: 8 }}>
+                      {item.sanskrit}
+                    </span>
+                    <span style={{ fontSize: "0.78rem", color: "var(--mute)", fontWeight: 600 }}>
+                      {item.iast}
+                      {videoDuration > 0 ? ` · ${formatSeconds(videoDuration)}` : ""}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-mode-audio-only"
+                    className="btn-secondary"
+                    onClick={() => handleModeSwitch("audio")}
+                    style={{ padding: "5px 12px", fontSize: "0.75rem", borderRadius: 999, borderColor: "rgba(212,175,55,0.5)" }}
+                  >
+                    <Headphones size={13} />
+                    Only Audio
+                  </button>
+                </div>
               </div>
             ) : (
               <div
@@ -353,19 +401,19 @@ export function NameDetailSheet() {
                 className={`fade-swap-200 ${isThisPlaying ? "audio-playing-halo" : ""}`}
                 style={{
                   position: "relative",
-                  borderRadius: 24,
+                  borderRadius: 18,
                   overflow: "hidden",
-                  border: isThisPlaying ? "1.5px solid var(--gold)" : "1px solid var(--hair-strong)",
+                  border: isThisPlaying
+                    ? "1.5px solid #D4AF37"
+                    : "1px solid rgba(212, 175, 55, 0.42)",
                   boxShadow: "var(--shadow-float)",
-                  marginBottom: 14,
-                  height: 204,
-                  background: "var(--surface-tint)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  marginBottom: 12,
+                  height: 150,
+                  background: "#18090D",
                   transition: "border-color 0.25s ease",
                 }}
               >
+                {/* 100% Crystal Sharp, Vivid Sacred Artwork (Zero Blur, Full Opacity) */}
                 <img
                   src="/images/maa-lalita-darshan.jpg"
                   alt="Maa Lalita Tripurasundari"
@@ -375,191 +423,376 @@ export function NameDetailSheet() {
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    objectPosition: "center 22%",
-                    opacity: 0.42,
+                    objectPosition: "center 20%",
+                    opacity: 1,
+                    filter: "none",
+                    display: "block",
                   }}
                 />
-                <div className="audible-cover-scrim" />
-                <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 18px" }}>
-                  <div className="label-pill-shloka" style={{ marginBottom: 8 }}>
-                    {realAudioAvailable ? "AUDIO RECITATION" : "AUDIO PREVIEW"}
-                  </div>
-                  <h1
-                    className="font-sacred verse-ink"
+
+                {/* Top-Right Compact Audio | Watch Video Toggle Pill */}
+                {videoAvailable && (
+                  <div
                     style={{
-                      fontSize: "clamp(1.7rem, 5.4vw, 2.45rem)",
+                      position: "absolute",
+                      top: 10,
+                      right: 10,
+                      zIndex: 3,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 2,
+                      padding: 3,
+                      borderRadius: 999,
+                      background: "rgba(24, 9, 13, 0.72)",
+                      backdropFilter: "blur(8px)",
+                      border: "1px solid rgba(245, 211, 122, 0.42)",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      id="btn-mode-audio-only"
+                      aria-pressed={mediaMode === "audio"}
+                      onClick={() => handleModeSwitch("audio")}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 4,
+                        padding: "4px 9px",
+                        borderRadius: 999,
+                        border: "none",
+                        background: "linear-gradient(135deg, #F6D365, #D97706)",
+                        color: "#1B0C08",
+                        fontSize: "0.7rem",
+                        fontWeight: 800,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Headphones size={12} />
+                      Audio
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-mode-with-video"
+                      aria-pressed={mediaMode === "video"}
+                      onClick={() => handleModeSwitch("video")}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 4,
+                        padding: "4px 9px",
+                        borderRadius: 999,
+                        border: "none",
+                        background: "transparent",
+                        color: "#FFF8E7",
+                        fontSize: "0.7rem",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Video size={12} />
+                      Watch Video
+                    </button>
+                  </div>
+                )}
+
+                {/* Gentle Bottom-Only Gradient Scrim (Leaves Maa's Face 100% Clear & Untouched) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: "48%",
+                    background:
+                      "linear-gradient(to top, rgba(24, 9, 13, 0.90) 0%, rgba(24, 9, 13, 0.38) 56%, transparent 100%)",
+                    pointerEvents: "none",
+                  }}
+                />
+
+                {/* Soft-Glowing Sacred Name Anchored at Bottom Edge */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 14,
+                    right: 14,
+                    bottom: 9,
+                    zIndex: 2,
+                    textAlign: "center",
+                  }}
+                >
+                  <h1
+                    className="font-sacred"
+                    style={{
+                      fontSize: "clamp(1.42rem, 4.8vw, 1.95rem)",
                       fontWeight: 700,
-                      margin: "0 0 6px",
-                      lineHeight: 1.3,
+                      margin: 0,
+                      lineHeight: 1.4,
+                      color: "#FFF8E7",
+                      textShadow:
+                        "0 0 12px rgba(253, 224, 71, 0.55), 0 2px 6px rgba(0, 0, 0, 0.78)",
                       wordBreak: "break-word",
                     }}
                   >
                     {item.sanskrit}
                   </h1>
-                  <div style={{ fontSize: "0.9rem", color: "var(--ink-2)", fontWeight: 700 }}>
-                    {item.iast}
+                  <div
+                    style={{
+                      fontSize: "0.76rem",
+                      color: "#FDE68A",
+                      fontWeight: 600,
+                      lineHeight: 1.3,
+                      textShadow: "0 1px 4px rgba(0, 0, 0, 0.85)",
+                    }}
+                  >
+                    {item.iast} · {lang === "hi" ? `नाम ${item.id}` : `Name #${item.id}`}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Explicit Audible Media Mode Buttons: Always "Only Audio"; conditional "Watch Video" */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 10,
-                marginBottom: 18,
-                flexWrap: "wrap",
-              }}
-            >
-              <button
-                type="button"
-                id="btn-mode-audio-only"
-                aria-pressed={mediaMode === "audio"}
-                className={mediaMode === "audio" ? "btn-primary" : "btn-secondary"}
-                onClick={() => handleModeSwitch("audio")}
+            {/* 2. MEANING (अर्थ) & SHLOKA (श्लोक) FRONT-AND-CENTER — ZERO SCROLL NEEDED */}
+            <div key={`meaning-${item.id}`} className="name-meaning-hero-card fade-swap-200" style={{ marginBottom: 12 }}>
+              <div
                 style={{
-                  display: "inline-flex",
+                  display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  gap: 7,
-                  padding: "10px 20px",
-                  fontSize: "0.86rem",
-                  fontWeight: 700,
-                  borderRadius: 999,
-                  boxShadow: mediaMode === "audio" ? "0 6px 18px rgba(155, 28, 36, 0.18)" : "none",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  marginBottom: 5,
                 }}
               >
-                <Headphones size={16} />
-                Only Audio
-              </button>
-
-              {videoAvailable && (
-                <button
-                  type="button"
-                  id="btn-mode-with-video"
-                  aria-pressed={mediaMode === "video"}
-                  className={mediaMode === "video" ? "btn-primary" : "btn-secondary"}
-                  onClick={() => handleModeSwitch("video")}
+                <span
+                  className="font-mono-label"
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 7,
-                    padding: "10px 20px",
-                    fontSize: "0.86rem",
-                    fontWeight: 700,
+                    fontSize: "0.66rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.06em",
+                    color: "#9A3412",
+                    background: "#FEF3C7",
+                    padding: "2px 8px",
                     borderRadius: 999,
-                    borderColor: mediaMode === "video" ? undefined : "var(--gold)",
-                    boxShadow: mediaMode === "video" ? "0 6px 18px rgba(155, 28, 36, 0.18)" : "none",
                   }}
                 >
-                  <Video size={16} />
-                  Watch Video
-                </button>
-              )}
+                  {lang === "hi" ? "अर्थ · MEANING" : "MEANING"}
+                </span>
+                {shloka && (
+                  <button
+                    type="button"
+                    id="btn-toggle-full-shloka"
+                    onClick={() => setShowShloka((s) => !s)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      background: "none",
+                      border: "none",
+                      padding: "2px 4px",
+                      color: "var(--crimson-deep)",
+                      fontSize: "0.72rem",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {lang === "hi" ? `श्लोक ${shloka.id}` : `Shloka ${shloka.id}`}
+                    {showShloka ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
+                )}
+              </div>
 
-              {realAudioAvailable && (
-                <DownloadButton
-                  id="btn-detail-download-audio"
-                  url={item.audio.hi}
-                  filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}.mp3`}
-                  label="Download Audio"
-                  ariaLabel="Download Audio"
-                  variant="pill"
-                  kind="audio"
-                />
-              )}
+              <p
+                className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`}
+                style={{
+                  margin: 0,
+                  fontSize: "calc(0.98rem * var(--font-scale))",
+                  lineHeight: 1.72,
+                  color: "var(--ink)",
+                  fontWeight: 500,
+                }}
+              >
+                {lang === "hi" ? item.hindiMeaning : item.englishMeaning}
+              </p>
 
-              {videoAvailable && videoSrc && (
-                <DownloadButton
-                  id="btn-detail-download-video"
-                  url={videoSrc}
-                  filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}_Video.mp4`}
-                  label="Download Video"
-                  ariaLabel={`Download Video for Name ${item.id}`}
-                  variant="pill"
-                />
+              {/* Inline Shloka directly visible (compact, crisp highlight on current name) */}
+              {shloka && (
+                <div
+                  style={{
+                    marginTop: 9,
+                    paddingTop: 9,
+                    borderTop: "1px dashed rgba(212, 175, 55, 0.35)",
+                  }}
+                >
+                  <p
+                    className="font-shloka-serif verse-ink"
+                    style={{
+                      whiteSpace: "pre-line",
+                      fontSize: "calc(1.02rem * var(--font-scale))",
+                      lineHeight: 1.85,
+                      margin: 0,
+                      textAlign: "center",
+                    }}
+                  >
+                    {renderHighlightedShloka(shloka.sanskrit, item.sanskrit)}
+                  </p>
+                  {showShloka && (
+                    <p
+                      style={{
+                        whiteSpace: "pre-line",
+                        fontSize: "0.76rem",
+                        lineHeight: 1.55,
+                        color: "var(--mute)",
+                        margin: "6px 0 0",
+                        textAlign: "center",
+                        fontStyle: "italic",
+                      }}
+                    >
+                      {shloka.iast}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
 
-            {videoAvailable && mediaMode === "video" ? (
-              <div style={{ textAlign: "center", marginBottom: 22 }}>
-                <h1 className="font-sacred verse-ink" style={{ fontSize: "1.85rem", fontWeight: 700, margin: "0 0 4px" }}>
-                  {item.sanskrit}
-                </h1>
-                <div style={{ fontSize: "0.88rem", color: "var(--mute)", fontWeight: 600, marginBottom: 12 }}>
-                  {item.iast}
-                  {videoDuration > 0 ? ` · ${formatSeconds(videoDuration)}` : ""}
-                </div>
-                <button
-                  type="button"
-                  id="btn-open-chapters-inline"
-                  onClick={() => {
-                    videoRef.current?.pause();
-                    setViewTab("chapters");
-                  }}
-                  className="btn-ghost"
-                  style={{ fontSize: "0.82rem", fontWeight: 700 }}
-                >
-                  All Chapters →
-                </button>
-              </div>
-            ) : (
+            {/* 3. COMPACT SERPENTINE / COBRA-WAVE SEEK BAR + CENTERED 5-BUTTON TRANSPORT ROW */}
+            {!(videoAvailable && mediaMode === "video") && (
               <>
-                {/* Audible Scrubber + Time */}
-                <div style={{ marginBottom: 18 }}>
-                  <input
-                    type="range"
-                    id="slider-audible-progress"
-                    className="sanctuary-range"
-                    min={0}
-                    max={Math.max(1, shownDuration)}
-                    step={0.5}
-                    value={Math.min(shownTime, Math.max(1, shownDuration))}
-                    onChange={(e) => {
-                      if (isThisNameActive) seekTo(Number(e.target.value));
-                    }}
-                    aria-label="Seek audio position"
-                  />
+                <div style={{ marginBottom: 8 }}>
+                  <div style={{ position: "relative", height: 34, display: "flex", alignItems: "center" }}>
+                    {/* Visible warm-gold unplayed rail */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        right: 0,
+                        height: 4,
+                        borderRadius: 999,
+                        background: "rgba(212, 175, 55, 0.32)",
+                      }}
+                    />
+                    {/* Played luminous SVG Serpentine / Cobra-Wave */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        width: `${progressPct}%`,
+                        height: 20,
+                        overflow: "hidden",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <svg
+                        width="580"
+                        height="20"
+                        viewBox="0 0 580 20"
+                        preserveAspectRatio="none"
+                        style={{
+                          display: "block",
+                          filter: "drop-shadow(0 0 5px rgba(245, 158, 11, 0.6))",
+                        }}
+                      >
+                        <defs>
+                          <linearGradient id="detailSerpentineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#FDE047" />
+                            <stop offset="55%" stopColor="#F59E0B" />
+                            <stop offset="100%" stopColor="#E11D48" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          className={`serpentine-wave-path ${isThisPlaying ? "" : "is-paused"}`}
+                          d="M 0 10 Q 8 4, 16 10 T 32 10 T 48 10 T 64 10 T 80 10 T 96 10 T 112 10 T 128 10 T 144 10 T 160 10 T 176 10 T 192 10 T 208 10 T 224 10 T 240 10 T 256 10 T 272 10 T 288 10 T 304 10 T 320 10 T 336 10 T 352 10 T 368 10 T 384 10 T 400 10 T 416 10 T 432 10 T 448 10 T 464 10 T 480 10 T 496 10 T 512 10 T 528 10 T 544 10 T 560 10 T 576 10 T 592 10 T 608 10"
+                          fill="none"
+                          stroke="url(#detailSerpentineGrad)"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
+                    {/* Glowing golden-crimson orb thumb */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        left: `calc(${progressPct}% - 7.5px)`,
+                        width: 15,
+                        height: 15,
+                        borderRadius: "50%",
+                        background: "radial-gradient(circle at 35% 35%, #FEF08A 0%, #F59E0B 55%, #BE123C 100%)",
+                        border: "2px solid #FFF8E7",
+                        boxShadow: "0 0 10px rgba(245, 158, 11, 0.8), 0 0 4px rgba(225, 29, 72, 0.7)",
+                        pointerEvents: "none",
+                      }}
+                    />
+                    <input
+                      type="range"
+                      id="slider-audible-progress"
+                      min={0}
+                      max={safeDur}
+                      step={0.5}
+                      value={Math.min(shownTime, safeDur)}
+                      onChange={(e) => {
+                        if (isThisNameActive) seekTo(Number(e.target.value));
+                      }}
+                      aria-label="Seek audio position"
+                      style={{
+                        position: "relative",
+                        width: "100%",
+                        height: 34,
+                        opacity: 0,
+                        cursor: "pointer",
+                        margin: 0,
+                      }}
+                    />
+                  </div>
                   <div
                     className="font-mono-label"
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      fontSize: "0.74rem",
+                      fontSize: "0.7rem",
                       color: "var(--mute)",
-                      marginTop: 6,
+                      marginTop: -2,
                     }}
                   >
                     <span>{formatSeconds(shownTime)}</span>
-                    <span>{isThisNameActive ? `-${formatSeconds(remaining)}` : "Tap Listen to play"}</span>
+                    <span>{isThisNameActive ? `-${formatSeconds(remaining)}` : "Tap Play to listen"}</span>
                   </div>
                 </div>
 
-                {/* Iconic Audible Transport Row: -10s | Big Listen / Soft Saffron Pause | +10s */}
+                {/* Centered 5-Button Transport Row: Prev · -10s · Glowing Play/Pause · +10s · Next */}
                 <div
                   style={{
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 28,
-                    marginBottom: 18,
+                    gap: 16,
+                    marginBottom: 12,
                   }}
                 >
                   <button
                     type="button"
+                    id="btn-detail-prev-name"
+                    className="icon-btn"
+                    style={{ width: 40, height: 40 }}
+                    onClick={() => goToSiblingName(prevId)}
+                    aria-label="Previous name"
+                    title={`Previous (#${prevId})`}
+                  >
+                    <SkipBack size={18} />
+                  </button>
+
+                  <button
+                    type="button"
                     id="btn-audible-rew10"
                     className="icon-btn"
-                    style={{ width: 48, height: 48 }}
+                    style={{ width: 40, height: 40 }}
                     disabled={!isThisNameActive}
                     onClick={() => skipBy(-10)}
                     aria-label="Rewind 10 seconds"
                     title="Rewind 10s"
                   >
-                    <RotateCcw size={20} />
+                    <RotateCcw size={17} />
                   </button>
 
                   <button
@@ -575,55 +808,105 @@ export function NameDetailSheet() {
                         playNameMeaning(item.id);
                       }
                     }}
-                    aria-label={isThisPlaying ? "Pause" : "Listen"}
+                    aria-label={isThisPlaying ? "Pause" : "Play"}
                     style={{
-                      width: 72,
-                      height: 72,
+                      width: 60,
+                      height: 60,
                       borderRadius: "50%",
                       padding: 0,
+                      border: "2px solid rgba(253, 224, 71, 0.72)",
+                      background: isThisPlaying
+                        ? undefined
+                        : "linear-gradient(135deg, #B91C1C 0%, #9F1239 58%, #D97706 100%)",
                       boxShadow: isThisPlaying
-                        ? "0 10px 26px rgba(217, 107, 39, 0.28)"
-                        : "0 12px 28px rgba(155, 28, 36, 0.25)",
+                        ? "0 8px 24px rgba(217, 107, 39, 0.36)"
+                        : "0 10px 26px rgba(159, 18, 57, 0.34), 0 0 12px rgba(245, 158, 11, 0.28)",
                     }}
                   >
-                    {isThisPlaying ? <Pause size={28} /> : <Play size={28} fill="currentColor" style={{ marginLeft: 3 }} />}
+                    {isThisPlaying ? <Pause size={24} /> : <Play size={24} fill="currentColor" style={{ marginLeft: 3 }} />}
                   </button>
 
                   <button
                     type="button"
                     id="btn-audible-fwd10"
                     className="icon-btn"
-                    style={{ width: 48, height: 48 }}
+                    style={{ width: 40, height: 40 }}
                     disabled={!isThisNameActive}
                     onClick={() => skipBy(10)}
                     aria-label="Forward 10 seconds"
                     title="Forward 10s"
                   >
-                    <RotateCw size={20} />
+                    <RotateCw size={17} />
+                  </button>
+
+                  <button
+                    type="button"
+                    id="btn-detail-next-name"
+                    className="icon-btn"
+                    style={{ width: 40, height: 40 }}
+                    onClick={() => goToSiblingName(nextId)}
+                    aria-label="Next name"
+                    title={`Next (#${nextId})`}
+                  >
+                    <SkipForward size={18} />
                   </button>
                 </div>
+              </>
+            )}
 
-                {/* Audible Bottom Utility Dock (mobile-safe 360px grid) */}
+            {/* 4A. SLIM CENTERED SINGLE-ROW DOWNLOAD PILLS */}
+            {(realAudioAvailable || (videoAvailable && videoSrc)) && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  marginBottom: 10,
+                  flexWrap: "wrap",
+                }}
+              >
+                {realAudioAvailable && (
+                  <DownloadButton
+                    id="btn-detail-download-audio"
+                    url={item.audio.hi}
+                    filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}.mp3`}
+                    label="Download Audio"
+                    ariaLabel="Download Audio"
+                    variant="pill"
+                    kind="audio"
+                  />
+                )}
+                {videoAvailable && videoSrc && (
+                  <DownloadButton
+                    id="btn-detail-download-video"
+                    url={videoSrc}
+                    filename={`Sri_Lalita_Name_${String(item.id).padStart(4, "0")}_Video.mp4`}
+                    label="Download Video"
+                    ariaLabel={`Download Video for Name ${item.id}`}
+                    variant="pill"
+                  />
+                )}
+              </div>
+            )}
+
+            {/* 4B. SYMMETRICAL SINGLE-ROW 5-ITEM UTILITY BAR */}
+            {!(videoAvailable && mediaMode === "video") && (
+              <>
                 <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))",
-                    gap: 6,
-                    padding: "10px",
-                    borderRadius: 16,
-                    background: "var(--surface-soft)",
-                    border: "1px solid var(--hair)",
-                    marginBottom: showSleepPicker ? 10 : 20,
-                  }}
+                  className="name-utility-strip"
+                  style={{ marginBottom: showSleepPicker || showNoteBox ? 10 : 14 }}
                 >
                   <button
                     type="button"
                     id="btn-audible-speed"
                     onClick={cycleSpeed}
-                    className="btn-ghost font-mono-label"
-                    style={{ fontSize: "0.76rem", fontWeight: 700, justifyContent: "center", padding: "8px 6px" }}
+                    className="name-utility-btn font-mono-label"
                   >
-                    {playbackRate}x Speed
+                    <span style={{ fontSize: "0.82rem", fontWeight: 800, color: "var(--crimson-deep)" }}>
+                      {playbackRate}x
+                    </span>
+                    <span>Speed</span>
                   </button>
 
                   <button
@@ -638,55 +921,40 @@ export function NameDetailSheet() {
                         playFromHere(item.id);
                       }
                     }}
-                    className={isStreamPlaying ? "btn-pause-saffron" : "btn-ghost"}
-                    style={{ padding: "8px 6px", fontSize: "0.76rem", justifyContent: "center" }}
+                    className={`name-utility-btn ${isStreamPlaying ? "is-active-util" : ""}`}
                   >
-                    {isStreamPlaying ? <Pause size={13} /> : <ListMusic size={13} />}
-                    {isStreamPlaying ? "Pause Flow" : "Continuous"}
+                    {isStreamPlaying ? <Pause size={14} /> : <ListMusic size={14} />}
+                    <span>{isStreamPlaying ? "Flow On" : "Continuous"}</span>
                   </button>
 
                   <button
                     type="button"
                     id="btn-audible-sleep"
                     onClick={() => setShowSleepPicker((s) => !s)}
-                    className="btn-ghost"
-                    style={{
-                      fontSize: "0.76rem",
-                      justifyContent: "center",
-                      padding: "8px 6px",
-                      color: sleepTimer !== "off" ? "var(--crimson-deep)" : undefined,
-                      fontWeight: sleepTimer !== "off" ? 700 : undefined,
-                    }}
+                    className={`name-utility-btn ${sleepTimer !== "off" ? "is-active-util" : ""}`}
                   >
-                    <Moon size={13} />
-                    {sleepLabel}
+                    <Moon size={14} />
+                    <span>{sleepTimer === "off" ? "Timer" : sleepLabel}</span>
                   </button>
 
                   <button
                     type="button"
                     id="btn-audible-queue-add"
                     onClick={() => addToQueue(item.id)}
-                    className="btn-ghost"
-                    style={{ fontSize: "0.76rem", justifyContent: "center", padding: "8px 6px" }}
+                    className="name-utility-btn"
                   >
                     <ListPlus size={14} />
-                    Up Next
+                    <span>Up Next</span>
                   </button>
 
                   <button
                     type="button"
                     id="btn-audible-note-toggle"
                     onClick={() => setShowNoteBox((s) => !s)}
-                    className="btn-ghost"
-                    style={{
-                      fontSize: "0.76rem",
-                      justifyContent: "center",
-                      padding: "8px 6px",
-                      color: existingNote ? "var(--gold)" : undefined,
-                    }}
+                    className={`name-utility-btn ${existingNote || showNoteBox ? "is-active-util" : ""}`}
                   >
-                    <StickyNote size={13} />
-                    {existingNote ? "Notes ✓" : "Notes"}
+                    <StickyNote size={14} />
+                    <span>{existingNote ? "Notes ✓" : "Notes"}</span>
                   </button>
                 </div>
 
@@ -702,7 +970,7 @@ export function NameDetailSheet() {
                       borderRadius: 14,
                       background: "var(--surface-tint)",
                       border: "1px solid var(--hair-strong)",
-                      marginBottom: 18,
+                      marginBottom: 14,
                     }}
                   >
                     <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--mute)", marginRight: 4 }}>
@@ -731,7 +999,7 @@ export function NameDetailSheet() {
             {showNoteBox && (
               <div
                 className="card-flat"
-                style={{ marginBottom: 18, padding: "14px 16px" }}
+                style={{ marginBottom: 14, padding: "12px 14px" }}
               >
                 <div
                   style={{
@@ -774,34 +1042,15 @@ export function NameDetailSheet() {
               </div>
             )}
 
-            {/* Meaning Panel (Noto Sans Devanagari — clean contrast separation) */}
-            <div key={`meaning-${item.id}`} className="meaning-panel fade-swap-200" style={{ marginBottom: 14 }}>
-              <div className="label-pill-meaning">
-                {lang === "hi" ? "अर्थ · MEANING" : "MEANING"}
-              </div>
-              <p
-                className={`scaled-sacred ${lang === "hi" ? "font-dev" : ""}`}
-                style={{
-                  margin: 0,
-                  fontSize: "calc(1.08rem * var(--font-scale))",
-                  lineHeight: 1.9,
-                  color: "var(--ink)",
-                  fontWeight: 500,
-                }}
-              >
-                {lang === "hi" ? item.hindiMeaning : item.englishMeaning}
-              </p>
-            </div>
-
             {/* Contemplation Tip ("पाठ के समय ध्यान" — from verified Bhaskararaya chunks) */}
             {item.dhyanaTipHi && (
               <div
                 style={{
                   borderLeft: "3px solid var(--crimson)",
                   background: "var(--surface-tint)",
-                  borderRadius: "0 16px 16px 0",
-                  padding: "12px 16px",
-                  marginBottom: 18,
+                  borderRadius: "0 14px 14px 0",
+                  padding: "11px 14px",
+                  marginBottom: 12,
                 }}
               >
                 <div
@@ -810,10 +1059,10 @@ export function NameDetailSheet() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    fontSize: "0.68rem",
+                    fontSize: "0.66rem",
                     color: "var(--crimson-deep)",
                     fontWeight: 700,
-                    marginBottom: 4,
+                    marginBottom: 3,
                   }}
                 >
                   <Sparkles size={12} />
@@ -823,8 +1072,8 @@ export function NameDetailSheet() {
                   className="font-dev"
                   style={{
                     margin: 0,
-                    fontSize: "calc(0.95rem * var(--font-scale))",
-                    lineHeight: 1.75,
+                    fontSize: "calc(0.92rem * var(--font-scale))",
+                    lineHeight: 1.7,
                     color: "var(--ink-2)",
                   }}
                 >
@@ -832,66 +1081,10 @@ export function NameDetailSheet() {
                 </p>
               </div>
             )}
-
-            {/* Collapsible Full Shloka Panel (Tiro Devanagari Hindi Serif) */}
-            {shloka && (
-              <div>
-                <button
-                  type="button"
-                  id="btn-toggle-full-shloka"
-                  onClick={() => setShowShloka((s) => !s)}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "13px 18px",
-                    background: "var(--surface-tint)",
-                    border: "1px solid var(--hair-strong)",
-                    borderRadius: showShloka ? "18px 18px 0 0" : 18,
-                    color: "var(--crimson-deep)",
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  <span>{lang === "hi" ? `मूल श्लोक ${shloka.id} · FULL SHLOKA` : `Full Shloka (${shloka.id})`}</span>
-                  {showShloka ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
-                </button>
-                {showShloka && (
-                  <div className="shloka-panel" style={{ borderTop: "none", borderRadius: "0 0 18px 18px" }}>
-                    <p
-                      className="font-shloka-serif verse-ink"
-                      style={{
-                        whiteSpace: "pre-line",
-                        fontSize: "calc(1.32rem * var(--font-scale))",
-                        lineHeight: 2.15,
-                        margin: "0 0 10px",
-                        textAlign: "center",
-                      }}
-                    >
-                      {renderHighlightedShloka(shloka.sanskrit, item.sanskrit)}
-                    </p>
-                    <p
-                      style={{
-                        whiteSpace: "pre-line",
-                        fontSize: "0.82rem",
-                        lineHeight: 1.64,
-                        color: "var(--mute)",
-                        margin: 0,
-                        textAlign: "center",
-                        fontStyle: "italic",
-                      }}
-                    >
-                      {shloka.iast}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* TAB 2: AMAZON AUDIBLE-STYLE SCROLLABLE CHAPTERS LIST (100-name quick jump, zero jump-to-top!) */}
       {viewTab === "chapters" && (

@@ -2003,3 +2003,71 @@ html[data-theme="dark"] .credit-footer-card {
   box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.72);
   margin-bottom: 14px;
 }
+
+/* Step 9: Zero-Scroll Sacred Meaning Card & Symmetrical 5-Item Utility Strip */
+.name-meaning-hero-card {
+  background: #fffdf8;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-left: 3.5px solid #d4af37;
+  border-radius: 16px;
+  padding: 13px 15px;
+  box-shadow: 0 6px 20px -14px rgba(42, 24, 16, 0.16);
+}
+
+html[data-theme="dark"] .name-meaning-hero-card {
+  background: rgba(28, 22, 20, 0.96);
+  border-color: rgba(223, 188, 74, 0.28);
+  border-left-color: #dfbc4a;
+}
+
+.name-utility-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  background: #fffdf8;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+}
+
+html[data-theme="dark"] .name-utility-strip {
+  background: rgba(28, 22, 20, 0.95);
+  border-color: rgba(223, 188, 74, 0.28);
+}
+
+.name-utility-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.67rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.name-utility-btn:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--ink);
+}
+
+.name-utility-btn:active {
+  transform: scale(0.96);
+}
+
+.name-utility-btn.is-active-util {
+  background: rgba(159, 18, 57, 0.1);
+  color: var(--crimson-deep);
+}
+
+html[data-theme="dark"] .name-utility-btn.is-active-util {
+  background: rgba(223, 188, 74, 0.16);
+  color: #f5d37a;
+}
