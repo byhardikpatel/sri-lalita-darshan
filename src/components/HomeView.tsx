@@ -469,8 +469,8 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Signature Journey: Navavarana Yatra (9 Enclosures, Gate -> Bindu) */}
-      <NavavaranaExplorer />
+      {/* Signature Journey: Navavarana Yatra (9 Enclosures, Gate -> Bindu — mounted post-load idle below the fold) */}
+      {ambientReady && <NavavaranaExplorer />}
 
       {/* Spotify-style Daily Mix (10 / 25) */}
       <section id="home-daily-mix" className="card-tinted reveal-on-scroll" style={{ scrollMarginTop: 90 }} aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
