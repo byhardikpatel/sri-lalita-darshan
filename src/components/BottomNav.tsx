@@ -14,10 +14,22 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
 
 export function BottomNav() {
   const { activeTab, setActiveTab } = useSanctuary();
+  const activeIdx = Math.max(0, NAV_ITEMS.findIndex((n) => n.id === activeTab));
 
   return (
     <nav className="bottom-nav" aria-label="Primary navigation">
-      <div className="bottom-nav-inner">
+      <div className="bottom-nav-inner" style={{ position: "relative" }}>
+        {/* Sliding Gold Bindu Indicator (GPU translateX only) */}
+        <div
+          aria-hidden="true"
+          className="bottom-nav-bindu-track"
+          style={{
+            transform: `translate3d(${activeIdx * 100}%, 0, 0)`,
+          }}
+        >
+          <span className="bottom-nav-bindu-dot" />
+        </div>
+
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (

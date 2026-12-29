@@ -114,6 +114,7 @@ interface SanctuaryContextValue {
   skipBy: (deltaSec: number) => void;
   pauseMainAudio: () => void;
   closePlayer: () => void;
+  getAudioElement: () => HTMLAudioElement | null;
   // Spotify-grade Queue & Sleep Timer
   queue: number[];
   addToQueue: (id: number) => void;
@@ -1027,6 +1028,8 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
     setFocusOpen(false);
   }, [stopPreviewTimer, setFocusOpen]);
 
+  const getAudioElement = useCallback(() => audioRef.current, []);
+
   const setLang = useCallback((lang: Language) => {
     setPersisted((prev) => ({ ...prev, lang, updatedAt: Date.now() }));
   }, []);
@@ -1138,6 +1141,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       skipBy,
       pauseMainAudio,
       closePlayer,
+      getAudioElement,
       queue,
       addToQueue,
       removeFromQueue,
@@ -1208,6 +1212,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       skipBy,
       pauseMainAudio,
       closePlayer,
+      getAudioElement,
       queue,
       addToQueue,
       removeFromQueue,
@@ -1238,6 +1243,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
       </AudioProgressContext.Provider>
       <audio
         ref={audioRef}
+        crossOrigin="anonymous"
         preload="auto"
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;

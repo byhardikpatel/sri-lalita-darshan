@@ -124,7 +124,43 @@ export function TopBar() {
             type="button"
             id="btn-theme-toggle"
             className="icon-btn"
-            onClick={toggleTheme}
+            onClick={(e) => {
+              const doc = document as Document & {
+                startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+              };
+              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (reduced || !doc.startViewTransition) {
+                toggleTheme();
+                return;
+              }
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = rect.left + rect.width / 2;
+              const y = rect.top + rect.height / 2;
+              const maxR = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+              );
+              const vt = doc.startViewTransition(() => {
+                toggleTheme();
+              });
+              vt.ready
+                .then(() => {
+                  document.documentElement.animate(
+                    {
+                      clipPath: [
+                        `circle(0px at ${x}px ${y}px)`,
+                        `circle(${Math.ceil(maxR)}px at ${x}px ${y}px)`,
+                      ],
+                    },
+                    {
+                      duration: 480,
+                      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                      pseudoElement: "::view-transition-new(root)",
+                    }
+                  );
+                })
+                .catch(() => {});
+            }}
             aria-label={theme === "light" ? "Switch to Dark Sanctuary mode" : "Switch to Morning Light mode"}
             title={theme === "light" ? (lang === "hi" ? "डार्क मोड" : "Dark Sanctuary") : lang === "hi" ? "लाइट मोड" : "Morning Ivory"}
           >

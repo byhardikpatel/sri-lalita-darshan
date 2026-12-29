@@ -98,6 +98,10 @@ export function NameDetailSheet() {
   const [mediaMode, setMediaMode] = useState<"audio" | "video">("audio");
   const [videoDuration, setVideoDuration] = useState<number>(0);
   const [centuryIdx, setCenturyIdx] = useState(0);
+  const [swipeDir, setSwipeDir] = useState<"none" | "left" | "right">("none");
+  const [playRippleKey, setPlayRippleKey] = useState(0);
+  const [completeRippleKey, setCompleteRippleKey] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chaptersScrollRef = useRef<HTMLDivElement | null>(null);
   const activeChapterRef = useRef<HTMLDivElement | null>(null);
@@ -274,14 +278,22 @@ export function NameDetailSheet() {
               type="button"
               id="btn-detail-complete"
               className="icon-btn"
-              onClick={() => toggleCompleted(item.id)}
+              onClick={() => {
+                if (!isCompleted) setCompleteRippleKey((k) => k + 1);
+                toggleCompleted(item.id);
+              }}
               aria-label={isCompleted ? "Mark unpracticed" : "Mark practiced"}
               style={{
+                position: "relative",
+                overflow: "visible",
                 color: isCompleted ? "var(--crimson-deep)" : undefined,
                 background: isCompleted ? "var(--crimson-soft)" : undefined,
                 borderColor: isCompleted ? "var(--crimson)" : undefined,
               }}
             >
+              {completeRippleKey > 0 && (
+                <span key={completeRippleKey} aria-hidden="true" className="lotus-ripple-burst" />
+              )}
               <Check size={16} />
             </button>
           </div>
@@ -323,8 +335,9 @@ export function NameDetailSheet() {
         const prevId = item.id > 1 ? item.id - 1 : NAMES_DATA.length;
         const nextId = item.id < NAMES_DATA.length ? item.id + 1 : 1;
 
-        const goToSiblingName = (targetId: number) => {
+        const goToSiblingName = (targetId: number, dir: "none" | "left" | "right" = "none") => {
           videoRef.current?.pause();
+          setSwipeDir(dir);
           const wasPlaying = isThisPlaying;
           openNameDetail(targetId, mediaMode);
           if (wasPlaying && mediaMode === "audio") {
@@ -332,16 +345,45 @@ export function NameDetailSheet() {
           }
         };
 
+        const handleTouchStart = (e: React.TouchEvent) => {
+          if (e.touches.length !== 1) return;
+          touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        };
+
+        const handleTouchEnd = (e: React.TouchEvent) => {
+          const start = touchStartRef.current;
+          touchStartRef.current = null;
+          if (!start || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - start.x;
+          const dy = e.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) >= 56 && Math.abs(dy) < 42) {
+            if (dx < 0) goToSiblingName(nextId, "left");
+            else goToSiblingName(prevId, "right");
+          }
+        };
+
         return (
         <div
           className="audible-scroll"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           style={{
             flex: 1,
             overflowY: "auto",
             padding: "12px 16px 104px",
           }}
         >
-          <div style={{ maxWidth: 620, margin: "0 auto" }}>
+          <div
+            key={`sheet-content-${item.id}`}
+            className={
+              swipeDir === "left"
+                ? "sheet-swipe-enter-left"
+                : swipeDir === "right"
+                ? "sheet-swipe-enter-right"
+                : "fade-swap-200"
+            }
+            style={{ maxWidth: 620, margin: "0 auto" }}
+          >
             {/* 1. SHARP, VIVID SACRED PHOTO BANNER (Zero Blur) OR VIDEO PLAYER */}
             {videoAvailable && mediaMode === "video" && videoSrc ? (
               <div style={{ marginBottom: 12 }}>
@@ -783,7 +825,7 @@ export function NameDetailSheet() {
                     id="btn-detail-prev-name"
                     className="icon-btn"
                     style={{ width: 40, height: 40 }}
-                    onClick={() => goToSiblingName(prevId)}
+                    onClick={() => goToSiblingName(prevId, "right")}
                     aria-label="Previous name"
                     title={`Previous (#${prevId})`}
                   >
@@ -810,6 +852,7 @@ export function NameDetailSheet() {
                     onClick={() => {
                       videoRef.current?.pause();
                       setMediaMode("audio");
+                      setPlayRippleKey((k) => k + 1);
                       if (isThisPlaying) {
                         togglePlayPause();
                       } else {
@@ -818,6 +861,8 @@ export function NameDetailSheet() {
                     }}
                     aria-label={isThisPlaying ? "Pause" : "Play"}
                     style={{
+                      position: "relative",
+                      overflow: "visible",
                       width: 60,
                       height: 60,
                       borderRadius: "50%",
@@ -831,6 +876,9 @@ export function NameDetailSheet() {
                         : "0 10px 26px rgba(159, 18, 57, 0.34), 0 0 12px rgba(245, 158, 11, 0.28)",
                     }}
                   >
+                    {playRippleKey > 0 && (
+                      <span key={playRippleKey} aria-hidden="true" className="lotus-ripple-burst" />
+                    )}
                     {isThisPlaying ? <Pause size={24} /> : <Play size={24} fill="currentColor" style={{ marginLeft: 3 }} />}
                   </button>
 
@@ -852,7 +900,7 @@ export function NameDetailSheet() {
                     id="btn-detail-next-name"
                     className="icon-btn"
                     style={{ width: 40, height: 40 }}
-                    onClick={() => goToSiblingName(nextId)}
+                    onClick={() => goToSiblingName(nextId, "left")}
                     aria-label="Next name"
                     title={`Next (#${nextId})`}
                   >

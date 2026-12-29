@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ChevronDown,
   ListMusic,
@@ -18,9 +19,20 @@ import {
 } from "lucide-react";
 import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
+import { getOrCreateAudioAnalyser, sampleVocalEnergy } from "@/lib/audioReactive";
 import { NAMES_DATA, getNameById } from "@/lib/data";
 import type { SleepTimerOption } from "@/lib/types";
 import { DownloadButton } from "./DownloadButton";
+
+const SriChakraAmbient = dynamic(
+  () => import("./SriChakraAmbient").then((m) => m.SriChakraAmbient),
+  { ssr: false }
+);
+
+const GoldenEmbersCanvas = dynamic(
+  () => import("./GoldenEmbersCanvas").then((m) => m.GoldenEmbersCanvas),
+  { ssr: false }
+);
 
 const SPEEDS = [0.75, 0.85, 1, 1.15, 1.25];
 const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
@@ -56,12 +68,52 @@ export function FocusPlayerSheet() {
     toggleTanpura,
     tanpuraVolume,
     setTanpuraVolume,
+    getAudioElement,
     lang,
   } = useSanctuary();
   const { currentTime, duration } = useAudioProgress();
 
   const [panelTab, setPanelTab] = useState<"focus" | "queue">("focus");
   const [openMenu, setOpenMenu] = useState<"none" | "speed" | "sleep">("none");
+  const [useCssFallback, setUseCssFallback] = useState(true);
+  const binduGlowRef = useRef<HTMLDivElement | null>(null);
+
+  // Calm Audio-Reactive Bindu Glow via AnalyserNode (fftSize 128, lerp 0.08) with automatic CSS 4s breathing fallback
+  useEffect(() => {
+    if (!focusOpen || !isPlaying) return;
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const audioEl = getAudioElement();
+    const handle = !isPreviewMode ? getOrCreateAudioAnalyser(audioEl) : null;
+    if (!handle) {
+      setUseCssFallback(true);
+      return;
+    }
+
+    setUseCssFallback(false);
+    let rafId = 0;
+    let smoothed = 0;
+
+    const tick = () => {
+      rafId = 0;
+      if (document.visibilityState === "hidden") return;
+      const raw = sampleVocalEnergy(handle);
+      smoothed = smoothed * 0.92 + raw * 0.08;
+      if (binduGlowRef.current) {
+        const scale = 1 + smoothed * 0.14;
+        const opacity = 0.28 + smoothed * 0.44;
+        binduGlowRef.current.style.transform = `scale(${scale.toFixed(3)})`;
+        binduGlowRef.current.style.opacity = opacity.toFixed(3);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [focusOpen, isPlaying, isPreviewMode, getAudioElement]);
 
   if (!focusOpen) return null;
 
@@ -122,6 +174,32 @@ export function FocusPlayerSheet() {
           pointerEvents: "none",
         }}
       />
+
+      {/* Ambient Sri Chakra (14% opacity) + Lazy Golden Diya Embers + Audio-Reactive Bindu Halo */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          pointerEvents: "none",
+          overflow: "hidden",
+          zIndex: 1,
+        }}
+      >
+        <SriChakraAmbient
+          mode="ambient"
+          opacity={0.14}
+          style={{ width: "min(86vw, 430px)", height: "auto" }}
+        />
+        <div
+          ref={binduGlowRef}
+          className={`focus-bindu-reactive-halo ${isPlaying && useCssFallback ? "is-css-breathing" : ""}`}
+        />
+      </div>
+      <GoldenEmbersCanvas style={{ zIndex: 1 }} />
 
       {/* Top row — High-Visibility Dark Frosted-Glass Pills */}
       <div

@@ -2349,3 +2349,166 @@ a:focus-visible,
   outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
+
+/* Phase 3: Audio-Reactive Bindu Halo (GPU transform/opacity only) */
+.focus-bindu-reactive-halo {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 215, 136, 0.48) 0%, rgba(255, 168, 52, 0.22) 45%, rgba(255, 168, 52, 0) 74%);
+  opacity: 0.34;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.focus-bindu-reactive-halo.is-css-breathing {
+  animation: sriBinduBreath 4s ease-in-out infinite;
+}
+
+/* Phase 3: Deepa Illumination Text Sync (Keshadi-Pada & Lahari) */
+.deepa-para {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-deepa-sync .deepa-para:not(.deepa-active) {
+  opacity: 0.58;
+}
+
+.has-deepa-sync .deepa-para:not(.deepa-active):hover {
+  opacity: 0.92;
+}
+
+.has-deepa-sync .deepa-para.deepa-active {
+  opacity: 1;
+  border-left: 3.5px solid #f59e0b !important;
+  background-image: radial-gradient(ellipse at 0% 50%, rgba(255, 168, 52, 0.22), transparent 72%);
+}
+
+/* Phase 3: Tactile Golden Lotus-Ripple (scale 0.8 -> 1.35, 600ms) */
+@keyframes lotusRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.lotus-ripple-burst {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #f7d788;
+  background: radial-gradient(circle, rgba(247, 215, 136, 0.30) 0%, transparent 70%);
+  pointer-events: none;
+  animation: lotusRipple 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Phase 3: NameDetailSheet GPU Left/Right Swipe Cross-Fade (300ms) */
+@keyframes sheetSwipeLeft {
+  from {
+    opacity: 0.25;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetSwipeRight {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sheet-swipe-enter-left {
+  animation: sheetSwipeLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sheet-swipe-enter-right {
+  animation: sheetSwipeRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Phase 3: Delicate 1px Gold-Shimmer Hairline on Key Cards (GPU opacity only) */
+.card,
+.navavarana-step-card {
+  position: relative;
+}
+
+.card::before,
+.navavarana-step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(247, 215, 136, 0.85) 50%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover::before,
+.navavarana-step-card:hover::before,
+.navavarana-step-card.is-active::before {
+  opacity: 1;
+}
+
+/* Phase 3: Sliding Gold Bindu Indicator on Bottom Nav (GPU translate3d only) */
+.bottom-nav-bindu-track {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 20%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bottom-nav-bindu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright, #e6b85c);
+}
+
+/* Phase 3: View Transition API for Dark Sanctuary Circular Clip-Path Reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-bindu-reactive-halo,
+  .lotus-ripple-burst,
+  .sheet-swipe-enter-left,
+  .sheet-swipe-enter-right {
+    animation: none !important;
+    transform: none !important;
+  }
+  .deepa-para,
+  .bottom-nav-bindu-track {
+    transition: none !important;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,6 +21,11 @@ import { DHYANA_DATA } from "@/lib/data";
 import { formatSeconds } from "@/lib/audio";
 import { PrayerItem } from "@/lib/types";
 import { DownloadButton } from "./DownloadButton";
+
+const SriChakraAmbient = dynamic(
+  () => import("./SriChakraAmbient").then((m) => m.SriChakraAmbient),
+  { ssr: false }
+);
 
 type DhyanaSection = "hub" | "keshadi" | "lahari" | "prayers" | "audio";
 type PrayerFilter = "all" | "morning" | "evening" | "stotra";
@@ -965,6 +971,9 @@ export function DhyanaView() {
               style={{ width: "100%", height: 155, objectFit: "cover", display: "block" }}
             />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(24,18,12,0.10) 0%, rgba(24,18,12,0.80) 100%)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", right: -20, top: -20, width: 170, pointerEvents: "none" }}>
+              <SriChakraAmbient mode="ambient" opacity={0.14} style={{ width: "100%", height: "auto" }} />
+            </div>
             <div style={{ position: "absolute", left: 20, right: 20, bottom: 14 }}>
               <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "#F7D28B", letterSpacing: "0.06em", marginBottom: 4 }}>
                 {lang === "hi"
@@ -1188,8 +1197,8 @@ export function DhyanaView() {
             )}
           </div>
 
-          {/* All 7 Steps Flowing Continuously with Paragraph Sync + Tap-to-Seek */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {/* All 7 Steps Flowing Continuously with Deepa Illumination Sync + Tap-to-Seek */}
+          <div className={isKeshadiActive ? "has-deepa-sync" : ""} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {keshadi.steps.map((step, index) => {
               const isReading = activeStepId === step.id;
               const hiParas = step.reflectionHi.split(/\n\n+/).filter((p) => p.trim().length > 0);
@@ -1254,7 +1263,7 @@ export function DhyanaView() {
                         <p
                           key={paraKey + "-" + pIdx}
                           id={paraKey}
-                          className={`scaled-sacred sync-para ${isSynced ? "is-synced" : ""} ${lang === "hi" ? "font-dev" : ""}`}
+                          className={`scaled-sacred sync-para deepa-para ${isSynced ? "is-synced deepa-active" : ""} ${lang === "hi" ? "font-dev" : ""}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             setFocusedStepId(step.id);
@@ -1551,7 +1560,7 @@ export function DhyanaView() {
               })}
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className={isLahariActive ? "has-deepa-sync" : ""} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {lahari.dialogues.map((d) => {
                 const isSynced = activeSyncedLahariId === d.id;
                 const isFocused = (activeSyncedLahariId ?? activeLahariId) === d.id;
@@ -1559,12 +1568,13 @@ export function DhyanaView() {
                   <article
                     key={d.id}
                     id={`lahari-dialogue-${d.id}`}
+                    className={`deepa-para ${isSynced ? "deepa-active" : ""}`}
                     onClick={() => handleTapSeekLahari(d.id)}
                     style={{
                       padding: "16px 18px",
                       borderRadius: 16,
                       background: isSynced
-                        ? "rgba(245, 198, 92, 0.14)"
+                        ? "radial-gradient(ellipse at 0% 50%, rgba(255, 168, 52, 0.22), rgba(245, 198, 92, 0.08) 65%, rgba(255,255,255,0.03) 100%)"
                         : isFocused
                         ? "rgba(223,188,74,0.08)"
                         : "rgba(255,255,255,0.04)",
@@ -1573,10 +1583,9 @@ export function DhyanaView() {
                         : isFocused
                         ? "1px solid rgba(223,188,74,0.34)"
                         : "1px solid rgba(255,255,255,0.09)",
-                      borderLeft: isSynced ? "4px solid #F5D37A" : "3px solid #DFBC4A",
+                      borderLeft: isSynced ? "4px solid #F59E0B" : "3px solid #DFBC4A",
                       scrollMarginTop: 120,
                       cursor: "pointer",
-                      transition: "background 0.25s ease, border-color 0.25s ease",
                     }}
                   >
                     <div className="font-mono-label" style={{ fontSize: "0.68rem", color: isSynced ? "#F5D37A" : "#B8ADA1", marginBottom: 4 }}>
