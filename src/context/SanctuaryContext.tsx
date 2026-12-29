@@ -634,11 +634,15 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   );
 
   const markVisited = useCallback((id: number) => {
-    setPersisted((prev) => ({
-      ...prev,
-      lastReadId: id,
-      updatedAt: Date.now(),
-    }));
+    setPersisted((prev) => {
+      const nextRecent = [id, ...prev.recentlyPlayed.filter((x) => x !== id)].slice(0, 16);
+      return {
+        ...prev,
+        lastReadId: id,
+        recentlyPlayed: nextRecent,
+        updatedAt: Date.now(),
+      };
+    });
   }, []);
 
   const toggleCompleted = useCallback((id: number) => {

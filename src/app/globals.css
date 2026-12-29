@@ -234,6 +234,7 @@ html[data-theme="dark"] .chapter-century-pill.active {
   background-color: var(--canvas);
   position: relative;
   isolation: isolate;
+  overflow-x: clip;
 }
 
 .ambient-backdrop {
@@ -370,7 +371,7 @@ html[data-theme="dark"] .ambient-mandala {
   padding: 4px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 960px) {
   .desktop-nav {
     display: inline-flex;
   }
@@ -382,6 +383,45 @@ html[data-theme="dark"] .ambient-mandala {
   }
   .main-content {
     padding-bottom: 120px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar-inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .brand-mark {
+    gap: 7px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .brand-logo-img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .brand-medallion {
+    display: none !important;
+  }
+  .brand-title {
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 0.58rem;
+    white-space: nowrap;
+  }
+  .top-controls {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  .top-controls .icon-btn {
+    width: 34px;
+    height: 34px;
   }
 }
 

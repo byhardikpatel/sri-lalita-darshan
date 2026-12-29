@@ -29,6 +29,7 @@ export function TopBar() {
           <img
             src="/images/sri-chakra-logo.png"
             alt="Authentic Sri Chakra"
+            className="brand-logo-img"
             width={40}
             height={40}
             style={{
@@ -39,7 +40,7 @@ export function TopBar() {
               filter: "drop-shadow(0 2px 6px rgba(155, 28, 36, 0.28))",
             }}
           />
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="brand-title">{lang === "hi" ? "श्रीललिता दर्शन" : "Sri Lalita Darshan"}</div>
             <div className="brand-sub">{lang === "hi" ? "निस्वार्थ भक्ति साधना" : "Devotional Sanctuary"}</div>
           </div>
@@ -47,6 +48,7 @@ export function TopBar() {
           <img
             src="/images/maa-lalita-darshan.jpg"
             alt="Maa Lalita Tripurasundari"
+            className="brand-medallion"
             width={34}
             height={34}
             style={{

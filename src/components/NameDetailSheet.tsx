@@ -102,22 +102,31 @@ export function NameDetailSheet() {
   const chaptersScrollRef = useRef<HTMLDivElement | null>(null);
   const activeChapterRef = useRef<HTMLDivElement | null>(null);
   const prevTabRef = useRef<"player" | "chapters">("player");
+  const prevSelectedIdRef = useRef<number | null>(null);
 
-  // Honor requested mediaMode (audio vs video) when opening a name, falling back safely to audio if no video exists
+  // Honor requested mediaMode (audio vs video) and always land on Player tab when opening sheet or requesting video
   useEffect(() => {
     setVideoDuration(0);
+    const justOpened = prevSelectedIdRef.current === null && selectedNameId !== null;
+    prevSelectedIdRef.current = selectedNameId;
+
     if (selectedNameId !== null) {
       const targetItem = getNameById(selectedNameId);
-      if (targetItem && isVideoAvailableForName(targetItem) && preferredMediaMode === "video") {
+      const wantsVideo = Boolean(targetItem && isVideoAvailableForName(targetItem) && preferredMediaMode === "video");
+      if (wantsVideo) {
         setMediaMode("video");
+        setViewTab("player");
       } else {
         setMediaMode("audio");
+        if (justOpened) {
+          setViewTab("player");
+        }
       }
-      if (viewTab === "player") {
+      if (justOpened || wantsVideo) {
         setCenturyIdx(Math.floor((selectedNameId - 1) / 100));
       }
     }
-  }, [selectedNameId, preferredMediaMode, viewTab]);
+  }, [selectedNameId, preferredMediaMode]);
 
   // Inside Audible Chapters list, center the active row instantaneously ONLY when entering the Chapters tab
   useEffect(() => {

@@ -306,7 +306,7 @@ export function NamesView() {
         >
           <div>
             <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>
-              QUICK SCROLL · स्लाइडर से नाम चुनें
+              {lang === "hi" ? "QUICK SCROLL · स्लाइडर से नाम चुनें" : "QUICK SCROLL · SLIDE TO JUMP"}
             </div>
             <div className="font-sacred" style={{ fontSize: "1.14rem", fontWeight: 700, color: "var(--ink)" }}>
               #{sliderVal} · {sliderName?.sanskrit}
@@ -339,9 +339,9 @@ export function NamesView() {
           aria-label="Scroll across names 1 to 1000"
         />
         <div className="font-mono-label" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "var(--mute)", marginTop: 6 }}>
-          <span>#1 श्रीमाता</span>
+          <span>{lang === "hi" ? "#1 श्रीमाता" : "#1 Śrīmātā"}</span>
           <span>#500</span>
-          <span>#1000 ललिताम्बिका</span>
+          <span>{lang === "hi" ? "#1000 ललिताम्बिका" : "#1000 Lalitāmbikā"}</span>
         </div>
       </div>
 
