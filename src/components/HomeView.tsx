@@ -8,6 +8,7 @@ import {
   Moon,
   Pause,
   Play,
+  ShieldCheck,
   Sparkles,
   Sun,
   Video,
@@ -83,7 +84,41 @@ export function HomeView() {
   const activeDarshan = DARSHAN_GALLERY[darshanIdx] ?? DARSHAN_GALLERY[0];
 
   return (
-    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+    <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      {/* Instant First-Glance Trust Strip for Instagram / New Visitors */}
+      <div
+        role="note"
+        aria-label={lang === "hi" ? "100% निःशुल्क, बिना लॉगिन, कोई विज्ञापन नहीं" : "100% Free, No Login Required, Zero Ads"}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8,
+          padding: "9px 14px",
+          borderRadius: 14,
+          background: "linear-gradient(90deg, #881337 0%, #9F1239 50%, #7F1D1D 100%)",
+          border: "1px solid rgba(245, 211, 122, 0.55)",
+          boxShadow: "0 6px 18px -10px rgba(159, 18, 57, 0.45)",
+          color: "#FFF8E7",
+          textAlign: "center",
+        }}
+      >
+        <ShieldCheck size={15} color="#FDE047" style={{ flexShrink: 0 }} />
+        <span
+          className={lang === "hi" ? "font-dev" : ""}
+          style={{
+            fontSize: "0.8rem",
+            fontWeight: 700,
+            letterSpacing: "0.02em",
+            lineHeight: 1.4,
+          }}
+        >
+          {lang === "hi"
+            ? "100% निःशुल्क · बिना लॉगिन · कोई विज्ञापन नहीं"
+            : "100% Free Forever · No Login Needed · Zero Ads"}
+        </span>
+      </div>
+
       {/* Spacious Sanctuary Hero with Interactive 3-Darshan Gallery */}
       <section className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
         <img
@@ -111,8 +146,8 @@ export function HomeView() {
               }}
             >
               {lang === "hi"
-                ? "श्रीललिता महात्रिपुरसुन्दरी · 100% निःशुल्क"
-                : "SRI LALITA MAHATRIPURASUNDARI · 100% FREE"}
+                ? "श्रीललिता महात्रिपुरसुन्दरी · निस्वार्थ सेवा"
+                : "SRI LALITA MAHATRIPURASUNDARI · OPEN SEVA"}
             </div>
             <h1
               className="font-sacred"
