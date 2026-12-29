@@ -98,25 +98,38 @@ export function HomeView() {
   const parallaxRef = useRef<HTMLDivElement | null>(null);
   const activeDarshan = DARSHAN_GALLERY[darshanIdx] ?? DARSHAN_GALLERY[0];
 
-  // Mount decorative Sri Chakra & Golden Embers strictly AFTER first paint + idle
+  // Mount decorative Sri Chakra & Golden Embers strictly AFTER window load + idle (zero LCP competition on Slow 4G)
   useEffect(() => {
     let cancelled = false;
-    const enable = () => {
-      if (!cancelled) setAmbientReady(true);
-    };
+    let idleId: number | null = null;
+    let timerId: number | null = null;
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
     const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-    if (ric) {
-      const id = ric(enable, { timeout: 600 });
-      return () => {
-        cancelled = true;
-        cic?.(id);
-      };
+
+    const scheduleIdle = () => {
+      if (cancelled) return;
+      if (ric) {
+        idleId = ric(() => {
+          if (!cancelled) setAmbientReady(true);
+        }, { timeout: 1200 });
+      } else {
+        timerId = window.setTimeout(() => {
+          if (!cancelled) setAmbientReady(true);
+        }, 300);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleIdle();
+    } else {
+      window.addEventListener("load", scheduleIdle, { once: true });
     }
-    const timer = window.setTimeout(enable, 200);
+
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      window.removeEventListener("load", scheduleIdle);
+      if (idleId !== null) cic?.(idleId);
+      if (timerId !== null) window.clearTimeout(timerId);
     };
   }, []);
 
