@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   Bookmark,
@@ -15,7 +16,13 @@ import {
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
 import { GUIDED_PATHWAYS, getNameById } from "@/lib/data";
+import { NAVAVARANA_STEPS, getIlluminatedAvaranaCount } from "@/data/navavarana";
 import { OptionalSyncCard } from "./OptionalSyncCard";
+
+const SriChakraAmbient = dynamic(
+  () => import("./SriChakraAmbient").then((m) => m.SriChakraAmbient),
+  { ssr: false }
+);
 
 export function ProgressView() {
   const {
@@ -38,6 +45,8 @@ export function ProgressView() {
 
   const totalGoal = 1000;
   const completedCount = completedIds.length;
+  const litAvaranas = getIlluminatedAvaranaCount(completedCount);
+  const nextMilestoneStep = NAVAVARANA_STEPS.find((s) => s.id === litAvaranas + 1);
   const pct = Math.min(100, (completedCount / totalGoal) * 100);
   const radius = 58;
   const circumference = 2 * Math.PI * radius;
@@ -159,6 +168,89 @@ export function ProgressView() {
             {lang === "hi"
               ? `${bookmarks.length} बुकमार्क · ${notedEntries.length} नोट्स · 1,000 / 1,000 शुद्ध अर्थ`
               : `${bookmarks.length} bookmarks · ${notedEntries.length} notes · 1,000 / 1,000 verified meanings`}
+          </div>
+        </div>
+      </section>
+
+      {/* Navavarana Progress Illumination: Rings light up inward Bhupura (1) -> Bindu (9) */}
+      <section
+        id="progress-navavarana-card"
+        className="card"
+        aria-label={lang === "hi" ? "नवावरण साधना प्रकाश" : "Navavarana Progress Illumination"}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 20,
+            flexWrap: "wrap",
+          }}
+        >
+          <div
+            style={{
+              width: 176,
+              maxWidth: "100%",
+              flexShrink: 0,
+              margin: "0 auto",
+              padding: 10,
+              borderRadius: 18,
+              background: "var(--surface-soft)",
+              border: "1px solid var(--hair-strong)",
+            }}
+          >
+            <SriChakraAmbient
+              mode="explorer"
+              illuminatedUpTo={litAvaranas}
+              style={{ width: "100%", height: "auto", display: "block" }}
+            />
+          </div>
+
+          <div style={{ flex: 1, minWidth: 220 }}>
+            <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
+              {lang === "hi" ? `नवावरण प्रकाश · ${litAvaranas} / 9 आवरण` : `NAVAVARANA ILLUMINATION · ${litAvaranas} / 9 RINGS`}
+            </div>
+            <h2 className="font-sacred" style={{ fontSize: "1.18rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>
+              {lang === "hi" ? "भूपुर (द्वार) से बिन्दु तक यात्रा" : "Journey Inward: Bhupura to Bindu"}
+            </h2>
+            <p className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.84rem", color: "var(--ink-2)", lineHeight: 1.58, margin: "0 0 12px" }}>
+              {nextMilestoneStep
+                ? lang === "hi"
+                  ? `अगला आवरण (${nextMilestoneStep.id}. ${nextMilestoneStep.chakraHi}) ${nextMilestoneStep.milestoneNames} पूर्ण नामों पर प्रकाशित होगा।`
+                  : `Next enclosure (${nextMilestoneStep.id}. ${nextMilestoneStep.chakraRoman}) illuminates at ${nextMilestoneStep.milestoneNames} completed names.`
+                : lang === "hi"
+                ? "सभी 9 आवरण — भूपुर से परम बिन्दु तक — प्रकाशित हो चुके हैं।"
+                : "All 9 enclosures—from outer Bhupura to central Bindu—are illuminated."}
+            </p>
+
+            {/* 1..9 Ring Milestone Chips */}
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {NAVAVARANA_STEPS.map((st) => {
+                const isLit = st.id <= litAvaranas;
+                return (
+                  <span
+                    key={st.id}
+                    className="font-mono-label"
+                    title={lang === "hi" ? `${st.chakraHi} (${st.milestoneNames} नाम)` : `${st.chakraRoman} (${st.milestoneNames} names)`}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      minWidth: 30,
+                      height: 26,
+                      padding: "0 8px",
+                      borderRadius: 999,
+                      fontSize: "0.7rem",
+                      fontWeight: 700,
+                      background: isLit ? "var(--gold-soft)" : "var(--surface-soft)",
+                      color: isLit ? "var(--ink)" : "var(--mute)",
+                      border: isLit ? "1px solid var(--gold)" : "1px solid var(--hair)",
+                    }}
+                  >
+                    {st.id}
+                  </span>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

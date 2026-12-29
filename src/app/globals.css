@@ -2204,3 +2204,148 @@ html[data-theme="dark"] .name-utility-btn.is-active-util {
     transition: none !important;
   }
 }
+
+/* Phase 2: Navavarana Explorer (Native Sticky + IntersectionObserver, Zero Scroll-Jacking) */
+.navavarana-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .navavarana-grid {
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+.navavarana-sticky-col {
+  position: sticky;
+  top: 72px;
+  z-index: 12;
+}
+
+.navavarana-diagram-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--hair-strong);
+  border-radius: 20px;
+  padding: 14px 12px 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] .navavarana-diagram-box {
+  background: radial-gradient(circle at 50% 42%, rgba(23, 16, 46, 0.92) 0%, #140A12 72%, #09060A 100%);
+  border-color: rgba(230, 184, 92, 0.34);
+}
+
+@media (max-width: 859px) {
+  .navavarana-diagram-box svg {
+    max-width: 168px !important;
+  }
+}
+
+.navavarana-dots {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.navavarana-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navavarana-dot-pill {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--surface-soft);
+  color: var(--mute);
+  border: 1px solid var(--hair);
+  transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.navavarana-dot-btn.is-active .navavarana-dot-pill {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: var(--gold-bright);
+  transform: scale(1.08);
+}
+
+html[data-theme="dark"] .navavarana-dot-btn.is-active .navavarana-dot-pill {
+  background: var(--gold);
+  color: #140A12;
+  border-color: var(--gold-bright);
+}
+
+.navavarana-steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navavarana-step-card {
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--hair-strong);
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+  cursor: pointer;
+}
+
+.navavarana-step-card.is-active {
+  background: var(--surface-solid);
+  border-color: var(--gold);
+  border-left: 4px solid var(--gold-bright);
+  box-shadow: var(--shadow-soft);
+}
+
+.navavarana-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--surface-soft);
+  color: var(--crimson-deep);
+  border: 1px solid var(--hair-strong);
+  flex-shrink: 0;
+}
+
+.navavarana-step-card.is-active .navavarana-step-num {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: var(--crimson);
+}
+
+html[data-theme="dark"] .navavarana-step-card.is-active .navavarana-step-num {
+  background: var(--gold);
+  color: #140A12;
+  border-color: var(--gold-bright);
+}
+
+/* Visible Gold Focus Outlines for Keyboard Navigation */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}

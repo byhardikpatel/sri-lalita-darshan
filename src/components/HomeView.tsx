@@ -29,6 +29,11 @@ const GoldenEmbersCanvas = dynamic(
   { ssr: false }
 );
 
+const NavavaranaExplorer = dynamic(
+  () => import("./NavavaranaExplorer").then((m) => m.NavavaranaExplorer),
+  { ssr: false }
+);
+
 export function HomeView() {
   const {
     lang,
@@ -464,8 +469,11 @@ export function HomeView() {
         </div>
       </section>
 
+      {/* Signature Journey: Navavarana Yatra (9 Enclosures, Gate -> Bindu) */}
+      <NavavaranaExplorer />
+
       {/* Spotify-style Daily Mix (10 / 25) */}
-      <section className="card-tinted reveal-on-scroll" aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
+      <section id="home-daily-mix" className="card-tinted reveal-on-scroll" style={{ scrollMarginTop: 90 }} aria-label={lang === "hi" ? "दैनिक नाम बैच" : "Daily Sadhana Mix"}>
         <div
           style={{
             display: "flex",

@@ -6,6 +6,8 @@ export interface SriChakraAmbientProps {
   mode?: "ambient" | "explorer";
   /** 1..9 highlighted Avarana in explorer mode */
   activeAvarana?: number;
+  /** 0..9 rings illuminated inward (Bhupura 1 -> Bindu 9) for Progress visualization */
+  illuminatedUpTo?: number;
   /** Overall SVG opacity (e.g. 0.085 on Home Hero, 0.14 in Dhyana/Focus, 1 in standalone/explorer) */
   opacity?: number;
   /** Play once-per-session <= 2.5s stroke-dashoffset draw-in (Avarana 1 -> 9), skippable on tap/scroll */
@@ -131,6 +133,7 @@ const PETALS_8 = buildLotusPetals(8, 90, 112);
 export function SriChakraAmbient({
   mode = "ambient",
   activeAvarana,
+  illuminatedUpTo,
   opacity = 1,
   drawOncePerSession = false,
   onSelectAvarana,
@@ -164,14 +167,32 @@ export function SriChakraAmbient({
   }, [drawOncePerSession]);
 
   const isAmbient = mode === "ambient";
+  const isRingActive = (avarana: number) => {
+    if (typeof illuminatedUpTo === "number") return avarana <= illuminatedUpTo;
+    if (activeAvarana) return activeAvarana === avarana;
+    return true;
+  };
   const layerOpacity = (avarana: number) => {
-    if (isAmbient || !activeAvarana) return 1;
+    if (isAmbient) return 1;
+    if (typeof illuminatedUpTo === "number") return avarana <= illuminatedUpTo ? 1 : 0.26;
+    if (!activeAvarana) return 1;
     return activeAvarana === avarana ? 1 : 0.28;
   };
   const layerStroke = (avarana: number, baseColor: string) => {
-    if (!isAmbient && activeAvarana === avarana) return "#F7D788";
+    if (!isAmbient && isRingActive(avarana) && (activeAvarana || typeof illuminatedUpTo === "number")) {
+      return "var(--gold-bright, #F7D788)";
+    }
     return baseColor;
   };
+  const ringKeyHandler = (avarana: number) =>
+    onSelectAvarana
+      ? (e: React.KeyboardEvent) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelectAvarana(avarana);
+          }
+        }
+      : undefined;
 
   return (
     <svg
@@ -199,12 +220,16 @@ export function SriChakraAmbient({
       {/* AVARANA 1: Bhupura (3-line square with 4 cardinal T-shaped gates) */}
       <g
         data-avarana="1"
+        role={onSelectAvarana ? "button" : undefined}
+        tabIndex={onSelectAvarana ? 0 : undefined}
+        aria-label={onSelectAvarana ? "Avarana 1: Trailokyamohana Bhupura" : undefined}
         style={{
           opacity: layerOpacity(1),
           transition: "opacity 0.35s ease",
           cursor: onSelectAvarana ? "pointer" : undefined,
         }}
         onClick={onSelectAvarana ? () => onSelectAvarana(1) : undefined}
+        onKeyDown={ringKeyHandler(1)}
       >
         {[BHUPURA_OUTER, BHUPURA_MID, BHUPURA_INNER].map((d, idx) => (
           <path
