@@ -75,28 +75,28 @@ export function NavavaranaExplorer() {
         setActiveTab("names");
         break;
       case "dhyana-audio":
-        if (typeof window !== "undefined") {
-          window.history.pushState({ dhyanaView: "audio" }, "", "#dhyana-audio");
-        }
         setActiveTab("dhyana");
-        window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 40);
+        if (typeof window !== "undefined") {
+          window.history.replaceState({ dhyanaView: "audio" }, "", "#dhyana-audio");
+          window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 30);
+        }
         break;
       case "progress":
         setActiveTab("progress");
         break;
       case "dhyana-keshadi":
-        if (typeof window !== "undefined") {
-          window.history.pushState({ dhyanaView: "keshadi" }, "", "#dhyana-keshadi");
-        }
         setActiveTab("dhyana");
-        window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 40);
+        if (typeof window !== "undefined") {
+          window.history.replaceState({ dhyanaView: "keshadi" }, "", "#dhyana-keshadi");
+          window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 30);
+        }
         break;
       case "dhyana-lahari":
-        if (typeof window !== "undefined") {
-          window.history.pushState({ dhyanaView: "lahari" }, "", "#dhyana-lahari");
-        }
         setActiveTab("dhyana");
-        window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 40);
+        if (typeof window !== "undefined") {
+          window.history.replaceState({ dhyanaView: "lahari" }, "", "#dhyana-lahari");
+          window.setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 30);
+        }
         break;
       case "focus-sanctuary":
         playNameMeaning(lastReadId || 1);
