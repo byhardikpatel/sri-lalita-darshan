@@ -25,14 +25,14 @@ function SanctuaryShell() {
 
         {/* Left Side: Authentic Sri Chakra continuously rotating softly */}
         <img
-          src="/images/sri-chakra-logo.png"
+          src="/images/sri-chakra-logo.webp"
           alt=""
           className="ambient-srichakra-left"
         />
 
         {/* Right Side: Authentic Sri Chakra rotating gently with scroll */}
         <img
-          src="/images/sri-chakra-logo.png"
+          src="/images/sri-chakra-logo.webp"
           alt=""
           className="ambient-mandala"
         />

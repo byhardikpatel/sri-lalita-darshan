@@ -13,6 +13,8 @@ import type { User } from "firebase/auth";
 import {
   DHYANA_DATA,
   NAMES_DATA,
+  ensureDhyanaLoaded,
+  ensureNamesLoaded,
   getNameById,
 } from "@/lib/data";
 import {
@@ -342,6 +344,30 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     sleepTimerRef.current = sleepTimer;
   }, [sleepTimer]);
+
+  // Idle-prefetch full 1,000 names & Dhyana JSON strictly AFTER window load + idle (zero LCP contention)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefetch = () => {
+      ensureNamesLoaded();
+      ensureDhyanaLoaded();
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+    const schedule = () => {
+      if (ric) idleId = ric(prefetch, { timeout: 1500 });
+      else timerId = window.setTimeout(prefetch, 400);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idleId !== null) cic?.(idleId);
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, []);
 
   // Load persisted settings on mount & register Service Worker
   useEffect(() => {
@@ -735,6 +761,7 @@ export function SanctuaryProvider({ children }: { children: React.ReactNode }) {
 
   const openNameDetail = useCallback(
     (id: number, mode: "audio" | "video" = "audio") => {
+      ensureNamesLoaded();
       setPreferredMediaMode(mode);
       if (selectedNameIdRef.current === null && typeof window !== "undefined" && !pushedDetailHistoryRef.current) {
         window.history.pushState({ sldOverlay: "detail" }, "", window.location.href);

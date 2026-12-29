@@ -164,7 +164,7 @@ export function NavavaranaExplorer() {
 
             {/* Active Ring Caption */}
             <div style={{ textAlign: "center", marginTop: 10 }}>
-              <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700 }}>
+              <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold-text)", fontWeight: 700 }}>
                 {lang === "hi" ? `आवरण ${activeStep.id} / 9` : `AVARANA ${activeStep.id} OF 9`}
               </div>
               <div

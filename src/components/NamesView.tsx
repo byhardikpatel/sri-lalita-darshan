@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
-import { NAMES_DATA, NAMES_META, SHLOKAS_DATA, getNameById, searchNames } from "@/lib/data";
+import { NAMES_DATA, NAMES_META, SHLOKAS_DATA, getNameById, searchNames, useDataReady } from "@/lib/data";
 import { hasBundledAudioHi, isCdnConfigured, isVideoAvailableForName } from "@/lib/audio";
 import { DownloadButton } from "./DownloadButton";
 
@@ -37,6 +37,7 @@ export function NamesView() {
     currentTrack,
   } = useSanctuary();
 
+  const dataVer = useDataReady("names");
   const [mode, setMode] = useState<ViewMode>("name");
   const [expMode, setExpMode] = useState<ExperienceMode>("audio");
   const [query, setQuery] = useState("");
@@ -47,7 +48,7 @@ export function NamesView() {
   const isLastReadPlaying = currentTrack?.nameId === lastRead.id && isPlaying;
   const sliderName = getNameById(sliderVal);
 
-  const videoCount = useMemo(() => NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length, []);
+  const videoCount = useMemo(() => NAMES_DATA.filter((n) => isVideoAvailableForName(n)).length, [dataVer]);
 
   const filteredNames = useMemo(() => {
     const base = searchNames(query);
@@ -55,7 +56,7 @@ export function NamesView() {
       return base.filter((n) => isVideoAvailableForName(n));
     }
     return base;
-  }, [query, expMode]);
+  }, [query, expMode, dataVer]);
 
   const filteredShlokas = useMemo(() => {
     const q = query.trim();
@@ -71,7 +72,7 @@ export function NamesView() {
         s.iast.toLowerCase().includes(lower) ||
         s.theme.toLowerCase().includes(lower)
     );
-  }, [query]);
+  }, [query, dataVer]);
 
   const shownNames = filteredNames.slice(0, visibleCount);
   const shownShlokas = filteredShlokas.slice(0, Math.max(25, Math.floor(visibleCount / 2)));
@@ -113,7 +114,7 @@ export function NamesView() {
           </p>
         </div>
         <img
-          src="/images/maa-lalita-darshan.jpg"
+          src="/images/maa-lalita-darshan.webp"
           alt="Maa Lalita Tripurasundari"
           className="tab-darshan-thumb"
         />

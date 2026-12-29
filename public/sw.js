@@ -1,10 +1,10 @@
-const CACHE_NAME = "sri-lalita-darshan-v38";
+const CACHE_NAME = "sri-lalita-darshan-v39";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
-  "/images/hero-sanctuary.jpg",
-  "/images/keshadi-dhyana.jpg",
-  "/images/lahari-dark.jpg"
+  "/images/maa-lalita-darshan.webp",
+  "/images/sri-chakra-dawn.webp",
+  "/images/sri-chakra-logo.webp"
 ];
 
 self.addEventListener("install", (event) => {

@@ -15,7 +15,7 @@ import {
   Type,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
-import { GUIDED_PATHWAYS, getNameById } from "@/lib/data";
+import { GUIDED_PATHWAYS, getNameById, useDataReady } from "@/lib/data";
 import { NAVAVARANA_STEPS, getIlluminatedAvaranaCount } from "@/data/navavarana";
 import { OptionalSyncCard } from "./OptionalSyncCard";
 
@@ -41,6 +41,7 @@ export function ProgressView() {
     setActiveTab,
   } = useSanctuary();
 
+  useDataReady("names");
   const [newPlaylistName, setNewPlaylistName] = useState("");
 
   const totalGoal = 1000;
@@ -206,7 +207,7 @@ export function ProgressView() {
           </div>
 
           <div style={{ flex: 1, minWidth: 220 }}>
-            <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
+            <div className="font-mono-label" style={{ fontSize: "0.68rem", color: "var(--gold-text)", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>
               {lang === "hi" ? `नवावरण प्रकाश · ${litAvaranas} / 9 आवरण` : `NAVAVARANA ILLUMINATION · ${litAvaranas} / 9 RINGS`}
             </div>
             <h2 className="font-sacred" style={{ fontSize: "1.18rem", fontWeight: 700, margin: "0 0 6px", color: "var(--ink)" }}>

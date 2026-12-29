@@ -21,6 +21,7 @@
   --crimson-deep: #800F2F;
   --crimson-soft: rgba(164, 19, 60, 0.09);
   --gold: #B9822E;
+  --gold-text: #7A5011;
   --gold-bright: #D4A146;
   --gold-soft: rgba(185, 130, 46, 0.14);
   --gold-highlight-bg: rgba(185, 130, 46, 0.22);
@@ -80,6 +81,7 @@ html[data-theme="dark"] {
   --crimson-deep: #F7D788;
   --crimson-soft: rgba(196, 43, 62, 0.20);
   --gold: #E6B85C;
+  --gold-text: #F7D788;
   --gold-bright: #F7D788;
   --gold-soft: rgba(230, 184, 92, 0.18);
   --gold-highlight-bg: rgba(230, 184, 92, 0.28);

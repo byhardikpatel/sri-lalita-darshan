@@ -17,7 +17,7 @@ import {
   RotateCw,
 } from "lucide-react";
 import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
-import { DHYANA_DATA } from "@/lib/data";
+import { DHYANA_DATA, useDataReady } from "@/lib/data";
 import { formatSeconds } from "@/lib/audio";
 import { PrayerItem } from "@/lib/types";
 import { DownloadButton } from "./DownloadButton";
@@ -77,6 +77,7 @@ export function DhyanaView() {
   } = useSanctuary();
   const { currentTime, duration } = useAudioProgress();
 
+  const dataVer = useDataReady("dhyana");
   const [section, setSection] = useState<DhyanaSection>("hub");
   const [focusedStepId, setFocusedStepId] = useState<number>(1);
   const [activeLahariId, setActiveLahariId] = useState<number>(1);
@@ -142,7 +143,7 @@ export function DhyanaView() {
     distribute(part3Items, 944.1, 1316.2);
 
     return { spans, byKey };
-  }, [keshadi]);
+  }, [keshadi, dataVer]);
 
   // Build dialogue-level timing spans for Sri Lalitananda Lahari (1188s proportional by Hindi char length)
   const lahariDialogueMap = useMemo(() => {
@@ -161,7 +162,7 @@ export function DhyanaView() {
       cursor = end;
     });
     return { spans, byId };
-  }, [lahari]);
+  }, [lahari, dataVer]);
 
   // Active synced paragraph key for Keshadi-Pada
   const activeKeshadiParaKey = useMemo(() => {

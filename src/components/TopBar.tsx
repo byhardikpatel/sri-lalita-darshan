@@ -27,7 +27,7 @@ export function TopBar() {
         >
           {/* Authentic Borderless Ancient Sri Chakra Emblem */}
           <img
-            src="/images/sri-chakra-logo.png"
+            src="/images/sri-chakra-logo.webp"
             alt="Authentic Sri Chakra"
             className="brand-logo-img"
             width={40}
@@ -46,7 +46,7 @@ export function TopBar() {
           </div>
           {/* Revered Traditional Maa Lalita Portrait Medallion beside Brand Title */}
           <img
-            src="/images/maa-lalita-darshan.jpg"
+            src="/images/maa-lalita-darshan.webp"
             alt="Maa Lalita Tripurasundari"
             className="brand-medallion"
             width={34}

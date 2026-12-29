@@ -15,7 +15,7 @@ import {
   Video,
 } from "lucide-react";
 import { useSanctuary } from "@/context/SanctuaryContext";
-import { NAMES_DATA, getNameById } from "@/lib/data";
+import { NAMES_DATA, TOTAL_VIDEO_COUNT_HINT, getNameById, isFullNamesLoaded, useDataReady } from "@/lib/data";
 import { isVideoAvailableForName } from "@/lib/audio";
 import { OptionalSyncCard } from "./OptionalSyncCard";
 
@@ -70,12 +70,13 @@ export function HomeView() {
     .slice(0, 8);
 
   const videoNames = NAMES_DATA.filter((n) => isVideoAvailableForName(n));
+  const shownVideoCount = isFullNamesLoaded() ? videoNames.length : TOTAL_VIDEO_COUNT_HINT;
 
   const DARSHAN_GALLERY = [
     {
       id: 0,
-      src: "/images/maa-lalita-darshan.jpg",
-      bg: "/images/sri-chakra-dawn.jpg",
+      src: "/images/maa-lalita-darshan.webp",
+      bg: "/images/sri-chakra-dawn.webp",
       labelHi: "दर्शन 1",
       labelEn: "Darshan 1",
       alt: "Traditional painting of Maa Lalita Tripurasundari seated on throne with Sri Chakra",
@@ -91,7 +92,7 @@ export function HomeView() {
     {
       id: 2,
       src: "/images/sri-chakra-authentic.jpg",
-      bg: "/images/sri-chakra-dawn.jpg",
+      bg: "/images/sri-chakra-dawn.webp",
       labelHi: "श्रीचक्र",
       labelEn: "Sri Chakra",
       alt: "Authentic ancient traditional Sri Chakra painting",
@@ -99,6 +100,7 @@ export function HomeView() {
   ];
   const [darshanIdx, setDarshanIdx] = useState(0);
   const [ambientReady, setAmbientReady] = useState(false);
+  useDataReady("names", true);
   const heroRef = useRef<HTMLElement | null>(null);
   const parallaxRef = useRef<HTMLDivElement | null>(null);
   const activeDarshan = DARSHAN_GALLERY[darshanIdx] ?? DARSHAN_GALLERY[0];
@@ -329,6 +331,8 @@ export function HomeView() {
                 key={activeDarshan.src}
                 src={activeDarshan.src}
                 alt={activeDarshan.alt}
+                fetchPriority={darshanIdx === 0 ? "high" : "auto"}
+                decoding="async"
                 style={{ animation: "fadeIn 0.35s ease" }}
               />
             </div>
@@ -384,9 +388,9 @@ export function HomeView() {
           className="hero-stat-pill"
           onClick={() => openNameDetail(videoNames[0]?.id ?? 1, "video")}
         >
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--gold)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "var(--gold-text)", fontWeight: 700, fontSize: "1.06rem" }} className="font-mono-label">
             <Video size={15} />
-            {videoNames.length}
+            {shownVideoCount}
           </span>
           <span className={lang === "hi" ? "font-dev" : ""} style={{ fontSize: "0.75rem", color: "var(--mute)", fontWeight: 600, lineHeight: 1.3 }}>
             {lang === "hi" ? "ध्यान वीडियो" : "Dhyana Videos"}
@@ -694,10 +698,10 @@ export function HomeView() {
               style={{ fontSize: "1.24rem", fontWeight: 700, margin: 0, color: "var(--ink)" }}
             >
               {lang === "hi"
-                ? `असली ध्यान वीडियो (${videoNames.length} उपलब्ध)`
-                : `Original Dhyana Videos (${videoNames.length} Ready)`}
+                ? `ध्यान वीडियो (${shownVideoCount} उपलब्ध)`
+                : `Dhyana Videos (${shownVideoCount} Ready)`}
             </h2>
-            <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--gold)" }}>
+            <span className="font-mono-label" style={{ fontSize: "0.7rem", color: "var(--gold-text)", fontWeight: 600 }}>
               {lang === "hi" ? "ऑडियो / वीडियो" : "Audio / Video"}
             </span>
           </div>
@@ -727,7 +731,7 @@ export function HomeView() {
                     alignItems: "center",
                     gap: 5,
                     fontSize: "0.72rem",
-                    color: "var(--gold)",
+                    color: "var(--gold-text)",
                     fontWeight: 600,
                   }}
                 >

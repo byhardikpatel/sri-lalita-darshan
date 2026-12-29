@@ -21,7 +21,7 @@ import {
   Video,
 } from "lucide-react";
 import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
-import { NAMES_DATA, getNameById, getShlokaById } from "@/lib/data";
+import { NAMES_DATA, getNameById, getShlokaById, useDataReady } from "@/lib/data";
 import {
   formatSeconds,
   hasBundledAudioHi,
@@ -40,7 +40,7 @@ const SLEEP_OPTIONS: { id: SleepTimerOption; label: string }[] = [
   { id: "30", label: "30m" },
   { id: "chapter", label: "End of Chapter" },
 ];
-const CENTURY_COUNT = Math.ceil(NAMES_DATA.length / 100);
+const CENTURY_COUNT = 10;
 
 function renderHighlightedShloka(text: string, target: string) {
   if (!target || !text.includes(target)) {
@@ -91,6 +91,7 @@ export function NameDetailSheet() {
   } = useSanctuary();
   const { currentTime, duration } = useAudioProgress();
 
+  const dataVer = useDataReady("names");
   const [viewTab, setViewTab] = useState<"player" | "chapters">("player");
   const [showShloka, setShowShloka] = useState(true);
   const [showSleepPicker, setShowSleepPicker] = useState(false);
@@ -151,7 +152,7 @@ export function NameDetailSheet() {
   const chapterItems = useMemo(() => {
     const start = centuryIdx * 100;
     return NAMES_DATA.slice(start, start + 100);
-  }, [centuryIdx]);
+  }, [centuryIdx, dataVer]);
 
   if (selectedNameId === null) return null;
 
@@ -465,7 +466,7 @@ export function NameDetailSheet() {
               >
                 {/* 100% Crystal Sharp, Vivid Sacred Artwork (Zero Blur, Full Opacity) */}
                 <img
-                  src="/images/maa-lalita-darshan.jpg"
+                  src="/images/maa-lalita-darshan.webp"
                   alt="Maa Lalita Tripurasundari"
                   style={{
                     position: "absolute",

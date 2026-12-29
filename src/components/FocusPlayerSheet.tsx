@@ -20,7 +20,7 @@ import {
 import { useAudioProgress, useSanctuary } from "@/context/SanctuaryContext";
 import { formatSeconds } from "@/lib/audio";
 import { getOrCreateAudioAnalyser, sampleVocalEnergy } from "@/lib/audioReactive";
-import { NAMES_DATA, getNameById } from "@/lib/data";
+import { NAMES_DATA, getNameById, useDataReady } from "@/lib/data";
 import type { SleepTimerOption } from "@/lib/types";
 import { DownloadButton } from "./DownloadButton";
 
@@ -73,6 +73,7 @@ export function FocusPlayerSheet() {
   } = useSanctuary();
   const { currentTime, duration } = useAudioProgress();
 
+  useDataReady("names");
   const [panelTab, setPanelTab] = useState<"focus" | "queue">("focus");
   const [openMenu, setOpenMenu] = useState<"none" | "speed" | "sleep">("none");
   const [useCssFallback, setUseCssFallback] = useState(true);
@@ -134,7 +135,7 @@ export function FocusPlayerSheet() {
     <div className="focus-overlay" role="dialog" aria-modal="true" aria-label="Now Playing & Focus Sanctuary">
       {/* Famous Home Screen Maa Lalita Photo Backdrop — 100% Sharp, Zero Blur */}
       <img
-        src="/images/maa-lalita-darshan.jpg"
+        src="/images/maa-lalita-darshan.webp"
         alt=""
         aria-hidden="true"
         style={{
