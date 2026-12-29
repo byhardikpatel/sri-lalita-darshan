@@ -6,39 +6,41 @@
   --font-jakarta: var(--font-plus-jakarta), "Plus Jakarta Sans", var(--font-noto-sans-devanagari), "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-jetbrains: var(--font-jetbrains-mono), "JetBrains Mono", var(--font-noto-sans-devanagari), "Noto Sans Devanagari", ui-monospace, monospace;
 
-  /* Base Morning Ivory tokens */
-  --canvas: #FAF7F2;
-  --surface: rgba(255, 255, 255, 0.90);
-  --surface-solid: #FFFFFF;
-  --surface-soft: rgba(243, 237, 227, 0.85);
-  --surface-tint: rgba(249, 241, 236, 0.88);
-  --ink: #181412;
-  --ink-2: #342E2A;
-  --mute: #655C54;
-  --hair: rgba(120, 96, 76, 0.16);
-  --hair-strong: rgba(120, 96, 76, 0.28);
-  --crimson: #9B1C24;
-  --crimson-deep: #7A141B;
-  --crimson-soft: rgba(155, 28, 36, 0.09);
-  --gold: #B47B1B;
-  --gold-bright: #C8922E;
-  --gold-soft: rgba(180, 123, 27, 0.14);
-  --gold-highlight-bg: rgba(180, 123, 27, 0.20);
-  --glass: rgba(250, 247, 242, 0.94);
-  --shadow-soft: 0 14px 40px -18px rgba(42, 26, 18, 0.14);
-  --shadow-float: 0 18px 46px -14px rgba(24, 24, 27, 0.20);
+  /* Base Morning Ivory Parchment tokens (WCAG AA) */
+  --canvas: #F7EEDD;
+  --surface: rgba(255, 253, 248, 0.92);
+  --surface-solid: #FFFDF8;
+  --surface-soft: rgba(242, 232, 214, 0.88);
+  --surface-tint: rgba(249, 240, 226, 0.90);
+  --ink: #2B1B2E;
+  --ink-2: #3F2B42;
+  --mute: #655264;
+  --hair: rgba(185, 130, 46, 0.22);
+  --hair-strong: rgba(185, 130, 46, 0.38);
+  --crimson: #A4133C;
+  --crimson-deep: #800F2F;
+  --crimson-soft: rgba(164, 19, 60, 0.09);
+  --gold: #B9822E;
+  --gold-bright: #D4A146;
+  --gold-soft: rgba(185, 130, 46, 0.14);
+  --gold-highlight-bg: rgba(185, 130, 46, 0.22);
+  --deepa-glow: rgba(255, 168, 52, 0.18);
+  --indigo-sanctuary: #2B1B2E;
+  --glass: rgba(247, 238, 221, 0.94);
+  --shadow-soft: 0 14px 40px -18px rgba(43, 27, 46, 0.14);
+  --shadow-float: 0 18px 46px -14px rgba(43, 27, 46, 0.22);
   --font-scale: 1;
 
   /* Ambient section backdrop */
-  --ambient-gradient: radial-gradient(circle at 82% 8%, rgba(180, 123, 27, 0.12), transparent 55%),
-    radial-gradient(circle at 12% 30%, rgba(155, 28, 36, 0.06), transparent 52%);
+  --ambient-gradient: radial-gradient(circle at 82% 8%, rgba(185, 130, 46, 0.14), transparent 55%),
+    radial-gradient(circle at 12% 30%, rgba(164, 19, 60, 0.07), transparent 52%);
 }
 
 /* Living Section Atmospheres (Light Mode) */
 .app-shell[data-section="home"] {
-  --canvas: #FAF7F2;
-  --ambient-gradient: radial-gradient(circle at 86% 6%, rgba(212, 165, 76, 0.17), transparent 50%),
-    radial-gradient(circle at 8% 36%, rgba(155, 28, 36, 0.07), transparent 55%);
+  --canvas: #F7EEDD;
+  --ambient-gradient: radial-gradient(circle at 86% 6%, rgba(185, 130, 46, 0.18), transparent 50%),
+    radial-gradient(circle at 8% 36%, rgba(164, 19, 60, 0.08), transparent 55%);
 }
 
 .app-shell[data-section="names"] {
@@ -62,35 +64,36 @@
     radial-gradient(circle at 15% 75%, rgba(180, 123, 27, 0.10), transparent 55%);
 }
 
-/* Dark Sanctuary (Brahma Muhurta) */
+/* Dark Sanctuary (Brahma Muhurta — Void #09060A -> #140A12 + Deep Indigo #17102E + Temple Gold #E6B85C) */
 html[data-theme="dark"] {
-  --canvas: #121010;
-  --surface: rgba(28, 23, 22, 0.92);
-  --surface-solid: #1C1716;
-  --surface-soft: rgba(38, 31, 29, 0.88);
-  --surface-tint: rgba(40, 27, 27, 0.90);
-  --ink: #F2EAE1;
-  --ink-2: #D8CEC2;
-  --mute: #A4998E;
-  --hair: rgba(212, 175, 55, 0.15);
-  --hair-strong: rgba(212, 175, 55, 0.28);
-  --crimson: #D95962;
-  --crimson-deep: #F0858D;
-  --crimson-soft: rgba(217, 89, 98, 0.16);
-  --gold: #DFBC4A;
-  --gold-bright: #EBD06E;
-  --gold-soft: rgba(223, 188, 74, 0.17);
-  --gold-highlight-bg: rgba(223, 188, 74, 0.26);
-  --glass: rgba(18, 15, 14, 0.96);
-  --shadow-soft: 0 18px 46px -18px rgba(0, 0, 0, 0.62);
-  --shadow-float: 0 22px 54px -14px rgba(0, 0, 0, 0.72);
+  --canvas: #09060A;
+  --surface: rgba(20, 10, 18, 0.92);
+  --surface-solid: #140A12;
+  --surface-soft: rgba(28, 18, 34, 0.88);
+  --surface-tint: rgba(23, 16, 46, 0.72);
+  --ink: #F7EEDD;
+  --ink-2: #DDD2C2;
+  --mute: #A89BA8;
+  --hair: rgba(230, 184, 92, 0.18);
+  --hair-strong: rgba(230, 184, 92, 0.34);
+  --crimson: #C42B3E;
+  --crimson-deep: #F7D788;
+  --crimson-soft: rgba(196, 43, 62, 0.20);
+  --gold: #E6B85C;
+  --gold-bright: #F7D788;
+  --gold-soft: rgba(230, 184, 92, 0.18);
+  --gold-highlight-bg: rgba(230, 184, 92, 0.28);
+  --deepa-glow: rgba(255, 168, 52, 0.22);
+  --indigo-sanctuary: #17102E;
+  --glass: rgba(12, 7, 13, 0.95);
+  --shadow-soft: 0 18px 46px -18px rgba(0, 0, 0, 0.72);
+  --shadow-float: 0 22px 54px -14px rgba(0, 0, 0, 0.82);
 }
 
 html[data-theme="dark"] .app-shell[data-section="home"] {
-  --canvas: #100D0D;
-  --surface-tint: rgba(38, 28, 26, 0.94);
-  --ambient-gradient: radial-gradient(circle at 82% 8%, rgba(223, 188, 74, 0.14), transparent 52%),
-    radial-gradient(circle at 12% 40%, rgba(185, 58, 66, 0.13), transparent 56%);
+  --canvas: #09060A;
+  --surface-tint: rgba(23, 16, 46, 0.78);
+  --ambient-gradient: radial-gradient(circle at 50% 14%, rgba(23, 16, 46, 0.72) 0%, rgba(20, 10, 18, 0.94) 52%, #09060A 100%);
 }
 
 html[data-theme="dark"] .app-shell[data-section="names"] {
@@ -2110,4 +2113,94 @@ html[data-theme="dark"] .name-utility-strip {
 html[data-theme="dark"] .name-utility-btn.is-active-util {
   background: rgba(223, 188, 74, 0.16);
   color: #f5d37a;
+}
+
+/* Phase 1: Authentic Sri Chakra Navavarana Engine (GPU-composited only) */
+@keyframes sriChakraSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sriChakraSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sriBinduBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes sriStrokeDraw {
+  from {
+    stroke-dashoffset: var(--sri-len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sri-chakra-lotus-outer {
+  transform-origin: 200px 200px;
+  animation: sriChakraSpinCW 130s linear infinite;
+  will-change: transform;
+}
+
+.sri-chakra-lotus-inner {
+  transform-origin: 200px 200px;
+  animation: sriChakraSpinCCW 105s linear infinite;
+  will-change: transform;
+}
+
+.sri-chakra-bindu-halo {
+  transform-origin: 200px 204.06px;
+  animation: sriBinduBreath 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sri-chakra-draw .sri-draw-layer {
+  stroke-dasharray: var(--sri-len, 600);
+  stroke-dashoffset: var(--sri-len, 600);
+  animation: sriStrokeDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--sri-delay, 0ms);
+}
+
+.sri-chakra-draw.is-draw-skipped .sri-draw-layer {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
+.hero-parallax-frame {
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sri-chakra-lotus-outer,
+  .sri-chakra-lotus-inner,
+  .sri-chakra-bindu-halo,
+  .sri-chakra-draw .sri-draw-layer {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+  .hero-parallax-frame {
+    transform: none !important;
+    transition: none !important;
+  }
 }

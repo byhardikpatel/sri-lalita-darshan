@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   Clock,
@@ -18,9 +19,20 @@ import { NAMES_DATA, getNameById } from "@/lib/data";
 import { isVideoAvailableForName } from "@/lib/audio";
 import { OptionalSyncCard } from "./OptionalSyncCard";
 
+const SriChakraAmbient = dynamic(
+  () => import("./SriChakraAmbient").then((m) => m.SriChakraAmbient),
+  { ssr: false }
+);
+
+const GoldenEmbersCanvas = dynamic(
+  () => import("./GoldenEmbersCanvas").then((m) => m.GoldenEmbersCanvas),
+  { ssr: false }
+);
+
 export function HomeView() {
   const {
     lang,
+    theme,
     lastReadId,
     dailyBatchSize,
     setDailyBatchSize,
@@ -81,7 +93,78 @@ export function HomeView() {
     },
   ];
   const [darshanIdx, setDarshanIdx] = useState(0);
+  const [ambientReady, setAmbientReady] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const parallaxRef = useRef<HTMLDivElement | null>(null);
   const activeDarshan = DARSHAN_GALLERY[darshanIdx] ?? DARSHAN_GALLERY[0];
+
+  // Mount decorative Sri Chakra & Golden Embers strictly AFTER first paint + idle
+  useEffect(() => {
+    let cancelled = false;
+    const enable = () => {
+      if (!cancelled) setAmbientReady(true);
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (ric) {
+      const id = ric(enable, { timeout: 600 });
+      return () => {
+        cancelled = true;
+        cic?.(id);
+      };
+    }
+    const timer = window.setTimeout(enable, 200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  // Subtle +/- 6px GPU-composited 2.5D parallax on Hero artwork (pointer on desktop, gentle scroll on mobile)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const heroEl = heroRef.current;
+    const frameEl = parallaxRef.current;
+    if (!heroEl || !frameEl) return;
+
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (isFinePointer) {
+      const onPointerMove = (e: PointerEvent) => {
+        const rect = heroEl.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        const tx = Math.max(-6, Math.min(6, nx * 6));
+        const ty = Math.max(-6, Math.min(6, ny * 6));
+        frameEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+      };
+      const onPointerLeave = () => {
+        frameEl.style.transform = "translate3d(0px, 0px, 0)";
+      };
+      heroEl.addEventListener("pointermove", onPointerMove, { passive: true });
+      heroEl.addEventListener("pointerleave", onPointerLeave, { passive: true });
+      return () => {
+        heroEl.removeEventListener("pointermove", onPointerMove);
+        heroEl.removeEventListener("pointerleave", onPointerLeave);
+      };
+    }
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = Math.min(260, Math.max(0, window.scrollY));
+        const ty = (y / 260) * 6;
+        frameEl.style.transform = `translate3d(0px, ${ty.toFixed(2)}px, 0)`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <div className="view-enter" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -120,14 +203,40 @@ export function HomeView() {
       </div>
 
       {/* Spacious Sanctuary Hero with Interactive 3-Darshan Gallery */}
-      <section className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
+      <section ref={heroRef} className="hero-card" aria-label="Welcome to Sri Lalita Darshan">
         <img
           src={activeDarshan.bg}
           alt=""
           aria-hidden="true"
         />
         <div className="hero-scrim" />
-        <div className="hero-body">
+        {/* Idle-mounted Authentic Sri Chakra Ambient + Golden Diya Embers (Zero render-blocking!) */}
+        {ambientReady && (
+          <>
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                overflow: "hidden",
+                pointerEvents: "none",
+                zIndex: 1,
+              }}
+            >
+              <SriChakraAmbient
+                mode="ambient"
+                opacity={theme === "dark" ? 0.14 : 0.085}
+                drawOncePerSession
+                style={{ width: "min(92%, 440px)", height: "auto" }}
+              />
+            </div>
+            <GoldenEmbersCanvas style={{ zIndex: 1 }} />
+          </>
+        )}
+        <div className="hero-body" style={{ position: "relative", zIndex: 2 }}>
           <div className="hero-copy">
             <div
               className="font-mono-label"
@@ -197,7 +306,7 @@ export function HomeView() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flexShrink: 0, alignSelf: "center" }}>
-            <div className="hero-darshan-frame">
+            <div ref={parallaxRef} className="hero-darshan-frame hero-parallax-frame">
               <img
                 key={activeDarshan.src}
                 src={activeDarshan.src}
