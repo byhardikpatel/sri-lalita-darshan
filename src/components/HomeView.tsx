@@ -83,15 +83,15 @@ export function HomeView() {
     },
     {
       id: 1,
-      src: "/images/maa-lalita-lotus.jpg",
-      bg: "/images/maa-lalita-lotus.jpg",
+      src: "/images/maa-lalita-lotus.webp",
+      bg: "/images/maa-lalita-lotus.webp",
       labelHi: "दर्शन 2",
       labelEn: "Darshan 2",
       alt: "Tanjore traditional painting of Maa Lalita Mahatripurasundari seated on crimson lotus",
     },
     {
       id: 2,
-      src: "/images/sri-chakra-authentic.jpg",
+      src: "/images/sri-chakra-authentic.webp",
       bg: "/images/sri-chakra-dawn.webp",
       labelHi: "श्रीचक्र",
       labelEn: "Sri Chakra",
@@ -326,15 +326,37 @@ export function HomeView() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flexShrink: 0, alignSelf: "center" }}>
-            <div ref={parallaxRef} className="hero-darshan-frame hero-parallax-frame">
-              <img
-                key={activeDarshan.src}
-                src={activeDarshan.src}
-                alt={activeDarshan.alt}
-                fetchPriority={darshanIdx === 0 ? "high" : "auto"}
-                decoding="async"
-                style={{ animation: "fadeIn 0.35s ease" }}
-              />
+            <div
+              ref={parallaxRef}
+              className="hero-darshan-frame hero-parallax-frame"
+              style={{ position: "relative", background: "#140A12" }}
+            >
+              {DARSHAN_GALLERY.map((slide) => {
+                const isShown = slide.id === darshanIdx;
+                // Render slide 0 immediately; mount slides 1 & 2 once ambientReady (or if selected) so they pre-decode cleanly
+                if (slide.id !== 0 && !ambientReady && !isShown) return null;
+                return (
+                  <img
+                    key={slide.id}
+                    src={slide.src}
+                    alt={isShown ? slide.alt : ""}
+                    aria-hidden={isShown ? undefined : "true"}
+                    fetchPriority={slide.id === 0 ? "high" : "low"}
+                    decoding="async"
+                    style={{
+                      position: slide.id === 0 ? "relative" : "absolute",
+                      inset: slide.id === 0 ? undefined : 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      opacity: isShown ? 1 : 0,
+                      transition: "opacity 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      pointerEvents: "none",
+                      display: "block",
+                    }}
+                  />
+                );
+              })}
             </div>
             <div style={{ display: "flex", gap: 5 }} role="tablist" aria-label="Switch Maa Lalita Darshan artwork">
               {DARSHAN_GALLERY.map((item) => {

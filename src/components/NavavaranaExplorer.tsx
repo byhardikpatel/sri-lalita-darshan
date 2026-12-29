@@ -10,12 +10,14 @@ export function NavavaranaExplorer() {
   const { lang, setActiveTab, setFocusOpen, playNameMeaning, lastReadId } = useSanctuary();
   const [activeId, setActiveId] = useState<number>(1);
   const cardRefs = useRef<Record<number, HTMLElement | null>>({});
+  const manualLockUntilRef = useRef<number>(0);
 
-  // Native scroll-stepped IntersectionObserver (zero scroll-hijacking!)
+  // Native scroll-stepped IntersectionObserver (zero scroll-hijacking, respects immediate tap highlight!)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < manualLockUntilRef.current) return;
         let bestId: number | null = null;
         let bestRatio = 0;
         for (const entry of entries) {
@@ -43,6 +45,7 @@ export function NavavaranaExplorer() {
   }, []);
 
   const jumpToStep = (id: number) => {
+    manualLockUntilRef.current = Date.now() + 750;
     setActiveId(id);
     const el = cardRefs.current[id];
     if (el) {
@@ -269,8 +272,7 @@ export function NavavaranaExplorer() {
                 <button
                   type="button"
                   id={`btn-avarana-go-${step.id}`}
-                  className={isActive ? "btn-primary" : "btn-secondary"}
-                  style={{ minHeight: 44, padding: "8px 16px", fontSize: "0.8rem" }}
+                  className={`navavarana-action-btn ${isActive ? "is-active" : ""}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     navigateTarget(step.target);

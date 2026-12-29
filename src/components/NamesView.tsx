@@ -176,7 +176,8 @@ export function NamesView() {
             alt="Hardik Patel"
             width={52}
             height={52}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             style={{
               width: 52,
               height: 52,
@@ -184,6 +185,7 @@ export function NamesView() {
               objectFit: "cover",
               objectPosition: "center top",
               border: "1.5px solid var(--gold)",
+              background: "var(--surface-soft)",
               display: "block",
             }}
           />
