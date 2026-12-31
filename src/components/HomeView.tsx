@@ -344,12 +344,14 @@ export function HomeView() {
                     fetchPriority={slide.id === 0 ? "high" : "low"}
                     decoding="async"
                     style={{
-                      position: slide.id === 0 ? "relative" : "absolute",
-                      inset: slide.id === 0 ? undefined : 0,
+                      position: "absolute",
+                      inset: 0,
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
+                      objectPosition: "center top",
                       opacity: isShown ? 1 : 0,
+                      zIndex: isShown ? 2 : 1,
                       transition: "opacity 240ms cubic-bezier(0.22, 1, 0.36, 1)",
                       pointerEvents: "none",
                       display: "block",
